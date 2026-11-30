@@ -1,0 +1,20 @@
+{
+  "recommendations": [
+    "ms-vscode.cpptools",
+    "vscjava.vscode-java-pack",
+    "ritwickdey.LiveServer",
+    "esbenp.prettier-vscode",
+    "usernamehw.errorlens",
+    "mhutchie.git-graph",
+    "qwtel.sqlite-viewer",
+    "editorconfig.editorconfig",
+    "Fey.oscura",
+    "miguelsolorio.min-theme",
+    "miguelsolorio.symbols",
+    "miguelsolorio.fluent-icons",
+    "yzhang.markdown-all-in-one",
+    "formulahendry.auto-rename-tag",
+    "christian-kohler.path-intellisense",
+    "gruntfuggly.todo-tree"
+  ]
+}

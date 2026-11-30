@@ -1,0 +1,18 @@
+# <tipo>(<escopo>): <descrição curta no imperativo em minúsculo>
+#
+# Tipos permitidos:
+#   feat     -> novo exercício resolvido, página web, consulta SQL ou funcionalidade
+#   fix      -> correção de bug ou ajuste de lógica/teste
+#   docs     -> resumos de lógica, anotações, README ou PROGRESS
+#   refactor -> melhoria de código sem mudar comportamento
+#   style    -> formatação, CSS ou identação
+#   chore    -> configuração, scripts, manutenção do ambiente
+#
+# Escopos do lab:
+#   logica | algo | web | sql | java | crud | setup
+#
+# Exemplos:
+#   feat(algo): solve beecrowd 1001 extremamente basico
+#   docs(logica): add truth tables summary
+#   feat(sql): add join queries for monitoria
+#   feat(web): build study timer sandbox

@@ -1,0 +1,114 @@
+{
+  "C Base": {
+    "scope": "c",
+    "prefix": "cbase",
+    "body": [
+      "#include <stdio.h>",
+      "",
+      "int main(void) {",
+      "    $0",
+      "    return 0;",
+      "}"
+    ],
+    "description": "Estrutura mínima de um programa em C"
+  },
+  "C Beecrowd": {
+    "scope": "c",
+    "prefix": "cbee",
+    "body": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "#include <string.h>",
+      "",
+      "int main(void) {",
+      "    int ${1:a}, ${2:b};",
+      "    if (scanf(\"%d %d\", &${1:a}, &${2:b}) != 2) return 0;",
+      "    $0",
+      "    return 0;",
+      "}"
+    ],
+    "description": "Template rápido em C para exercícios do Beecrowd"
+  },
+  "Java Base": {
+    "scope": "java",
+    "prefix": "jbase",
+    "body": [
+      "import java.util.Locale;",
+      "import java.util.Scanner;",
+      "",
+      "public class ${1:Main} {",
+      "    public static void main(String[] args) {",
+      "        Locale.setDefault(Locale.US);",
+      "        Scanner sc = new Scanner(System.in);",
+      "        $0",
+      "        sc.close();",
+      "    }",
+      "}"
+    ],
+    "description": "Estrutura padrão em Java com Locale.US e Scanner"
+  },
+  "Java Beecrowd": {
+    "scope": "java",
+    "prefix": "jbee",
+    "body": [
+      "import java.io.IOException;",
+      "import java.util.Locale;",
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "    public static void main(String[] args) throws IOException {",
+      "        Locale.setDefault(Locale.US);",
+      "        Scanner sc = new Scanner(System.in);",
+      "        $0",
+      "        sc.close();",
+      "    }",
+      "}"
+    ],
+    "description": "Template padrão em Java para exercícios do Beecrowd"
+  },
+  "Tabela Verdade 2 Proposicoes": {
+    "scope": "markdown",
+    "prefix": "tt2",
+    "body": [
+      "| p | q | ${1:Resultado} |",
+      "| :---: | :---: | :---: |",
+      "| V | V | $2 |",
+      "| V | F | $3 |",
+      "| F | V | $4 |",
+      "| F | F | $5 |"
+    ],
+    "description": "Tabela-verdade padrão para 2 proposições (4 linhas)"
+  },
+  "Tabela Verdade 3 Proposicoes": {
+    "scope": "markdown",
+    "prefix": "tt3",
+    "body": [
+      "| p | q | r | ${1:Resultado} |",
+      "| :---: | :---: | :---: | :---: |",
+      "| V | V | V | $2 |",
+      "| V | V | F | $3 |",
+      "| V | F | V | $4 |",
+      "| V | F | F | $5 |",
+      "| F | V | V | $6 |",
+      "| F | V | F | $7 |",
+      "| F | F | V | $8 |",
+      "| F | F | F | $9 |"
+    ],
+    "description": "Tabela-verdade padrão para 3 proposições (8 linhas)"
+  },
+  "SQL CRUD Basico": {
+    "scope": "sql",
+    "prefix": "sqlcrud",
+    "body": [
+      "CREATE TABLE IF NOT EXISTS ${1:tabela} (",
+      "  id INTEGER PRIMARY KEY AUTOINCREMENT,",
+      "  ${2:nome} TEXT NOT NULL",
+      ");",
+      "",
+      "INSERT INTO ${1:tabela} (${2:nome}) VALUES ('${3:Exemplo}');",
+      "",
+      "SELECT * FROM ${1:tabela};"
+    ],
+    "description": "Template rápido CREATE + INSERT + SELECT"
+  }
+}

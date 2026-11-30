@@ -1,0 +1,37 @@
+# Compilados C / C++
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+
+# Compilados Java
+*.class
+*.jar
+*.war
+
+# Build & IDEs
+bin/
+obj/
+build/
+out/
+.vs/
+*.user
+*.suo
+
+# Node / Web
+node_modules/
+dist/
+
+# Bancos de dados locais
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Sistema e logs
+.DS_Store
+Thumbs.db
+*.log
