@@ -1,0 +1,127 @@
+{
+  "id": "A2.1",
+  "trilha": "algoritmos-1",
+  "sprint": 1,
+  "titulo": "Ponte Python/Lua → C sem choque (main, gcc, {} e ;)",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Escrever, compilar com gcc -Wall -Wextra e rodar seu primeiro programa em C sem esquecer ; ou {}.",
+  "ganchoCuriosidade": "Você já conhece Python e Lua; só precisa traduzir blocos e tipagem para destravar o Beecrowd em C.",
+  "termosChave": [
+    {
+      "pt": "Compilador",
+      "en": "Compiler (gcc)",
+      "definicaoCurta": "Programa que traduz todo o código C para executável antes de rodar e acusa erros de sintaxe na hora."
+    },
+    {
+      "pt": "Ponto de Entrada",
+      "en": "Entry Point (main)",
+      "definicaoCurta": "A função int main(void) onde todo programa C obrigatoriamente começa a execução."
+    },
+    {
+      "pt": "Delimitação de Bloco",
+      "en": "Block Braces ({})",
+      "definicaoCurta": "Em C, chaves { } marcam início e fim de funções/if/for; indentação é só estética, e ; fecha instruções."
+    }
+  ],
+  "analogia": {
+    "titulo": "De improviso no palco (Python/Lua) para roteiro conferido antes (C)",
+    "texto": "Em Python ou Lua, o interpretador vai lendo linha por linha na hora de rodar. Em C, o compilador gcc lê o roteiro inteiro antes, confere tipos, ; e {}, e gera um executável rápido.",
+    "blocosExplicativos": [
+      {
+        "tipo": "codigo-comparativo",
+        "titulo": "Ponte direta: Python/Lua → C no Beecrowd 1001",
+        "origemLinguagem": "python",
+        "codigoOrigem": "a = int(input())\nb = int(input())\nx = a + b\nprint(f\"X = {x}\")",
+        "codigoC": "#include <stdio.h>\nint main(void) {\n    int a, b, x;\n    scanf(\"%d %d\", &a, &b);\n    x = a + b;\n    printf(\"X = %d\\n\", x);\n    return 0;\n}",
+        "observacao": "Repare nos 4 obrigatórios de C: #include <stdio.h>, int main(void) { ... }, ponto e vírgula ; em cada instrução e return 0;."
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Compilar com avisos ligados sempre ajuda",
+        "esquerda": {
+          "rotulo": "Compilação simples",
+          "simbolo": "gcc main.c -o app",
+          "definicao": "Esconde vários bugs silenciosos (variável não iniciada, falta de &).",
+          "exemplo": "Deixa passar armadilhas que dão Wrong Answer depois."
+        },
+        "direita": {
+          "rotulo": "Padrão profissional",
+          "simbolo": "gcc -Wall -Wextra main.c -o app",
+          "definicao": "O compilador vira um monitor gratuito apontando o erro na linha exata.",
+          "exemplo": "Avisa na hora se você esqueceu & no scanf!"
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-A2.1",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D2.1-predict-hello-newline",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Esqueleto mínimo que resolve o Beecrowd 1000 e 1001",
+      "linguagem": "c",
+      "codigoOuExpressao": "#include <stdio.h>\n\nint main(void) {\n    int a, b, x;\n    scanf(\"%d\", &a);\n    scanf(\"%d\", &b);\n    x = a + b;\n    printf(\"X = %d\\n\", x);\n    return 0;\n}",
+      "anotacoesLinha": [
+        {
+          "linha": 1,
+          "explicacao": "Inclui a biblioteca padrão de entrada/saída (printf e scanf)."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Em C é obrigatório declarar o tipo da variável antes de usá-la."
+        },
+        {
+          "linha": 5,
+          "explicacao": "O & antes da variável passa o endereço de memória onde scanf deve guardar o valor."
+        },
+        {
+          "linha": 8,
+          "explicacao": "No Beecrowd, o \\n no final de printf é obrigatório para evitar Presentation Error."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D2.1-parsons-soma"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [1000, 1001],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D2.1-p5-bug-ponto-virgula"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Cite os 4 itens estruturais que não existem em Python/Lua mas são obrigatórios num programa C completo para o Beecrowd.",
+    "pontosChaveMonitoria": [
+      "Incluir #include <stdio.h> para usar printf e scanf.",
+      "Declarar o tipo de toda variável (ex.: int a;) e fechar instruções com ;.",
+      "Colocar \\n ao final da saída e retornar 0 em int main(void)."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-a21-comp",
+        "titulo": "Compilar com -Wall -Wextra",
+        "criterio": "Sei compilar um arquivo .c no terminal com avisos ligados e executá-lo."
+      },
+      {
+        "id": "chk-a21-bee",
+        "titulo": "Beecrowd 1000 e 1001",
+        "criterio": "Resolvi ambos no Beecrowd sem Presentation Error."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "A2.1-base-1",
+        "frente": "Por que compilar C com 'gcc -Wall -Wextra arquivo.c -o app' em vez de só 'gcc arquivo.c'?",
+        "verso": "As flags -Wall -Wextra ligam avisos essenciais (como scanf sem & ou = dentro de if) antes mesmo de rodar.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "A2.1-base-2",
+        "frente": "O que falta no printf(\"Hello World!\") que gera Presentation Error no Beecrowd 1000?",
+        "verso": "Falta a quebra de linha \\n no final da string: printf(\"Hello World!\\n\");",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

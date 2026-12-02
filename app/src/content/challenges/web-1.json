@@ -1,0 +1,473 @@
+{
+  "challenges": [
+    {
+      "id": "D3.1-predict-http-404",
+      "microLicao": "W3.1",
+      "trilha": "web-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o diagnóstico no DevTools (F12)",
+      "enunciado": "Você escreveu <link rel=\"stylesheet\" href=\"estilos.css\"> no HTML, mas o arquivo na pasta se chama style.css. O que aparece na aba Network (Rede)?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Como o navegador tentou buscar /estilos.css e ele não existe na pasta, o servidor responde 404 Not Found.",
+      "cardRevisaoGerado": {
+        "frente": "Por que um arquivo CSS com nome errado aparece vermelho com status 404 no F12?",
+        "verso": "404 Not Found indica que o navegador pediu aquela URL via GET, mas o servidor não achou o arquivo naquele caminho.",
+        "tituloArmadilha": "Achar que erro de CSS sem estilo dá erro 500"
+      },
+      "payload": {
+        "linguagem": "html",
+        "codigo": "<link rel=\"stylesheet\" href=\"estilos.css\">\n<!-- Arquivo real na pasta: style.css -->",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "GET /estilos.css -> 404 Not Found",
+          "POST /estilos.css -> 200 OK",
+          "GET /style.css -> 201 Created",
+          "Erro de compilação do HTML"
+        ],
+        "respostaEsperada": "GET /estilos.css -> 404 Not Found",
+        "explicacaoAcerto": "Exato! O navegador pede /estilos.css via GET e o servidor devolve 404 Not Found."
+      }
+    },
+    {
+      "id": "D3.1-classify-http",
+      "microLicao": "W3.1",
+      "trilha": "web-1",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Classifique Cliente, Servidor, GET, POST e Status",
+      "enunciado": "Associe cada elemento ao seu papel no ciclo da Web.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Navegador = Cliente que pede; GET busca página; POST envia formulário; 200/404 são respostas do servidor.",
+      "cardRevisaoGerado": {
+        "frente": "No ciclo HTTP, quem envia a Requisição e quem devolve a Resposta com status 200/404?",
+        "verso": "O Navegador (Cliente) envia a Requisição; o Servidor processa e devolve a Resposta.",
+        "tituloArmadilha": "Inverter Cliente e Servidor no fluxo HTTP"
+      },
+      "payload": {
+        "categorias": ["Papel do Cliente", "Método HTTP", "Resposta do Servidor"],
+        "itens": [
+          { "id": "w1", "texto": "Navegador (Chrome/Edge) interpretando URL", "categoriaCorreta": "Papel do Cliente", "explicacao": "O navegador inicia o pedido HTTP." },
+          { "id": "w2", "texto": "GET /index.html", "categoriaCorreta": "Método HTTP", "explicacao": "GET solicita leitura de um recurso." },
+          { "id": "w3", "texto": "POST /cadastro", "categoriaCorreta": "Método HTTP", "explicacao": "POST envia dados no corpo da requisição." },
+          { "id": "w4", "texto": "Status 200 OK ou 404 Not Found", "categoriaCorreta": "Resposta do Servidor", "explicacao": "Códigos numéricos de resposta devolvidos pelo servidor." }
+        ]
+      }
+    },
+    {
+      "id": "D3.1-p5-explain-cliente-servidor",
+      "microLicao": "W3.1",
+      "trilha": "web-1",
+      "tipo": "self-explain",
+      "tempoEstimadoMin": 3,
+      "titulo": "Explique em 1 frase: Ciclo HTTP Cliente ↔ Servidor",
+      "enunciado": "Imagine explicar para um colega do 1º período o que acontece quando você abre um site e vê status 200 vs 404.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Garanta citar Navegador (Cliente), Requisição GET/POST e Resposta do Servidor com 200 OK ou 404 Not Found.",
+      "cardRevisaoGerado": {
+        "frente": "Qual a definição curta de Requisição → Resposta HTTP?",
+        "verso": "O navegador (cliente) envia uma requisição (ex.: GET) para uma URL e o servidor devolve o conteúdo junto a um status (200 OK ou 404 Not Found).",
+        "tituloArmadilha": "Esquecer de citar o código de status na resposta"
+      },
+      "payload": {
+        "pergunta": "Como funciona o ciclo Requisição → Resposta HTTP e o que indicam 200 e 404?",
+        "pontosChave": [
+          "Navegador (Cliente) faz requisição HTTP (GET ou POST) pela URL",
+          "Servidor devolve os arquivos (HTML/CSS/JS) com código de status",
+          "200 OK = arquivo entregue; 404 Not Found = recurso não encontrado no caminho"
+        ],
+        "exemploResposta": "O navegador (cliente) envia uma requisição HTTP GET ou POST pela URL até o servidor, que devolve os arquivos com um código de status: 200 OK quando encontrou ou 404 Not Found quando o caminho não existe."
+      }
+    },
+    {
+      "id": "D3.2-predict-semantica",
+      "microLicao": "W3.2",
+      "trilha": "web-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja a melhor tag para o card do Painel SI",
+      "enunciado": "No Painel Pessoal SI, cada disciplina tem título, barra de progresso e meta independente que poderia ser reaproveitada isoladamente. Qual tag usar?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "<article> representa um bloco autônomo completo (como um card de matéria ou post), enquanto <main> envolve o miolo inteiro.",
+      "cardRevisaoGerado": {
+        "frente": "Quando usar <article> dentro de uma <section> no HTML5?",
+        "verso": "Quando o item tem sentido completo e independente (ex.: card de disciplina, post de blog ou comentário).",
+        "tituloArmadilha": "Envolver um único card com a tag <main>"
+      },
+      "payload": {
+        "linguagem": "html",
+        "codigo": "<main>\n  <section id=\"trilhas\">\n    <!-- card independente de Algoritmos I -->\n  </section>\n</main>",
+        "modoResposta": "alternativas",
+        "alternativas": ["<article>", "<nav>", "<footer>", "<header>"],
+        "respostaEsperada": "<article>",
+        "explicacaoAcerto": "Perfeito! <article> marca cada card independente."
+      }
+    },
+    {
+      "id": "D3.2-faded-html-semantico",
+      "microLicao": "W3.2",
+      "trilha": "web-1",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Troque a sopa de divs pelo esqueleto HTML5 do Painel SI",
+      "enunciado": "Complete as 3 tags semânticas do topo, navegação e conteúdo central.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Cabeçalho = <header>, barra de links = <nav>, área principal = <main>.",
+      "cardRevisaoGerado": {
+        "frente": "Quais 4 tags formam a espinha dorsal semântica de uma página HTML5?",
+        "verso": "<header>, <nav>, <main> e <footer>.",
+        "tituloArmadilha": "Colocar múltiplos <main> visíveis na mesma página"
+      },
+      "payload": {
+        "linguagem": "html",
+        "codigoComLacunas": "<{{t1}}><h1>Painel SI</h1></{{t1}}>\n<{{t2}}><a href=\"#metas\">Metas</a></{{t2}}>\n<{{t3}}><p>Conteudo principal</p></{{t3}}>",
+        "lacunas": [
+          { "id": "t1", "respostasAceitas": ["header"], "placeholder": "tag", "dicaCurta": "Cabeçalho da página." },
+          { "id": "t2", "respostasAceitas": ["nav"], "placeholder": "tag", "dicaCurta": "Bloco de links de navegação." },
+          { "id": "t3", "respostasAceitas": ["main"], "placeholder": "tag", "dicaCurta": "Área central única do documento." }
+        ],
+        "explicacaoCompleta": "HTML5 limpo usa <header>, <nav>, <main> e <footer> em vez de sopa de divs."
+      }
+    },
+    {
+      "id": "D3.2-p5-bug-sopa-divs",
+      "microLicao": "W3.2",
+      "trilha": "web-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao Bug Semântico: Imagem sem texto alternativo",
+      "enunciado": "Clique na linha com falha grave de acessibilidade na imagem do avatar e corrija-a.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Toda imagem <img> precisa do atributo alt descritivo para leitores de tela e fallback caso não carregue.",
+      "cardRevisaoGerado": {
+        "frente": "Para que serve o atributo 'alt' em <img>?",
+        "verso": "Descrever a imagem para leitores de tela (acessibilidade) e mostrar texto alternativo se a imagem falhar.",
+        "tituloArmadilha": "Deixar <img> sem atributo alt"
+      },
+      "payload": {
+        "linguagem": "html",
+        "codigo": "<header>\n  <h1>Painel SI</h1>\n  <img src=\"avatar.png\">\n</header>",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "<img src=\"avatar.png\" alt=\"Foto do estudante de SI\">",
+          "<img src=\"avatar.png\" title=\"avatar\">",
+          "<div src=\"avatar.png\"></div>"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Auditoria de acessibilidade: elemento <img> sem atributo [alt]."
+      }
+    },
+    {
+      "id": "D3.3-predict-label-for",
+      "microLicao": "W3.3",
+      "trilha": "web-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja por que clicar no rótulo não foca o campo",
+      "enunciado": "No trecho HTML abaixo, por que o clique no texto 'Nome da Meta' não ativa o input nem liga para leitores de tela?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "O atributo for=\"meta\" do <label> deve combinar exatamente com o id=\"meta\" do <input>!",
+      "cardRevisaoGerado": {
+        "frente": "Qual par de atributos conecta um <label> ao seu <input> em HTML?",
+        "verso": "for=\"x\" no <label> ligado a id=\"x\" no <input>.",
+        "tituloArmadilha": "Ligar 'for' do label ao atributo 'name' em vez de 'id'"
+      },
+      "payload": {
+        "linguagem": "html",
+        "codigo": "<label for=\"meta\">Nome da Meta</label>\n<input id=\"campo-meta\" name=\"meta\" type=\"text\">",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "for=\"meta\" não bate com id=\"campo-meta\" (liga por id, não por name!)",
+          "Falta colocar type=\"submit\" no input",
+          "Input precisa estar dentro de <thead>",
+          "O código está correto"
+        ],
+        "respostaEsperada": "for=\"meta\" não bate com id=\"campo-meta\" (liga por id, não por name!)",
+        "explicacaoAcerto": "Exato! O atributo 'for' busca pelo 'id', não pelo 'name'."
+      }
+    },
+    {
+      "id": "D3.3-faded-form-tabela",
+      "microLicao": "W3.3",
+      "trilha": "web-1",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete o vínculo acessível e a tabela do Painel SI",
+      "enunciado": "Preencha o atributo do <label> e a seção de cabeçalho da tabela.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Use 'for' combinando com 'id=\"nota\"', e <thead> para agrupar o cabeçalho <th> da tabela.",
+      "cardRevisaoGerado": {
+        "frente": "Quais duas tags dividem cabeçalho e linhas de dados em uma tabela semântica HTML5?",
+        "verso": "<thead> (cabeçalho com <th>) e <tbody> (dados com <td>).",
+        "tituloArmadilha": "Usar <table> para alinhar cards visuais da página"
+      },
+      "payload": {
+        "linguagem": "html",
+        "codigoComLacunas": "<label {{attr}}=\"nota\">Nota</label>\n<input id=\"nota\" type=\"number\">\n<table>\n  <{{head}}><tr><th>Disciplina</th></tr></{{head}}>\n  <tbody><tr><td>C</td></tr></tbody>\n</table>",
+        "lacunas": [
+          { "id": "attr", "respostasAceitas": ["for"], "placeholder": "attr", "dicaCurta": "Atributo de <label> que aponta para id." },
+          { "id": "head", "respostasAceitas": ["thead"], "placeholder": "tag", "dicaCurta": "Container semântico do cabeçalho da tabela." }
+        ],
+        "explicacaoCompleta": "<label for=\"nota\"> vincula ao id=\"nota\", e <thead> separa os títulos de coluna."
+      }
+    },
+    {
+      "id": "D3.3-p5-bug-form-acessivel",
+      "microLicao": "W3.3",
+      "trilha": "web-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao Bug: Formulário sem label dependendo de placeholder",
+      "enunciado": "Clique na linha do campo sem rótulo acessível e escolha a correção adequada.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Nunca substitua <label> por placeholder: placeholder desaparece ao digitar.",
+      "cardRevisaoGerado": {
+        "frente": "Um formulário sem <label> que usa apenas placeholder passa na avaliação de acessibilidade?",
+        "verso": "Não! Todo input precisa de <label for=\"...\"> (ou aria-label visível).",
+        "tituloArmadilha": "Deletar <label> deixando apenas placeholder"
+      },
+      "payload": {
+        "linguagem": "html",
+        "codigo": "<form>\n  <input id=\"email\" type=\"email\" placeholder=\"Seu email\">\n  <button type=\"submit\">Salvar</button>\n</form>",
+        "linhaBug": 2,
+        "opcoesCorrecao": [
+          "<label for=\"email\">E-mail</label><input id=\"email\" type=\"email\" placeholder=\"Seu email\">",
+          "<input id=\"email\" type=\"email\" title=\"email\">",
+          "<div class=\"label\">E-mail</div><input type=\"email\">"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Auditoria HTML: campo <input id=\"email\"> não possui <label for=\"email\"> associado."
+      }
+    },
+    {
+      "id": "D3.4-predict-largura-box",
+      "microLicao": "W3.4",
+      "trilha": "web-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja a largura real sem border-box",
+      "enunciado": "Com o box-sizing padrão (content-box), qual largura total em pixels essa caixa ocupa (sem contar margin)?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Em content-box: width (200) + padding esq/dir (20+20) + border esq/dir (5+5) = 250px!",
+      "cardRevisaoGerado": {
+        "frente": "Como calcular a largura visível de um elemento em box-sizing: content-box?",
+        "verso": "width + 2×padding + 2×border (os dois lados esquerdo e direito entram na conta!).",
+        "tituloArmadilha": "Somar padding e border uma única vez em vez de 2x (esq+dir)"
+      },
+      "payload": {
+        "linguagem": "css",
+        "codigo": ".card {\n  box-sizing: content-box;\n  width: 200px;\n  padding: 20px;\n  border: 5px solid #323846;\n}",
+        "modoResposta": "alternativas",
+        "alternativas": ["250px", "225px", "200px", "240px"],
+        "respostaEsperada": "250px",
+        "explicacaoAcerto": "Exato! 200 + 2*20 + 2*5 = 250px."
+      }
+    },
+    {
+      "id": "D3.4-faded-border-box",
+      "microLicao": "W3.4",
+      "trilha": "web-1",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete o reset do Box Model e o respiro interno",
+      "enunciado": "Preencha os termos CSS para travar a largura real em 50% sem estourar e dar espaço interno no card.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Use 'border-box' em box-sizing e 'padding' para espaço interno entre texto e borda.",
+      "cardRevisaoGerado": {
+        "frente": "Qual propriedade dá espaço DENTRO da borda do card, e qual dá espaço FORA da borda?",
+        "verso": "padding (dentro, entre conteúdo e borda) e margin (fora, entre elementos vizinhos).",
+        "tituloArmadilha": "Confundir padding com margin"
+      },
+      "payload": {
+        "linguagem": "css",
+        "codigoComLacunas": ".card {\n  box-sizing: {{bs}};\n  width: 50%;\n  {{in}}: 16px;\n  margin-bottom: 12px;\n}",
+        "lacunas": [
+          { "id": "bs", "respostasAceitas": ["border-box"], "placeholder": "valor", "dicaCurta": "Inclui padding e borda dentro de width." },
+          { "id": "in", "respostasAceitas": ["padding"], "placeholder": "prop", "dicaCurta": "Espaçamento interno do card." }
+        ],
+        "explicacaoCompleta": "box-sizing: border-box mantém width em 50% exatos mesmo com padding: 16px."
+      }
+    },
+    {
+      "id": "D3.4-p5-classify-box-layers",
+      "microLicao": "W3.4",
+      "trilha": "web-1",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Camadas do Box Model na prática",
+      "enunciado": "Relacione cada ajuste visual à camada correta do CSS Box Model.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Espaço entre texto e borda = padding; linha ao redor = border; espaço entre dois cards = margin.",
+      "cardRevisaoGerado": {
+        "frente": "Se o texto de um card está colado na linha de contorno dele, qual propriedade ajustar?",
+        "verso": "padding (espaçamento interno).",
+        "tituloArmadilha": "Aumentar margin achando que vai afastar o texto da própria borda"
+      },
+      "payload": {
+        "categorias": ["padding", "border", "margin"],
+        "itens": [
+          { "id": "bx1", "texto": "Afastar o texto de dentro das bordas do card", "categoriaCorreta": "padding", "explicacao": "padding atua por dentro da borda." },
+          { "id": "bx2", "texto": "Desenhar contorno 1px sólido ao redor do card", "categoriaCorreta": "border", "explicacao": "border cria a linha de contorno." },
+          { "id": "bx3", "texto": "Separar dois cards vizinhos por fora", "categoriaCorreta": "margin", "explicacao": "margin cria afastamento externo." }
+        ]
+      }
+    },
+    {
+      "id": "D3.5-predict-eixos-flex",
+      "microLicao": "W3.5",
+      "trilha": "web-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja onde 'justify-content: center' atua em column",
+      "enunciado": "Quando mudamos flex-direction para column no celular, o que 'justify-content: center' centraliza?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Em flex-direction: column, o eixo principal passa a ser VERTICAL! Portanto justify-content alinha verticalmente.",
+      "cardRevisaoGerado": {
+        "frente": "Em flex-direction: column, qual propriedade centraliza na HORIZONTAL?",
+        "verso": "align-items: center (porque em column o eixo cruzado é o horizontal!).",
+        "tituloArmadilha": "Achar que justify-content é sempre horizontal"
+      },
+      "payload": {
+        "linguagem": "css",
+        "codigo": ".painel {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n}",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "Alinha os itens no centro VERTICAL (eixo principal virou coluna)",
+          "Alinha os itens no centro HORIZONTAL",
+          "Quebra os itens lado a lado",
+          "Não faz efeito nenhum sem float"
+        ],
+        "respostaEsperada": "Alinha os itens no centro VERTICAL (eixo principal virou coluna)",
+        "explicacaoAcerto": "Exato! justify-content sempre segue o eixo de flex-direction."
+      }
+    },
+    {
+      "id": "D3.5-faded-flexbox",
+      "microLicao": "W3.5",
+      "trilha": "web-1",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete o container Flexbox responsivo",
+      "enunciado": "Preencha as 3 propriedades do container pai para ativar Flex, permitir quebra de linha e dar respiro entre os cards.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "display: flex, flex-wrap: wrap, gap: 1rem.",
+      "cardRevisaoGerado": {
+        "frente": "Qual propriedade Flexbox permite que cards que não cabem na linha desçam para a linha de baixo?",
+        "verso": "flex-wrap: wrap;",
+        "tituloArmadilha": "Esquecer flex-wrap: wrap e esmagar cards na mesma linha"
+      },
+      "payload": {
+        "linguagem": "css",
+        "codigoComLacunas": ".grid-cards {\n  display: {{d}};\n  flex-wrap: {{w}};\n  {{g}}: 1rem;\n}",
+        "lacunas": [
+          { "id": "d", "respostasAceitas": ["flex"], "placeholder": "valor", "dicaCurta": "Ativa Flexbox no pai." },
+          { "id": "w", "respostasAceitas": ["wrap"], "placeholder": "valor", "dicaCurta": "Permite quebrar linha quando faltar espaço." },
+          { "id": "g", "respostasAceitas": ["gap"], "placeholder": "prop", "dicaCurta": "Espaço uniforme entre filhos." }
+        ],
+        "explicacaoCompleta": "display: flex + flex-wrap: wrap + gap resolve layouts fluidos sem gambiarras."
+      }
+    },
+    {
+      "id": "D3.5-p5-classify-flex-grid",
+      "microLicao": "W3.5",
+      "trilha": "web-1",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Flexbox 1D vs. Responsividade (rem & Media Query)",
+      "enunciado": "Associe cada propriedade CSS ao problema que ela resolve no Painel SI.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "space-between espalha nas pontas; @media adapta para celular; rem escala com a fonte raiz.",
+      "cardRevisaoGerado": {
+        "frente": "Qual regra CSS aplica estilos apenas quando a tela tem no máximo 720px de largura?",
+        "verso": "@media (max-width: 720px) { ... }",
+        "tituloArmadilha": "Escrever min-width pensando em limite máximo mobile"
+      },
+      "payload": {
+        "categorias": ["Alinhamento Flexbox", "Responsividade"],
+        "itens": [
+          { "id": "fl1", "texto": "justify-content: space-between", "categoriaCorreta": "Alinhamento Flexbox", "explicacao": "Empurra itens extremos às bordas e distribui o espaço." },
+          { "id": "fl2", "texto": "@media (max-width: 720px)", "categoriaCorreta": "Responsividade", "explicacao": "Muda layout ao diminuir janela/tela." },
+          { "id": "fl3", "texto": "Unidades rem e % em vez de px fixo em larguras grandes", "categoriaCorreta": "Responsividade", "explicacao": "Adapta fonte e proporção ao viewport." }
+        ]
+      }
+    },
+    {
+      "id": "D3.6-predict-igualdade-js",
+      "microLicao": "W3.6",
+      "trilha": "web-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o comportamento de == vs. === em JavaScript",
+      "enunciado": "Dado const valor = '5'; (string digitada no input), qual é a saída do console.log?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "== converte tipos ('5' == 5 dá true!), enquanto === exige mesmo tipo e valor ('5' === 5 dá false!).",
+      "cardRevisaoGerado": {
+        "frente": "Qual o resultado de ('5' == 5) e ('5' === 5) em JavaScript?",
+        "verso": "('5' == 5) é true (coerção perigosa); ('5' === 5) é false (igualdade estrita segura).",
+        "tituloArmadilha": "Usar == ao validar inputs (que sempre chegam como string no DOM)"
+      },
+      "payload": {
+        "linguagem": "js",
+        "codigo": "const valor = '5';\nconsole.log(valor == 5, valor === 5);",
+        "modoResposta": "alternativas",
+        "alternativas": ["true false", "false false", "true true", "false true"],
+        "respostaEsperada": "true false",
+        "explicacaoAcerto": "Exato! Por isso sempre usamos === no JS."
+      }
+    },
+    {
+      "id": "D3.6-faded-dom-listener",
+      "microLicao": "W3.6",
+      "trilha": "web-1",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete o listener DOM + localStorage do Painel SI",
+      "enunciado": "Preencha as 3 chamadas JS para selecionar o botão, escutar o clique e salvar JSON no navegador.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Use querySelector, addEventListener e JSON.stringify para guardar listas/objetos no localStorage.",
+      "cardRevisaoGerado": {
+        "frente": "Por que usar JSON.stringify(dados) ao salvar arrays/objetos no localStorage?",
+        "verso": "Porque localStorage só guarda strings; sem JSON.stringify, o array vira texto bagunçado sem estrutura para restaurar com JSON.parse.",
+        "tituloArmadilha": "Passar array direto para localStorage.setItem sem JSON.stringify"
+      },
+      "payload": {
+        "linguagem": "js",
+        "codigoComLacunas": "const btn = document.{{sel}}('#salvar');\nbtn.{{ev}}('click', () => {\n  localStorage.setItem('metas', JSON.{{ser}}(['Lógica', 'C']));\n});",
+        "lacunas": [
+          { "id": "sel", "respostasAceitas": ["querySelector"], "placeholder": "método", "dicaCurta": "Busca elemento por seletor CSS." },
+          { "id": "ev", "respostasAceitas": ["addEventListener"], "placeholder": "método", "dicaCurta": "Registra função ouvinte de evento." },
+          { "id": "ser", "respostasAceitas": ["stringify"], "placeholder": "método", "dicaCurta": "Converte objeto/array em string JSON." }
+        ],
+        "explicacaoCompleta": "querySelector + addEventListener + JSON.stringify fecham a interatividade persistente do Painel SI."
+      }
+    },
+    {
+      "id": "D3.6-p5-bug-form-reload",
+      "microLicao": "W3.6",
+      "trilha": "web-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao Bug no JS: Formulário recarregando a página",
+      "enunciado": "Ao enviar uma tarefa no Painel SI, a página pisca e tudo some! Clique na linha que precisa bloquear o envio padrão e corrija.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Receba o evento 'e' no callback do 'submit' e chame e.preventDefault() para cancelar o reload da página.",
+      "cardRevisaoGerado": {
+        "frente": "Como impedir que um <form> recarregue a página ao clicar em Submit no JS?",
+        "verso": "Chamando event.preventDefault() dentro do listener do evento 'submit'.",
+        "tituloArmadilha": "Esquecer event.preventDefault() em formulários controlados por JS"
+      },
+      "payload": {
+        "linguagem": "js",
+        "codigo": "const form = document.querySelector('#form-tarefa');\nform.addEventListener('submit', (e) => {\n  const titulo = document.querySelector('#titulo').value;\n  adicionarNaTela(titulo);\n});",
+        "linhaBug": 2,
+        "opcoesCorrecao": [
+          "form.addEventListener('submit', (e) => { e.preventDefault();",
+          "form.removeEventListener('submit');",
+          "const form = localStorage.getItem('#form-tarefa');"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Comportamento padrão HTML: submit recarrega a URL atual caso e.preventDefault() não seja chamado."
+      }
+    }
+  ]
+}

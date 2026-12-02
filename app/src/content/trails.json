@@ -1,0 +1,397 @@
+{
+  "trails": [
+    {
+      "id": "base-matematica",
+      "ordem": 0,
+      "titulo": "Base Matemática Mínima de Apoio",
+      "tituloCurto": "Base Matemática",
+      "disciplinaOficial": "Apoio Sob Demanda",
+      "cargaHoraria": null,
+      "corSemantica": "blue",
+      "totalLicoes": 4,
+      "licoesIds": ["M0.1", "M0.2", "M0.3", "M0.4"]
+    },
+    {
+      "id": "logica-aplicada",
+      "ordem": 1,
+      "titulo": "Lógica Aplicada à Computação",
+      "tituloCurto": "Lógica Aplicada",
+      "disciplinaOficial": "Lógica Aplicada à Computação",
+      "cargaHoraria": 40,
+      "corSemantica": "green",
+      "totalLicoes": 7,
+      "licoesIds": ["L1.1", "L1.2", "L1.3", "L1.4", "L1.5", "L1.6", "L1.7"]
+    },
+    {
+      "id": "algoritmos-1",
+      "ordem": 2,
+      "titulo": "Algoritmos e Técnicas de Programação I (C)",
+      "tituloCurto": "Algoritmos I (C)",
+      "disciplinaOficial": "Algoritmos e Técnicas de Programação I",
+      "cargaHoraria": 60,
+      "corSemantica": "amber",
+      "totalLicoes": 8,
+      "licoesIds": ["A2.1", "A2.2", "A2.3", "A2.4", "A2.5", "A2.6", "A2.7", "A2.8"]
+    },
+    {
+      "id": "web-1",
+      "ordem": 3,
+      "titulo": "Desenvolvimento para Web I (HTML/CSS/JS)",
+      "tituloCurto": "Web I",
+      "disciplinaOficial": "Desenvolvimento para Web I",
+      "cargaHoraria": 60,
+      "corSemantica": "blue",
+      "totalLicoes": 6,
+      "licoesIds": ["W3.1", "W3.2", "W3.3", "W3.4", "W3.5", "W3.6"]
+    },
+    {
+      "id": "projetos-comunicacao",
+      "ordem": 4,
+      "titulo": "Projetos Práticos (Git) & Linguagem e Comunicação",
+      "tituloCurto": "Git & Vocabulário",
+      "disciplinaOficial": "Projetos Práticos em TI + Linguagem e Comunicação",
+      "cargaHoraria": 140,
+      "corSemantica": "green",
+      "totalLicoes": 4,
+      "licoesIds": ["P4.1", "P4.2", "P4.3", "P4.4"]
+    }
+  ],
+  "sprints": [
+    {
+      "sprint": 1,
+      "titulo": "Sprint 1 — Chão Seguro & Primeiros Programas",
+      "objetivo": "Dominar conjuntos, portas básicas, proposições, os 5 conectivos, primeiros códigos C no Beecrowd e ciclo Git.",
+      "marcoSprint": {
+        "titulo": "Largada Real: Portas, Conectivos, C e Git",
+        "entregavelPratico": "4 problemas C aceitos no Beecrowd (1000, 1001, 1002, 1010) + 1º repositório no GitHub",
+        "bossId": "boss-sprint-1"
+      },
+      "licoesOrdenadas": ["M0.1", "M0.4", "L1.1", "L1.2", "A2.1", "A2.2", "P4.1"]
+    },
+    {
+      "sprint": 2,
+      "titulo": "Sprint 2 — Tabelas-Verdade, Divisão/Módulo & Decisões em C",
+      "objetivo": "Construir qualquer tabela de 8 linhas, decompor notas/tempo com / e %, dominar if/switch no Beecrowd e entender HTTP.",
+      "marcoSprint": {
+        "titulo": "Mestre de Tabelas & Decisões",
+        "entregavelPratico": "Tabelas-verdade de 8 linhas sem erro + 8 problemas C (Blocos B e C) aceitos no Beecrowd",
+        "bossId": "boss-sprint-2"
+      },
+      "licoesOrdenadas": ["M0.3", "L1.3", "L1.4", "M0.2", "A2.3", "A2.4", "A2.5", "W3.1"]
+    },
+    {
+      "sprint": 3,
+      "titulo": "Sprint 3 — Equivalências, Laços em C & Visual do Painel Web",
+      "objetivo": "Negar proposições e quantificadores sem cair em pegadinha, dominar for/while no Beecrowd e erguer o Painel SI em HTML5 + CSS.",
+      "marcoSprint": {
+        "titulo": "De Morgan, Laços & Painel Estilizado",
+        "entregavelPratico": "7 problemas de laços em C aceitos + Painel Pessoal SI estilizado com Box Model e branch no Git",
+        "bossId": "boss-sprint-3"
+      },
+      "licoesOrdenadas": ["L1.5", "L1.6", "A2.6", "A2.7", "W3.2", "W3.3", "W3.4", "P4.2"]
+    },
+    {
+      "sprint": 4,
+      "titulo": "Sprint 4 — Argumentos, Vetores 1D, Flexbox/JS & Portfólio",
+      "objetivo": "Provar validade de argumentos, dominar vetores base-0 em C, finalizar o Painel SI com Flexbox + JS no GitHub Pages e fechar o modo monitoria.",
+      "marcoSprint": {
+        "titulo": "Nível Monitoria & Portfólio Publicado",
+        "entregavelPratico": "Painel Pessoal SI publicado no GitHub Pages + 20/20 Beecrowd Essenciais + Simulado Geral",
+        "bossId": "boss-sprint-4"
+      },
+      "licoesOrdenadas": ["L1.7", "A2.8", "W3.5", "W3.6", "P4.3", "P4.4"]
+    }
+  ],
+  "catalogMeta": [
+    {
+      "id": "M0.1",
+      "trilha": "base-matematica",
+      "sprint": 1,
+      "titulo": "Conjuntos sem trauma (∪, ∩, −, ∈, ⊆ e Venn)",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Posicionar elementos em diagramas de Venn e diferenciar ∈ (pertence) de ⊆ (subconjunto).",
+      "ganchoCuriosidade": "Quantificadores e consultas de banco de dados nascem direto das operações de conjuntos.",
+      "tags": ["conjuntos", "venn", "pertinencia", "subconjunto"]
+    },
+    {
+      "id": "M0.2",
+      "trilha": "base-matematica",
+      "sprint": 2,
+      "titulo": "Operador Módulo (%) e Divisão Inteira vs. Real",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Calcular restos em ciclos de relógio e prever quando a divisão descarta casas decimais.",
+      "ganchoCuriosidade": "Logo na próxima lição (A2.3), o operador % resolve cédulas, horas e moedas no Beecrowd.",
+      "tags": ["modulo", "resto", "divisao-inteira"]
+    },
+    {
+      "id": "M0.3",
+      "trilha": "base-matematica",
+      "sprint": 2,
+      "titulo": "Potências de 2, Bit e Byte (8 Lâmpadas + Bin/Hex)",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Converter bytes entre binário, decimal e hexadecimal e ligar 2^n às linhas da tabela-verdade.",
+      "ganchoCuriosidade": "Entender por que 1 byte vai de 0 a 255 e por que cores CSS usam #FF00AA.",
+      "tags": ["binario", "hexadecimal", "bit", "byte", "potencias-de-2"]
+    },
+    {
+      "id": "M0.4",
+      "trilha": "base-matematica",
+      "sprint": 1,
+      "titulo": "Portas Lógicas Básicas (AND, OR, NOT, XOR)",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Prever a saída elétrica de circuitos AND, OR, NOT e XOR antes de traduzir para conectivos.",
+      "ganchoCuriosidade": "Cada conectivo de Lógica Aplicada e operador &&/|| em C funciona exatamente como uma porta física.",
+      "tags": ["portas-logicas", "circuito", "and", "or", "not", "xor"]
+    },
+    {
+      "id": "L1.1",
+      "trilha": "logica-aplicada",
+      "sprint": 1,
+      "titulo": "Proposições vs. Não-Proposições e Valor-Verdade",
+      "tempoEstimadoMin": 15,
+      "objetivoPratico": "Separar frases que aceitam valor V ou F de perguntas, ordens e sentenças abertas como x + 2 = 5.",
+      "ganchoCuriosidade": "Questão clássica da 1ª prova de Lógica: derruba quem confunde sentença aberta com proposição falsa.",
+      "tags": ["proposicao", "valor-verdade", "sentenca-aberta"]
+    },
+    {
+      "id": "L1.2",
+      "trilha": "logica-aplicada",
+      "sprint": 1,
+      "titulo": "Os 5 Conectivos (¬, ∧, ∨, →, ↔) e o caso V → F",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Traduzir frases em português para ¬, ∧, ∨, →, ↔ e nunca mais errar o caso F → F no condicional.",
+      "ganchoCuriosidade": "O condicional p → q é uma promessa: ele só falha quando você promete (V) e não cumpre (F).",
+      "tags": ["conectivos", "condicional", "bicondicional"]
+    },
+    {
+      "id": "L1.3",
+      "trilha": "logica-aplicada",
+      "sprint": 2,
+      "titulo": "Precedência de Conectivos e Tabelas-Verdade (2ⁿ linhas)",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Construir tabelas-verdade de 4 e 8 linhas aplicando a precedência ¬ > ∧ > ∨ > → > ↔.",
+      "ganchoCuriosidade": "Trocar o escopo de ¬p ∧ q por ¬(p ∧ q) muda totalmente a resposta na prova de Lógica e no if em C.",
+      "tags": ["tabela-verdade", "precedencia", "subformula"]
+    },
+    {
+      "id": "L1.4",
+      "trilha": "logica-aplicada",
+      "sprint": 2,
+      "titulo": "Tautologia, Contradição e Contingência",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Classificar qualquer tabela-verdade concluída como Tautologia, Contradição ou Contingência.",
+      "ganchoCuriosidade": "Saber detectar condições sempre verdadeiras ou impossíveis evita bugs silenciosos em if/while.",
+      "tags": ["tautologia", "contradicao", "contingencia"]
+    },
+    {
+      "id": "L1.5",
+      "trilha": "logica-aplicada",
+      "sprint": 3,
+      "titulo": "Equivalências Lógicas, Contrapositiva e Leis de De Morgan",
+      "tempoEstimadoMin": 30,
+      "objetivoPratico": "Negar expressões com ∧, ∨ e → usando De Morgan e reconhecer que p → q equivale a ¬q → ¬p.",
+      "ganchoCuriosidade": "A negação de 'Se estudo, então passo' NÃO é 'Se não estudo, não passo' — essa pegadinha cai em toda prova.",
+      "tags": ["de-morgan", "equivalencia", "contrapositiva"]
+    },
+    {
+      "id": "L1.6",
+      "trilha": "logica-aplicada",
+      "sprint": 3,
+      "titulo": "Quantificadores (∀ e ∃) e como negá-los",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Negar afirmações com Todo (∀) e Existe (∃) usando contraexemplos concretos sem trocar pelo oposto extremo.",
+      "ganchoCuriosidade": "Para provar que 'Todo número primo é ímpar' é falso, basta um único contraexemplo: o 2.",
+      "tags": ["quantificadores", "contraexemplo", "universal", "existencial"]
+    },
+    {
+      "id": "L1.7",
+      "trilha": "logica-aplicada",
+      "sprint": 4,
+      "titulo": "Validade de Argumentos (Modus Ponens, Tollens e Falácias)",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Provar se uma conclusão segue das premissas via tabela (P1 ∧ P2) → C e desarmar falácias comuns.",
+      "ganchoCuriosidade": "Saber diferenciar argumento válido de conclusão apenas plausível é o ápice da disciplina de Lógica.",
+      "tags": ["argumentos", "modus-ponens", "modus-tollens", "falacia"]
+    },
+    {
+      "id": "A2.1",
+      "trilha": "algoritmos-1",
+      "sprint": 1,
+      "titulo": "Ponte Python/Lua → C sem choque (main, gcc, {} e ;)",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Escrever, compilar com gcc -Wall -Wextra e rodar seu primeiro programa em C sem esquecer ; ou {}.",
+      "ganchoCuriosidade": "Você já conhece Python e Lua; só precisa traduzir blocos e tipagem para destravar o Beecrowd em C.",
+      "tags": ["c", "main", "gcc", "1000", "1001"]
+    },
+    {
+      "id": "A2.2",
+      "trilha": "algoritmos-1",
+      "sprint": 1,
+      "titulo": "Tipos (int, long long, double, char), printf e scanf",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Escolher entre int, long long, double e char e formatar printf/scanf com &, %lf e \\n sem Presentation Error.",
+      "ganchoCuriosidade": "90% dos primeiros erros no Beecrowd vêm de esquecer o & no scanf, usar float ou omitir o \\n final.",
+      "tags": ["printf", "scanf", "tipos", "1002", "1010"]
+    },
+    {
+      "id": "A2.3",
+      "trilha": "algoritmos-1",
+      "sprint": 2,
+      "titulo": "Aritmética em C: int/int, (double) casting e módulo %",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Prever divisão inteira int/int, posicionar (double) antes do operando e decompor valores com / e %.",
+      "ganchoCuriosidade": "Em Python 7 / 2 dá 3.5, mas em C dá 3 — e tentar subtrair 0.01 com double falha no Beecrowd 1021.",
+      "tags": ["casting", "divisao-inteira", "modulo", "1018", "1019", "1021"]
+    },
+    {
+      "id": "A2.4",
+      "trilha": "algoritmos-1",
+      "sprint": 2,
+      "titulo": "Decisão (if, else if, else, &&, ||, !, == vs =)",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Escrever condicionais compostos com &&, || e == sem cair na armadilha silenciosa de if (x = 0).",
+      "ganchoCuriosidade": "No Beecrowd 1036 (Bhaskara), calcular sqrt(delta) antes de testar delta < 0 derruba o programa.",
+      "tags": ["if", "else", "condicional", "1035", "1036", "1041", "1046"]
+    },
+    {
+      "id": "A2.5",
+      "trilha": "algoritmos-1",
+      "sprint": 2,
+      "titulo": "Múltipla Escolha (switch/case, break) e Faixas",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Usar switch/case com break para menus discretos e else if ordenado para faixas contínuas.",
+      "ganchoCuriosidade": "Esquecer um único break no switch faz o C executar todos os casos de baixo em cascata (fall-through).",
+      "tags": ["switch", "break", "1038", "1037", "1050"]
+    },
+    {
+      "id": "A2.6",
+      "trilha": "algoritmos-1",
+      "sprint": 3,
+      "titulo": "Laços Contados (for), Contadores, Acumuladores e Teste de Mesa",
+      "tempoEstimadoMin": 30,
+      "objetivoPratico": "Rastrear contadores e acumuladores em laços for usando Teste de Mesa e testar ímpares negativos com % 2 != 0.",
+      "ganchoCuriosidade": "Em C, -5 % 2 vale -1 e não 1! Quem escreve i % 2 == 1 erra o Beecrowd 1071 com negativos.",
+      "tags": ["for", "teste-de-mesa", "acumulador", "1064", "1071", "1080"]
+    },
+    {
+      "id": "A2.7",
+      "trilha": "algoritmos-1",
+      "sprint": 3,
+      "titulo": "Laços Condicionais (while, do-while, sentinela e validação)",
+      "tempoEstimadoMin": 30,
+      "objetivoPratico": "Controlar laços while com valor sentinela, validar entradas fora da faixa com || e evitar loops infinitos.",
+      "ganchoCuriosidade": "Usar && em vez de || na validação de nota (nota < 0 || nota > 10) faz o loop aceitar qualquer lixo.",
+      "tags": ["while", "do-while", "sentinela", "1114", "1117", "1154", "1165"]
+    },
+    {
+      "id": "A2.8",
+      "trilha": "algoritmos-1",
+      "sprint": 4,
+      "titulo": "Vetores 1D em C (índice 0, for, menor/maior)",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Declarar e percorrer vetores v[0..n-1] em C superando o índice 1 do Lua e buscando o menor elemento.",
+      "ganchoCuriosidade": "Em Lua listas começam no 1; em C começam no 0 e acessar v[n] invade memória que não é sua.",
+      "tags": ["vetor", "array", "base-zero", "1180"]
+    },
+    {
+      "id": "W3.1",
+      "trilha": "web-1",
+      "sprint": 2,
+      "titulo": "Como a Web Funciona (Cliente, Servidor, URL, HTTP GET/POST)",
+      "tempoEstimadoMin": 15,
+      "objetivoPratico": "Explicar o ciclo Requisição → Resposta HTTP entre navegador e servidor e ler status 200/404 no DevTools.",
+      "ganchoCuriosidade": "Antes de escrever HTML, entender como o navegador pede e recebe arquivos muda sua leitura de erros no F12.",
+      "tags": ["http", "url", "cliente-servidor"]
+    },
+    {
+      "id": "W3.2",
+      "trilha": "web-1",
+      "sprint": 3,
+      "titulo": "HTML5 Semântico (header, nav, main, section, article, footer)",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Estruturar páginas usando tags semânticas reais em vez de sopa de divs, abrindo o Painel Pessoal SI.",
+      "ganchoCuriosidade": "HTML semântico melhora acessibilidade para leitores de tela e organiza seu código para CSS e JS.",
+      "tags": ["html5", "semantico", "painel-si"]
+    },
+    {
+      "id": "W3.3",
+      "trilha": "web-1",
+      "sprint": 3,
+      "titulo": "Formulários e Tabelas Acessíveis (form, label, input, button)",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Construir formulários com label ligado por for/id e tabelas com thead/tbody no Painel Pessoal SI.",
+      "ganchoCuriosidade": "Um formulário sem label ligado ao id quebra acessibilidade e reduz a usabilidade no toque/clique.",
+      "tags": ["form", "label", "tabelas", "acessibilidade"]
+    },
+    {
+      "id": "W3.4",
+      "trilha": "web-1",
+      "sprint": 3,
+      "titulo": "CSS3 Essencial e Box Model (padding, border, margin, border-box)",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Controlar padding, border e margin com box-sizing: border-box para cards nunca estourarem a largura.",
+      "ganchoCuriosidade": "Sem border-box, dois cards de 50% com padding quebram a linha e bagunçam o layout na hora.",
+      "tags": ["css", "box-model", "border-box"]
+    },
+    {
+      "id": "W3.5",
+      "trilha": "web-1",
+      "sprint": 4,
+      "titulo": "Flexbox, Grid Básico e Responsividade (rem, %, Media Queries)",
+      "tempoEstimadoMin": 30,
+      "objetivoPratico": "Alinhar cards com flex-direction, justify-content, align-items e gap adaptando o Painel SI ao celular.",
+      "ganchoCuriosidade": "Flexbox resolve 90% dos alinhamentos que antes exigiam gambiarras em CSS.",
+      "tags": ["flexbox", "grid", "responsivo", "media-queries"]
+    },
+    {
+      "id": "W3.6",
+      "trilha": "web-1",
+      "sprint": 4,
+      "titulo": "Primeiros Passos em JS no Navegador (const/let, ===, DOM, eventos)",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Selecionar elementos com querySelector, escutar eventos com addEventListener e salvar estado no localStorage.",
+      "ganchoCuriosidade": "Em JS, usar == aceita '5' == 5 como verdadeiro; usar === evita bugs sutis na interação com o DOM.",
+      "tags": ["javascript", "dom", "eventos", "localstorage"]
+    },
+    {
+      "id": "P4.1",
+      "trilha": "projetos-comunicacao",
+      "sprint": 1,
+      "titulo": "Git vs. GitHub e Ciclo Diário (status, add, commit, push, pull)",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Mover alterações entre Working Tree, Staging e Repositório com git status, add, commit e push.",
+      "ganchoCuriosidade": "Quem chega no 1º trabalho em grupo sabendo Git vira automaticamente a referência técnica da equipe.",
+      "tags": ["git", "github", "staging", "commit"]
+    },
+    {
+      "id": "P4.2",
+      "trilha": "projetos-comunicacao",
+      "sprint": 3,
+      "titulo": ".gitignore, Boas Mensagens de Commit e Branches Básicos",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Bloquear binários .exe no .gitignore, isolar features em branches e fazer merge limpo para a main.",
+      "ganchoCuriosidade": "Subir arquivos .exe ou node_modules suja o repositório e gera conflitos difíceis em projetos em grupo.",
+      "tags": ["git", "branch", "merge", "gitignore"]
+    },
+    {
+      "id": "P4.3",
+      "trilha": "projetos-comunicacao",
+      "sprint": 4,
+      "titulo": "README.md de Vitrine e Publicação no GitHub Pages",
+      "tempoEstimadoMin": 15,
+      "objetivoPratico": "Escrever um README claro com objetivo, print/passos e colocar o Painel Pessoal SI no ar no GitHub Pages.",
+      "ganchoCuriosidade": "Um projeto publicado com link vivo e README objetivo vale mais que dez repositórios sem descrição.",
+      "tags": ["readme", "github-pages", "portfolio"]
+    },
+    {
+      "id": "P4.4",
+      "trilha": "projetos-comunicacao",
+      "sprint": 4,
+      "titulo": "Vocabulário Técnico PT-BR ↔ EN e Clareza Didática (Monitoria)",
+      "tempoEstimadoMin": 15,
+      "objetivoPratico": "Explicar conceitos das 5 trilhas em 1 frase precisa usando os termos técnicos em português e inglês.",
+      "ganchoCuriosidade": "Para conquistar bolsa de monitoria no 2º semestre, saber explicar simples vale tanto quanto acertar a prova.",
+      "tags": ["vocabulario", "monitoria", "comunicacao"]
+    }
+  ]
+}

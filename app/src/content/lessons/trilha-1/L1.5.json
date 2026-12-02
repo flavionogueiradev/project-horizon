@@ -1,0 +1,122 @@
+{
+  "id": "L1.5",
+  "trilha": "logica-aplicada",
+  "sprint": 3,
+  "titulo": "Equivalências Lógicas, Contrapositiva e Leis de De Morgan",
+  "tempoEstimadoMin": 30,
+  "objetivoPratico": "Negar expressões com ∧, ∨ e → usando De Morgan e reconhecer que p → q equivale a ¬q → ¬p.",
+  "ganchoCuriosidade": "A negação de 'Se estudo, então passo' NÃO é 'Se não estudo, não passo' — essa pegadinha cai em toda prova.",
+  "termosChave": [
+    {
+      "pt": "Leis de De Morgan",
+      "en": "De Morgan's Laws",
+      "definicaoCurta": "Negar (p ∧ q) vira ¬p ∨ ¬q; negar (p ∨ q) vira ¬p ∧ ¬q (nega tudo e inverte o conectivo)."
+    },
+    {
+      "pt": "Contrapositiva",
+      "en": "Contrapositive (¬q → ¬p)",
+      "definicaoCurta": "É a única inversão sempre equivalente a p → q: volta negando os dois lados."
+    },
+    {
+      "pt": "Negação do Condicional",
+      "en": "Negation of Implication",
+      "definicaoCurta": "¬(p → q) equivale a (p ∧ ¬q): acontece a condição, mas falha a promessa."
+    }
+  ],
+  "analogia": {
+    "titulo": "Como provar que alguém quebrou a promessa",
+    "texto": "Se o professor promete 'Se você fechar a lista (p), ganha 1 ponto (q)', para provar que ele mentiu basta mostrar que você fechou a lista (p) E NÃO ganhou o ponto (¬q). Nunca 'se não fechar, não ganha'.",
+    "blocosExplicativos": [
+      {
+        "tipo": "katex",
+        "formula": "\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q, \\qquad \\neg(p \\to q) \\equiv p \\land \\neg q, \\qquad (p \\to q) \\equiv (\\neg q \\to \\neg p)",
+        "legenda": "As três identidades mais cobradas em provas de Lógica Aplicada."
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Contrapositiva (Equivalente) vs. Recíproca / Inversa (ARMADILHAS!)",
+        "esquerda": {
+          "rotulo": "EQUIVALENTE a p → q",
+          "simbolo": "¬q → ¬p",
+          "definicao": "Inverte a ordem E nega ambos os lados. Tabela idêntica!",
+          "exemplo": "'Se chove, molha' == 'Se não molhou, não choveu'."
+        },
+        "direita": {
+          "rotulo": "NÃO equivale a p → q",
+          "simbolo": "q → p  ou  ¬p → ¬q",
+          "definicao": "Só inverter sem negar (recíproca) ou só negar sem inverter (inversa) muda a tabela!",
+          "exemplo": "'Se molhou, choveu' pode ser Falso (caminhão-pipa)."
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "truth-table",
+    "configId": "truth-table-L1.5",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D1.5-predict-negacao-cond",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Aplicando De Morgan em uma negação de condição em C",
+      "linguagem": "logica",
+      "codigoOuExpressao": "Original: ¬(idade >= 18 && temCNH == 1)\n1. Nega primeiro termo: idade < 18\n2. Inverte && (E) para || (OU)\n3. Nega segundo termo: temCNH != 1  ->  !(p && q) == (!p || !q)",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "A negação lógica de >= é < (estrito), nunca <=."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Em C, !(a && b) equivale exatamente a (!a || !b) pela Lei de De Morgan."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D1.5-faded-demorgan"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D1.5-p5-classify-equivalencias"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Qual é a negação correta de 'Se p, então q' e qual é a fórmula equivalente por Contrapositiva?",
+    "pontosChaveMonitoria": [
+      "Negação de (p → q) é (p ∧ ¬q): mantém o antecedente e nega o consequente ('Mané').",
+      "Contrapositiva de (p → q) é (¬q → ¬p): inverte E nega os dois lados.",
+      "De Morgan distribui o ¬ trocando ∧ por ∨ e ∨ por ∧."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-l15-dem",
+        "titulo": "Leis de De Morgan sem errar sinal",
+        "criterio": "Nego conjunções e disjunções trocando ∧ ↔ ∨ na hora."
+      },
+      {
+        "id": "chk-l15-imp",
+        "titulo": "Equivalência e negação de p → q",
+        "criterio": "Não caio na pegadinha de negar p → q como ¬p → ¬q."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "L1.5-base-1",
+        "frente": "Qual é a negação lógica equivalente de (p → q)?",
+        "verso": "p ∧ ¬q (lê-se: p ocorre E q não ocorre). Nunca é ¬p → ¬q!",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "L1.5-base-2",
+        "frente": "Qual é a Contrapositiva equivalente a (p → q)?",
+        "verso": "¬q → ¬p (volta negando ambos). Além dela, ¬p ∨ q também equivale a p → q.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "L1.5-base-3",
+        "frente": "Segundo as Leis de De Morgan, a que equivalem ¬(p ∧ q) e ¬(p ∨ q)?",
+        "verso": "¬(p ∧ q) ≡ ¬p ∨ ¬q; e ¬(p ∨ q) ≡ ¬p ∧ ¬q.",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1066 @@
+{
+  "problems": [
+    {
+      "id": 1018,
+      "titulo": "Cédulas",
+      "prioridade": "essencial",
+      "bloco": "B",
+      "microLicaoRef": "A2.3",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1018",
+      "conceitoPrincipal": "Decomposição gulosa com divisão inteira (/) e módulo (%)",
+      "armadilhaClassica": "Sobrescrever o valor lido N antes de imprimi-lo na primeira linha, ou errar a grafia exata 'nota(s) de R$ X,00'",
+      "resumoEnunciado": "Leia um valor inteiro N (0 < N < 1000000). Calcule o menor número possível de notas (100, 50, 20, 10, 5, 2 e 1) em que N pode ser decomposto, imprimindo primeiro N e depois a quantidade de cada cédula.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um único inteiro (%d). Saída: primeira linha imprime só o N original seguido de \\n; depois exatamente 7 linhas no padrão '%d nota(s) de R$ %d,00\\n' para 100, 50, 20, 10, 5, 2 e 1.",
+        "camada2Armadilha": "Não modifique N diretamente antes de imprimir a primeira linha! Copie para uma variável 'resto = N'. Cuidado também com espaços e ',00' literal no final de cada linha.",
+        "camada3RoteiroLogico": [
+          "Leia o valor inteiro original e imprima-o imediatamente na primeira linha.",
+          "Crie uma variável auxiliar para guardar o saldo restante a decompor.",
+          "Para cada valor de nota, da maior (100) até a menor (1), divida o saldo pelo valor da nota usando divisão inteira para achar a quantidade.",
+          "Imprima a quantidade no formato exigido e atualize o saldo restante usando o operador de resto (%) pelo valor da nota atual."
+        ]
+      },
+      "checklistBordas": [
+        "Imprimiu o valor N original intacto na primeira linha?",
+        "Todas as 7 notas aparecem na ordem decrescente (100 até 1), mesmo quando a quantidade for 0?",
+        "Conferiu a grafia exata 'nota(s) de R$ 100,00' com vírgula e duas casas?"
+      ]
+    },
+    {
+      "id": 1019,
+      "titulo": "Conversão de Tempo",
+      "prioridade": "essencial",
+      "bloco": "B",
+      "microLicaoRef": "A2.3",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1019",
+      "conceitoPrincipal": "Divisão inteira e resto em cascata (3600s e 60s)",
+      "armadilhaClassica": "Dividir os segundos originais por 60 sem tirar as horas primeiro, ou imprimir espaços ao redor dos dois-pontos ':'",
+      "resumoEnunciado": "Leia um inteiro representando a duração em segundos de um evento e converta para o formato horas:minutos:segundos.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um inteiro (%d) com o total de segundos. Saída: uma única linha no formato '%d:%d:%d\\n' (horas:minutos:segundos), sem zeros à esquerda obrigatórios.",
+        "camada2Armadilha": "1 hora tem 3600 segundos (60 * 60). Se você fizer 'total / 60' direto para os minutos, vai misturar as horas dentro dos minutos!",
+        "camada3RoteiroLogico": [
+          "Leia o total de segundos.",
+          "Calcule as horas dividindo o total por 3600 com divisão inteira.",
+          "Pegue o resto da divisão por 3600 para obter apenas os segundos que sobraram após extrair as horas.",
+          "Divida essa sobra por 60 para obter os minutos e use o resto por 60 para obter os segundos finais."
+        ]
+      },
+      "checklistBordas": [
+        "Testou com entrada 556 (deve imprimir 0:9:16)?",
+        "Testou com entrada 140153 (deve imprimir 38:55:53)?",
+        "Verificou se não há espaços antes ou depois dos ':'?"
+      ]
+    },
+    {
+      "id": 1021,
+      "titulo": "Notas e Moedas",
+      "prioridade": "essencial",
+      "bloco": "B",
+      "microLicaoRef": "A2.3",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1021",
+      "conceitoPrincipal": "Conversão de valor decimal para centavos inteiros para evitar imprecisão de ponto flutuante",
+      "armadilhaClassica": "Subtrair 0.01 ou 0.05 usando double diretamente, perdendo 1 centavo por erro binário (ex.: 0.009999999)",
+      "resumoEnunciado": "Leia um valor monetário com duas casas decimais (ex.: 576.73) e decomponha no menor número de notas (100 a 2) e moedas (1.00, 0.50, 0.25, 0.10, 0.05, 0.01).",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um ponto flutuante double (%lf). Saída: cabeçalho 'NOTAS:\\n', 6 linhas '%d nota(s) de R$ ...\\n', cabeçalho 'MOEDAS:\\n', e 6 linhas '%d moeda(s) de R$ ...\\n' usando ponto decimal (ex.: 0.50).",
+        "camada2Armadilha": "Em binário, centavos como 0.01 não são exatos em double. Converta o valor lido para centavos inteiros somando um pequeno ajuste antes do cast (ex.: multiplicar por 100 e somar 0.5 antes de converter para inteiro) e trabalhe só com divisão inteira e %!",
+        "camada3RoteiroLogico": [
+          "Leia o valor monetário em ponto flutuante e converta tudo para centavos inteiros arredondando corretamente.",
+          "Imprima o cabeçalho das notas e decomponha usando os valores em centavos (10000, 5000, 2000, 1000, 500, 200) via divisão inteira e resto.",
+          "Imprima o cabeçalho das moedas e continue decompondo o saldo restante pelos valores em centavos das moedas (100, 50, 25, 10, 5, 1)."
+        ]
+      },
+      "checklistBordas": [
+        "Converteu para centavos inteiros antes de fazer / e %?",
+        "Usou ponto (.) e não vírgula (,) nos valores das notas/moedas do 1021 (R$ 100.00, R$ 0.50)?",
+        "Diferenciou 'nota(s)' na parte 1 e 'moeda(s)' na parte 2 (incluindo moeda de 1.00)?"
+      ]
+    },
+    {
+      "id": 1020,
+      "titulo": "Idade em Dias",
+      "prioridade": "reforco",
+      "bloco": "B",
+      "microLicaoRef": "A2.3",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1020",
+      "conceitoPrincipal": "Decomposição sequencial em anos (365), meses (30) e dias",
+      "armadilhaClassica": "Esquecer o plural fixo 'ano(s)', 'mes(es)', 'dia(s)' ou calcular meses sobre o total sem tirar os anos",
+      "resumoEnunciado": "Leia a idade de uma pessoa expressa em dias e informe em anos, meses e dias (considerando todo ano com 365 dias e todo mês com 30 dias).",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um inteiro (%d). Saída: três linhas no formato '%d ano(s)\\n', '%d mes(es)\\n' (sem acento!) e '%d dia(s)\\n'.",
+        "camada2Armadilha": "Atenção dupla: a palavra 'mes(es)' não leva acento circunflexo no Beecrowd, e o cálculo dos meses deve usar o resto da divisão por 365.",
+        "camada3RoteiroLogico": [
+          "Leia o total de dias.",
+          "Divida por 365 para achar a quantidade de anos e guarde o resto por 365.",
+          "Divida esse resto por 30 para achar os meses.",
+          "O resto final por 30 é a quantidade de dias."
+        ]
+      },
+      "checklistBordas": [
+        "Escreveu 'mes(es)' sem acento?",
+        "Testou com 400 dias (1 ano, 1 mês, 5 dias) e 30 dias (0 anos, 1 mês, 0 dias)?"
+      ]
+    },
+    {
+      "id": 1000,
+      "titulo": "Hello World!",
+      "prioridade": "essencial",
+      "bloco": "A",
+      "microLicaoRef": "A2.1",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1000",
+      "conceitoPrincipal": "Estrutura mínima de um programa C com stdio.h, main e quebra de linha",
+      "armadilhaClassica": "Esquecer o \\n ao final da mensagem ou trocar letras maiúsculas/exclamação (Presentation Error)",
+      "resumoEnunciado": "Você deve imprimir a mensagem exata 'Hello World!' seguida por uma quebra de linha, sem ler nenhuma entrada.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: nenhuma. Saída: imprimir literalmente 'Hello World!' seguido de quebra de linha \\n.",
+        "camada2Armadilha": "Sem o \\n final, ou sem o ponto de exclamação, o Beecrowd devolve Presentation Error / Wrong Answer.",
+        "camada3RoteiroLogico": [
+          "Inclua a biblioteca padrão de entrada e saída no topo do arquivo.",
+          "Crie a função principal retornando inteiro zero ao fim.",
+          "Dentro dela, imprima o texto exato com quebra de linha ao final."
+        ]
+      },
+      "checklistBordas": [
+        "A letra H e a letra W estão maiúsculas com exclamação no fim?",
+        "Existe um \\n imediatamente após a exclamação?"
+      ]
+    },
+    {
+      "id": 1001,
+      "titulo": "Extremamente Básico",
+      "prioridade": "essencial",
+      "bloco": "A",
+      "microLicaoRef": "A2.1",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1001",
+      "conceitoPrincipal": "Leitura de dois inteiros, soma simples e saída formatada com espaços exatos",
+      "armadilhaClassica": "Esquecer o & na leitura, omitir espaços ao redor de '=' ou esquecer \\n no fim",
+      "resumoEnunciado": "Leia 2 valores inteiros A e B, efetue a soma e armazene em X. Imprima no formato 'X = valor' com quebra de linha.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: dois inteiros (%d) A e B. Saída: 'X = %d\\n' com espaço antes e depois do sinal de igual.",
+        "camada2Armadilha": "Escrever 'X=%d' sem espaços gera Presentation Error imediato. Lembre também de colocar & nas duas variáveis de leitura.",
+        "camada3RoteiroLogico": [
+          "Declare três variáveis inteiras para os dois valores lidos e a soma.",
+          "Leia os dois inteiros usando o endereço (&) de cada variável.",
+          "Atribua a soma à terceira variável e imprima no padrão 'X = valor' com quebra de linha."
+        ]
+      },
+      "checklistBordas": [
+        "Testou com 10 e 9 (esperado 'X = 19')?",
+        "Testou com -10 e 4 (esperado 'X = -6')?"
+      ]
+    },
+    {
+      "id": 1002,
+      "titulo": "Área do Círculo",
+      "prioridade": "essencial",
+      "bloco": "A",
+      "microLicaoRef": "A2.2",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1002",
+      "conceitoPrincipal": "Variáveis reais double de 64 bits, constante pi = 3.14159 e 4 casas decimais",
+      "armadilhaClassica": "Usar float em vez de double (perde precisão) ou ler double usando %f em vez de %lf",
+      "resumoEnunciado": "Leia o raio de um círculo em ponto flutuante e calcule a área pela fórmula area = pi * raio², usando pi = 3.14159, imprimindo 'A=valor' com 4 casas.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um número real double (%lf). Saída: 'A=%.4lf\\n' (sem espaços ao redor do sinal '='!).",
+        "camada2Armadilha": "Aqui NÃO vai espaço antes nem depois do '=' (diferente do 1001!). Além disso, usar float dá Wrong Answer nas entradas maiores.",
+        "camada3RoteiroLogico": [
+          "Declare raio, area e a constante pi (3.14159) todas em dupla precisão (double).",
+          "Leia o raio usando o especificador para double e o operador de endereço.",
+          "Calcule pi vezes raio vezes raio e imprima com A= colado e quatro casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Usou double e %lf na leitura?",
+        "A saída está colada sem espaços ('A=12.5664') e com 4 casas?"
+      ]
+    },
+    {
+      "id": 1010,
+      "titulo": "Cálculo Simples",
+      "prioridade": "essencial",
+      "bloco": "A",
+      "microLicaoRef": "A2.2",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1010",
+      "conceitoPrincipal": "Leitura de campos mistos (int, int, double) na mesma linha e totalização",
+      "armadilhaClassica": "Trocar a ordem dos especificadores na leitura ou esquecer 'R$ ' e 2 casas na impressão",
+      "resumoEnunciado": "Leia para duas peças o código (int), quantidade (int) e valor unitário (double). Calcule e imprima o valor total a pagar.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: duas linhas, cada uma com dois inteiros e um double (%d %d %lf). Saída: 'VALOR A PAGAR: R$ %.2lf\\n'.",
+        "camada2Armadilha": "Atenção ao texto exato em maiúsculas e ao espaço obrigatório após 'R$ '. Leia os códigos mesmo que não participem da conta!",
+        "camada3RoteiroLogico": [
+          "Declare variáveis inteiras para códigos e quantidades, e reais (double) para os preços unitários e o total.",
+          "Leia os três campos da primeira peça e depois os três campos da segunda peça.",
+          "Some (quantidade 1 * preço 1) com (quantidade 2 * preço 2) e exiba com duas casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Leu todos os 6 valores das duas linhas de entrada?",
+        "Imprimiu 'VALOR A PAGAR: R$ X.XX' com quebra de linha?"
+      ]
+    },
+    {
+      "id": 1005,
+      "titulo": "Média 1",
+      "prioridade": "reforco",
+      "bloco": "A",
+      "microLicaoRef": "A2.2",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1005",
+      "conceitoPrincipal": "Média ponderada com double (pesos 3.5 e 7.5) e 5 casas decimais",
+      "armadilhaClassica": "Dividir por 2 ou por 10 em vez da soma real dos pesos (11.0)",
+      "resumoEnunciado": "Leia duas notas A e B com uma casa decimal. A tem peso 3.5 e B tem peso 7.5 (soma 11). Imprima 'MEDIA = %.5lf'.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: dois double (%lf). Saída: 'MEDIA = %.5lf\\n' (tudo maiúsculo, sem acento e com espaços ao redor do '=').",
+        "camada2Armadilha": "A soma dos pesos 3.5 + 7.5 é 11.0, não 10! E lembre de envolver o numerador inteiro entre parênteses antes de dividir por 11.0.",
+        "camada3RoteiroLogico": [
+          "Leia as duas notas em dupla precisão.",
+          "Multiplique cada nota pelo seu peso e some os produtos entre parênteses.",
+          "Divida essa soma por 11.0 e imprima com cinco casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Dividiu por 11.0 (e não por 2)?",
+        "Escreveu 'MEDIA' sem acento agudo e com 5 casas decimais?"
+      ]
+    },
+    {
+      "id": 1008,
+      "titulo": "Salário",
+      "prioridade": "reforco",
+      "bloco": "A",
+      "microLicaoRef": "A2.2",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1008",
+      "conceitoPrincipal": "Multiplicação entre int e double com saída em duas linhas distintas",
+      "armadilhaClassica": "Esquecer quebra de linha entre NUMBER e SALARY ou trocar 'U$' por 'R$'",
+      "resumoEnunciado": "Leia o número do funcionário (int), horas trabalhadas (int) e valor por hora (double). Imprima o número e o salário.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 2 inteiros e 1 double. Saída em 2 linhas: 'NUMBER = %d\\n' e 'SALARY = U$ %.2lf\\n'.",
+        "camada2Armadilha": "A moeda pedida neste problema é 'U$ ' (dólar), não 'R$ ', e são duas linhas separadas.",
+        "camada3RoteiroLogico": [
+          "Leia o número de matrícula inteiro, a quantidade inteira de horas e o valor decimal por hora.",
+          "Multiplique horas pelo valor por hora e guarde em double.",
+          "Imprima primeiro a linha NUMBER e na linha de baixo a linha SALARY com duas casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Usou 'U$' (com U) em vez de 'R$'?",
+        "Quebrou linha ao fim de NUMBER e ao fim de SALARY?"
+      ]
+    },
+    {
+      "id": 1014,
+      "titulo": "Consumo",
+      "prioridade": "reforco",
+      "bloco": "A",
+      "microLicaoRef": "A2.2",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1014",
+      "conceitoPrincipal": "Divisão de inteiro por double com sufixo literal 'km/l'",
+      "armadilhaClassica": "Esquecer o espaço antes de 'km/l' ou usar 2 casas em vez de 3 casas decimais",
+      "resumoEnunciado": "Calcule o consumo médio de um automóvel recebendo distância total percorrida (int em km) e combustível gasto (double em litros).",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 1 int (%d) e 1 double (%lf). Saída: '%.3lf km/l\\n' (3 casas decimais).",
+        "camada2Armadilha": "Se ambos fossem int haveria truncamento; aqui o divisor já é double. Atenção às 3 casas decimais e ao texto exato ' km/l'.",
+        "camada3RoteiroLogico": [
+          "Leia a distância inteira e o volume gasto de combustível em double.",
+          "Divida a distância pelo combustível.",
+          "Imprima o resultado com exatamente 3 casas decimais seguido de espaço e 'km/l'."
+        ]
+      },
+      "checklistBordas": [
+        "Configurou exatamente 3 casas decimais?",
+        "Manteve 'km/l' em minúsculas com espaço antes?"
+      ]
+    },
+    {
+      "id": 1015,
+      "titulo": "Distância Entre Dois Pontos",
+      "prioridade": "reforco",
+      "bloco": "A",
+      "microLicaoRef": "A2.2",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1015",
+      "conceitoPrincipal": "Uso de raiz quadrada (math.h) e diferenças ao quadrado com 4 casas decimais",
+      "armadilhaClassica": "Esquecer math.h ou errar parênteses nas subtrações (x2 - x1) e (y2 - y1)",
+      "resumoEnunciado": "Leia as coordenadas (x1, y1) e (x2, y2) em ponto flutuante e calcule a distância euclidiana entre os pontos com 4 casas.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 4 valores double em duas linhas. Saída: '%.4lf\\n'. Lembre de incluir math.h.",
+        "camada2Armadilha": "Multiplicar dx * dx e dy * dy após calcular as diferenças costuma ser mais rápido e preciso do que chamar potência.",
+        "camada3RoteiroLogico": [
+          "Inclua a biblioteca matemática além da biblioteca padrão.",
+          "Leia os quatro valores reais x1, y1, x2 e y2.",
+          "Calcule as diferenças dx = x2 - x1 e dy = y2 - y1, some os quadrados de ambas e extraia a raiz quadrada.",
+          "Imprima o resultado com quatro casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Incluíu a biblioteca matemática para usar raiz quadrada?",
+        "Testou com (1.0, 7.0) e (5.0, 9.0) gerando 4.4721?"
+      ]
+    },
+    {
+      "id": 1035,
+      "titulo": "Teste de Seleção 1",
+      "prioridade": "essencial",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1035",
+      "conceitoPrincipal": "Condicional composta com operador lógico E (&&) e teste de paridade (%)",
+      "armadilhaClassica": "Esquecer uma das 4 exigências simultâneas ou testar igualdade usando apenas '='",
+      "resumoEnunciado": "Leia 4 inteiros A, B, C, D. Aceite apenas se B > C, D > A, (C + D) > (A + B), C > 0, D > 0 e A for par.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 4 inteiros (%d). Saída: 'Valores aceitos\\n' ou 'Valores nao aceitos\\n' (sem til!).",
+        "camada2Armadilha": "O texto 'Valores nao aceitos' NÃO tem acento til! Além disso, verifique todas as condições unidas com && e use A % 2 == 0 para checar se A é par.",
+        "camada3RoteiroLogico": [
+          "Leia os quatro inteiros A, B, C e D.",
+          "Monte uma única condição unindo com E lógico: B maior que C, D maior que A, soma C+D maior que A+B, C positivo, D positivo e resto de A por 2 igual a zero.",
+          "Imprima 'Valores aceitos' se tudo for verdadeiro ou 'Valores nao aceitos' no caso contrário."
+        ]
+      },
+      "checklistBordas": [
+        "Escreveu 'nao' sem til (~)?",
+        "Verificou se C e D são estritamente maiores que zero (> 0)?"
+      ]
+    },
+    {
+      "id": 1036,
+      "titulo": "Fórmula de Bhaskara",
+      "prioridade": "essencial",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1036",
+      "conceitoPrincipal": "Proteção antes de raiz quadrada/divisão por zero e precedência em (2 * A)",
+      "armadilhaClassica": "Calcular raiz de delta negativo antes do if ou dividir por 2 * A sem parênteses",
+      "resumoEnunciado": "Leia 3 reais A, B e C. Se não for possível calcular raízes reais (A == 0 ou delta < 0), avise; senão imprima R1 e R2.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: três double (%lf). Saída: 'Impossivel calcular\\n' OU duas linhas 'R1 = %.5lf\\n' e 'R2 = %.5lf\\n'.",
+        "camada2Armadilha": "Duas pegadinhas mortais: teste (A == 0 || delta < 0) ANTES de calcular a raiz, e envolva (2 * A) em parênteses no denominador!",
+        "camada3RoteiroLogico": [
+          "Leia os três coeficientes reais A, B e C.",
+          "Calcule o discriminante delta antes do desvio condicional.",
+          "Se A for zero ou delta for negativo, imprima 'Impossivel calcular'.",
+          "Caso contrário, calcule R1 e R2 dividindo por (2 * A) entre parênteses e imprima com 5 casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Envolveu (2 * A) entre parênteses no cálculo das duas raízes?",
+        "Escreveu 'Impossivel' sem acento agudo no i?"
+      ]
+    },
+    {
+      "id": 1038,
+      "titulo": "Lanche",
+      "prioridade": "essencial",
+      "bloco": "C",
+      "microLicaoRef": "A2.5",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1038",
+      "conceitoPrincipal": "Múltipla escolha discreta com switch/case + break obrigatório",
+      "armadilhaClassica": "Esquecer break em algum case (fall-through) ou esquecer R$ e 2 casas na saída",
+      "resumoEnunciado": "Dado o código de um item (1 a 5) e a quantidade, calcule e imprima o valor a pagar segundo a tabela da lanchonete.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 2 inteiros (código e quantidade). Saída: 'Total: R$ %.2lf\\n'.",
+        "camada2Armadilha": "Se esquecer break no switch, o código entra em cascata e sobrescreve o preço pelo último case! Tabela: 1=4.00, 2=4.50, 3=5.00, 4=2.00, 5=1.50.",
+        "camada3RoteiroLogico": [
+          "Leia os inteiros código e quantidade.",
+          "Use uma estrutura de múltipla escolha pelo código para definir o preço unitário decimal, encerrando cada opção com pausa (break).",
+          "Multiplique o preço unitário pela quantidade e imprima 'Total: R$ ' com duas casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Conferiu todos os 5 preços da tabela?",
+        "Colocou break no final de todo case?"
+      ]
+    },
+    {
+      "id": 1041,
+      "titulo": "Coordenadas de um Ponto",
+      "prioridade": "essencial",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1041",
+      "conceitoPrincipal": "Classificação ordenada de casos especiais (Origem e Eixos) antes dos quadrantes",
+      "armadilhaClassica": "Testar quadrantes com >= 0 ou testar eixos antes da Origem (0.0, 0.0)",
+      "resumoEnunciado": "Leia as coordenadas reais (x, y) e imprima Origem, Eixo X, Eixo Y ou o quadrante (Q1, Q2, Q3, Q4).",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: dois double (%lf). Saída: 'Origem\\n', 'Eixo X\\n', 'Eixo Y\\n' ou 'Q1\\n'..'Q4\\n'.",
+        "camada2Armadilha": "Se x=0 e y=0, precisa imprimir 'Origem' e NÃO 'Eixo X'. Por isso teste (x == 0 && y == 0) em primeiro lugar!",
+        "camada3RoteiroLogico": [
+          "Leia as coordenadas x e y em double.",
+          "Teste primeiro se ambos são zero (Origem); depois se apenas y é zero (Eixo X) e se apenas x é zero (Eixo Y).",
+          "Nos demais casos com else if, teste os sinais de x e y para imprimir Q1 (+,+), Q2 (-,+), Q3 (-,-) ou Q4 (+,-)."
+        ]
+      },
+      "checklistBordas": [
+        "Lembrou que ponto sobre o eixo horizontal (y == 0) pertence ao Eixo X?",
+        "Testou a Origem antes dos eixos?"
+      ]
+    },
+    {
+      "id": 1046,
+      "titulo": "Tempo de Jogo",
+      "prioridade": "essencial",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1046",
+      "conceitoPrincipal": "Diferença horária em ciclo de 24h tratando virada de dia e jogo de 24h inteiras",
+      "armadilhaClassica": "Quando início == fim (ex.: 0 e 0), responder 0 horas em vez da regra do enunciado (24 horas)",
+      "resumoEnunciado": "Leia a hora inicial e a hora final de um jogo (inteiros de 0 a 23), sabendo que a duração mínima é 1h e máxima 24h.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: dois inteiros (%d). Saída: 'O JOGO DUROU %d HORA(S)\\n' (tudo em maiúsculas).",
+        "camada2Armadilha": "Quando horaInicial >= horaFinal (inclui tanto virada de madrugada quanto início == fim), some 24 horas ao final antes de subtrair!",
+        "camada3RoteiroLogico": [
+          "Leia a hora inicial e a hora final inteiras.",
+          "Se a hora inicial for menor que a final, a duração é simplesmente final menos inicial.",
+          "Senão (quando for igual ou cruzar a meia-noite), calcule (24 - inicial) + final.",
+          "Imprima a frase exata em maiúsculas com HORA(S)."
+        ]
+      },
+      "checklistBordas": [
+        "Testou entrada 0 0 (deve sair 24 horas)?",
+        "Testou entrada 16 2 (deve sair 10 horas)?"
+      ]
+    },
+    {
+      "id": 1037,
+      "titulo": "Intervalo",
+      "prioridade": "reforco",
+      "bloco": "C",
+      "microLicaoRef": "A2.5",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1037",
+      "conceitoPrincipal": "Faixas contínuas mutuamente exclusivas com else if encadeado",
+      "armadilhaClassica": "Sobrepor fronteiras como 25.0 ou errar colchete fechado vs parêntese aberto",
+      "resumoEnunciado": "Leia um valor real e informe em qual intervalo ele se encontra: [0,25], (25,50], (50,75], (75,100] ou Fora de intervalo.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um double (%lf). Saída: 'Intervalo [0,25]\\n', 'Intervalo (25,50]\\n', '(50,75]', '(75,100]' ou 'Fora de intervalo\\n'.",
+        "camada2Armadilha": "Não há espaço depois da vírgula dentro dos colchetes/parênteses! E note que 25.0 pertence ao [0,25] (fechado), não ao (25,50].",
+        "camada3RoteiroLogico": [
+          "Leia o número real em double.",
+          "Primeiro verifique se é menor que 0 ou maior que 100 para imprimir 'Fora de intervalo'.",
+          "Na sequência em else if, teste <= 25.0, depois <= 50.0, depois <= 75.0 e por último o else para (75,100]."
+        ]
+      },
+      "checklistBordas": [
+        "Testou exatamente 25.0 (esperado [0,25]) e 25.01 (esperado (25,50])?",
+        "Garantiu ausência de espaço após a vírgula nos rótulos?"
+      ]
+    },
+    {
+      "id": 1040,
+      "titulo": "Média 3",
+      "prioridade": "reforco",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1040",
+      "conceitoPrincipal": "Condicionais aninhados com leitura condicional da nota de exame",
+      "armadilhaClassica": "Tentar ler a 5ª nota (exame) quando o aluno já foi aprovado ou reprovado direto",
+      "resumoEnunciado": "Calcule média ponderada de 4 notas (pesos 2, 3, 4, 1). Se ficar entre 5.0 e 6.9, leia a nota do exame e recalcule média final.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 4 double e possivelmente +1 double só no exame. Saída sempre com 1 casa decimal ('%.1lf').",
+        "camada2Armadilha": "Só faça a leitura da nota de exame DENTRO do bloco else if de exame! Lembre de testar >= 7.0 (aprovado), < 5.0 (reprovado) e >= 5.0 na média final.",
+        "camada3RoteiroLogico": [
+          "Leia as quatro notas iniciais e calcule a média ponderada dividindo por 10.0.",
+          "Imprima imediatamente a média inicial com 1 casa decimal.",
+          "Se média >= 7.0 imprima aprovado; se < 5.0 imprima reprovado.",
+          "Apenas no caso intermediário imprima 'Aluno em exame.', leia a nota extra, imprima a nota lida, recalcule a média aritmética e informe o resultado final."
+        ]
+      },
+      "checklistBordas": [
+        "Aprovado no exame exige nova média >= 5.0 (e não 7.0!)?",
+        "Só lê a 5ª entrada quando entra em exame?"
+      ]
+    },
+    {
+      "id": 1042,
+      "titulo": "Sort Simples",
+      "prioridade": "reforco",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1042",
+      "conceitoPrincipal": "Ordenação de 3 inteiros preservando os valores originais para impressão ao final",
+      "armadilhaClassica": "Trocar os valores dentro das variáveis originais e perder a ordem de entrada",
+      "resumoEnunciado": "Leia 3 inteiros, imprima-os em ordem crescente, deixe uma linha em branco e depois imprima na ordem original de leitura.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 3 inteiros. Saída: 3 linhas ordenadas + 1 linha em branco (\\n) + 3 linhas na ordem original.",
+        "camada2Armadilha": "Copie os 3 valores para variáveis auxiliares (x, y, z) antes de ordenar por trocas, assim a, b, c originais continuam intactos!",
+        "camada3RoteiroLogico": [
+          "Leia os três inteiros originais e copie para três cópias ordenáveis.",
+          "Faça comparações com troca usando variável temporária para ordenar as cópias (se primeiro > segundo troca; depois segundo > terceiro; depois primeiro > segundo de novo).",
+          "Imprima as três cópias ordenadas, depois uma linha em branco e por fim as três variáveis originais."
+        ]
+      },
+      "checklistBordas": [
+        "Imprimiu uma linha totalmente vazia separando os dois blocos?",
+        "Preservou a ordem original sem modificá-la?"
+      ]
+    },
+    {
+      "id": 1044,
+      "titulo": "Múltiplos",
+      "prioridade": "reforco",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1044",
+      "conceitoPrincipal": "Simetria do teste de divisibilidade com operador OU lógico (||) e módulo (%)",
+      "armadilhaClassica": "Testar apenas A % B == 0 e esquecer B % A == 0 quando B é maior que A",
+      "resumoEnunciado": "Leia 2 inteiros A e B e informe se são múltiplos entre si ('Sao Multiplos') ou não ('Nao sao Multiplos').",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: dois inteiros (%d). Saída: 'Sao Multiplos\\n' ou 'Nao sao Multiplos\\n' (sem acentos/til!).",
+        "camada2Armadilha": "A entrada pode vir '6 24' ou '24 6'! Como 6 % 24 dá 6, você precisa testar os dois sentidos com OU (||).",
+        "camada3RoteiroLogico": [
+          "Leia os dois inteiros A e B.",
+          "Verifique se o resto de A por B é zero OU se o resto de B por A é zero.",
+          "Imprima a mensagem correspondente sem til no 'Sao'/'Nao' e sem acento agudo em 'Multiplos'."
+        ]
+      },
+      "checklistBordas": [
+        "Testou tanto '6 24' quanto '24 6'?",
+        "Removeu acentos de 'Sao', 'Nao' e 'Multiplos'?"
+      ]
+    },
+    {
+      "id": 1048,
+      "titulo": "Aumento de Salário",
+      "prioridade": "reforco",
+      "bloco": "C",
+      "microLicaoRef": "A2.5",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1048",
+      "conceitoPrincipal": "Faixas contínuas de reajuste salarial e impressão literal de '%' com '%%'",
+      "armadilhaClassica": "Escrever apenas um '%' em 'Em percentual: %d %' em vez de escapar '%%'",
+      "resumoEnunciado": "Leia o salário atual e aplique o percentual da faixa (15%, 12%, 10%, 7% ou 4%), exibindo novo salário, ganho e percentual.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 1 double (%lf). Saída: 'Novo salario: %.2lf\\n', 'Reajuste ganho: %.2lf\\n', 'Em percentual: %d %%\\n'.",
+        "camada2Armadilha": "Na terceira linha existe um sinal '%' literal no fim! Para o C imprimi-lo corretamente no formato, escreva dois sinais seguidos ('%%').",
+        "camada3RoteiroLogico": [
+          "Leia o salário atual em double.",
+          "Use else if ordenado pelas faixas (<= 400.00, <= 800.00, <= 1200.00, <= 2000.00 e acima) para escolher a taxa inteira.",
+          "Calcule o valor do reajuste e o novo salário.",
+          "Imprima as três linhas escapando corretamente o símbolo de porcentagem na última."
+        ]
+      },
+      "checklistBordas": [
+        "Escapou o símbolo de porcentagem como '%%' na terceira linha?",
+        "Conferiu ausência de acento em 'salario'?"
+      ]
+    },
+    {
+      "id": 1050,
+      "titulo": "DDD",
+      "prioridade": "reforco",
+      "bloco": "C",
+      "microLicaoRef": "A2.5",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1050",
+      "conceitoPrincipal": "Tabela discreta switch/case com break e cláusula default",
+      "armadilhaClassica": "Errar maiúsculas, acentuação ou esquecer 'break;' entre as cidades",
+      "resumoEnunciado": "Leia um código DDD inteiro e imprima a cidade correspondente da tabela (61, 71, 11, 21, 32, 19, 27, 31) ou 'DDD nao cadastrado'.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um inteiro (%d). Saída: nome da cidade exatamente como na tabela ou 'DDD nao cadastrado\\n' (sem til!).",
+        "camada2Armadilha": "Atenção à grafia sem acentos: 'Brasilia', 'Sao Paulo', 'Juiz de Fora', 'Vitoria', 'DDD nao cadastrado'. Sempre feche cada case com break!",
+        "camada3RoteiroLogico": [
+          "Leia o número inteiro do DDD.",
+          "Construa um switch mapeando os 8 códigos exatos às respectivas cidades com break ao fim de cada opção.",
+          "No default, imprima 'DDD nao cadastrado' com quebra de linha."
+        ]
+      },
+      "checklistBordas": [
+        "Removeu acentos e cedilhas de Brasilia, Sao Paulo, Vitoria e nao?",
+        "Incluiu todos os 8 DDDs e o caso default?"
+      ]
+    },
+    {
+      "id": 1064,
+      "titulo": "Positivos e Média",
+      "prioridade": "essencial",
+      "bloco": "D",
+      "microLicaoRef": "A2.6",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1064",
+      "conceitoPrincipal": "Contador + acumulador juntos dentro de laço for fixo de 6 iterações",
+      "armadilhaClassica": "Dividir a soma por 6 em vez da quantidade real de números positivos lidos",
+      "resumoEnunciado": "Leia 6 valores reais (podem ser positivos ou negativos). Mostre quantos são positivos e a média apenas deles com 1 casa decimal.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 6 números reais double (%lf). Saída: '%d valores positivos\\n' e na segunda linha '%.1lf\\n'.",
+        "camada2Armadilha": "Zere tanto o contador quanto a soma antes do laço, e na média final divida pelo contador de positivos (nunca por 6!).",
+        "camada3RoteiroLogico": [
+          "Inicialize o contador de positivos e o acumulador de soma ambos em zero.",
+          "Repita seis vezes a leitura de um número real.",
+          "Se o número lido for estritamente maior que zero, some-o no acumulador e incremente o contador em um.",
+          "Após o laço, exiba o total de positivos e a divisão do acumulador pelo contador com 1 casa decimal."
+        ]
+      },
+      "checklistBordas": [
+        "Inicializou contador e soma com zero antes do laço?",
+        "Dividiu a soma pelo contador de positivos e não por 6?"
+      ]
+    },
+    {
+      "id": 1071,
+      "titulo": "Soma de Impares Consecutivos I",
+      "prioridade": "essencial",
+      "bloco": "D",
+      "microLicaoRef": "A2.6",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1071",
+      "conceitoPrincipal": "Intervalo aberto com limites possivelmente invertidos (X > Y) e teste de ímpar negativo",
+      "armadilhaClassica": "Testar ímpar com i % 2 == 1 (falha para negativos em C pois -5 % 2 dá -1) ou não ordenar X e Y",
+      "resumoEnunciado": "Leia dois inteiros X e Y e imprima a soma dos números ímpares estritamente entre eles (sem incluir X nem Y).",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: dois inteiros (%d) X e Y em linhas separadas. Saída: um único inteiro '%d\\n' com a soma.",
+        "camada2Armadilha": "X pode vir MAIOR que Y (ex.: 6 e -5)! E em C resto de ímpar negativo é -1, então use sempre resto por 2 diferente de zero.",
+        "camada3RoteiroLogico": [
+          "Leia X e Y, descubra quem é o menor e quem é o maior (trocando se X superar Y).",
+          "Zere o acumulador soma.",
+          "Percorra do inteiro imediatamente acima do menor até o inteiro imediatamente abaixo do maior.",
+          "Sempre que o resto da divisão por 2 for diferente de zero, some o valor atual ao acumulador e imprima ao final."
+        ]
+      },
+      "checklistBordas": [
+        "Funciona quando X > Y (ex.: 6 e -5 -> soma = 5)?",
+        "Funciona quando X == Y (deve dar 0)?",
+        "Testou ímpar com resto diferente de zero (!= 0)?"
+      ]
+    },
+    {
+      "id": 1080,
+      "titulo": "Maior e Posição",
+      "prioridade": "essencial",
+      "bloco": "D",
+      "microLicaoRef": "A2.6",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1080",
+      "conceitoPrincipal": "Rastreamento de máximo e sua posição 1-based durante leitura em fluxo",
+      "armadilhaClassica": "Inicializar maior = 0 sem pensar na entrada ou reportar índice começando em 0 em vez de 1..100",
+      "resumoEnunciado": "Leia 100 valores inteiros distintos positivos. Apresente o maior valor lido e a sua posição de entrada (1 a 100).",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 100 inteiros (%d). Saída: linha 1 com o maior inteiro, linha 2 com a posição inteira (de 1 até 100).",
+        "camada2Armadilha": "A posição esperada pelo juiz começa em 1 (não em 0!). Além disso, inicializar 'maior' com o primeiro elemento lido evita suposições arriscadas.",
+        "camada3RoteiroLogico": [
+          "Leia o primeiro valor e defina-o como o maior inicial, marcando posição como 1.",
+          "Faça uma repetição da segunda até a centésima leitura.",
+          "A cada leitura, se o novo número superar o maior atual, atualize tanto o maior quanto a posição com o índice da volta atual.",
+          "Imprima o maior valor em uma linha e a posição na linha seguinte."
+        ]
+      },
+      "checklistBordas": [
+        "A posição impressa varia de 1 a 100 (e não 0 a 99)?",
+        "Atualiza maior e posição juntos no mesmo bloco condicional?"
+      ]
+    },
+    {
+      "id": 1059,
+      "titulo": "Números Pares",
+      "prioridade": "reforco",
+      "bloco": "D",
+      "microLicaoRef": "A2.6",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1059",
+      "conceitoPrincipal": "Laço contado simples percorrendo pares de 2 a 100",
+      "armadilhaClassica": "Começar em 0 ou usar limite < 100 deixando o 100 de fora",
+      "resumoEnunciado": "Faça um programa que mostre todos os números pares entre 1 e 100, inclusive o 100, um por linha.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: nenhuma. Saída: 50 linhas contendo '2', '4', ..., '100'.",
+        "camada2Armadilha": "Não imprima 0 nem pule o 100! Avançar o passo de 2 em 2 começando do 2 resolve direto.",
+        "camada3RoteiroLogico": [
+          "Configure uma repetição iniciando no valor 2 até atingir 100 inclusive.",
+          "Incremente a variável de controle de 2 em 2 a cada passo e imprima o valor com quebra de linha."
+        ]
+      },
+      "checklistBordas": [
+        "Começou exatamente em 2 e terminou incluindo o 100?"
+      ]
+    },
+    {
+      "id": 1060,
+      "titulo": "Números Positivos",
+      "prioridade": "reforco",
+      "bloco": "D",
+      "microLicaoRef": "A2.6",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1060",
+      "conceitoPrincipal": "Contador simples de valores estritamente positivos em sequência de 6 doubles",
+      "armadilhaClassica": "Ler como inteiro quando a entrada traz decimais (ex.: 4.6) ou contar 0 como positivo",
+      "resumoEnunciado": "Leia 6 valores (inteiros ou decimais, não nulos) e apresente quantos desses valores são positivos.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 6 números reais double (%lf). Saída: '%d valores positivos\\n'.",
+        "camada2Armadilha": "Os casos de teste podem conter números quebrados como 4.6 ou -2.5; leia sempre em dupla precisão (%lf)!",
+        "camada3RoteiroLogico": [
+          "Zere o contador antes do laço.",
+          "Repita seis vezes a leitura de um número real.",
+          "Se o número for maior que zero, some 1 ao contador e imprima o resultado ao fim."
+        ]
+      },
+      "checklistBordas": [
+        "Leu os valores com %lf em double?",
+        "Escreveu 'valores positivos' exatamente com espaço e minúsculas?"
+      ]
+    },
+    {
+      "id": 1067,
+      "titulo": "Números Ímpares",
+      "prioridade": "reforco",
+      "bloco": "D",
+      "microLicaoRef": "A2.6",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1067",
+      "conceitoPrincipal": "Iteração inclusiva até X imprimindo ímpares de 1 a X",
+      "armadilhaClassica": "Usar condição estrita < X e esquecer de imprimir o próprio X quando X for ímpar",
+      "resumoEnunciado": "Leia um inteiro X (1 <= X <= 1000) e mostre todos os ímpares de 1 até X, inclusive X se for ímpar.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um inteiro X (%d). Saída: cada ímpar de 1 até X em sua própria linha.",
+        "camada2Armadilha": "Garanta que a condição do laço inclua X (<= X), por exemplo começando em 1 e somando de 2 em 2 até <= X.",
+        "camada3RoteiroLogico": [
+          "Leia o limite inteiro X.",
+          "Percorra começando em 1 de 2 em 2 enquanto o valor for menor ou igual a X, imprimindo um por linha."
+        ]
+      },
+      "checklistBordas": [
+        "Testou entrada 8 (imprime 1, 3, 5, 7) e entrada 7 (inclui o 7)?"
+      ]
+    },
+    {
+      "id": 1073,
+      "titulo": "Quadrado de Pares",
+      "prioridade": "reforco",
+      "bloco": "D",
+      "microLicaoRef": "A2.6",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1073",
+      "conceitoPrincipal": "Cálculo de i * i em inteiros evitando imprecisão/tipo double de pow",
+      "armadilhaClassica": "Usar pow(i, 2) que devolve double e errar o formato de saída '%d^2 = %d'",
+      "resumoEnunciado": "Leia um inteiro N (5 < N < 2000) e exiba o quadrado de cada número par de 1 até N no formato 'i^2 = quadrado'.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: inteiro N (%d). Saída: '%d^2 = %d\\n' para cada par de 2 até <= N.",
+        "camada2Armadilha": "Faça i * i direto em inteiros em vez de pow()! E atenção aos espaços ao redor do sinal '='.",
+        "camada3RoteiroLogico": [
+          "Leia o valor limite N.",
+          "Percorra os pares começando em 2 até N inclusive, avançando de 2 em 2.",
+          "Para cada par, imprima o número, o texto literal '^2 = ' e o produto do número por ele mesmo."
+        ]
+      },
+      "checklistBordas": [
+        "Usou multiplicação inteira (i * i) em vez de pow?",
+        "Manteve espaços corretos em '4^2 = 16'?"
+      ]
+    },
+    {
+      "id": 1078,
+      "titulo": "Tabuada",
+      "prioridade": "reforco",
+      "bloco": "D",
+      "microLicaoRef": "A2.6",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1078",
+      "conceitoPrincipal": "Laço contado de 1 a 10 com formatação estrita da tabuada",
+      "armadilhaClassica": "Imprimir '*' no lugar da letra 'x' minúscula ou esquecer espaços ao redor de 'x' e '='",
+      "resumoEnunciado": "Leia 1 valor inteiro N (2 < N < 1000) e mostre a tabuada de N de 1 até 10 no formato '1 x N = R'.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: inteiro N (%d). Saída: 10 linhas no padrão '%d x %d = %d\\n' (letra x minúscula com espaços).",
+        "camada2Armadilha": "A multiplicação na tela usa a letra 'x' minúscula cercada por espaços, nunca asterisco '*'.",
+        "camada3RoteiroLogico": [
+          "Leia o inteiro N.",
+          "Execute um laço de 1 até 10 inclusive.",
+          "A cada passo imprima o índice, ' x ', N, ' = ' e o produto calculado."
+        ]
+      },
+      "checklistBordas": [
+        "Imprimiu letra 'x' minúscula em todas as 10 linhas?"
+      ]
+    },
+    {
+      "id": 1142,
+      "titulo": "PUM",
+      "prioridade": "reforco",
+      "bloco": "D",
+      "microLicaoRef": "A2.6",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1142",
+      "conceitoPrincipal": "Padrão sequencial em blocos de 4 números por linha (3 números + 'PUM')",
+      "armadilhaClassica": "Desalinhar o salto do contador entre uma linha e a próxima ou errar o último espaço antes de PUM",
+      "resumoEnunciado": "Leia um inteiro N indicando quantas linhas imprimir. Cada linha traz 3 inteiros seguidos da palavra 'PUM', avançando 4 unidades por linha.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: inteiro N (%d). Saída: N linhas no padrão '%d %d %d PUM\\n' (ex.: linha 1: '1 2 3 PUM', linha 2: '5 6 7 PUM').",
+        "camada2Armadilha": "Note que o 4º número (4, 8, 12...) é substituído por PUM, então a linha seguinte começa em num + 4 (ex.: de 1 salta para 5)!",
+        "camada3RoteiroLogico": [
+          "Leia a quantidade de linhas N e inicie um contador auxiliar em 1.",
+          "Repita N vezes: imprima o contador, contador+1, contador+2 e a palavra PUM, e depois some 4 ao contador auxiliar."
+        ]
+      },
+      "checklistBordas": [
+        "Verificou se a 2ª linha começa em 5 6 7 PUM (pulando o 4)?",
+        "Não deixou espaço extra após PUM antes da quebra de linha?"
+      ]
+    },
+    {
+      "id": 1114,
+      "titulo": "Senha Fixa",
+      "prioridade": "essencial",
+      "bloco": "E",
+      "microLicaoRef": "A2.7",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1114",
+      "conceitoPrincipal": "Loop condicional while controlado por valor sentinela (2002)",
+      "armadilhaClassica": "Esquecer de reler a nova tentativa dentro do while (causando loop infinito) ou errar acentos ausentes",
+      "resumoEnunciado": "Leia senhas inteiras até que a senha correta (2002) seja digitada. Para erradas imprima 'Senha Invalida'; para 2002 imprima 'Acesso Permitido' e pare.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: inteiros desconhecidos até aparecer 2002. Saída: 'Senha Invalida\\n' (sem acento!) ou 'Acesso Permitido\\n'.",
+        "camada2Armadilha": "Sem acento agudo em 'Invalida'! Leia dentro do laço ou antes e no fim do while para evitar Time Limit Exceeded.",
+        "camada3RoteiroLogico": [
+          "Leia a primeira tentativa de senha inteira.",
+          "Enquanto a senha for diferente de 2002, imprima 'Senha Invalida' e leia a próxima tentativa.",
+          "Quando sair do laço, imprima 'Acesso Permitido' com quebra de linha."
+        ]
+      },
+      "checklistBordas": [
+        "Escreveu 'Invalida' sem acento?",
+        "Relê a senha dentro do while para encerrar ao ler 2002?"
+      ]
+    },
+    {
+      "id": 1117,
+      "titulo": "Validação de Nota",
+      "prioridade": "essencial",
+      "bloco": "E",
+      "microLicaoRef": "A2.7",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1117",
+      "conceitoPrincipal": "Validação de faixa com OU lógico (||) até acumular exatamente 2 entradas válidas",
+      "armadilhaClassica": "Usar && no lugar de || (nota < 0 && nota > 10 nunca rejeita nada!)",
+      "resumoEnunciado": "Leia notas reais até obter 2 notas válidas no intervalo [0, 10]. Para cada inválida imprima 'nota invalida'; ao final imprima a média das 2 válidas.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: sequência de doubles (%lf). Saída: 'nota invalida\\n' por rejeitada e 'media = %.2lf\\n' ao encerrar.",
+        "camada2Armadilha": "Nota inválida é menor que 0 OU maior que 10 (||, nunca &&!). Também não coloque acento em 'invalida' nem em 'media'.",
+        "camada3RoteiroLogico": [
+          "Zere o contador de notas válidas e a soma das notas.",
+          "Enquanto válidas for menor que 2, leia uma nota real.",
+          "Se for menor que zero ou maior que dez, imprima 'nota invalida'. Caso contrário, some na variável acumuladora e incremente válidas.",
+          "Fora do laço, imprima a média dividindo a soma por 2.0 com duas casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Usou OU lógico (||) na checagem de faixa?",
+        "Testou múltiplas notas inválidas seguidas antes de duas válidas?"
+      ]
+    },
+    {
+      "id": 1154,
+      "titulo": "Idades",
+      "prioridade": "essencial",
+      "bloco": "E",
+      "microLicaoRef": "A2.7",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1154",
+      "conceitoPrincipal": "Leitura controlada por sentinela negativa (< 0) e média com conversão explícita (double)",
+      "armadilhaClassica": "Somar a idade negativa antes de parar o loop, ou esquecer (double) dividindo int por int",
+      "resumoEnunciado": "Leia idades inteiras até que um número negativo apareça (não contabilizá-lo). Imprima a idade média com 2 casas decimais.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: sequência de inteiros (%d) terminada por um negativo. Saída: '%.2lf\\n'.",
+        "camada2Armadilha": "Use leitura adiantada (leia antes do while e no fim do while) para o negativo jamais entrar na soma, e faça cast (double) antes de dividir!",
+        "camada3RoteiroLogico": [
+          "Zere soma e contador, e leia a primeira idade antes de entrar no laço.",
+          "Enquanto a idade atual for maior ou igual a zero: some-a, incremente o contador e leia a próxima idade ao final do bloco.",
+          "Após o laço, converta a soma para double antes de dividir pelo contador e imprima com duas casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "O valor negativo final ficou 100% fora da soma e da contagem?",
+        "Aplicou cast explícito para evitar divisão inteira?"
+      ]
+    },
+    {
+      "id": 1165,
+      "titulo": "Número Primo",
+      "prioridade": "essencial",
+      "bloco": "E",
+      "microLicaoRef": "A2.7",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1165",
+      "conceitoPrincipal": "Laços aninhados para N casos de teste resetando a flag booleana a cada caso",
+      "armadilhaClassica": "Esquecer de reiniciar a variável ehPrimo / contador de divisores dentro do laço externo para o próximo caso",
+      "resumoEnunciado": "Leia N casos de teste e, para cada inteiro X (X > 1), informe se X é primo ('X eh primo') ou não ('X nao eh primo').",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: inteiro N e depois N inteiros X. Saída: '%d eh primo\\n' ou '%d nao eh primo\\n' (com 'eh' e sem acentos).",
+        "camada2Armadilha": "Todo aluno cai aqui uma vez: inicializar 'ehPrimo = 1' só no topo do main estraga todos os casos depois do primeiro composto! Reinicie DENTRO de cada caso.",
+        "camada3RoteiroLogico": [
+          "Leia a quantidade N de casos de teste e crie o laço externo de N voltas.",
+          "Em cada volta, leia X e reinicie a flag indicando primo como verdadeira (considerando X > 1).",
+          "Use um laço interno testando divisores de 2 até a raiz de X (d * d <= X); se encontrar divisor exato, marque a flag como falsa e interrompa.",
+          "Imprima a mensagem correspondente usando 'eh primo' ou 'nao eh primo'."
+        ]
+      },
+      "checklistBordas": [
+        "Reiniciou a flag de primo dentro do laço externo a cada novo X?",
+        "Escreveu literalmente 'eh primo' e 'nao eh primo'?"
+      ]
+    },
+    {
+      "id": 1115,
+      "titulo": "Quadrante",
+      "prioridade": "reforco",
+      "bloco": "E",
+      "microLicaoRef": "A2.7",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1115",
+      "conceitoPrincipal": "Laço contínuo com condição de parada quando X == 0 ou Y == 0",
+      "armadilhaClassica": "Imprimir alguma mensagem quando uma das coordenadas vale zero (o enunciado manda encerrar em silêncio)",
+      "resumoEnunciado": "Leia pares de inteiros (X, Y) e imprima 'primeiro', 'segundo', 'terceiro' ou 'quarto' até que pelo menos uma coordenada seja nula.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: pares de inteiros (%d %d). Saída: nome do quadrante por extenso em minúsculas ('primeiro'..'quarto'). Nada quando X==0 ou Y==0.",
+        "camada2Armadilha": "Quando X == 0 || Y == 0, saia imediatamente do loop SEM imprimir nada (atenção ao OU lógico: basta UMA ser zero!).",
+        "camada3RoteiroLogico": [
+          "Leia X e Y inicialmente.",
+          "Enquanto X for diferente de zero E Y for diferente de zero, classifique pelos sinais imprimindo 'primeiro', 'segundo', 'terceiro' ou 'quarto' e leia o próximo par."
+        ]
+      },
+      "checklistBordas": [
+        "Encerra silenciosamente quando X = 0 ou Y = 0?"
+      ]
+    },
+    {
+      "id": 1134,
+      "titulo": "Tipo de Combustível",
+      "prioridade": "reforco",
+      "bloco": "E",
+      "microLicaoRef": "A2.7",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1134",
+      "conceitoPrincipal": "Menu contínuo com contagem de opções 1..3 ignorando inválidos até ler 4",
+      "armadilhaClassica": "Encerrar ou imprimir erro quando chega código fora de 1..4 em vez de ignorar e pedir novo código",
+      "resumoEnunciado": "Leia códigos inteiros: 1 (Álcool), 2 (Gasolina), 3 (Diesel), 4 (Fim). Qualquer código fora de 1..4 deve ser ignorado sem parar o programa.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: sequência de inteiros até digitar 4. Saída final: 'MUITO OBRIGADO\\n', 'Alcool: %d\\n', 'Gasolina: %d\\n', 'Diesel: %d\\n' (sem acento em Alcool!).",
+        "camada2Armadilha": "Não escreva acento em 'Alcool', não imprima nada para códigos inválidos como 5 ou -1, e só imprima o resumo quando receber 4.",
+        "camada3RoteiroLogico": [
+          "Zere os três contadores (álcool, gasolina, diesel).",
+          "Repita lendo o código enquanto ele for diferente de 4: se for 1, 2 ou 3, incremente o respectivo contador; qualquer outro número simplesmente ignore.",
+          "Ao sair com 4, imprima MUITO OBRIGADO seguido das três contagens."
+        ]
+      },
+      "checklistBordas": [
+        "Escreveu 'Alcool:' sem acento agudo?",
+        "Ignora silenciosamente valores como 8 ou 0 sem encerrar?"
+      ]
+    },
+    {
+      "id": 1153,
+      "titulo": "Fatorial Simples",
+      "prioridade": "reforco",
+      "bloco": "E",
+      "microLicaoRef": "A2.7",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1153",
+      "conceitoPrincipal": "Acumulador multiplicativo inicializado obrigatoriamente em 1",
+      "armadilhaClassica": "Inicializar fat = 0 por vício de soma acumulada (todo produto multiplicado por 0 dá 0!)",
+      "resumoEnunciado": "Leia um valor inteiro N (0 < N < 13) e calcule e escreva seu fatorial simples (N!).",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um inteiro N (%d). Saída: um inteiro '%d\\n' (até N=12 cabe folgado em int).",
+        "camada2Armadilha": "Elemento neutro da multiplicação é 1, nunca 0! Inicie fat = 1 antes do laço.",
+        "camada3RoteiroLogico": [
+          "Leia N e inicialize o acumulador multiplicativo em 1.",
+          "Multiplique-o sucessivamente por cada inteiro de 2 até N inclusive e imprima o resultado."
+        ]
+      },
+      "checklistBordas": [
+        "Inicializou o acumulador multiplicativo com 1 (e não 0)?"
+      ]
+    },
+    {
+      "id": 1180,
+      "titulo": "Menor e Posição",
+      "prioridade": "essencial",
+      "bloco": "F",
+      "microLicaoRef": "A2.8",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1180",
+      "conceitoPrincipal": "Leitura e busca do menor valor e seu índice base-0 em vetor 1D",
+      "armadilhaClassica": "Começar contagem da posição em 1 (vício do Lua!) em vez de 0..N-1",
+      "resumoEnunciado": "Leia N (1 < N < 1000) e preencha um vetor X[N] de inteiros. Imprima o menor valor encontrado e sua posição base-0.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: inteiro N e depois N inteiros. Saída: 'Menor valor: %d\\n' e 'Posicao: %d\\n' (sem cedilha/til e com índice 0-based!).",
+        "camada2Armadilha": "Aqui a posição começa em 0 (diferente do 1080 que começava em 1!), e o texto 'Posicao' não leva cedilha nem til.",
+        "camada3RoteiroLogico": [
+          "Leia N e preencha as N posições do vetor da casa 0 até N-1.",
+          "Assuma o elemento da posição 0 como menor inicial e posição inicial 0.",
+          "Percorra o vetor da casa 1 até N-1 atualizando menor e posição apenas quando achar valor estritamente menor.",
+          "Imprima 'Menor valor' e 'Posicao' sem acentuação."
+        ]
+      },
+      "checklistBordas": [
+        "Reporta posição começando em 0?",
+        "Escreveu 'Posicao:' sem cedilha nem til?"
+      ]
+    },
+    {
+      "id": 1172,
+      "titulo": "Substituição em Vetor I",
+      "prioridade": "reforco",
+      "bloco": "F",
+      "microLicaoRef": "A2.8",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1172",
+      "conceitoPrincipal": "Varredura linear de vetor fixo de 10 posições substituindo valores <= 0 por 1",
+      "armadilhaClassica": "Substituir apenas negativos (< 0) e esquecer o zero (== 0), pois a regra pede <= 0",
+      "resumoEnunciado": "Leia um vetor X[10]. Substitua todos os valores nulos ou negativos por 1 e exiba 'X[i] = valor' para cada posição de 0 a 9.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 10 inteiros. Saída: 10 linhas no padrão 'X[%d] = %d\\n' para i de 0 a 9.",
+        "camada2Armadilha": "Valores NULOS (0) e NEGATIVOS devem virar 1 — portanto teste X[i] <= 0 (não apenas < 0).",
+        "camada3RoteiroLogico": [
+          "Crie um vetor de 10 inteiros e leia os 10 valores nas posições 0 a 9.",
+          "Se o elemento lido for menor ou igual a zero, grave 1 naquela posição.",
+          "Imprima cada posição no padrão X[i] = valor."
+        ]
+      },
+      "checklistBordas": [
+        "Troca tanto 0 quanto negativos por 1?"
+      ]
+    },
+    {
+      "id": 1173,
+      "titulo": "Preenchimento de Vetor I",
+      "prioridade": "reforco",
+      "bloco": "F",
+      "microLicaoRef": "A2.8",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1173",
+      "conceitoPrincipal": "Recorrência em vetor N[i] = N[i - 1] * 2 começando do índice 1",
+      "armadilhaClassica": "Iniciar o laço de preenchimento em i = 0 tentando ler N[-1] (estouro de limite negativo)",
+      "resumoEnunciado": "Leia um inteiro V (<= 50), coloque em N[0], e preencha N[1..9] sempre com o dobro da posição anterior, imprimindo N[i] = valor.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 1 inteiro V. Saída: 10 linhas 'N[%d] = %d\\n' de 0 até 9.",
+        "camada2Armadilha": "Leia direto para N[0] antes do laço e faça o for começar em i = 1 para N[i - 1] nunca acessar índice -1!",
+        "camada3RoteiroLogico": [
+          "Leia V para a posição 0 do vetor de 10 inteiros.",
+          "Num laço de 1 até 9, calcule cada posição como o dobro da posição anterior.",
+          "Imprima as 10 posições de 0 a 9 no formato pedido."
+        ]
+      },
+      "checklistBordas": [
+        "O laço de multiplicação começa em 1 (protegendo a casa 0)?"
+      ]
+    },
+    {
+      "id": 1174,
+      "titulo": "Seleção em Vetor I",
+      "prioridade": "reforco",
+      "bloco": "F",
+      "microLicaoRef": "A2.8",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1174",
+      "conceitoPrincipal": "Filtragem de vetor double de 100 elementos imprimindo valores <= 10.0 com 1 casa",
+      "armadilhaClassica": "Declarar o vetor como int quando a entrada aceita reais, ou usar < 10 em vez de <= 10",
+      "resumoEnunciado": "Leia um vetor A[100] de números reais e exiba todas as posições (0..99) cujo valor seja menor ou igual a 10 no formato 'A[i] = valor'.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 100 números double (%lf). Saída: 'A[%d] = %.1lf\\n' apenas para quem tiver valor <= 10.0.",
+        "camada2Armadilha": "O vetor deve ser do tipo double (aceita decimais como -5.6), a condição é <= 10.0 inclusive e o valor imprime com 1 casa decimal.",
+        "camada3RoteiroLogico": [
+          "Declare um vetor de 100 posições em dupla precisão (double).",
+          "Percorra de 0 a 99 lendo cada elemento.",
+          "Sempre que o elemento lido for menor ou igual a 10.0, imprima seu índice e o valor com uma casa decimal."
+        ]
+      },
+      "checklistBordas": [
+        "Vetor declarado em double e formatado com 1 casa decimal?",
+        "Inclui valores exatamente iguais a 10.0?"
+      ]
+    },
+    {
+      "id": 1175,
+      "titulo": "Troca em Vetor I",
+      "prioridade": "reforco",
+      "bloco": "F",
+      "microLicaoRef": "A2.8",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1175",
+      "conceitoPrincipal": "Inversão in-place de vetor de 20 elementos parando na metade (i < 10)",
+      "armadilhaClassica": "Fazer o laço de troca até i < 20 (desfazendo a inversão) ou errar o índice espelho (19 - i)",
+      "resumoEnunciado": "Leia um vetor N[20], troque o 1º elemento com o último, o 2º com o penúltimo até a metade, e imprima N[0..19].",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 20 inteiros. Saída: 20 linhas 'N[%d] = %d\\n' após inverter.",
+        "camada2Armadilha": "Se você trocar i até 19 em vez de parar em < 10, destroca tudo de volta para a ordem original! E o espelho de i em tamanho 20 é (19 - i).",
+        "camada3RoteiroLogico": [
+          "Leia os 20 inteiros nas posições 0 a 19 do vetor.",
+          "Percorra apenas da posição 0 até a 9 usando uma variável temporária para trocar a posição atual com a posição (19 - atual).",
+          "Ao final, faça outro laço de 0 a 19 imprimindo todas as posições no padrão pedido."
+        ]
+      },
+      "checklistBordas": [
+        "O laço de troca para exatamente em 10 voltas (0..9)?",
+        "Usa variável auxiliar para não perder valor na troca?"
+      ]
+    }
+  ]
+}

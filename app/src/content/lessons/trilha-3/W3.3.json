@@ -1,0 +1,115 @@
+{
+  "id": "W3.3",
+  "trilha": "web-1",
+  "sprint": 3,
+  "titulo": "Formulários e Tabelas Acessíveis (form, label, input, button)",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Construir formulários com label ligado por for/id e tabelas com thead/tbody no Painel Pessoal SI.",
+  "ganchoCuriosidade": "Um formulário sem label ligado ao id quebra acessibilidade e reduz a usabilidade no toque/clique.",
+  "termosChave": [
+    {
+      "pt": "Vínculo label[for] ↔ input[id]",
+      "en": "Accessible Label Association",
+      "definicaoCurta": "Ligar for=\"campo\" ao id=\"campo\" faz clicar no texto focar o input e leitores de tela anunciarem o rótulo."
+    },
+    {
+      "pt": "Cabeçalho e Corpo de Tabela",
+      "en": "<thead>, <tbody> & <th scope>",
+      "definicaoCurta": "Separa cabeçalho (<thead> com <th>) dos dados (<tbody> com <td>) para estrutura limpa."
+    },
+    {
+      "pt": "Texto Alternativo (alt)",
+      "en": "Alt Text Attribute",
+      "definicaoCurta": "Descrição em <img> lida por leitores de tela e exibida se a imagem falhar no carregamento."
+    }
+  ],
+  "analogia": {
+    "titulo": "Etiqueta grudada no interruptor + grade de horários",
+    "texto": "Um <input> sem <label for=\"...\"> é um botão sem etiqueta (o placeholder some quando você digita!). E no Painel SI, vamos adicionar o formulário de nova tarefa e a tabela de notas/prazos usando tags acessíveis.",
+    "blocosExplicativos": [
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Placeholder NÃO substitui <label>",
+        "esquerda": {
+          "rotulo": "Inacessível",
+          "simbolo": "<input placeholder=\"Matéria\">",
+          "definicao": "O texto desaparece assim que digita e leitores de tela podem ignorar.",
+          "exemplo": "Sem label clicável!"
+        },
+        "direita": {
+          "rotulo": "Acessível e profissional",
+          "simbolo": "<label for=\"mat\">...</label><input id=\"mat\">",
+          "definicao": "O atributo 'for' bate exato com o 'id' do input; clicar no rótulo ativa o campo.",
+          "exemplo": "Padrão exigido em Web I!"
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "web-flow-mini",
+    "configId": "web-flow-W3.3",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D3.3-predict-label-for",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Formulário de tarefas + tabela de disciplinas no Painel SI",
+      "linguagem": "html",
+      "codigoOuExpressao": "<form id=\"form-tarefa\">\n  <label for=\"titulo-tarefa\">Nova meta de estudo</label>\n  <input id=\"titulo-tarefa\" type=\"text\" required />\n  <button type=\"submit\">Adicionar</button>\n</form>\n<table>\n  <thead><tr><th scope=\"col\">Disciplina</th><th scope=\"col\">Status</th></tr></thead>\n  <tbody><tr><td>Algoritmos I</td><td>Em curso</td></tr></tbody>\n</table>",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "for=\"titulo-tarefa\" combina 100% com id=\"titulo-tarefa\" na linha seguinte."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Informar type=\"submit\" (ou type=\"button\" se não enviar form) evita recargas acidentais."
+        },
+        {
+          "linha": 7,
+          "explicacao": "thead agrupa títulos de coluna com <th>; tbody guarda os dados com <td>."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D3.3-faded-form-tabela"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D3.3-p5-bug-form-acessivel"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Qual é a relação entre os atributos 'for' e 'id' em formulários HTML e por que placeholder não substitui <label>?",
+    "pontosChaveMonitoria": [
+      "O atributo 'for' do <label> deve ter exatamente o mesmo valor do 'id' do <input>.",
+      "Placeholder desaparece ao digitar e não substitui <label> em acessibilidade.",
+      "Tabelas de dados devem separar <thead> (com <th scope=\"col\">) de <tbody> (com <td>)."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-w33-label",
+        "titulo": "Formulário ligado com for/id",
+        "criterio": "Todo input no meu Painel SI tem <label for=\"...\"> correspondente."
+      },
+      {
+        "id": "chk-w33-tab",
+        "titulo": "Tabela com thead/tbody",
+        "criterio": "Não uso tabela para layout visual e separo cabeçalho de corpo com thead/tbody."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "W3.3-base-1",
+        "frente": "Qual atributo no <label> liga o rótulo ao 'id' do <input> correspondente?",
+        "verso": "O atributo 'for' (ex.: <label for=\"email\"> ligando com <input id=\"email\">).",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "W3.3-base-2",
+        "frente": "Posso remover o <label> e deixar só o placeholder=\"Digite seu nome\" no input?",
+        "verso": "Não! O placeholder some quando o usuário digita e compromete acessibilidade de leitores de tela.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

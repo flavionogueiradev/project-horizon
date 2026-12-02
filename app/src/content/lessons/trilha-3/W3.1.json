@@ -1,0 +1,106 @@
+{
+  "id": "W3.1",
+  "trilha": "web-1",
+  "sprint": 2,
+  "titulo": "Como a Web Funciona (Cliente, Servidor, URL, HTTP GET/POST)",
+  "tempoEstimadoMin": 15,
+  "objetivoPratico": "Explicar o ciclo Requisição → Resposta HTTP entre navegador e servidor e ler status 200/404 no DevTools.",
+  "ganchoCuriosidade": "Antes de escrever HTML, entender como o navegador pede e recebe arquivos muda sua leitura de erros no F12.",
+  "termosChave": [
+    {
+      "pt": "Cliente e Servidor",
+      "en": "Client & Server",
+      "definicaoCurta": "O navegador (cliente) envia um pedido; o servidor processa e devolve arquivos (HTML/CSS/JS) ou dados."
+    },
+    {
+      "pt": "Métodos HTTP (GET e POST)",
+      "en": "HTTP GET & POST",
+      "definicaoCurta": "GET pede/busca um recurso sem enviar formulário oculto; POST envia dados no corpo da requisição."
+    },
+    {
+      "pt": "Códigos de Status HTTP",
+      "en": "HTTP Status Codes (200 / 404 / 500)",
+      "definicaoCurta": "200 OK = encontrado; 201 Created = criado; 404 Not Found = caminho inexistente; 500 = erro no servidor."
+    }
+  ],
+  "analogia": {
+    "titulo": "Pedido no balcão do restaurante",
+    "texto": "Você (Navegador/Cliente) lê o endereço da mesa (URL), faz um pedido ao garçom (Requisição HTTP GET ou POST) e a cozinha (Servidor) devolve a bandeja (HTML/CSS/JS) com um carimbo de status: 200 (pronto!) ou 404 (prato não existe no cardápio).",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Partes de uma URL e principais códigos de status no DevTools (F12)",
+        "colunas": ["Item", "Exemplo", "Significado prático"],
+        "linhas": [
+          ["Protocolo + Domínio", "https://judge.beecrowd.com", "Como conversar (HTTPS) + quem responde"],
+          ["Caminho (Path)", "/pt/problems/view/1000", "Qual página ou arquivo o servidor deve buscar"],
+          ["Status 200 OK", "GET /index.html -> 200", "Sucesso: navegador recebeu o arquivo"],
+          ["Status 404 Not Found", "GET /estilo.css -> 404", "Arquivo não encontrado (nome ou pasta errada!)"]
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "web-flow-mini",
+    "configId": "web-flow-W3.1",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D3.1-predict-http-404",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Lendo uma troca real HTTP na aba Network (Rede) do F12",
+      "linguagem": "html",
+      "codigoOuExpressao": "1. Usuário acessa: https://site.edu.br/painel/index.html\n2. Cliente envia:   GET /painel/index.html HTTP/1.1\n3. Servidor acha o arquivo e devolve: 200 OK (Content-Type: text/html)\n4. Navegador lê o HTML e faz novo GET para /painel/style.css",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "Todo endereço digitado na barra gera primeiro um pedido GET pelo documento HTML."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Se o <link href=\"style.css\"> estiver com nome errado, essa segunda linha aparece vermelha com 404!"
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D3.1-classify-http"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D3.1-p5-explain-cliente-servidor"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique o que acontece entre cliente e servidor quando você carrega uma página e por que um arquivo CSS com nome errado dá 404.",
+    "pontosChaveMonitoria": [
+      "Navegador (Cliente) envia requisições HTTP (GET/POST) pela URL até o Servidor.",
+      "O Servidor responde com código de status (200 OK, 201 Created, 404 Not Found) e o conteúdo.",
+      "Ao abrir F12 → Network, um 404 indica erro no caminho/nome do arquivo pedido pelo HTML."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-w31-http",
+        "titulo": "Ciclo GET / POST",
+        "criterio": "Sei diferenciar requisição de busca (GET) de envio de dados (POST)."
+      },
+      {
+        "id": "chk-w31-status",
+        "titulo": "Diagnóstico 200 vs 404",
+        "criterio": "Entendo no DevTools quando um CSS ou imagem não carregou por erro de caminho (404)."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "W3.1-base-1",
+        "frente": "No DevTools (aba Network), o que significa o status HTTP 404 Not Found em um arquivo style.css?",
+        "verso": "O servidor respondeu que não encontrou o arquivo nesse caminho — normalmente erro de digitação ou pasta no href.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "W3.1-base-2",
+        "frente": "Qual a diferença prática entre HTTP GET e HTTP POST?",
+        "verso": "GET solicita/lê um recurso (ex.: carregar página), enquanto POST envia dados novos para o servidor processar (ex.: formulário).",
+        "tagTipo": "vocabulario"
+      }
+    ]
+  }
+}

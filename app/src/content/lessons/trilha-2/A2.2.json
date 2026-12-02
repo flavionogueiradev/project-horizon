@@ -1,0 +1,132 @@
+{
+  "id": "A2.2",
+  "trilha": "algoritmos-1",
+  "sprint": 1,
+  "titulo": "Tipos (int, long long, double, char), printf e scanf",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Escolher entre int, long long, double e char e formatar printf/scanf com &, %lf e \\n sem Presentation Error.",
+  "ganchoCuriosidade": "90% dos primeiros erros no Beecrowd vêm de esquecer o & no scanf, usar float ou omitir o \\n final.",
+  "termosChave": [
+    {
+      "pt": "Especificador de Formato",
+      "en": "Format Specifier",
+      "definicaoCurta": "Código que avisa o tipo para printf/scanf: %d (int), %lld (long long), %lf (scanf double), %c (char)."
+    },
+    {
+      "pt": "Dupla Precisão",
+      "en": "double (64-bit float)",
+      "definicaoCurta": "Tipo decimal padrão no Beecrowd por ter ~15 dígitos de precisão, evitando Wrong Answer de float."
+    },
+    {
+      "pt": "Operador de Endereço (&)",
+      "en": "Address-of Operator",
+      "definicaoCurta": "Indica ao scanf onde gravar na memória. Sem &, o programa lê lixo ou fecha com erro."
+    }
+  ],
+  "analogia": {
+    "titulo": "Caixas etiquetadas por tamanho na memória",
+    "texto": "Em C, cada variável é uma caixa de tamanho fixo. Se você tentar guardar um número com casas decimais numa caixa int, ela corta a vírgula; se tentar ler double com %f no scanf, o dado cai na caixa errada.",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Guia definitivo de tipos e especificadores em C",
+        "colunas": ["Tipo C", "Quando usar", "No scanf", "No printf"],
+        "linhas": [
+          ["int", "Inteiros comuns (~2 bilhões)", "\"%d\", &x", "\"%d\", x"],
+          ["long long", "Inteiros gigantes (até 10¹⁸)", "\"%lld\", &x", "\"%lld\", x"],
+          ["double", "Números reais (SEMPRE no Beecrowd)", "\"%lf\", &x", "\"%.4lf\" ou \"%.2f\", x"],
+          ["char", "1 único caractere ('A', 'S')", "\" %c\", &c (espaço antes!)", "\"%c\", c"]
+        ]
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "float vs. double e scanf(\"%lf\") vs. scanf(\" %c\")",
+        "esquerda": {
+          "rotulo": "Erro clássico 1",
+          "simbolo": "float x; scanf(\"%f\", &x);",
+          "definicao": "float só garante ~6 dígitos: falha no Beecrowd 1002 (Área do Círculo).",
+          "exemplo": "Use double + %lf no scanf!"
+        },
+        "direita": {
+          "rotulo": "Erro clássico 2",
+          "simbolo": "scanf(\"%c\", &c);",
+          "definicao": "Sem espaço antes de %c, o scanf engole o Enter (\\n) deixado pelo scanf anterior.",
+          "exemplo": "Escreva sempre scanf(\" %c\", &c);"
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-A2.2",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D2.2-predict-float-precisao",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Leitura mista em uma linha (Padrão Beecrowd 1010)",
+      "linguagem": "c",
+      "codigoOuExpressao": "int cod1, qtd1, cod2, qtd2;\ndouble val1, val2, total;\nscanf(\"%d %d %lf\", &cod1, &qtd1, &val1);\nscanf(\"%d %d %lf\", &cod2, &qtd2, &val2);\ntotal = qtd1 * val1 + qtd2 * val2;\nprintf(\"VALOR A PAGAR: R$ %.2lf\\n\", total);",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "Cada especificador casa na ordem exata com a variável e seu & correspondente."
+        },
+        {
+          "linha": 5,
+          "explicacao": "Multiplicar int (qtd1) por double (val1) promove o resultado automaticamente para double."
+        },
+        {
+          "linha": 6,
+          "explicacao": "%.2lf fixa exatamente 2 casas decimais e \\n fecha a linha como o juiz exige."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D2.2-faded-scanf-double"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [1002, 1010],
+    "beecrowdReforco": [1005, 1008, 1014, 1015],
+    "desafiosProprios": ["D2.2-p5-bug-falta-ecomercial"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Por que devemos preferir double em vez de float no Beecrowd e nunca esquecer o & no scanf?",
+    "pontosChaveMonitoria": [
+      "Usar double (%lf no scanf) para evitar erro de arredondamento do float de 32 bits.",
+      "Sempre passar &variavel no scanf, nunca no printf.",
+      "Usar espaço antes de %c (' %c') quando ler char depois de números."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-a22-spec",
+        "titulo": "Especificadores sem erro",
+        "criterio": "Não troco %d por %lf e nunca esqueço & no scanf."
+      },
+      {
+        "id": "chk-a22-bee",
+        "titulo": "Beecrowd 1002 e 1010",
+        "criterio": "Resolvi ambos com formatação exata de casas decimais."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "A2.2-base-1",
+        "frente": "Qual especificador usar no scanf para uma variável double e por que não usar float no Beecrowd?",
+        "verso": "Use double com \"%lf\" no scanf. O tipo float tem baixa precisão (~6 dígitos) e gera Wrong Answer em áreas e médias.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "A2.2-base-2",
+        "frente": "Por que colocamos um espaço antes de %c em scanf(\" %c\", &letra)?",
+        "verso": "Para descartar quebras de linha (\\n) ou espaços sobrando no buffer de leitura anterior.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "A2.2-base-3",
+        "frente": "Qual o erro clássico de 'Presentation Error' no Beecrowd?",
+        "verso": "A conta está certa, mas faltou espaço exato, maiúscula ou o \\n no final do printf.",
+        "tagTipo": "vocabulario"
+      }
+    ]
+  }
+}

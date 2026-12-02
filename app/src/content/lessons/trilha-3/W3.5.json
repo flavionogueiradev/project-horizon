@@ -1,0 +1,115 @@
+{
+  "id": "W3.5",
+  "trilha": "web-1",
+  "sprint": 4,
+  "titulo": "Flexbox, Grid Básico e Responsividade (rem, %, Media Queries)",
+  "tempoEstimadoMin": 30,
+  "objetivoPratico": "Alinhar cards com flex-direction, justify-content, align-items e gap adaptando o Painel SI ao celular.",
+  "ganchoCuriosidade": "Flexbox resolve 90% dos alinhamentos que antes exigiam gambiarras em CSS.",
+  "termosChave": [
+    {
+      "pt": "Eixo Principal vs. Transversal",
+      "en": "Main Axis vs. Cross Axis",
+      "definicaoCurta": "justify-content alinha ao longo do eixo principal (flex-direction); align-items alinha no eixo transversal."
+    },
+    {
+      "pt": "Espaçamento (gap)",
+      "en": "Flex/Grid Gap",
+      "definicaoCurta": "Cria espaço uniforme SOMENTE entre os itens filhos sem sujar as bordas externas do container."
+    },
+    {
+      "pt": "Media Query Responsiva",
+      "en": "Responsive Media Query",
+      "definicaoCurta": "Bloco @media (max-width: 720px) que muda direção para column ou ajusta colunas no celular."
+    }
+  ],
+  "analogia": {
+    "titulo": "Trilho ajustável que vira pilha no celular",
+    "texto": "No desktop, a barra e os cards do Painel Pessoal SI ficam lado a lado (flex-direction: row). Quando a tela aperta abaixo de 720px, uma Media Query vira o trilho para vertical (column) para nada cortar na horizontal.",
+    "blocosExplicativos": [
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Quando justify-content e align-items trocam de direção!",
+        "esquerda": {
+          "rotulo": "flex-direction: row",
+          "simbolo": "justify → horizontal | align ↕ vertical",
+          "definicao": "O eixo principal é a linha horizontal.",
+          "exemplo": "space-between espalha itens na largura."
+        },
+        "direita": {
+          "rotulo": "flex-direction: column",
+          "simbolo": "justify ↕ vertical | align ↔ horizontal",
+          "definicao": "O eixo principal gira 90º para vertical!",
+          "exemplo": "justify-content passa a mover de cima a baixo!"
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "css-playground",
+    "configId": "css-playground-W3.5",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D3.5-predict-eixos-flex",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Grid de cards do Painel SI responsivo com Flexbox + Media Query",
+      "linguagem": "css",
+      "codigoOuExpressao": ".painel-cards {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n@media (max-width: 720px) {\n  .painel-cards { flex-direction: column; }\n}",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "display: flex sempre vai no container PAI para organizar os filhos diretos."
+        },
+        {
+          "linha": 6,
+          "explicacao": "Usar '1rem' (16px por padrão) respeita o zoom e tamanho de fonte do navegador."
+        },
+        {
+          "linha": 8,
+          "explicacao": "Em telas menores que 720px, empilha tudo numa coluna limpa sem scroll horizontal."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D3.5-faded-flexbox"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D3.5-p5-classify-flex-grid"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique qual é a diferença entre justify-content e align-items quando flex-direction muda de row para column.",
+    "pontosChaveMonitoria": [
+      "justify-content atua no eixo principal (horizontal em row, vertical em column); align-items atua no eixo cruzado.",
+      "display: flex vai no elemento PAI; gap define o respiro entre filhos sem margem extra nas pontas.",
+      "Preferir rem/% + flex-wrap + @media (max-width: ...) garante responsividade no 2º monitor e celular."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-w35-flex",
+        "titulo": "Alinhar barra e cards em Flexbox",
+        "criterio": "Domino row/column, space-between, center e gap sem tentar centralizar com floats."
+      },
+      {
+        "id": "chk-w35-resp",
+        "titulo": "Painel SI sem quebra no celular",
+        "criterio": "Testei o Painel Pessoal SI em meia-tela/mobile no DevTools sem overflow horizontal."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "W3.5-base-1",
+        "frente": "Em CSS Flexbox com flex-direction: row, qual propriedade centraliza horizontalmente e qual centraliza verticalmente?",
+        "verso": "justify-content: center (horizontal / eixo principal) e align-items: center (vertical / eixo cruzado).",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "W3.5-base-2",
+        "frente": "O que acontece com justify-content e align-items quando mudamos flex-direction para 'column'?",
+        "verso": "Eles giram 90º: justify-content passa a alinhar na vertical e align-items na horizontal.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

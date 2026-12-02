@@ -1,0 +1,301 @@
+{
+  "challenges": [
+    {
+      "id": "D0.1-predict-pertinencia",
+      "microLicao": "M0.1",
+      "trilha": "base-matematica",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja: elemento ∈ vs subconjunto ⊆",
+      "enunciado": "Considere A = {1, 2, 3}. Qual alternativa abaixo é FALSA?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "{1, 2} está entre chaves, portanto é um conjunto — conjuntos usam ⊆ e não ∈ para comparar com A (a menos que A contivesse um subconjunto como elemento).",
+      "cardRevisaoGerado": {
+        "frente": "Dado A = {1, 2, 3}, por que '{1, 2} ∈ A' é falso?",
+        "verso": "Porque {1, 2} é um conjunto e não um elemento solto dentro de A; a relação correta é {1, 2} ⊆ A.",
+        "tituloArmadilha": "Usar ∈ com chaves em vez de ⊆"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": "Dado A = {1, 2, 3}:\nOpções de relação com A",
+        "modoResposta": "alternativas",
+        "alternativas": ["2 ∈ A", "{1, 2} ⊆ A", "{1, 2} ∈ A", "∅ ⊆ A"],
+        "respostaEsperada": "{1, 2} ∈ A",
+        "explicacaoAcerto": "Exato! {1, 2} ∈ A é falso porque A tem apenas os números 1, 2 e 3, não conjuntos dentro dele."
+      }
+    },
+    {
+      "id": "D0.1-classifica-conjuntos",
+      "microLicao": "M0.1",
+      "trilha": "base-matematica",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Classifique ∈ e ⊆ nas relações com A = {2, 4, 6}",
+      "enunciado": "Separe cada expressão em Verdadeira ou Falsa considerando A = {2, 4, 6}.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Elemento solto usa ∈; conjunto entre chaves usa ⊆.",
+      "cardRevisaoGerado": {
+        "frente": "Em A = {2, 4, 6}, 2 ⊆ A é verdadeiro ou falso?",
+        "verso": "Falso! 2 é elemento (usa 2 ∈ A), nunca ⊆ sem chaves.",
+        "tituloArmadilha": "Aplicar ⊆ em elemento solto sem chaves"
+      },
+      "payload": {
+        "categorias": ["Verdadeira", "Falsa"],
+        "itens": [
+          { "id": "c1", "texto": "4 ∈ {2, 4, 6}", "categoriaCorreta": "Verdadeira", "explicacao": "4 é elemento dentro de A." },
+          { "id": "c2", "texto": "{2, 6} ⊆ {2, 4, 6}", "categoriaCorreta": "Verdadeira", "explicacao": "Todo item de {2, 6} está em A." },
+          { "id": "c3", "texto": "2 ⊆ {2, 4, 6}", "categoriaCorreta": "Falsa", "explicacao": "2 sem chaves é elemento; exigiria ∈." },
+          { "id": "c4", "texto": "{4} ∈ {2, 4, 6}", "categoriaCorreta": "Falsa", "explicacao": "{4} é conjunto; exigiria ⊆." }
+        ]
+      }
+    },
+    {
+      "id": "D0.1-p5-faded-operacoes",
+      "microLicao": "M0.1",
+      "trilha": "base-matematica",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete as operações com A = {1,2,3} e B = {3,4,5}",
+      "enunciado": "Preencha apenas os números resultantes (separados por vírgula e sem espaços, ex.: 1,2) para A ∩ B e A − B.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "A ∩ B pega quem está nos dois (só 3); A − B pega quem está em A e NÃO está em B.",
+      "cardRevisaoGerado": {
+        "frente": "Se A = {1,2,3} e B = {3,4,5}, quanto dá A − B?",
+        "verso": "{1, 2} (remove o 3 que pertence também a B).",
+        "tituloArmadilha": "Esquecer de tirar a interseção em A − B"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigoComLacunas": "A = {1,2,3}, B = {3,4,5}\nA ∩ B = {{{inter}}}\nA - B = {{{diff}}}",
+        "lacunas": [
+          { "id": "inter", "respostasAceitas": ["3"], "placeholder": "?", "dicaCurta": "Único número presente tanto em A quanto em B." },
+          { "id": "diff", "respostasAceitas": ["1,2", "1, 2"], "placeholder": "?,?", "dicaCurta": "Itens de A depois de remover o 3." }
+        ],
+        "explicacaoCompleta": "Na interseção fica só {3}; na diferença A − B restam {1, 2}."
+      }
+    },
+    {
+      "id": "D0.2-predict-digito",
+      "microLicao": "M0.2",
+      "trilha": "base-matematica",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o resto de 2026 % 10 e a divisão 7 / 2",
+      "enunciado": "Avaliando em divisão inteira: qual é o par de valores (2026 % 10) e (7 / 2)?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "2026 % 10 devolve o último dígito (6), e 7 / 2 em inteiros corta a vírgula resultando em 3.",
+      "cardRevisaoGerado": {
+        "frente": "Quanto dá 2026 % 10 em aritmética inteira?",
+        "verso": "6 (resto da divisão por 10 sempre extrai o último dígito de inteiros positivos).",
+        "tituloArmadilha": "Confundir quociente por 10 com resto por 10"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": "x = 2026 % 10\ny = 7 / 2  // divisão inteira",
+        "modoResposta": "alternativas",
+        "alternativas": ["x = 6, y = 3", "x = 202, y = 3.5", "x = 6, y = 3.5", "x = 2, y = 1"],
+        "respostaEsperada": "x = 6, y = 3",
+        "explicacaoAcerto": "Isso! % 10 extrai o dígito da unidade (6) e / inteiro trunca 7/2 em 3."
+      }
+    },
+    {
+      "id": "D0.2-faded-relogio",
+      "microLicao": "M0.2",
+      "trilha": "base-matematica",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete a decomposição de 185 segundos em minutos",
+      "enunciado": "Preencha os operadores corretos (/ ou %) para calcular minutos completos e segundos que sobram.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Use / para contar pacotes completos de 60 e % para pegar a sobra.",
+      "cardRevisaoGerado": {
+        "frente": "Dado total = 185 segundos, como obter os minutos completos e o resto?",
+        "verso": "minutos = 185 / 60 (dá 3) e segundos = 185 % 60 (dá 5).",
+        "tituloArmadilha": "Trocar / por % na extração de unidades de tempo"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigoComLacunas": "total = 185\nminutos = total {{op1}} 60\nsegundos = total {{op2}} 60",
+        "lacunas": [
+          { "id": "op1", "respostasAceitas": ["/"], "placeholder": "op", "dicaCurta": "Quantas voltas inteiras de 60 cabem." },
+          { "id": "op2", "respostasAceitas": ["%"], "placeholder": "op", "dicaCurta": "O que sobra da divisão por 60." }
+        ],
+        "explicacaoCompleta": "185 / 60 = 3 minutos completos e 185 % 60 = 5 segundos restantes."
+      }
+    },
+    {
+      "id": "D0.2-p5-classify-resto-div",
+      "microLicao": "M0.2",
+      "trilha": "base-matematica",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Divisão Inteira (/) vs Módulo (%)",
+      "enunciado": "Relacione cada objetivo prático à operação adequada em inteiros.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Saber se é par/múltiplo ou pegar último dígito usa %; contar quantas notas cabem usa /.",
+      "cardRevisaoGerado": {
+        "frente": "Qual operação usar para descobrir se N é múltiplo de 3?",
+        "verso": "N % 3 == 0 (operador módulo % verifica se o resto é zero).",
+        "tituloArmadilha": "Tentar checar divisibilidade usando / em vez de %"
+      },
+      "payload": {
+        "categorias": ["Divisão Inteira (/)", "Módulo / Resto (%)"],
+        "itens": [
+          { "id": "m1", "texto": "Descobrir se N é par ou ímpar", "categoriaCorreta": "Módulo / Resto (%)", "explicacao": "Verificamos n % 2 == 0." },
+          { "id": "m2", "texto": "Contar quantas cédulas de R$ 50 cabem em R$ 180", "categoriaCorreta": "Divisão Inteira (/)", "explicacao": "180 / 50 = 3 cédulas." },
+          { "id": "m3", "texto": "Pegar o último dígito de um número (n ? 10)", "categoriaCorreta": "Módulo / Resto (%)", "explicacao": "n % 10 retorna a casa das unidades." },
+          { "id": "m4", "texto": "Calcular quantas horas completas cabem em 4000s", "categoriaCorreta": "Divisão Inteira (/)", "explicacao": "4000 / 3600 = 1 hora completa." }
+        ]
+      }
+    },
+    {
+      "id": "D0.3-predict-byte",
+      "microLicao": "M0.3",
+      "trilha": "base-matematica",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o valor decimal de 00001101 e 0xFF",
+      "enunciado": "Lembrando os pesos 128-64-32-16-8-4-2-1: quanto vale o byte 00001101 em decimal?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Da direita para a esquerda ligaram os pesos 1, 4 e 8: 8 + 4 + 1 = 13.",
+      "cardRevisaoGerado": {
+        "frente": "Qual o valor decimal do binário 00001101?",
+        "verso": "13 (soma das potências acesas: 8 + 4 + 1).",
+        "tituloArmadilha": "Ler os pesos binários na ordem invertida"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": "Pesos: 128 64 32 16  8  4  2  1\nBits:    0  0  0  0  1  1  0  1",
+        "modoResposta": "alternativas",
+        "alternativas": ["11", "13", "14", "176"],
+        "respostaEsperada": "13",
+        "explicacaoAcerto": "Perfeito! 8 + 4 + 1 = 13."
+      }
+    },
+    {
+      "id": "D0.3-faded-hex",
+      "microLicao": "M0.3",
+      "trilha": "base-matematica",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Preencha os dígitos Hexadecimais de 4 bits",
+      "enunciado": "Converta os dois nibbles binários abaixo para o código Hexadecimal correspondente (0–9, A–F).",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "1010 = 8 + 2 = 10 ('A'); 1111 = 8 + 4 + 2 + 1 = 15 ('F').",
+      "cardRevisaoGerado": {
+        "frente": "Quanto vale 1111 em Hexadecimal?",
+        "verso": "F (15 em decimal = 8 + 4 + 2 + 1).",
+        "tituloArmadilha": "Confundir letra F (15) com 16"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigoComLacunas": "Binário 1010 (10 decimal) = Hex {{h1}}\nBinário 1111 (15 decimal) = Hex {{h2}}",
+        "lacunas": [
+          { "id": "h1", "respostasAceitas": ["A", "a"], "placeholder": "?", "dicaCurta": "Primeira letra depois do 9." },
+          { "id": "h2", "respostasAceitas": ["F", "f"], "placeholder": "?", "dicaCurta": "Última letra do Hex (vale 15)." }
+        ],
+        "explicacaoCompleta": "Em Hex, 10 é A e 15 é F — por isso 11111111 (255) vira FF em cores CSS!"
+      }
+    },
+    {
+      "id": "D0.3-p5-classify-potencias",
+      "microLicao": "M0.3",
+      "trilha": "base-matematica",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Ligue potências de 2 às aplicações reais",
+      "enunciado": "Combine cada potência de 2 com o que ela mede em Computação.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "2³ = 8 linhas na tabela de 3 variáveis; 2⁸ = 256 valores de 1 byte (0..255).",
+      "cardRevisaoGerado": {
+        "frente": "Quantos bits formam 1 dígito Hexadecimal?",
+        "verso": "4 bits (um nibble), pois 2⁴ = 16 combinações exatas (0..15).",
+        "tituloArmadilha": "Achar que 1 dígito Hex equivale a 8 bits"
+      },
+      "payload": {
+        "categorias": ["4 valores (2²)", "8 valores (2³)", "16 valores (2⁴)", "256 valores (2⁸)"],
+        "itens": [
+          { "id": "p1", "texto": "Linhas de uma tabela-verdade com p, q, r", "categoriaCorreta": "8 valores (2³)", "explicacao": "3 variáveis dão 2³ = 8 linhas." },
+          { "id": "p2", "texto": "Um único dígito Hexadecimal (0..F)", "categoriaCorreta": "16 valores (2⁴)", "explicacao": "1 nibble tem 4 bits = 16 estados." },
+          { "id": "p3", "texto": "Capacidade total de 1 Byte (0..255)", "categoriaCorreta": "256 valores (2⁸)", "explicacao": "8 bits geram 256 combinações." },
+          { "id": "p4", "texto": "Linhas da tabela-verdade com p e q", "categoriaCorreta": "4 valores (2²)", "explicacao": "2 variáveis dão 4 combinações." }
+        ]
+      }
+    },
+    {
+      "id": "D0.4-predict-xor",
+      "microLicao": "M0.4",
+      "trilha": "base-matematica",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja a saída de circuito com NOT e XOR",
+      "enunciado": "Com Entrada A = 1 e Entrada B = 0, qual será a saída final do circuito abaixo?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Primeiro NOT(B) transforma 0 em 1. Depois fazemos A XOR 1 = 1 XOR 1 = 0!",
+      "cardRevisaoGerado": {
+        "frente": "Com A = 1 e B = 0, qual a saída de A XOR (NOT B)?",
+        "verso": "0! Porque NOT(0) vira 1, e 1 XOR 1 resulta em 0.",
+        "tituloArmadilha": "Esquecer de aplicar o NOT antes do XOR"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": "A = 1, B = 0\nC = NOT(B)\nSaida = A XOR C",
+        "modoResposta": "alternativas",
+        "alternativas": ["0 (Desligado)", "1 (Ligado)"],
+        "respostaEsperada": "0 (Desligado)",
+        "explicacaoAcerto": "Na mosca! C vira NOT(0) = 1, e 1 XOR 1 = 0 porque são entradas iguais."
+      }
+    },
+    {
+      "id": "D0.4-classifica-portas",
+      "microLicao": "M0.4",
+      "trilha": "base-matematica",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Qual porta lógica representa cada regra?",
+      "enunciado": "Combine cada situação cotidiana à porta lógica correspondente.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Ambas obrigatórias = AND; ao menos uma = OR; apenas uma diferente = XOR; inverte sinal = NOT.",
+      "cardRevisaoGerado": {
+        "frente": "Qual porta elétrica representa a regra 'Exige exatamente uma das chaves ligada, não as duas'?",
+        "verso": "XOR (OU Exclusivo).",
+        "tituloArmadilha": "Confundir OR inclusivo com XOR exclusivo"
+      },
+      "payload": {
+        "categorias": ["AND", "OR", "XOR", "NOT"],
+        "itens": [
+          { "id": "g1", "texto": "Micro-ondas só liga se porta fechada E tempo > 0", "categoriaCorreta": "AND", "explicacao": "Exige as duas condições juntas." },
+          { "id": "g2", "texto": "Alarme toca se sensor janela OU sensor porta disparar (ou os dois)", "categoriaCorreta": "OR", "explicacao": "Basta pelo menos um igual a 1." },
+          { "id": "g3", "texto": "Luz de corredor acende quando chaves de cima/baixo estão opostas", "categoriaCorreta": "XOR", "explicacao": "Só dá 1 quando A != B." },
+          { "id": "g4", "texto": "Botão desabilita sistema quando sinal entra em 1", "categoriaCorreta": "NOT", "explicacao": "Inverte 1 → 0." }
+        ]
+      }
+    },
+    {
+      "id": "D0.4-p5-faded-alarme",
+      "microLicao": "M0.4",
+      "trilha": "base-matematica",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete a tabela do circuito: AND e XOR",
+      "enunciado": "Preencha as saídas (0 ou 1) quando A = 1 e B = 1.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Com 1 e 1: AND retorna 1, XOR retorna 0 e NOT(A) retorna 0.",
+      "cardRevisaoGerado": {
+        "frente": "Quando A=1 e B=1, quanto vale (A AND B) e (A XOR B)?",
+        "verso": "A AND B = 1; A XOR B = 0.",
+        "tituloArmadilha": "Marcar 1 para 1 XOR 1"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigoComLacunas": "// Entradas: A = 1, B = 1\nS1 = A AND B   // resultado: {{s1}}\nS2 = A XOR B   // resultado: {{s2}}\nS3 = NOT(A)    // resultado: {{s3}}",
+        "lacunas": [
+          { "id": "s1", "respostasAceitas": ["1"], "placeholder": "0/1", "dicaCurta": "Ambos são 1 no AND." },
+          { "id": "s2", "respostasAceitas": ["0"], "placeholder": "0/1", "dicaCurta": "No XOR, entradas iguais dão..." },
+          { "id": "s3", "respostasAceitas": ["0"], "placeholder": "0/1", "dicaCurta": "Inverte A=1." }
+        ],
+        "explicacaoCompleta": "Com A=1, B=1 temos AND=1, XOR=0 e NOT(A)=0."
+      }
+    }
+  ]
+}

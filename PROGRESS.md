@@ -1,10 +1,10 @@
-# Painel de Progresso — Project Horizon (SI UNIPAM)
+# Painel de Progresso — Project Horizon (1º Período SI UNIPAM)
 
 ## Como Usar Este Painel
 
-- **1 bloco = 40 minutos focado + 10 minutos de pausa** (sem celular e sem IA escrevendo código por você).
-- **Regra 20 / 80:** 20% vendo aula/lendo (10–15 min) e **80% praticando** (25–30 min escrevendo código, tabela-verdade ou resumo com suas palavras).
-- **Ritmo saudável:** 1 bloco nos dias corridos (não quebra a sequência), 2 blocos nos dias normais, 3 blocos quando estiver livre.
+- **No uso diário, priorize o App Interativo do 2º Monitor (`.\scripts\start-guide.ps1`):** ele controla automaticamente as **29 micro-lições dos 4 Sprints**, os **44 problemas Beecrowd (20 Essenciais + 24 Reforço)**, os **4 Simulados Chefão** e a **fila de revisão espaçada FSRS** offline no `IndexedDB`.
+- **1 bloco = 25 ou 40 minutos focado + pausa leve** (sem celular e sem IA escrevendo código por você).
+- **Este arquivo** serve apenas como visão macro em Markdown (Fases 0–5 = foco real no **1º Período**; Fases 6–7 = **mapa futuro opcional** para o 2º–4º período após consolidar o 1º semestre).
 
 ---
 

@@ -1,0 +1,116 @@
+{
+  "id": "L1.6",
+  "trilha": "logica-aplicada",
+  "sprint": 3,
+  "titulo": "Quantificadores (∀ e ∃) e como negá-los",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Negar afirmações com Todo (∀) e Existe (∃) usando contraexemplos concretos sem trocar pelo oposto extremo.",
+  "ganchoCuriosidade": "Para provar que 'Todo número primo é ímpar' é falso, basta um único contraexemplo: o 2.",
+  "termosChave": [
+    {
+      "pt": "Quantificador Universal (∀)",
+      "en": "Universal Quantifier (For All)",
+      "definicaoCurta": "Afirma que TODOS os elementos de um domínio satisfazem a propriedade P(x)."
+    },
+    {
+      "pt": "Quantificador Existencial (∃)",
+      "en": "Existential Quantifier (There Exists)",
+      "definicaoCurta": "Afirma que PELO MENOS UM elemento do domínio satisfaz P(x)."
+    },
+    {
+      "pt": "Contraexemplo",
+      "en": "Counterexample",
+      "definicaoCurta": "Um único elemento x que satisfaz ¬P(x), suficiente para refutar uma regra com 'Todo' (∀)."
+    }
+  ],
+  "analogia": {
+    "titulo": "Derrubar uma regra geral exige só 1 exceção",
+    "texto": "Se alguém jura 'Todos os alunos desta sala usam óculos', você NÃO precisa provar que ninguém usa óculos (isso seria o oposto extremo!). Basta apontar UM aluno sem óculos ('Existe aluno que não usa óculos').",
+    "blocosExplicativos": [
+      {
+        "tipo": "katex",
+        "formula": "\\neg(\\forall x\\, P(x)) \\equiv \\exists x\\, \\neg P(x), \\qquad \\neg(\\exists x\\, P(x)) \\equiv \\forall x\\, \\neg P(x)",
+        "legenda": "Para negar: troque o quantificador (∀ ↔ ∃) e negue a propriedade P(x)."
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "A pegadinha do extremo na negação de 'Todo A é B'",
+        "esquerda": {
+          "rotulo": "ERRADO (Oposto extremo)",
+          "simbolo": "Nenhum A é B",
+          "definicao": "Exagera demais! Se 9 em 10 são e 1 não é, 'Nenhum é' também fica falso!",
+          "exemplo": "Errado: 'Todo primo é ímpar' -> 'Nenhum primo é ímpar'."
+        },
+        "direita": {
+          "rotulo": "NEGAÇÃO CORRETA",
+          "simbolo": "Existe A que NÃO é B",
+          "definicao": "Usa 'Existe / Pelo menos um / Algum' + negação da propriedade.",
+          "exemplo": "Correto: 'Existe pelo menos um primo que não é ímpar' (o 2!)."
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "venn-diagram",
+    "configId": "venn-diagram-L1.6",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D1.6-predict-negacao-todo",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Negando afirmações quantificadas em 2 passos",
+      "linguagem": "logica",
+      "codigoOuExpressao": "1. \"Todos os vetores em C começam no índice 1\"\n   -> Troca ∀ por ∃ (\"Existe pelo menos um vetor em C...\")\n   -> Nega P(x) (\"...que NÃO começa no índice 1\")\n2. \"Existe aluno reprovado\" -> \"Todo aluno NÃO foi reprovado\" (Nenhum foi!)",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "Todo/Sempre/Qualquer vira Existe/Algum/Pelo menos um."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Negar um existencial ('Existe X') exige negar para todos ('Nenhum X...' = ∀x ¬P(x))."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D1.6-classify-quantificadores"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D1.6-p5-faded-contraexemplo"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Por que a negação de 'Todo aluno gosta de C' NÃO é 'Nenhum aluno gosta de C'?",
+    "pontosChaveMonitoria": [
+      "Negar ∀x P(x) produz ∃x ¬P(x) ('Existe pelo menos um que não...').",
+      "Negar ∃x P(x) produz ∀x ¬P(x) ('Nenhum satisfaz P' / 'Todo x satisfaz ¬P').",
+      "Um único contraexemplo torna falsa uma proposição universal (∀)."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-l16-neg",
+        "titulo": "Troca ∀ ↔ ∃ ao negar",
+        "criterio": "Nego frases com Todo/Existe sem cair na armadilha do 'Nenhum' para negar 'Todo'."
+      },
+      {
+        "id": "chk-l16-ce",
+        "titulo": "Uso de contraexemplo",
+        "criterio": "Sei escolher um elemento concreto na região fora da inclusão para refutar ∀."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "L1.6-base-1",
+        "frente": "Qual é a negação lógica correta de 'Todo estudante de SI sabe Linux'?",
+        "verso": "'Existe pelo menos um estudante de SI que NÃO sabe Linux' (∃x ¬P(x)). Nunca 'Nenhum estudante sabe'!",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "L1.6-base-2",
+        "frente": "Qual a negação de 'Existe um número par menor que 0 que é primo'?",
+        "verso": "'Todo número par menor que 0 NÃO é primo' (ou 'Nenhum par negativo é primo').",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

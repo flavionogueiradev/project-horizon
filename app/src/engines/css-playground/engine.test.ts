@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'vitest';
+import type { CssBoxModelMission } from '../../schemas/challenge.schema.ts';
+import {
+  computeBoxModelMetrics,
+  evaluateBoxModelMission,
+  evaluateFlexboxMission,
+  generateCleanCssSnippet,
+} from './engine.ts';
+
+describe('Motor css-playground', () => {
+  it('detecta estouro em content-box e zera estouro ao mudar para border-box', () => {
+    const mission: CssBoxModelMission = {
+      id: 'm-box',
+      modo: 'box-model',
+      titulo: 'Cabem 2 cards?',
+      enunciado: 'Evite estouro',
+      containerWidthPx: 400,
+      cardsCount: 2,
+      initial: {
+        width: 200,
+        padding: 20,
+        border: 2,
+        margin: 0,
+        boxSizing: 'content-box',
+      },
+      criterioSucesso: {
+        semEstouroContainer: true,
+        boxSizingExigido: 'border-box',
+      },
+    };
+
+    const mContent = computeBoxModelMetrics(mission.initial, 400, 2);
+    expect(mContent.renderedWidth).toBe(244);
+    expect(mContent.totalRowWidth).toBe(488);
+    expect(mContent.overflowPx).toBe(88);
+    expect(evaluateBoxModelMission(mission.initial, mission).ok).toBe(false);
+
+    const fixed = { ...mission.initial, boxSizing: 'border-box' as const };
+    const mBorder = computeBoxModelMetrics(fixed, 400, 2);
+    expect(mBorder.renderedWidth).toBe(200);
+    expect(mBorder.contentWidth).toBe(156);
+    expect(mBorder.overflowPx).toBe(0);
+    expect(evaluateBoxModelMission(fixed, mission).ok).toBe(true);
+  });
+
+  it('valida Flexbox e gera snippet CSS limpo', () => {
+    const initial = {
+      flexDirection: 'row' as const,
+      justifyContent: 'flex-start' as const,
+      alignItems: 'stretch' as const,
+      flexWrap: 'nowrap' as const,
+      gapPx: 8,
+    };
+    const alvo = {
+      flexDirection: 'column' as const,
+      justifyContent: 'space-between' as const,
+      alignItems: 'center' as const,
+      gapMinPx: 12,
+    };
+
+    expect(evaluateFlexboxMission(initial, alvo).ok).toBe(false);
+
+    const solved = {
+      ...initial,
+      flexDirection: 'column' as const,
+      justifyContent: 'space-between' as const,
+      alignItems: 'center' as const,
+      gapPx: 16,
+    };
+    expect(evaluateFlexboxMission(solved, alvo).ok).toBe(true);
+
+    const css = generateCleanCssSnippet('flexbox', solved);
+    expect(css).toContain('display: flex;');
+    expect(css).toContain('flex-direction: column;');
+    expect(css).toContain('gap: 16px;');
+  });
+});

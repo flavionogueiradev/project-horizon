@@ -1,0 +1,122 @@
+{
+  "id": "L1.1",
+  "trilha": "logica-aplicada",
+  "sprint": 1,
+  "titulo": "Proposições vs. Não-Proposições e Valor-Verdade",
+  "tempoEstimadoMin": 15,
+  "objetivoPratico": "Separar frases que aceitam valor V ou F de perguntas, ordens e sentenças abertas como x + 2 = 5.",
+  "ganchoCuriosidade": "Questão clássica da 1ª prova de Lógica: derruba quem confunde sentença aberta com proposição falsa.",
+  "termosChave": [
+    {
+      "pt": "Proposição",
+      "en": "Proposition / Statement",
+      "definicaoCurta": "Frase declarativa fechada à qual se pode atribuir exatamente um valor: Verdadeiro (V) ou Falso (F)."
+    },
+    {
+      "pt": "Sentença Aberta",
+      "en": "Open Sentence",
+      "definicaoCurta": "Expressão com variável livre (ex.: x + 2 = 5) que não tem valor V ou F fixo até substituir x."
+    },
+    {
+      "pt": "Valor-Verdade",
+      "en": "Truth Value",
+      "definicaoCurta": "Resultado lógico binário de uma proposição: exclusivamente V (true) ou F (false)."
+    }
+  ],
+  "analogia": {
+    "titulo": "O filtro booleano do compilador",
+    "texto": "Um comando if(condição) em C só aceita aquilo que possa responder SIM (V) ou NÃO (F). Perguntas, ordens ou equações sem valor definido em x travam o juiz porque não têm resposta booleana fechada.",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Os 4 tipos que NÃO são proposições (armadilhas de prova)",
+        "colunas": ["Tipo de frase", "Exemplo", "É Proposição?", "Motivo direto"],
+        "linhas": [
+          ["Declarativa falsa", "Brasília fica na Bahia.", "SIM (valor F)", "Proposição falsa ainda é proposição!"],
+          ["Interrogativa", "Que horas começa a aula?", "NÃO", "Perguntas não são nem V nem F"],
+          ["Imperativa", "Estude Lógica hoje!", "NÃO", "Ordens/pedidos não têm valor-verdade"],
+          ["Sentença aberta", "x + 3 = 10", "NÃO", "Depende do valor desconhecido de x"]
+        ]
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Proposição Falsa vs. Não-Proposição",
+        "esquerda": {
+          "rotulo": "Proposição Falsa",
+          "simbolo": "2 + 2 = 5",
+          "definicao": "Tem sujeito e valor fixos: podemos julgar com certeza que é Falsa.",
+          "exemplo": "É uma proposição de valor F."
+        },
+        "direita": {
+          "rotulo": "Sentença Aberta (Não-Proposição)",
+          "simbolo": "x + 2 = 5",
+          "definicao": "Não podemos chamar de V nem de F porque x está em aberto.",
+          "exemplo": "Só vira proposição após escolher um x ou usar ∀/∃."
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "logic-circuit",
+    "configId": "logic-circuit-L1.1",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D1.1-predict-proposicao",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Triagem rápida dos 3 Princípios Clássicos da Lógica",
+      "linguagem": "logica",
+      "codigoOuExpressao": "1. Identidade: V é V, e F é F.\n2. Não-contradição: nenhuma proposição é V e F ao mesmo tempo.\n3. Terceiro Excluído: toda proposição é V ou F (não há 3ª opção).\n4. Teste 'x > 4' -> falha no Terceiro Excluído -> Sentença Aberta!",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "Uma frase paradoxal ('Esta frase é falsa') viola o princípio e NÃO é proposição."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Se falta definir quem é x, a frase não consegue escolher entre V ou F."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D1.1-radar-proposicoes"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D1.1-p5-explain-sentenca-aberta"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique por que '7 é um número par' É uma proposição, mas 'x é um número par' NÃO é.",
+    "pontosChaveMonitoria": [
+      "Proposição exige frase declarativa fechada com valor único V ou F.",
+      "Proposição falsa (como '7 é par') continua sendo proposição (seu valor é F).",
+      "Sentenças abertas com variável livre (x + 2 = 5), perguntas e ordens não são proposições."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-l11-class",
+        "titulo": "Triagem de proposições",
+        "criterio": "Acerto na hora se uma frase é Proposição V, Proposição F ou Não-Proposição."
+      },
+      {
+        "id": "chk-l11-aberta",
+        "titulo": "Armadilha da sentença aberta",
+        "criterio": "Não classifico 'x > 0' como falsa; identifico como sentença aberta."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "L1.1-base-1",
+        "frente": "A frase 'x + 2 = 5' é uma proposição lógica? Por quê?",
+        "verso": "Não. É uma sentença aberta: sem saber quanto vale x, não podemos atribuir V ou F.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "L1.1-base-2",
+        "frente": "A frase '2 + 2 = 5' é uma proposição?",
+        "verso": "Sim! É uma proposição cujo valor-verdade é Falso (F).",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

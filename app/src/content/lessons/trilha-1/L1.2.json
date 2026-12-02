@@ -1,0 +1,129 @@
+{
+  "id": "L1.2",
+  "trilha": "logica-aplicada",
+  "sprint": 1,
+  "titulo": "Os 5 Conectivos (¬, ∧, ∨, →, ↔) e o caso V → F",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Traduzir frases em português para ¬, ∧, ∨, →, ↔ e nunca mais errar o caso F → F no condicional.",
+  "ganchoCuriosidade": "O condicional p → q é uma promessa: ele só falha quando você promete (V) e não cumpre (F).",
+  "termosChave": [
+    {
+      "pt": "Condicional",
+      "en": "Implication (p → q)",
+      "definicaoCurta": "Se p, então q. Só resulta em F quando p=V e q=F."
+    },
+    {
+      "pt": "Bicondicional",
+      "en": "Biconditional (p ↔ q)",
+      "definicaoCurta": "p se e somente se q. Resulta em V sempre que p e q têm o mesmo valor (VV ou FF)."
+    },
+    {
+      "pt": "Conjunção e Disjunção",
+      "en": "Conjunction & Disjunction (∧, ∨)",
+      "definicaoCurta": "Conjunção (∧) exige ambos V; Disjunção (∨) exige pelo menos um V."
+    }
+  ],
+  "analogia": {
+    "titulo": "A promessa do condicional: 'Se chover, levo guarda-chuva'",
+    "texto": "Só consideramos que você quebrou a promessa se choveu (V) e você NÃO levou o guarda-chuva (F). Se não choveu (F), você não quebrou promessa nenhuma — levando ou não o guarda-chuva, a promessa continua Verdadeira.",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Resumo cirúrgico dos 5 conectivos lógicos",
+        "colunas": ["Símbolo", "Nome / Leitura", "Regra de ouro (único caso decisivo)"],
+        "linhas": [
+          ["¬p", "Negação (não p)", "Inverte V ↔ F"],
+          ["p ∧ q", "Conjunção (p e q)", "Só dá V quando p=V e q=V"],
+          ["p ∨ q", "Disjunção (p ou q)", "Só dá F quando p=F e q=F"],
+          ["p → q", "Condicional (Se p, então q)", "Só dá F no caso V → F (F → F dá V!)"],
+          ["p ↔ q", "Bicondicional (se e somente se)", "Dá V quando p e q são iguais (VV ou FF)"]
+        ]
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Português enganoso no Condicional (p → q)",
+        "esquerda": {
+          "rotulo": "p é condição SUFICIENTE",
+          "simbolo": "Se p, então q",
+          "definicao": "p fica ANTES da seta (antecedente) e q fica DEPOIS (consequente).",
+          "exemplo": "'Se estudo, passo' vira p → q."
+        },
+        "direita": {
+          "rotulo": "Inversão com 'somente se'",
+          "simbolo": "q se p  ==  p → q",
+          "definicao": "Quem vem depois da palavra 'se' é sempre o antecedente!",
+          "exemplo": "'Fico em casa SE chover' significa: chover → fico."
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "logic-circuit",
+    "configId": "logic-circuit-L1.2",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D1.2-predict-condicional",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Traduzindo frase em português com atenção ao 'se' no meio",
+      "linguagem": "logica",
+      "codigoOuExpressao": "Frase: \"Vou ao cinema somente se terminar a lista e não chover.\"\np = vou ao cinema\nq = termino a lista, r = chove\nTradução correta: p → (q ∧ ¬r)",
+      "anotacoesLinha": [
+        {
+          "linha": 1,
+          "explicacao": "Diferente de 'se', a expressão 'p somente se X' coloca p antes da seta: p → X."
+        },
+        {
+          "linha": 4,
+          "explicacao": "'e não chover' traduz literalmente para ∧ ¬r agrupado no consequente."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D1.2-faded-traducao"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D1.2-p5-classifica-conectivos"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique com a analogia da promessa por que 'F → F' resulta em Verdadeiro no condicional.",
+    "pontosChaveMonitoria": [
+      "No condicional p → q, apenas V → F é Falso; os casos V→V, F→V e F→F são Verdadeiros.",
+      "Em 'q se p', quem acompanha o 'se' é o antecedente (p → q).",
+      "No bicondicional p ↔ q, F ↔ F também resulta em V porque os dois lados têm o mesmo valor."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-l12-imp",
+        "titulo": "Regra única do V → F",
+        "criterio": "Reconheço imediatamente que F → V e F → F resultam em V."
+      },
+      {
+        "id": "chk-l12-trad",
+        "titulo": "Tradução Português → Símbolos",
+        "criterio": "Não inverto antecedente e consequente quando 'se' vem no meio da frase."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "L1.2-base-1",
+        "frente": "Qual o valor-verdade de 'Se 2 + 2 = 5 (F), então a Lua é de queijo (F)'?",
+        "verso": "Verdadeiro (V)! No condicional p → q, F → F resulta em V; só V → F é falso.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "L1.2-base-2",
+        "frente": "Como traduzir a frase 'Basta p para que q ocorra' em símbolos?",
+        "verso": "p → q (p é condição suficiente para q).",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "L1.2-base-3",
+        "frente": "Em Inglês técnico, quais são os nomes de ∧, ∨, → e ↔?",
+        "verso": "Conjunction (∧), Disjunction (∨), Implication (→) e Biconditional (↔).",
+        "tagTipo": "vocabulario"
+      }
+    ]
+  }
+}

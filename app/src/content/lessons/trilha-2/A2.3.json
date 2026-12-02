@@ -1,0 +1,155 @@
+{
+  "id": "A2.3",
+  "trilha": "algoritmos-1",
+  "sprint": 2,
+  "titulo": "Aritmética em C: int/int, (double) casting e módulo %",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Prever divisão inteira int/int, posicionar (double) antes do operando e decompor valores com / e %.",
+  "ganchoCuriosidade": "Em Python 7 / 2 dá 3.5, mas em C dá 3 — e tentar subtrair 0.01 com double falha no Beecrowd 1021.",
+  "termosChave": [
+    {
+      "pt": "Divisão Inteira",
+      "en": "Integer Division",
+      "definicaoCurta": "Quando os dois lados de / são int, C descarta tudo depois da vírgula (7 / 2 = 3)."
+    },
+    {
+      "pt": "Conversão Explícita",
+      "en": "Type Casting",
+      "definicaoCurta": "Colocar (double) antes de uma variável int para forçar cálculo real com decimais."
+    },
+    {
+      "pt": "Módulo / Resto",
+      "en": "Modulo / Remainder",
+      "definicaoCurta": "Operador % (só aceita inteiros) que devolve a sobra da divisão inteira (7 % 2 = 1)."
+    }
+  ],
+  "analogia": {
+    "titulo": "Caixas fechadas vs. litros quebrados",
+    "texto": "Se você tem 7 litros de suco e garrafas de 2 litros, enche exatamente 3 garrafas inteiras (7 / 2 = 3) e sobra 1 litro fora da caixa (7 % 2 = 1). Em C, o tipo da variável decide se ela corta ou guarda a fração.",
+    "blocosExplicativos": [
+      {
+        "tipo": "codigo-comparativo",
+        "titulo": "Choque clássico de quem vem de Python / Lua para C",
+        "origemLinguagem": "python",
+        "codigoOrigem": "# Python: '/' sempre gera float\nprint(7 / 2)   # 3.5\nprint(7 // 2)  # 3 (divisão inteira)",
+        "codigoC": "// C: o tipo dos operandos manda!\nprintf(\"%d\", 7 / 2);          // 3\nprintf(\"%.1f\", (double)7 / 2); // 3.5",
+        "observacao": "Em C não existe '//'. A barra '/' sozinha faz divisão inteira se ambos os lados forem int!"
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Não confunda onde colocar o (double)",
+        "esquerda": {
+          "rotulo": "Armadilha comum",
+          "simbolo": "(double)(a / b)",
+          "definicao": "Divide int/int primeiro (vira 3) e só depois converte para 3.0.",
+          "exemplo": "7 e 2 resultam em 3.0"
+        },
+        "direita": {
+          "rotulo": "Forma correta",
+          "simbolo": "(double)a / b",
+          "definicao": "Converte 'a' para 7.0 antes da divisão, forçando resultado real.",
+          "exemplo": "7.0 / 2 resulta em 3.5"
+        }
+      },
+      {
+        "tipo": "degraus",
+        "titulo": "Cascata de divisão inteira e resto (Ex.: 556 segundos)",
+        "passos": [
+          { "esquerda": "556 / 3600 = 0 horas", "direitaTag": "Divisão inteira" },
+          { "esquerda": "556 % 3600 = 556 s restantes", "direitaTag": "Resto (%)" },
+          { "esquerda": "556 / 60 = 9 minutos", "direitaTag": "Divisão inteira" },
+          { "esquerda": "556 % 60 = 16 segundos", "direitaTag": "Resto final" }
+        ],
+        "conclusao": "Saída exata no Beecrowd 1019: 0:9:16"
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-A2.3",
+    "missoesObrigatorias": 1
+  },
+  "predictDesafioId": "D2.1-divisao-inteira",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Decomposição de cédulas sem perder o valor original (Base do 1018)",
+      "linguagem": "c",
+      "codigoOuExpressao": "int n, resto, qtd;\nscanf(\"%d\", &n);\nprintf(\"%d\\n\", n);\nresto = n;\nqtd = resto / 100;\nprintf(\"%d nota(s) de R$ 100,00\\n\", qtd);\nresto = resto % 100;",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "Imprime o valor original n antes de alterarmos qualquer coisa."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Copia n para resto para preservar n intacto e decompor aos poucos."
+        },
+        {
+          "linha": 5,
+          "explicacao": "Divisão inteira dá quantas notas de 100 cabem dentro de resto."
+        },
+        {
+          "linha": 7,
+          "explicacao": "Operador % atualiza resto apenas com o que sobrou para as próximas notas."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D2.4-parsons-tempo"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [1018, 1019, 1021],
+    "beecrowdReforco": [1020],
+    "desafiosProprios": ["D2.3-p5-bug-centavos"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique em 1 ou 2 frases: por que (double)(7 / 2) dá 3.0 em C e como evitar esse erro?",
+    "pontosChaveMonitoria": [
+      "Explicar que os parênteses forçam a divisão int/int (truncando para 3) antes do cast.",
+      "Mostrar que o cast (double) deve ir em pelo menos um dos operandos: (double)a / b.",
+      "Citar que o operador % só funciona com inteiros e serve para extrair o resto em cascata."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-intdiv",
+        "titulo": "Divisão inteira vs. cast",
+        "criterio": "Sei prever quando / trunca para inteiro e onde colocar (double) corretamente."
+      },
+      {
+        "id": "chk-mod",
+        "titulo": "Cascata com / e %",
+        "criterio": "Consigo decompor tempo (3600/60) ou cédulas atualizando resto = resto % valor."
+      },
+      {
+        "id": "chk-centavos",
+        "titulo": "Estratégia de centavos inteiros",
+        "criterio": "Entendo por que converter R$ para centavos (int) evita bugs de 0.01 no Beecrowd 1021."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "A2.3-base-1",
+        "frente": "Quanto vale 7 / 2 e 7 % 2 em C quando ambos são int?",
+        "verso": "7 / 2 vale 3 (parte inteira truncada) e 7 % 2 vale 1 (resto da divisão).",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "A2.3-base-2",
+        "frente": "Por que devemos evitar subtrair 0.01 diretamente usando double no Beecrowd 1021 (Notas e Moedas)?",
+        "verso": "Porque números decimais como 0.01 têm erro de representação binária em double; converta tudo para centavos inteiros (int).",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "A2.3-base-3",
+        "frente": "Posso usar o operador % (módulo) entre dois valores double em C?",
+        "verso": "Não! O operador % em C aceita apenas operandos inteiros (int, long long).",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "A2.3-base-4",
+        "frente": "O que significam 'Integer Division' e 'Type Casting' em C?",
+        "verso": "Divisão Inteira (descarta fração entre int/int) e Conversão Explícita de Tipo (ex.: (double)a).",
+        "tagTipo": "vocabulario"
+      }
+    ]
+  }
+}

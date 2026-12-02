@@ -1,0 +1,106 @@
+{
+  "id": "P4.2",
+  "trilha": "projetos-comunicacao",
+  "sprint": 3,
+  "titulo": ".gitignore, Boas Mensagens de Commit e Branches Básicos",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Bloquear binários .exe no .gitignore, isolar features em branches e fazer merge limpo para a main.",
+  "ganchoCuriosidade": "Subir arquivos .exe ou node_modules suja o repositório e gera conflitos difíceis em projetos em grupo.",
+  "termosChave": [
+    {
+      "pt": "Arquivo .gitignore",
+      "en": ".gitignore File",
+      "definicaoCurta": "Lista de padrões (*.exe, *.out, node_modules/) que o Git ignora para nunca rastrear arquivos gerados."
+    },
+    {
+      "pt": "Ramificação (Branch)",
+      "en": "Git Branch",
+      "definicaoCurta": "Linha paralela segura de trabalho (ex.: feat-painel) onde você testa mudanças sem quebrar a main."
+    },
+    {
+      "pt": "Mesclagem (Merge)",
+      "en": "Git Merge",
+      "definicaoCurta": "Traz os commits finalizados de uma branch secundária de volta para a branch principal (main)."
+    }
+  ],
+  "analogia": {
+    "titulo": "Rascunho em mesa separada antes de passar a limpo",
+    "texto": "A branch main é a versão que funciona e você mostra ao professor. Ao criar uma branch paralela (git switch -c feat-painel), você constrói o CSS do Painel SI em paz e, só quando estiver pronto, traz para a main com git merge.",
+    "blocosExplicativos": [
+      {
+        "tipo": "degraus",
+        "titulo": "Fluxo de branch + merge sem susto",
+        "passos": [
+          { "esquerda": "git switch -c feat-painel", "direitaTag": "1. Cria e muda para a branch" },
+          { "esquerda": "git add style.css && git commit -m \"style: card\"", "direitaTag": "2. Salva na branch isolada" },
+          { "esquerda": "git switch main", "direitaTag": "3. Volta para a main" },
+          { "esquerda": "git merge feat-painel", "direitaTag": "4. Traz a feature para a main" }
+        ],
+        "conclusao": "Padrão de mensagens (Conventional Commits): feat:, fix:, style:, docs:."
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "git-simulator",
+    "configId": "git-simulator-P4.2",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D4.2-predict-merge-branch",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Protegendo o repositório C/Web com .gitignore e commit limpo",
+      "linguagem": "git",
+      "codigoOuExpressao": "# Conteúdo essencial do .gitignore:\n*.exe\n*.out\nnode_modules/\n# Mensagens claras (o quê + por quê):\nfeat: adiciona formulario acessivel no Painel SI\nfix: corrige box-sizing dos cards para border-box",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "Bloqueia todo executável compilado pelo gcc no Windows (*.exe) ou Linux (*.out)."
+        },
+        {
+          "linha": 6,
+          "explicacao": "Prefira verbos claros com prefixo (feat:/fix:/docs:) em vez de 'ajustes finais'."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D4.2-faded-branch-merge"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D4.2-p5-classify-commits"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Para que serve o arquivo .gitignore e qual a ordem de comandos para unir uma branch de trabalho de volta à main?",
+    "pontosChaveMonitoria": [
+      ".gitignore impede o Git de rastrear binários (*.exe, *.out) e pastas pesadas (node_modules/).",
+      "git switch -c <nome> cria e ativa uma branch isolada da main.",
+      "Para fazer merge: volte antes para a branch destino (git switch main) e rode git merge <feature>."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-p42-ign",
+        "titulo": "Uso correto de .gitignore",
+        "criterio": "Garanto *.exe e node_modules/ bloqueados antes de rodar git add ."
+      },
+      {
+        "id": "chk-p42-br",
+        "titulo": "Criar branch, comitar e mesclar",
+        "criterio": "Sei abrir uma branch, gravar commits e trazer para main com git merge."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "P4.2-base-1",
+        "frente": "Se você quer trazer os commits da branch 'feat-css' para dentro da 'main', em qual branch você deve estar antes de rodar 'git merge feat-css'?",
+        "verso": "Na branch 'main' (rode 'git switch main' primeiro e só depois 'git merge feat-css').",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "P4.2-base-2",
+        "frente": "Quais padrões nunca devem faltar no .gitignore de um estudante de C + Web?",
+        "verso": "*.exe, *.out, *.o e node_modules/.",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

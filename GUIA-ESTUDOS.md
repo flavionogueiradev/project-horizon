@@ -1,6 +1,6 @@
-# Guia Completo de Estudos — SI UNIPAM (Do Zero ao Nível Forte)
+# Guia Completo de Estudos — SI UNIPAM (1º Período + Mapa Futuro)
 
-> **Como ler este guia:** ele foi feito pra ser **zero intimidador**. Cada assunto começa explicado do jeito mais simples possível (como pra alguém que nunca viu aquilo), mostra exatamente **o que você precisa pesquisar e treinar**, te ensina os **termos técnicos em português e inglês** (pra você falar e escrever com autoridade na faculdade, monitoria e estágio) e fecha com **dicas práticas de programação**.
+> **Nota prática:** todo o conteúdo interativo do **1º Período** (29 micro-lições, simuladores, Desafios Próprios, 44 problemas curados do Beecrowd com dicas em 3 camadas e revisão FSRS) roda agora ao vivo no **App do 2º Monitor** (`.\scripts\start-guide.ps1`). Use este documento como consulta rápida em texto e mapa de longo prazo do 2º–4º período.
 
 ---
 

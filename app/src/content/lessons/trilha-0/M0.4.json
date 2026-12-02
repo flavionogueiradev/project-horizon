@@ -1,0 +1,122 @@
+{
+  "id": "M0.4",
+  "trilha": "base-matematica",
+  "sprint": 1,
+  "titulo": "Portas Lógicas Básicas (AND, OR, NOT, XOR)",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Prever a saída elétrica de circuitos AND, OR, NOT e XOR antes de traduzir para conectivos.",
+  "ganchoCuriosidade": "Cada conectivo de Lógica Aplicada e operador &&/|| em C funciona exatamente como uma porta física.",
+  "termosChave": [
+    {
+      "pt": "Porta E (AND)",
+      "en": "AND Gate",
+      "definicaoCurta": "Só entrega saída 1 (ligada) quando TODAS as entradas são 1."
+    },
+    {
+      "pt": "Porta OU Exclusivo (XOR)",
+      "en": "XOR Gate",
+      "definicaoCurta": "Entrega saída 1 apenas quando as duas entradas são DIFERENTES (uma 1 e a outra 0)."
+    },
+    {
+      "pt": "Porta Inversora (NOT)",
+      "en": "NOT Gate",
+      "definicaoCurta": "Recebe 1 entrada só e inverte o sinal: 1 vira 0, e 0 vira 1."
+    }
+  ],
+  "analogia": {
+    "titulo": "Interruptores em série vs. paralelo no corredor",
+    "texto": "Dois interruptores em série (AND) exigem ambos ligados para a lâmpada acender. Em paralelo (OR), basta um ligado. Já o XOR é o interruptor de escada: só acende quando as chaves estão em posições opostas.",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Comportamento das 4 portas básicas (A=1/0, B=1/0)",
+        "colunas": ["Porta", "Regra direta", "Quando A=1, B=1", "Equivalente em C / Lógica"],
+        "linhas": [
+          ["AND", "Só dá 1 se ambas = 1", "1", "&& em C / ∧ em Lógica"],
+          ["OR", "Dá 1 se pelo menos uma = 1", "1", "|| em C / ∨ inclusivo"],
+          ["XOR", "Dá 1 se forem diferentes", "0 (atenção!)", "^ bitwise / OU exclusivo"],
+          ["NOT", "Inverte única entrada A", "¬1 = 0", "! em C / ¬ em Lógica"]
+        ]
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "OR Inclusivo vs. XOR Exclusivo quando A=1 e B=1",
+        "esquerda": {
+          "rotulo": "OR (Inclusivo)",
+          "simbolo": "1 OR 1 = 1",
+          "definicao": "Aceita um, outro, ou os dois juntos ligados.",
+          "exemplo": "Desconto para estudante OU idoso (quem é ambos também ganha)."
+        },
+        "direita": {
+          "rotulo": "XOR (Exclusivo)",
+          "simbolo": "1 XOR 1 = 0",
+          "definicao": "Exige exatamente entradas opostas (1 e 0 ou 0 e 1).",
+          "exemplo": "Combo permite suco OU refrigerante (não os dois!)."
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "logic-circuit",
+    "configId": "logic-circuit-M0.4",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D0.4-predict-xor",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Travamento de segurança com portas lógicas em cadeia",
+      "linguagem": "logica",
+      "codigoOuExpressao": "Sensor_Porta (A) = 1\nBotao_Emergencia (B) = 1\nSaida_NOT_B = NOT(1) = 0\nMotor_Anda = A AND Saida_NOT_B = 1 AND 0 = 0",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "Primeiro o inversor NOT transforma o botão pressionado (1) em sinal 0."
+        },
+        {
+          "linha": 4,
+          "explicacao": "A porta AND precisa dos dois lados em 1; como NOT(B) virou 0, o motor desliga."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D0.4-classifica-portas"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D0.4-p5-faded-alarme"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Qual a diferença de saída entre OR e XOR quando as duas entradas A e B valem 1?",
+    "pontosChaveMonitoria": [
+      "AND só retorna 1 quando todas as entradas são 1.",
+      "OR retorna 1 para 1+1, enquanto XOR retorna 0 porque exige entradas diferentes.",
+      "NOT é unária: atua em uma única entrada invertendo 0 ↔ 1."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-m04-gates",
+        "titulo": "Tabela mental das 4 portas",
+        "criterio": "Sei prever de cabeça a saída de AND, OR, NOT e XOR para qualquer par (A, B)."
+      },
+      {
+        "id": "chk-m04-xor",
+        "titulo": "Caso A=1, B=1 no XOR",
+        "criterio": "Lembro na hora que 1 XOR 1 resulta em 0 (falso/desligado)."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "M0.4-base-1",
+        "frente": "Quanto vale 1 XOR 1 e por quê?",
+        "verso": "Vale 0 (Falso). A porta XOR (OU Exclusivo) só resulta em 1 quando as entradas são diferentes.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "M0.4-base-2",
+        "frente": "Quais operadores em C correspondem diretamente às portas AND, OR e NOT?",
+        "verso": "AND = &&, OR = || e NOT = !.",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

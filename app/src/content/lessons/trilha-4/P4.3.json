@@ -1,0 +1,101 @@
+{
+  "id": "P4.3",
+  "trilha": "projetos-comunicacao",
+  "sprint": 4,
+  "titulo": "README.md de Vitrine e Publicação no GitHub Pages",
+  "tempoEstimadoMin": 15,
+  "objetivoPratico": "Escrever um README claro com objetivo, print/passos e colocar o Painel Pessoal SI no ar no GitHub Pages.",
+  "ganchoCuriosidade": "Um projeto publicado com link vivo e README objetivo vale mais que dez repositórios sem descrição.",
+  "termosChave": [
+    {
+      "pt": "Documentação de Entrada (README)",
+      "en": "README.md Showcase",
+      "definicaoCurta": "Cartão de visitas em Markdown na raiz do repositório explicando o quê o projeto faz, tecnologias e como rodar."
+    },
+    {
+      "pt": "Hospedagem Estática",
+      "en": "GitHub Pages",
+      "definicaoCurta": "Serviço gratuito do GitHub que publica index.html + CSS + JS direto de uma branch com link HTTPS público."
+    }
+  ],
+  "analogia": {
+    "titulo": "Vitrine iluminada vs. loja sem placa",
+    "texto": "Publicar código no GitHub sem README é abrir uma loja sem placa nem vitrine: ninguém sabe o que tem dentro. Com um README em 4 seções e GitHub Pages ativo, qualquer professor ou recrutador testa seu Painel SI em 1 clique.",
+    "blocosExplicativos": [
+      {
+        "tipo": "degraus",
+        "titulo": "Anatomia de um README enxuto + deploy no GitHub Pages",
+        "passos": [
+          { "esquerda": "1. Título + 1 frase de objetivo", "direitaTag": "O que o projeto resolve" },
+          { "esquerda": "2. Link ao vivo (GitHub Pages)", "direitaTag": "Prova real funcionando" },
+          { "esquerda": "3. Tecnologias + Funcionalidades", "direitaTag": "HTML5, CSS3, JS/DOM, localStorage" },
+          { "esquerda": "4. Como rodar / O que aprendi", "direitaTag": "Reflexão técnica" }
+        ],
+        "conclusao": "No GitHub: Settings → Pages → Deploy from a branch (main / root) coloca seu index.html no ar!"
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "git-simulator",
+    "configId": "git-simulator-P4.3",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D4.3-predict-ghpages-raiz",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Template enxuto de README.md para o Painel Pessoal SI",
+      "linguagem": "git",
+      "codigoOuExpressao": "# Painel Pessoal de Estudos — SI (1º Período)\nAplicação web estática para acompanhar metas e revisões do semestre.\n## Demo ao vivo\nAcesse via GitHub Pages na branch main.\n## Tecnologias\nHTML5 semântico, CSS3 (Box Model + Flexbox) e JavaScript (DOM + localStorage).",
+      "anotacoesLinha": [
+        {
+          "linha": 1,
+          "explicacao": "Cabeçalho claro (# Título) em Markdown."
+        },
+        {
+          "linha": 4,
+          "explicacao": "O arquivo de entrada precisa se chamar 'index.html' em minúsculas na pasta publicada."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D4.3-parsons-readme"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D4.3-p5-explain-portfolio"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Por que o arquivo inicial publicado no GitHub Pages precisa se chamar 'index.html' (minúsculo) e o que um bom README deve ter?",
+    "pontosChaveMonitoria": [
+      "Servidores web estáticos (como GitHub Pages) procuram automaticamente por 'index.html' na pasta raiz.",
+      "Caminhos de arquivo em servidores Linux diferenciam maiúsculas de minúsculas (Style.css ≠ style.css!).",
+      "Todo README mínimo traz: objetivo em 1 frase, link da demo, tecnologias e instruções simples."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-p43-readme",
+        "titulo": "README estruturado na raiz",
+        "criterio": "Escrevi README.md objetivo descrevendo o Painel Pessoal SI."
+      },
+      {
+        "id": "chk-p43-pages",
+        "titulo": "Deploy estático conferido",
+        "criterio": "Conferi nomes de arquivos em minúsculas e sem paths locais C:\\ antes do push."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "P4.3-base-1",
+        "frente": "Por que links como 'C:\\Users\\foto.png' ou 'Painel.html' (sem index.html) quebram no GitHub Pages?",
+        "verso": "Servidores web buscam 'index.html' na raiz, rodam em Linux (case-sensitive) e não acessam o disco local C:\\ do usuário.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "P4.3-base-2",
+        "frente": "Quais são os 4 itens essenciais de um README.md enxuto de portfólio?",
+        "verso": "Título + objetivo em 1 frase, link da demo/prints, lista de tecnologias e passos simples de uso.",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

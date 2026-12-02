@@ -1,0 +1,322 @@
+{
+  "challenges": [
+    {
+      "id": "D4.1-predict-staging",
+      "microLicao": "P4.1",
+      "trilha": "projetos-comunicacao",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o que vai para o commit",
+      "enunciado": "Você editou main.c e notes.txt. Rodou apenas 'git add main.c' e depois 'git commit -m \"feat: main\"'. Qual arquivo entrou no commit?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "O git commit grava SOMENTE o que foi colocado na Staging Area pelo git add!",
+      "cardRevisaoGerado": {
+        "frente": "Após editar A e B e rodar apenas 'git add A' + 'git commit', o que acontece com B?",
+        "verso": "B permanece fora do commit (ainda modificado no Working Tree), pois não passou pela Staging Area.",
+        "tituloArmadilha": "Achar que git commit salva todo arquivo modificado automaticamente"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": "$ git add main.c\n$ git commit -m \"feat: main\"",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "Apenas main.c entra no commit; notes.txt fica no Working Tree",
+          "Os dois arquivos entram juntos no commit",
+          "Nenhum entra porque faltou git push antes",
+          "notes.txt é apagado do disco"
+        ],
+        "respostaEsperada": "Apenas main.c entra no commit; notes.txt fica no Working Tree",
+        "explicacaoAcerto": "Perfeito! A Staging Area serve exatamente para selecionar o que vai em cada commit."
+      }
+    },
+    {
+      "id": "D4.1-faded-ciclo-git",
+      "microLicao": "P4.1",
+      "trilha": "projetos-comunicacao",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete o ciclo diário do Git até o GitHub",
+      "enunciado": "Preencha os 3 subcomandos que completam a sequência: conferir estado, colocar na Staging e enviar ao remoto.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Sequência padrão: git status → git add <arquivo> → git commit → git push.",
+      "cardRevisaoGerado": {
+        "frente": "Qual a ordem exata dos 4 comandos do ciclo diário Git?",
+        "verso": "git status → git add → git commit -m \"...\" → git push.",
+        "tituloArmadilha": "Tentar dar git push sem ter feito commit antes"
+      },
+      "payload": {
+        "linguagem": "git",
+        "codigoComLacunas": "git {{c1}}\ngit {{c2}} solucao.c\ngit commit -m \"feat: solucao 1001\"\ngit {{c3}}",
+        "lacunas": [
+          { "id": "c1", "respostasAceitas": ["status"], "placeholder": "cmd", "dicaCurta": "Mostra arquivos untracked/modified." },
+          { "id": "c2", "respostasAceitas": ["add"], "placeholder": "cmd", "dicaCurta": "Move para a Staging Area." },
+          { "id": "c3", "respostasAceitas": ["push"], "placeholder": "cmd", "dicaCurta": "Envia os commits para o GitHub." }
+        ],
+        "explicacaoCompleta": "Fluxo limpo: git status confere, git add prepara, git commit sela e git push envia ao GitHub."
+      }
+    },
+    {
+      "id": "D4.1-p5-classify-zonas-git",
+      "microLicao": "P4.1",
+      "trilha": "projetos-comunicacao",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Onde está cada alteração no Git?",
+      "enunciado": "Relacione cada comando ou situação à zona correta do Git.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "add vai para Staging; commit vai para Repositório Local; push vai para GitHub Remoto.",
+      "cardRevisaoGerado": {
+        "frente": "Para qual zona o comando 'git pull' traz atualizações?",
+        "verso": "Baixa commits do Repositório Remoto (GitHub) para o seu Repositório Local.",
+        "tituloArmadilha": "Confundir git push com git pull"
+      },
+      "payload": {
+        "categorias": ["Staging Area", "Repositório Local", "Remoto (GitHub)"],
+        "itens": [
+          { "id": "z1", "texto": "git add index.html", "categoriaCorreta": "Staging Area", "explicacao": "Prepara alterações para o próximo commit." },
+          { "id": "z2", "texto": "git commit -m \"feat: inicio\"", "categoriaCorreta": "Repositório Local", "explicacao": "Salva snapshot permanente no histórico local." },
+          { "id": "z3", "texto": "git push origin main", "categoriaCorreta": "Remoto (GitHub)", "explicacao": "Publica commits locais na nuvem." },
+          { "id": "z4", "texto": "git pull (baixar código do colega)", "categoriaCorreta": "Repositório Local", "explicacao": "Atualiza seu histórico local com o remoto." }
+        ]
+      }
+    },
+    {
+      "id": "D4.2-predict-merge-branch",
+      "microLicao": "P4.2",
+      "trilha": "projetos-comunicacao",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o que o .gitignore bloqueia no git add .",
+      "enunciado": "Seu .gitignore tem apenas '*.exe'. Na pasta existem main.c (untracked), programa.exe (untracked) e notas.txt (untracked). Ao rodar 'git add .', quem vai para Staging?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Somente arquivos que combinam com '*.exe' são ignorados; main.c e notas.txt entram em Staging!",
+      "cardRevisaoGerado": {
+        "frente": "Se '*.exe' está no .gitignore, o comando 'git add .' adiciona main.exe ou main.c?",
+        "verso": "Adiciona main.c e ignora automaticamente main.exe (desde que main.exe nunca tenha sido comitado antes).",
+        "tituloArmadilha": "Achar que .gitignore também remove arquivo já comitado antes"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": ".gitignore -> *.exe\nPasta: main.c, programa.exe, notas.txt\n$ git add .",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "main.c e notas.txt vão para Staging; programa.exe fica ignorado",
+          "Apenas programa.exe entra em Staging",
+          "Todos os três entram em Staging",
+          "Nenhum entra; precisa citar os nomes"
+        ],
+        "respostaEsperada": "main.c e notas.txt vão para Staging; programa.exe fica ignorado",
+        "explicacaoAcerto": "Exato! O .gitignore protege contra binários acidentais mesmo com 'git add .'."
+      }
+    },
+    {
+      "id": "D4.2-faded-branch-merge",
+      "microLicao": "P4.2",
+      "trilha": "projetos-comunicacao",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete o fluxo de branch e merge no Git",
+      "enunciado": "Preencha os subcomandos para criar a branch 'feat-ui', depois voltar para 'main' e integrar as mudanças.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Use 'switch -c' para criar e entrar, 'switch' para voltar à main e 'merge' para unir.",
+      "cardRevisaoGerado": {
+        "frente": "Qual comando cria uma nova branch e já muda para ela em um só passo?",
+        "verso": "git switch -c nome-da-branch (ou git checkout -b nome-da-branch).",
+        "tituloArmadilha": "Rodar git branch nome e esquecer de trocar para ela antes de comitar"
+      },
+      "payload": {
+        "linguagem": "git",
+        "codigoComLacunas": "git {{c1}} -c feat-ui\ngit add style.css && git commit -m \"style: card\"\ngit {{c1}} main\ngit {{c2}} feat-ui",
+        "lacunas": [
+          { "id": "c1", "respostasAceitas": ["switch", "checkout"], "placeholder": "cmd", "dicaCurta": "Comando moderno para trocar/criar branch (-c)." },
+          { "id": "c2", "respostasAceitas": ["merge"], "placeholder": "cmd", "dicaCurta": "Une os commits da feat-ui dentro da main." }
+        ],
+        "explicacaoCompleta": "Você desenvolve isolado em feat-ui, volta à main e mescla com segurança."
+      }
+    },
+    {
+      "id": "D4.2-p5-classify-commits",
+      "microLicao": "P4.2",
+      "trilha": "projetos-comunicacao",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Mensagens de Commit: Boas vs. Vagas",
+      "enunciado": "Separe boas mensagens de commit (padrão técnico claro) das mensagens inúteis no histórico do grupo.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Boas mensagens começam com ação clara (feat:, fix:, docs:) e dizem O QUÊ mudou sem abrir o arquivo.",
+      "cardRevisaoGerado": {
+        "frente": "Por que evitar commits com mensagem 'asdf', 'ajustes' ou 'versao final'?",
+        "verso": "Porque tornam impossível encontrar onde um bug surgiu ou reverter uma mudança específica no git log.",
+        "tituloArmadilha": "Fazer commits vagos acumulando 20 arquivos diferentes"
+      },
+      "payload": {
+        "categorias": ["Boa mensagem técnica", "Mensagem vaga (evitar)"],
+        "itens": [
+          { "id": "cm1", "texto": "fix: corrige casting (double) no calculo da media", "categoriaCorreta": "Boa mensagem técnica", "explicacao": "Prefixo fix: e descrição exata da correção." },
+          { "id": "cm2", "texto": "feat: adiciona formulario acessivel no Painel SI", "categoriaCorreta": "Boa mensagem técnica", "explicacao": "Descreve claramente a nova funcionalidade." },
+          { "id": "cm3", "texto": "alteracoes finais 2 agora vai", "categoriaCorreta": "Mensagem vaga (evitar)", "explicacao": "Não explica o que mudou." },
+          { "id": "cm4", "texto": "atualizando arquivos", "categoriaCorreta": "Mensagem vaga (evitar)", "explicacao": "Genérico demais para rastrear no histórico." }
+        ]
+      }
+    },
+    {
+      "id": "D4.3-predict-ghpages-raiz",
+      "microLicao": "P4.3",
+      "trilha": "projetos-comunicacao",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja por que o deploy no GitHub Pages deu 404",
+      "enunciado": "Um aluno subiu 'Painel.html' e 'Style.css' (com P e S maiúsculos) e no index colocou href=\"style.css\". Ao publicar no GitHub Pages, o que falha?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "O GitHub Pages roda em Linux (diferencia maiúsculas de minúsculas!) e espera 'index.html' como entrada padrão da raiz.",
+      "cardRevisaoGerado": {
+        "frente": "Por que um site que funcionava no Windows falha no GitHub Pages quando href=\"style.css\" aponta para 'Style.css'?",
+        "verso": "Windows ignora maiúsculas/minúsculas em nomes de arquivo, mas servidores Linux (GitHub Pages) são case-sensitive e dão 404!",
+        "tituloArmadilha": "Misturar maiúsculas/minúsculas em nomes de arquivos web"
+      },
+      "payload": {
+        "linguagem": "html",
+        "codigo": "Arquivos no repo:  Painel.html | Style.css\nLink no HTML:      href=\"style.css\"",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "Quebra por dois motivos: falta 'index.html' e Style.css ≠ style.css no Linux",
+          "Funciona normal porque HTML ignora maiúsculas em arquivos",
+          "O Git converte automaticamente tudo para minúsculas",
+          "Só falha se faltar .gitignore"
+        ],
+        "respostaEsperada": "Quebra por dois motivos: falta 'index.html' e Style.css ≠ style.css no Linux",
+        "explicacaoAcerto": "Regra de ouro Web + Git: sempre nomes em minúsculas, sem espaços, e entrada principal chamada index.html."
+      }
+    },
+    {
+      "id": "D4.3-parsons-readme",
+      "microLicao": "P4.3",
+      "trilha": "projetos-comunicacao",
+      "tipo": "parsons",
+      "tempoEstimadoMin": 3,
+      "titulo": "Estruture o README.md de vitrine do Painel SI",
+      "enunciado": "Ordene as seções de um README limpo e profissional (deixe o bloco inútil de fora).",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Ordem natural de leitura: Título/Objetivo → Link ao vivo → Tecnologias/Como usar → Aprendizados.",
+      "cardRevisaoGerado": {
+        "frente": "O que deve aparecer logo nas primeiras linhas de um README.md de projeto?",
+        "verso": "Nome do projeto, resumo em 1 frase do problema que resolve e link/preview ao vivo.",
+        "tituloArmadilha": "Encher o topo do README com paredes de texto antes de dizer o que o projeto faz"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "blocos": [
+          { "id": "r1", "codigo": "# Painel Pessoal SI + Objetivo em 1 frase", "indentacao": 0 },
+          { "id": "r2", "codigo": "## Link ao vivo (GitHub Pages) + Print da tela", "indentacao": 0 },
+          { "id": "r3", "codigo": "## Tecnologias (HTML5, CSS3, JS/DOM) e Funcionalidades", "indentacao": 0 },
+          { "id": "r4", "codigo": "## Como rodar localmente e O que aprendi no 1º Periodo", "indentacao": 0 },
+          { "id": "r_trap", "codigo": "## Lista completa com todos os meus arquivos .exe", "indentacao": 0, "distrator": true }
+        ],
+        "ordemCorretaIds": ["r1", "r2", "r3", "r4"],
+        "dicaOrdem": "Identidade + demo visual → stack/recursos → execução e aprendizados."
+      }
+    },
+    {
+      "id": "D4.3-p5-explain-portfolio",
+      "microLicao": "P4.3",
+      "trilha": "projetos-comunicacao",
+      "tipo": "self-explain",
+      "tempoEstimadoMin": 3,
+      "titulo": "Explique em 1 frase: Por que README + GitHub Pages importam?",
+      "enunciado": "Resuma o ganho de publicar seu projeto front-end com link vivo e README organizado desde o 1º período.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Destaque que o link vivo prova o projeto funcionando sem precisar baixar código e o README comunica escopo, stack e clareza profissional.",
+      "cardRevisaoGerado": {
+        "frente": "Qual o principal benefício do GitHub Pages aliado a um bom README?",
+        "verso": "Permite testar o projeto rodando no navegador em 1 clique e entender imediatamente sua proposta e tecnologias.",
+        "tituloArmadilha": "Deixar repositórios públicos sem descrição nem link"
+      },
+      "payload": {
+        "pergunta": "Por que publicar o Painel SI no GitHub Pages com um README objetivo faz diferença no portfólio?",
+        "pontosChave": [
+          "Qualquer pessoa testa o projeto funcionando online sem precisar clonar ou configurar nada",
+          "O README comunica em segundos o objetivo, as tecnologias e sua organização técnica"
+        ],
+        "exemploResposta": "Porque o GitHub Pages entrega a aplicação rodando ao vivo com um clique, enquanto o README comunica em segundos o problema resolvido, as tecnologias usadas e sua organização desde o 1º período."
+      }
+    },
+    {
+      "id": "D4.4-predict-vocabulario-bilingue",
+      "microLicao": "P4.4",
+      "trilha": "projetos-comunicacao",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o diagnóstico usando termos técnicos em Inglês",
+      "enunciado": "Um erro do compilador gcc mostra: 'array subscript is above array bounds'. Sobre qual problema das aulas isso fala?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "'array bounds' refere-se aos limites do vetor (Out-of-Bounds Access, ex.: tentar acessar v[N] num vetor de tamanho N).",
+      "cardRevisaoGerado": {
+        "frente": "O que o termo 'Out-of-Bounds' (array bounds) significa em mensagens de erro de vetores C?",
+        "verso": "Tentativa de ler ou gravar em uma posição inválida fora de 0..N-1 (ex.: v[-1] ou v[N]).",
+        "tituloArmadilha": "Ignorar avisos de limite de vetor achando que C barra automaticamente como Python"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "gcc warning: array subscript 10 is above array bounds of 'int[10]'",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "Estouro de limite do vetor (Out-of-Bounds em v[10] quando só existe 0..9)",
+          "Falta de ponto e vírgula",
+          "Erro de divisão inteira",
+          "Fall-through em switch"
+        ],
+        "respostaEsperada": "Estouro de limite do vetor (Out-of-Bounds em v[10] quando só existe 0..9)",
+        "explicacaoAcerto": "Dominar o vocabulário em inglês transforma erros do gcc em dicas imediatas!"
+      }
+    },
+    {
+      "id": "D4.4-classify-termos-en-pt",
+      "microLicao": "P4.4",
+      "trilha": "projetos-comunicacao",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Ponte PT-BR ↔ EN nas 5 Trilhas",
+      "enunciado": "Relacione cada termo técnico em Inglês à sua trilha principal de aplicação.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Tautology/Contrapositive = Lógica; Type Casting/Dry Run = Algoritmos C; Box Model/Strict Equality = Web I; Staging Area = Git.",
+      "cardRevisaoGerado": {
+        "frente": "Como traduzimos 'Dry Run' e 'Type Casting' em Algoritmos I?",
+        "verso": "Teste de Mesa (Dry Run) e Conversão Explícita de Tipo (Type Casting).",
+        "tituloArmadilha": "Decorar código sem saber explicar os nomes dos conceitos"
+      },
+      "payload": {
+        "categorias": ["Lógica Aplicada", "Algoritmos I (C)", "Web I & Git"],
+        "itens": [
+          { "id": "vb1", "texto": "Contrapositive & Truth Table", "categoriaCorreta": "Lógica Aplicada", "explicacao": "Contrapositiva (¬q → ¬p) e Tabela-Verdade." },
+          { "id": "vb2", "texto": "Integer Division & Type Casting", "categoriaCorreta": "Algoritmos I (C)", "explicacao": "Divisão inteira int/int e cast (double)." },
+          { "id": "vb3", "texto": "Dry Run (Trace Table)", "categoriaCorreta": "Algoritmos I (C)", "explicacao": "Teste de Mesa passo a passo na memória RAM." },
+          { "id": "vb4", "texto": "Box Model & Staging Area", "categoriaCorreta": "Web I & Git", "explicacao": "Caixa CSS (content/padding/border/margin) e área git add." }
+        ]
+      }
+    },
+    {
+      "id": "D4.4-p5-explain-sintese-periodo",
+      "microLicao": "P4.4",
+      "trilha": "projetos-comunicacao",
+      "tipo": "self-explain",
+      "tempoEstimadoMin": 3,
+      "titulo": "Desafio Final de Monitoria: Explique 1 conceito de Lógica e 1 de C em 1 frase",
+      "enunciado": "Como futuro monitor, formule uma resposta objetiva explicando por que (p → q) equivale a (¬q → ¬p) OU por que testar ímpar negativo com % 2 != 0.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Seja preciso e simples: inclua o motivo prático + caso concreto/contraexemplo.",
+      "cardRevisaoGerado": {
+        "frente": "Qual o método mais eficaz para fixar vocabulário técnico e preparar para monitoria?",
+        "verso": "Explicar o conceito em voz alta/escrita em 1 frase simples (Feynman) ligando termo PT-BR, termo EN e um caso de borda.",
+        "tituloArmadilha": "Achar que entender olhando o slide equivale a saber ensinar"
+      },
+      "payload": {
+        "pergunta": "Explique em 1–2 frases claras: a Contrapositiva em Lógica (Contrapositive) e a divisão inteira em C (Integer Division).",
+        "pontosChave": [
+          "Contrapositiva (¬q → ¬p) mantém o mesmo valor-verdade de (p → q), pois negar a consequência obriga negar a condição",
+          "Integer Division em C trunca frações entre dois inteiros, exigindo Type Casting (double)a / b para preservar decimais"
+        ],
+        "exemploResposta": "Em Lógica, a Contrapositiva (¬q → ¬p) equivale a (p → q) porque se o efeito prometido não ocorreu, a condição também não pode ter ocorrido; já em C, Integer Division descarta casas decimais entre dois ints, exigindo Type Casting como (double)a / b para manter precisão."
+      }
+    }
+  ]
+}

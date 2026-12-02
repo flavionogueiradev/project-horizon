@@ -1,0 +1,111 @@
+{
+  "id": "M0.2",
+  "trilha": "base-matematica",
+  "sprint": 2,
+  "titulo": "Operador Módulo (%) e Divisão Inteira vs. Real",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Calcular restos em ciclos de relógio e prever quando a divisão descarta casas decimais.",
+  "ganchoCuriosidade": "Logo na próxima lição (A2.3), o operador % resolve cédulas, horas e moedas no Beecrowd.",
+  "termosChave": [
+    {
+      "pt": "Divisão Euclidiana (Quociente e Resto)",
+      "en": "Integer Quotient & Remainder",
+      "definicaoCurta": "Dividendo = Quociente × Divisor + Resto. Em inteiros, / dá o quociente e % dá o resto."
+    },
+    {
+      "pt": "Aritmética Modular (Ciclos)",
+      "en": "Modular Arithmetic",
+      "definicaoCurta": "Quando um contador chega à base (12h, 60s, 7 dias), ele zera e recomeça usando % base."
+    },
+    {
+      "pt": "Paridade",
+      "en": "Parity (n % 2)",
+      "definicaoCurta": "Todo número par tem n % 2 == 0; todo ímpar tem resto diferente de zero (n % 2 != 0)."
+    }
+  ],
+  "analogia": {
+    "titulo": "O relógio analógico que dá voltas",
+    "texto": "Se são 10h e você soma 5 horas, o ponteiro não marca 15h no relógio de 12 horas: ele dá 1 volta completa (quociente 15 / 12 = 1) e para no 3 (resto 15 % 12 = 3).",
+    "blocosExplicativos": [
+      {
+        "tipo": "katex",
+        "formula": "15 = 1 \\times 12 + 3 \\implies 15 / 12 = 1, \\quad 15 \\bmod 12 = 3",
+        "legenda": "O quociente conta quantas voltas inteiras couberam; o módulo (%) conta onde o ponteiro parou."
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Usos reais de / e % no 1º Período",
+        "colunas": ["Problema", "Expressão", "Resultado", "O que representa"],
+        "linhas": [
+          ["Último dígito", "2026 % 10", "6", "Extrai a unidade de qualquer inteiro"],
+          ["Minutos inteiros", "125 / 60", "2", "2 horas completas"],
+          ["Minutos que sobram", "125 % 60", "5", "5 minutos após tirar as 2 horas"],
+          ["Testar ímpar negativo", "-5 % 2", "-1 (em C)", "Por isso em C usamos n % 2 != 0!"]
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "modulo-clock",
+    "configId": "modulo-clock-M0.2",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D0.2-predict-digito",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Extraindo horas e minutos de 145 minutos com / e %",
+      "linguagem": "logica",
+      "codigoOuExpressao": "totalMinutos = 145\nhoras = 145 / 60      // quantas vezes 60 cabe = 2\nminutos = 145 % 60    // quanto sobra = 25\nVerificacao: 2 * 60 + 25 = 120 + 25 = 145",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "A divisão inteira descarta os 25 minutos restantes e entrega só 2."
+        },
+        {
+          "linha": 3,
+          "explicacao": "O operador % entrega exatamente os 25 minutos que sobraram após 2 voltas de 60."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D0.2-faded-relogio"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D0.2-p5-classify-resto-div"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique em 1 frase o que calcula o operador / entre inteiros e o que calcula o operador %.",
+    "pontosChaveMonitoria": [
+      "Entre inteiros, / retorna quantas vezes o divisor cabe inteiro (quociente truncado).",
+      "O operador % retorna a sobra da divisão inteira (o ponto onde parou no ciclo).",
+      "n % 10 extrai o último dígito; n % 2 == 0 identifica múltiplos de 2 (pares)."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-m02-ciclo",
+        "titulo": "Contas no relógio modular",
+        "criterio": "Calculo quociente e resto em bases 12, 60 e 7 sem usar calculadora."
+      },
+      {
+        "id": "chk-m02-trunc",
+        "titulo": "Divisão inteira vs real",
+        "criterio": "Sei que 5 / 2 em inteiros vale 2, enquanto 5.0 / 2 vale 2.5."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "M0.2-base-1",
+        "frente": "Quanto vale 2026 % 10 e para que esse truque serve?",
+        "verso": "Vale 6! Fazer n % 10 extrai o último dígito decimal de um inteiro positivo.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "M0.2-base-2",
+        "frente": "Qual o quociente e o resto de 10h + 5h num relógio de 12h?",
+        "verso": "Total 15h: quociente 15 / 12 = 1 volta e resto 15 % 12 = 3h.",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

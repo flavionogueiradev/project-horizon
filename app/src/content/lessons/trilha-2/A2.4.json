@@ -1,0 +1,125 @@
+{
+  "id": "A2.4",
+  "trilha": "algoritmos-1",
+  "sprint": 2,
+  "titulo": "Decisão (if, else if, else, &&, ||, !, == vs =)",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Escrever condicionais compostos com &&, || e == sem cair na armadilha silenciosa de if (x = 0).",
+  "ganchoCuriosidade": "No Beecrowd 1036 (Bhaskara), calcular sqrt(delta) antes de testar delta < 0 derruba o programa.",
+  "termosChave": [
+    {
+      "pt": "Atribuição vs. Igualdade",
+      "en": "Assignment (=) vs. Equality (==)",
+      "definicaoCurta": "Um igual (=) grava valor na variável; dois iguais (==) comparam se dois valores são iguais."
+    },
+    {
+      "pt": "Curto-Circuito Lógico",
+      "en": "Short-Circuit Evaluation",
+      "definicaoCurta": "Em (A && B), se A for falso o C nem avalia B. Fundamental para testar a == 0 antes de dividir."
+    },
+    {
+      "pt": "Operadores Lógicos C",
+      "en": "Logical Operators (&&, ||, !)",
+      "definicaoCurta": "&& significa E (Python and), || significa OU (Python or), e ! significa NÃO (Python not)."
+    }
+  ],
+  "analogia": {
+    "titulo": "Portões em sequência que protegem o abismo",
+    "texto": "Em if/else if, o C testa portão por portão de cima para baixo e entra apenas no primeiro que der verdadeiro. Sempre coloque as proteções (como divisor zero ou origem 0,0) nos primeiros portões!",
+    "blocosExplicativos": [
+      {
+        "tipo": "codigo-comparativo",
+        "titulo": "Comparando Python com C em desvios condicionais",
+        "origemLinguagem": "python",
+        "codigoOrigem": "if a > 0 and b % 2 == 0:\n    print(\"Aceito\")\nelif x == 0:\n    print(\"Zero\")",
+        "codigoC": "if (a > 0 && b % 2 == 0) {\n    printf(\"Aceito\\n\");\n} else if (x == 0) {\n    printf(\"Zero\\n\");\n}",
+        "observacao": "C exige parênteses obrigatórios na condição, usa && / || / ! em vez de and / or / not, e escreve 'else if' (nunca elif)."
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "A armadilha mais silenciosa de C: = dentro do if",
+        "esquerda": {
+          "rotulo": "BUG SILENCIOSO",
+          "simbolo": "if (x = 0)",
+          "definicao": "Grava 0 dentro de x e avalia 0 como Falso — o bloco NUNCA executa!",
+          "exemplo": "O compilador aceita sem parar se -Wall estiver desligado."
+        },
+        "direita": {
+          "rotulo": "COMPARAÇÃO REAL",
+          "simbolo": "if (x == 0)",
+          "definicao": "Compara sem alterar o valor guardado em x.",
+          "exemplo": "Retorna 1 (Verdadeiro) se x for zero."
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-A2.4",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D2.4-predict-atribuicao-if",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Ordem segura no Bhaskara (Base do Beecrowd 1036)",
+      "linguagem": "c",
+      "codigoOuExpressao": "double delta = b * b - 4 * a * c;\nif (a == 0 || delta < 0) {\n    printf(\"Impossivel calcular\\n\");\n} else {\n    double r1 = (-b + sqrt(delta)) / (2 * a);\n    printf(\"R1 = %.5lf\\n\", r1);\n}",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "Testamos a == 0 ou delta < 0 ANTES de chamar sqrt(delta) ou dividir por 2 * a."
+        },
+        {
+          "linha": 5,
+          "explicacao": "Parênteses obrigatórios em (2 * a)! Sem eles, / 2 * a divide por 2 e depois multiplica por a."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D2.4-parsons-bhaskara"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [1035, 1036, 1041, 1046],
+    "beecrowdReforco": [1040, 1042, 1044],
+    "desafiosProprios": ["D2.4-p5-bug-parenteses-bhaskara"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique por que no Beecrowd 1036 precisamos testar (a == 0 || delta < 0) antes de calcular R1 e usar parênteses em (2 * a).",
+    "pontosChaveMonitoria": [
+      "Nunca usar = (atribuição) no lugar de == (igualdade) dentro de if.",
+      "Em C, and/or/not viram &&, || e !, com parênteses em torno de toda condição.",
+      "Na fórmula de Bhaskara, validar a == 0 || delta < 0 antes de sqrt() e proteger (2 * a) com parênteses."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-a24-eq",
+        "titulo": "Operadores ==, && e ||",
+        "criterio": "Não misturo = com == e escrevo intervalos corretos como x >= 0 && x <= 10."
+      },
+      {
+        "id": "chk-a24-bee",
+        "titulo": "Essenciais 1035, 1036, 1041, 1046",
+        "criterio": "Resolvi os 4 essenciais cobrindo seleção composta, Bhaskara, quadrantes e virada de 24h."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "A2.4-base-1",
+        "frente": "Por que escrever '(-b + sqrt(delta)) / 2 * a' em C gera resultado errado no Beecrowd 1036?",
+        "verso": "Porque / e * têm a mesma precedência (esquerda para direita), calculando (/ 2) * a. O certo é / (2 * a).",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "A2.4-base-2",
+        "frente": "O que acontece em C quando você escreve 'if (x = 5)' por engano?",
+        "verso": "x recebe o valor 5 (atribuição) e a expressão retorna 5 (considerado Verdadeiro pelo C!), quebrando a lógica.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "A2.4-base-3",
+        "frente": "Em C, como testar se um número 'x' está entre 10 e 20 inclusive?",
+        "verso": "if (x >= 10 && x <= 20) — em C não podemos encadear 10 <= x <= 20!",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "P4.1",
+  "trilha": "projetos-comunicacao",
+  "sprint": 1,
+  "titulo": "Git vs. GitHub e Ciclo Diário (status, add, commit, push, pull)",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Mover alterações entre Working Tree, Staging e Repositório com git status, add, commit e push.",
+  "ganchoCuriosidade": "Quem chega no 1º trabalho em grupo sabendo Git vira automaticamente a referência técnica da equipe.",
+  "termosChave": [
+    {
+      "pt": "Área de Preparação",
+      "en": "Staging Area",
+      "definicaoCurta": "Sala de embarque onde git add coloca apenas os arquivos escolhidos para o próximo snapshot."
+    },
+    {
+      "pt": "Commit (Marco Local)",
+      "en": "Commit",
+      "definicaoCurta": "Registro permanente na linha do tempo local do Git com mensagem clara do que mudou."
+    },
+    {
+      "pt": "Repositório Remoto",
+      "en": "Remote Repository (GitHub)",
+      "definicaoCurta": "Cópia hospedada na nuvem (GitHub) sincronizada com git push (enviar) e git pull (baixar)."
+    }
+  ],
+  "analogia": {
+    "titulo": "Embalar a caixa antes de selar e despachar",
+    "texto": "Sua mesa de trabalho é o Working Tree. Quando você escolhe itens com git add, coloca dentro da caixa (Staging Area). O git commit lacra a caixa com etiqueta, e o git push envia a caixa pelos correios para o GitHub.",
+    "blocosExplicativos": [
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Git (ferramenta local) vs. GitHub (nuvem)",
+        "esquerda": {
+          "rotulo": "Git (no seu PC)",
+          "simbolo": "add → commit",
+          "definicao": "Funciona 100% offline guardando todo o histórico do seu projeto.",
+          "exemplo": "git status, git add, git commit rodam na sua máquina."
+        },
+        "direita": {
+          "rotulo": "GitHub (na internet)",
+          "simbolo": "push ↔ pull",
+          "definicao": "Site que hospeda seu repositório Git para backup e equipe.",
+          "exemplo": "git push origin main publica seus commits locais."
+        }
+      },
+      {
+        "tipo": "degraus",
+        "titulo": "Ciclo diário seguro em 4 comandos",
+        "passos": [
+          { "esquerda": "git status", "direitaTag": "1. Conferir o que mudou" },
+          { "esquerda": "git add arquivo.c", "direitaTag": "2. Preparar na Staging" },
+          { "esquerda": "git commit -m \"feat: resolve 1001\"", "direitaTag": "3. Selar ponto local" },
+          { "esquerda": "git push", "direitaTag": "4. Enviar para o GitHub" }
+        ],
+        "conclusao": "Dica de ouro: rode git status antes e depois para nunca subir arquivo .exe por engano."
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "git-simulator",
+    "configId": "git-simulator-P4.1",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D4.1-predict-staging",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Publicando a solução de um problema sem enviar lixo binário",
+      "linguagem": "git",
+      "codigoOuExpressao": "git status\ngit add beecrowd-1001.c\ngit commit -m \"feat: resolve beecrowd 1001 em C\"\ngit push",
+      "anotacoesLinha": [
+        {
+          "linha": 1,
+          "explicacao": "Sempre cheque primeiro: se aparecer app.exe sem ser ignorado, NÃO use git add ."
+        },
+        {
+          "linha": 2,
+          "explicacao": "Adiciona explicitamente só o código-fonte .c para a Staging Area."
+        },
+        {
+          "linha": 3,
+          "explicacao": "Grava a versão localmente no histórico com uma mensagem que explica o que foi feito."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Envia os commits da sua máquina para a nuvem (origin/main)."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D4.1-faded-ciclo-git"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D4.1-p5-classify-zonas-git"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique em 1 frase a diferença entre Git e GitHub e qual é o papel da Staging Area (git add).",
+    "pontosChaveMonitoria": [
+      "Git é o controle de versão local (offline); GitHub é a plataforma de hospedagem remota.",
+      "git add apenas prepara na Staging Area; só o git commit salva na linha do tempo.",
+      "git push envia commits locais para o remoto; git pull traz atualizações do remoto."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-p41-ciclo",
+        "titulo": "Fluxo status → add → commit → push",
+        "criterio": "Executo o ciclo completo sem dúvidas e checo git status antes."
+      },
+      {
+        "id": "chk-p41-staging",
+        "titulo": "Papel da Staging Area",
+        "criterio": "Entendo por que git commit sem git add não inclui modificações novas."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "P4.1-base-1",
+        "frente": "Qual a diferença entre Git e GitHub?",
+        "verso": "Git é a ferramenta de controle de versão que roda localmente; GitHub é o serviço na nuvem que hospeda repositórios Git.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "P4.1-base-2",
+        "frente": "Se você editou main.c e rodou direto 'git commit -m ...' sem 'git add', o que acontece?",
+        "verso": "O Git não inclui main.c no commit porque ele não foi movido para a Staging Area com git add.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

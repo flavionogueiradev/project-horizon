@@ -1,0 +1,126 @@
+{
+  "id": "M0.1",
+  "trilha": "base-matematica",
+  "sprint": 1,
+  "titulo": "Conjuntos sem trauma (∪, ∩, −, ∈, ⊆ e Venn)",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Posicionar elementos em diagramas de Venn e diferenciar ∈ (pertence) de ⊆ (subconjunto).",
+  "ganchoCuriosidade": "Quantificadores e consultas de banco de dados nascem direto das operações de conjuntos.",
+  "termosChave": [
+    {
+      "pt": "Pertinência",
+      "en": "Membership (∈)",
+      "definicaoCurta": "Relação entre um elemento individual e um conjunto (ex.: 3 ∈ {1, 2, 3})."
+    },
+    {
+      "pt": "Inclusão / Subconjunto",
+      "en": "Subset (⊆)",
+      "definicaoCurta": "Relação entre dois conjuntos onde todo elemento do primeiro está no segundo ({1, 2} ⊆ {1, 2, 3})."
+    },
+    {
+      "pt": "União e Interseção",
+      "en": "Union & Intersection (∪, ∩)",
+      "definicaoCurta": "União (A ∪ B) junta todos os elementos; Interseção (A ∩ B) pega apenas os comuns."
+    }
+  ],
+  "analogia": {
+    "titulo": "Pastas, arquivos e etiquetas",
+    "texto": "Pense em um conjunto como uma pasta: um arquivo único pertence (∈) à pasta, enquanto uma subpasta inteira está contida (⊆) dentro de outra. Trocar ∈ por ⊆ é como confundir um arquivo solto com uma pasta.",
+    "blocosExplicativos": [
+      {
+        "tipo": "katex",
+        "formula": "A \\cup B = \\{x \\mid x \\in A \\text{ ou } x \\in B\\}, \\quad A \\cap B = \\{x \\mid x \\in A \\text{ e } x \\in B\\}",
+        "legenda": "União corresponde ao OU lógico (∨) e Interseção corresponde ao E lógico (∧)."
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Não confunda Pertence (∈) com Está Contido (⊆)",
+        "esquerda": {
+          "rotulo": "Elemento → Conjunto",
+          "simbolo": "3 ∈ A",
+          "definicao": "O símbolo ∈ liga um elemento solto ao conjunto que o guarda.",
+          "exemplo": "Se A = {1, 2, 3}, então 2 ∈ A é Verdadeiro."
+        },
+        "direita": {
+          "rotulo": "Conjunto → Conjunto",
+          "simbolo": "{2} ⊆ A",
+          "definicao": "O símbolo ⊆ compara dois conjuntos entre chaves.",
+          "exemplo": "{1, 2} ⊆ A é Verdadeiro, mas {1, 2} ∈ A é Falso."
+        }
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Operações essenciais com A = {1, 2, 3} e B = {3, 4, 5}",
+        "colunas": ["Operação", "Símbolo", "Resultado", "Leitura em Venn"],
+        "linhas": [
+          ["União", "A ∪ B", "{1, 2, 3, 4, 5}", "Os dois círculos inteiros"],
+          ["Interseção", "A ∩ B", "{3}", "Apenas o miolo em comum"],
+          ["Diferença", "A − B", "{1, 2}", "Só A (remove o miolo comum)"]
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "venn-diagram",
+    "configId": "venn-diagram-M0.1",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D0.1-predict-pertinencia",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Resolvendo uma consulta de alunos com Venn (Lógica e BD)",
+      "linguagem": "logica",
+      "codigoOuExpressao": "Turma C (A) = {Ana, Bruno, Caio}\nTurma Web (B) = {Bruno, Caio, Duda}\nA ∩ B = {Bruno, Caio}  // fazem as duas\nA − B = {Ana}          // fazem só C",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "A interseção A ∩ B filtra quem aparece nos dois conjuntos ao mesmo tempo."
+        },
+        {
+          "linha": 4,
+          "explicacao": "A diferença A − B mantém quem está em A e descarta quem também está em B."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D0.1-classifica-conjuntos"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D0.1-p5-faded-operacoes"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique em 1 frase a diferença entre usar ∈ e usar ⊆, dando um exemplo correto de cada.",
+    "pontosChaveMonitoria": [
+      "∈ relaciona um elemento individual com um conjunto (ex.: 2 ∈ A).",
+      "⊆ relaciona um subconjunto inteiro com outro conjunto (ex.: {2} ⊆ A).",
+      "União (∪) equivale ao conectivo OU; Interseção (∩) equivale ao conectivo E."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-m01-venn",
+        "titulo": "Leitura de regiões de Venn",
+        "criterio": "Consigo separar Só A, A ∩ B, Só B e Fora sem duplicar elementos."
+      },
+      {
+        "id": "chk-m01-inc",
+        "titulo": "Distinção ∈ vs. ⊆",
+        "criterio": "Não marco {2} ∈ {1, 2, 3} como verdadeiro na prova."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "M0.1-base-1",
+        "frente": "Qual a diferença prática entre ∈ (Membership) e ⊆ (Subset)?",
+        "verso": "∈ liga um elemento a um conjunto (2 ∈ {1,2}); ⊆ liga um conjunto a outro conjunto ({2} ⊆ {1,2}).",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "M0.1-base-2",
+        "frente": "Se A = {1, 2, 3} e B = {3, 4}, o que é A − B e o que é A ∩ B?",
+        "verso": "A ∩ B = {3} (comuns) e A − B = {1, 2} (só o que está em A e fora de B).",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

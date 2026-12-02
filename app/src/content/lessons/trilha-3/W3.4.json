@@ -1,0 +1,111 @@
+{
+  "id": "W3.4",
+  "trilha": "web-1",
+  "sprint": 3,
+  "titulo": "CSS3 Essencial e Box Model (padding, border, margin, border-box)",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Controlar padding, border e margin com box-sizing: border-box para cards nunca estourarem a largura.",
+  "ganchoCuriosidade": "Sem border-box, dois cards de 50% com padding quebram a linha e bagunçam o layout na hora.",
+  "termosChave": [
+    {
+      "pt": "Modelo de Caixa",
+      "en": "CSS Box Model",
+      "definicaoCurta": "Camadas de todo elemento HTML de dentro para fora: content → padding → border → margin."
+    },
+    {
+      "pt": "Border-Box",
+      "en": "box-sizing: border-box",
+      "definicaoCurta": "Faz padding e border caberem DENTRO do width declarado, impedindo o card de crescer e estourar a linha."
+    },
+    {
+      "pt": "Padding vs. Margin",
+      "en": "Padding vs. Margin",
+      "definicaoCurta": "Padding é o respiro INTERNO (entre texto e borda); Margin é o afastamento EXTERNO entre cards."
+    }
+  ],
+  "analogia": {
+    "titulo": "Caixa de papelão com espuma por dentro e espaço por fora",
+    "texto": "No padrão antigo (content-box), width: 200px mede só o conteúdo — somar 20px de padding e 2px de borda transforma a caixa em 244px e derruba o card vizinho! Com box-sizing: border-box, os 200px já incluem espuma e borda.",
+    "blocosExplicativos": [
+      {
+        "tipo": "nao-confunda",
+        "titulo": "content-box (padrão traiçoeiro) vs. border-box (padrão seguro)",
+        "esquerda": {
+          "rotulo": "box-sizing: content-box",
+          "simbolo": "largura = width + 2*(pad + border)",
+          "definicao": "O card cresce além do width configurado toda vez que você coloca padding ou borda.",
+          "exemplo": "width 200 + pad 20 + border 2 = 244px!"
+        },
+        "direita": {
+          "rotulo": "box-sizing: border-box",
+          "simbolo": "largura total == width exato",
+          "definicao": "Padding e border encolhem o conteúdo por dentro, preservando os 200px externos.",
+          "exemplo": "Dois cards de 200px cabem exatos em 400px!"
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "css-playground",
+    "configId": "css-playground-W3.4",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D3.4-predict-largura-box",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Regra universal do Box Model no CSS do Painel SI",
+      "linguagem": "css",
+      "codigoOuExpressao": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n.card-materia {\n  width: 200px;\n  padding: 16px;\n  border: 1px solid #323846;\n  margin: 0;\n}",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "Aplicar border-box no seletor universal impede surpresas em todos os cards do projeto."
+        },
+        {
+          "linha": 6,
+          "explicacao": "Com border-box ativo, os 16px de padding interno não aumentam os 200px de largura renderizada!"
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D3.4-faded-border-box"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D3.4-p5-classify-box-layers"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Por que dois cards com width: 50% e padding: 16px quebram de linha em content-box e como border-box resolve isso?",
+    "pontosChaveMonitoria": [
+      "As 4 camadas do Box Model são Content, Padding (interno), Border e Margin (externo).",
+      "Em content-box, padding e border somam por fora do width (50% + 32px > 50%).",
+      "box-sizing: border-box inclui padding e border dentro do width declarado."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-w34-box",
+        "titulo": "Calcular largura real da caixa",
+        "criterio": "Sei calcular o tamanho renderizado tanto em content-box quanto em border-box."
+      },
+      {
+        "id": "chk-w34-sim",
+        "titulo": "Zero estouro no simulador",
+        "criterio": "Resolvi as missões do CSS Playground ajustando padding e border-box."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "W3.4-base-1",
+        "frente": "Qual propriedade CSS faz padding e border serem incluídos DENTRO da largura (width) declarada?",
+        "verso": "box-sizing: border-box;",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "W3.4-base-2",
+        "frente": "No padrão content-box, quanto mede na tela uma caixa com width: 200px, padding: 20px e border: 5px?",
+        "verso": "250px! (200 + 2×20 + 2×5 = 250px).",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

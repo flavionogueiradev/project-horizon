@@ -1,0 +1,106 @@
+{
+  "id": "P4.4",
+  "trilha": "projetos-comunicacao",
+  "sprint": 4,
+  "titulo": "Vocabulário Técnico PT-BR ↔ EN e Clareza Didática (Monitoria)",
+  "tempoEstimadoMin": 15,
+  "objetivoPratico": "Explicar conceitos das 5 trilhas em 1 frase precisa usando os termos técnicos em português e inglês.",
+  "ganchoCuriosidade": "Para conquistar bolsa de monitoria no 2º semestre, saber explicar simples vale tanto quanto acertar a prova.",
+  "termosChave": [
+    {
+      "pt": "Caso de Borda",
+      "en": "Edge Case",
+      "definicaoCurta": "Entrada limite ou extrema (0, negativo, vazio) que revela erros em algoritmos aparentemente prontos."
+    },
+    {
+      "pt": "Efeito Feynman (Simplificar sem perder rigor)",
+      "en": "Feynman Technique",
+      "definicaoCurta": "Testar seu domínio real explicando um conceito complexo com clareza didática e exemplos curtos."
+    },
+    {
+      "pt": "Ilusão de Fluência",
+      "en": "Illusion of Competence",
+      "definicaoCurta": "Sensação falsa de saber o conteúdo só porque leu a solução pronta sem conseguir reproduzir do zero."
+    }
+  ],
+  "analogia": {
+    "titulo": "Treino para a seleção de Monitoria no 2º Período",
+    "texto": "Na entrevista de monitoria ou em reuniões de projeto, saber só fazer a conta não basta: você precisa diagnosticar a dúvida do colega em 20 segundos ligando o termo em português, o termo em inglês da documentação e o caso de borda.",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Dicionário de bolso do monitor do 1º Período",
+        "colunas": ["Termo em Inglês", "Em Português", "Explicação em 1 frase de monitor"],
+        "linhas": [
+          ["Edge Case", "Caso de Borda", "Valor limite (0, negativo, fronteira) onde a lógica falha se não for tratada."],
+          ["Type Casting", "Conversão Explícita", "Forçar (double) antes do operando para evitar divisão inteira truncada."],
+          ["Zero-Based Indexing", "Índice Base Zero", "Contar vetores a partir da posição 0 (0..n-1), nunca de 1."],
+          ["Contrapositive", "Contrapositiva", "Equivalência de p → q que inverte e nega os dois lados: ¬q → ¬p."]
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "web-flow-mini",
+    "configId": "web-flow-P4.4",
+    "missoesObrigatorias": 4
+  },
+  "predictDesafioId": "D4.4-predict-vocabulario-bilingue",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Roteiro de atendimento em 3 passos como monitor de Algoritmos/Lógica",
+      "linguagem": "logica",
+      "codigoOuExpressao": "1. Nomeie o erro sem entregar resposta: \"Há um risco de Integer Division aqui.\"\n2. Mostre o caso de borda concreto: \"Teste quando a=7 e b=2 com Teste de Mesa (Dry Run).\"\n3. Peça a previsão do aluno: \"Se movêssemos (double) para fora, o que imprimiria?\"",
+      "anotacoesLinha": [
+        {
+          "linha": 1,
+          "explicacao": "Usar termos precisos PT↔EN prepara você e o colega para ler mensagens do gcc e documentação oficial."
+        },
+        {
+          "linha": 3,
+          "explicacao": "Fazer uma pergunta de previsão ensina muito mais do que ditar a linha pronta."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D4.4-classify-termos-en-pt"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D4.4-p5-explain-sintese-periodo"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Escolha 2 conceitos das trilhas de Lógica, C ou Web I e explique cada um em 1 frase simples citando seu nome técnico em Inglês.",
+    "pontosChaveMonitoria": [
+      "Dominar vocabulário técnico bilíngue PT↔EN destrava erros de compilador, DevTools e documentação.",
+      "Explicar bem evita jargão vazio: parte da analogia, cita o termo técnico exato e dá um caso de borda.",
+      "A Técnica Feynman expõe lacunas reais que passavam despercebidas na leitura passiva."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-p44-vocab",
+        "titulo": "Vocabulário bilíngue ativo",
+        "criterio": "Consigo traduzir e explicar os termos principais no Glossário do painel Domínio."
+      },
+      {
+        "id": "chk-p44-mon",
+        "titulo": "Didática nível monitoria",
+        "criterio": "Guiaria um calouro sem dar cola pronta, apontando casos de borda."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "P4.4-base-1",
+        "frente": "O que é 'Edge Case' (Caso de Borda) em Algoritmos I?",
+        "verso": "Uma entrada extrema ou de fronteira (ex.: 0, negativo, valor exato 25.0 ou vetor unitário) usada para testar bugs escondidos.",
+        "tagTipo": "vocabulario"
+      },
+      {
+        "id": "P4.4-base-2",
+        "frente": "Por que explicar com suas palavras (Autoexplicação / Técnica Feynman) vence reler resumos?",
+        "verso": "Força a recuperação ativa da memória e revela exatamente onde seu entendimento ainda tem lacunas (quebrando a ilusão de fluência).",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "A2.7",
+  "trilha": "algoritmos-1",
+  "sprint": 3,
+  "titulo": "Laços Condicionais (while, do-while, sentinela e validação)",
+  "tempoEstimadoMin": 30,
+  "objetivoPratico": "Controlar laços while com valor sentinela, validar entradas fora da faixa com || e evitar loops infinitos.",
+  "ganchoCuriosidade": "Usar && em vez de || na validação de nota (nota < 0 || nota > 10) faz o loop aceitar qualquer lixo.",
+  "termosChave": [
+    {
+      "pt": "Valor Sentinela",
+      "en": "Sentinel Value",
+      "definicaoCurta": "Sinal combinado na entrada (ex.: idade < 0 ou senha == 2002) que avisa o while a hora de parar."
+    },
+    {
+      "pt": "Pré-Teste vs. Pós-Teste",
+      "en": "while vs. do-while",
+      "definicaoCurta": "while testa a condição ANTES (pode rodar 0 vezes); do-while executa ao menos 1 vez e testa no final."
+    },
+    {
+      "pt": "Laço Infinito",
+      "en": "Infinite Loop",
+      "definicaoCurta": "Acontece quando esquecemos de atualizar/ler novamente a variável testada dentro do while (excede tempo no Beecrowd)."
+    }
+  ],
+  "analogia": {
+    "titulo": "Porteiro que pede a senha antes vs. catraca que lê depois",
+    "texto": "Quando você não sabe quantas linhas o Beecrowd vai digitar (até acertar senha 2002 ou até digitar idade negativa), o while fica lendo até ver o sentinela. Mas cuidado: leia o próximo valor DENTRO do laço para não ficar travado para sempre!",
+    "blocosExplicativos": [
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Validação de nota no Beecrowd 1117: || vs. &&",
+        "esquerda": {
+          "rotulo": "ERRO CLÁSSICO (Contradição)",
+          "simbolo": "if (n < 0 && n > 10)",
+          "definicao": "Nenhum número é menor que 0 e maior que 10 ao mesmo tempo!",
+          "exemplo": "Aceita -5 e 15 como se fossem notas válidas."
+        },
+        "direita": {
+          "rotulo": "VALIDAÇÃO CORRETA",
+          "simbolo": "if (n < 0 || n > 10)",
+          "definicao": "Rejeita tudo o que estiver abaixo de 0 OU acima de 10.",
+          "exemplo": "Só aceita notas no intervalo [0.0, 10.0]."
+        }
+      },
+      {
+        "tipo": "degraus",
+        "titulo": "Padrão seguro com Sentinela (ex.: Idades 1154 — parar se idade < 0)",
+        "passos": [
+          { "esquerda": "scanf(\"%d\", &idade);", "direitaTag": "1. Lê 1ª vez ANTES do while" },
+          { "esquerda": "while (idade >= 0) {", "direitaTag": "2. Testa antes de acumular" },
+          { "esquerda": "soma += idade; qtd++;", "direitaTag": "3. Só soma idades válidas!" },
+          { "esquerda": "scanf(\"%d\", &idade); }", "direitaTag": "4. Lê a próxima no FIM do bloco" }
+        ],
+        "conclusao": "Esse padrão 'leitura adiantada' impede somar o valor negativo sentinela por acidente!"
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-A2.7",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D2.7-predict-sentinela",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Validando 2 notas válidas antes da média (Base Beecrowd 1117)",
+      "linguagem": "c",
+      "codigoOuExpressao": "int validas = 0;\ndouble nota, soma = 0.0;\nwhile (validas < 2) {\n    scanf(\"%lf\", &nota);\n    if (nota < 0.0 || nota > 10.0)\n        printf(\"nota invalida\\n\");\n    else {\n        soma += nota;\n        validas++;\n    }\n}\nprintf(\"media = %.2lf\\n\", soma / 2.0);",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "O laço só para quando conseguirmos exatamente 2 notas válidas (independente de quantas erradas vierem!)."
+        },
+        {
+          "linha": 5,
+          "explicacao": "Operador || detecta qualquer valor fora de [0.0, 10.0]."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D2.7-parsons-validacao-nota"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [1114, 1117, 1154, 1165],
+    "beecrowdReforco": [1115, 1134, 1153],
+    "desafiosProprios": ["D2.7-p5-bug-primo-reset"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Como evitar incluir o valor sentinela (como idade < 0 no 1154) dentro da soma/média de um while?",
+    "pontosChaveMonitoria": [
+      "Usar leitura adiantada antes do while e nova leitura ao final do corpo garante que o sentinela não seja somado.",
+      "Para testar faixa inválida usa-se || (nota < 0 || nota > 10), nunca &&.",
+      "Em laços aninhados (como testar primos no 1165), zere a flag/contador de divisores a cada novo caso!"
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-a27-while",
+        "titulo": "Sentinelas e loop infinito",
+        "criterio": "Sempre atualizo ou releio a variável de controle dentro do while."
+      },
+      {
+        "id": "chk-a27-bee",
+        "titulo": "Essenciais 1114, 1117, 1154, 1165",
+        "criterio": "Resolvi todos os 4 essenciais de while/aninhado no Beecrowd."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "A2.7-base-1",
+        "frente": "No Beecrowd 1165 (Número Primo com N casos de teste), qual o bug clássico no laço interno?",
+        "verso": "Esquecer de zerar o contador de divisores (ou reiniciar ehPrimo = 1) no início de cada volta do laço externo.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "A2.7-base-2",
+        "frente": "Qual a diferença entre while e do-while em C?",
+        "verso": "while testa a condição antes (pode rodar 0 vezes); do-while executa o bloco 1 vez antes de testar (e leva ; no final).",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

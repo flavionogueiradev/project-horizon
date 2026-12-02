@@ -1,0 +1,115 @@
+{
+  "id": "M0.3",
+  "trilha": "base-matematica",
+  "sprint": 2,
+  "titulo": "Potências de 2, Bit e Byte (8 Lâmpadas + Bin/Hex)",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Converter bytes entre binário, decimal e hexadecimal e ligar 2^n às linhas da tabela-verdade.",
+  "ganchoCuriosidade": "Entender por que 1 byte vai de 0 a 255 e por que cores CSS usam #FF00AA.",
+  "termosChave": [
+    {
+      "pt": "Bit e Byte",
+      "en": "Bit & Byte",
+      "definicaoCurta": "1 bit é uma lâmpada (0 ou 1); 1 byte agrupa 8 bits e representa valores de 0 até 255 (2⁸ − 1)."
+    },
+    {
+      "pt": "Sistema Binário (Base 2)",
+      "en": "Binary System",
+      "definicaoCurta": "Cada casa da direita para a esquerda vale o dobro da anterior: 128, 64, 32, 16, 8, 4, 2, 1."
+    },
+    {
+      "pt": "Hexadecimal (Base 16)",
+      "en": "Hexadecimal",
+      "definicaoCurta": "Usa dígitos 0–9 e A–F (10 a 15); cada 4 bits (nibble) viram exatamente 1 dígito hexadecimal."
+    }
+  ],
+  "analogia": {
+    "titulo": "Painel de 8 lâmpadas com pesos dobrando",
+    "texto": "Imagine 8 lâmpadas em fila com etiquetas 128, 64, 32, 16, 8, 4, 2, 1. Para formar qualquer número de 0 a 255, basta acender as lâmpadas cuja soma dê exatamente o alvo!",
+    "blocosExplicativos": [
+      {
+        "tipo": "katex",
+        "formula": "2^8 = 256 \\text{ combinações } (0 \\text{ até } 255), \\quad 2^n \\text{ linhas na tabela-verdade}",
+        "legenda": "Cada variável booleana ou bit dobra o número de combinações possíveis."
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Conversão rápida entre Hexadecimal, Binário (4 bits) e Decimal",
+        "colunas": ["Hex", "4 Bits (8-4-2-1)", "Decimal", "Onde aparece no curso"],
+        "linhas": [
+          ["0xA", "1010", "10", "1010 = 8 + 2"],
+          ["0xC", "1100", "12", "1100 = 8 + 4"],
+          ["0xF", "1111", "15", "Máximo de 4 bits (nibble)"],
+          ["0xFF", "1111 1111", "255", "1 Byte cheio (#FF0000 = vermelho máximo em CSS)"]
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "bit-lamps",
+    "configId": "bit-lamps-M0.3",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D0.3-predict-byte",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Convertendo o byte 1010 0110 (0xA6) para decimal",
+      "linguagem": "logica",
+      "codigoOuExpressao": "Pesos:  128 | 64 | 32 | 16 ||  8 | 4 | 2 | 1\nBits:     1 |  0 |  1 |  0 ||  0 | 1 | 1 | 0\nNibble esquerdo (1010) = 8 + 2 = 10 -> 'A' em Hex\nNibble direito  (0110) = 4 + 2 = 6  -> '6' em Hex -> Total = 166",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "Some apenas as colunas onde o bit é 1: 128 + 32 + 4 + 2 = 166."
+        },
+        {
+          "linha": 3,
+          "explicacao": "Em grupos de 4 bits, 10 em decimal equivale à letra A em hexadecimal."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Juntando os dois nibbles: 1010 0110 em binário = A6 em hex = 166 em decimal!"
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D0.3-faded-hex"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D0.3-p5-classify-potencias"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Por que 1 byte (8 bits) chega até 255 e não 256, e como 8 bits viram 2 dígitos hexadecimais?",
+    "pontosChaveMonitoria": [
+      "Existem 256 valores contando o zero: de 00000000 (0) até 11111111 (255).",
+      "Cada grupo de 4 bits (nibble) vai de 0 a 15 e vira 1 dígito Hex (0–9, A–F).",
+      "A mesma potência 2^n dá o número de linhas de uma tabela-verdade com n variáveis."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-m03-bin",
+        "titulo": "Converter byte Bin ↔ Dec",
+        "criterio": "Consigo somar pesos 128..1 e acender bits para qualquer valor entre 0 e 255."
+      },
+      {
+        "id": "chk-m03-hex",
+        "titulo": "Leitura rápida de Hexadecimal",
+        "criterio": "Sei que A=10, F=15 e que #FF em CSS representa 255."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "M0.3-base-1",
+        "frente": "Qual o maior número inteiro sem sinal que cabe em 1 byte (8 bits)?",
+        "verso": "255 (11111111 em binário = 0xFF em hex). São 256 valores distintos contando o 0.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "M0.3-base-2",
+        "frente": "Em Hexadecimal (Base 16), quais números decimais correspondem às letras A, C e F?",
+        "verso": "A = 10, C = 12 e F = 15 (sendo B = 11, D = 13, E = 14).",
+        "tagTipo": "vocabulario"
+      }
+    ]
+  }
+}

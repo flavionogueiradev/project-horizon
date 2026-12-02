@@ -1,0 +1,1462 @@
+{
+  "configs": [
+    {
+      "id": "truth-table-L1.3",
+      "motor": "truth-table",
+      "missoes": [
+        {
+          "id": "m-l13-builder-prec",
+          "titulo": "Missão 1 — Precedência sem parênteses: ¬p ∧ q",
+          "enunciado": "Clique nas células '?' para preencher primeiro ¬p e depois ¬p ∧ q. Lembre-se: ¬ agarra só o p!",
+          "modo": "builder",
+          "expressaoA": "¬p ∧ q"
+        },
+        {
+          "id": "m-l13-builder-8linhas",
+          "titulo": "Missão 2 — Tabela de 8 linhas (3 variáveis): (p ∧ q) → r",
+          "enunciado": "Com 3 variáveis temos 2³ = 8 linhas. Preencha (p ∧ q) e depois o condicional (p ∧ q) → r.",
+          "modo": "builder",
+          "expressaoA": "(p ∧ q) → r"
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.3",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a23-dryrun",
+          "titulo": "Missão 1 — Rastreamento de Divisão Inteira, % e Casting",
+          "enunciado": "Avance linha por linha observando como C separa horas, minutos e segundos com / e %, e como (double) muda a média final.",
+          "codigo": "int total = 556;\nint horas = total / 3600;\nint resto = total % 3600;\nint minutos = resto / 60;\nint seg = resto % 60;\ndouble minFrac = (double)resto / 60;\nprintf(\"%d:%d:%d | %.2f\\n\", horas, minutos, seg, minFrac);",
+          "stdinExemplo": "(sem leitura externa; total = 556)",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "Inicializa a variável inteira total com 556 segundos.",
+              "variaveis": {
+                "total": { "tipo": "int", "valor": "556", "alterada": true }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "Divisão inteira: 556 / 3600 resulta em 0 (a parte decimal é truncada).",
+              "variaveis": {
+                "total": { "tipo": "int", "valor": "556" },
+                "horas": { "tipo": "int", "valor": "0", "alterada": true }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "Operador módulo %: como 556 < 3600, o resto da divisão é o próprio 556.",
+              "variaveis": {
+                "total": { "tipo": "int", "valor": "556" },
+                "horas": { "tipo": "int", "valor": "0" },
+                "resto": { "tipo": "int", "valor": "556", "alterada": true }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacaoPreCheckpoint": "A linha 4 vai calcular minutos = resto / 60 usando divisão inteira. Preveja o valor antes de ver a RAM.",
+              "explicacao": "Agora minutos = 556 / 60 (divisão inteira: 9 * 60 = 540).",
+              "variaveis": {
+                "total": { "tipo": "int", "valor": "556" },
+                "horas": { "tipo": "int", "valor": "0" },
+                "resto": { "tipo": "int", "valor": "556" },
+                "minutos": { "tipo": "int", "valor": "9", "alterada": true }
+              },
+              "checkpoint": {
+                "variavelAlvo": "minutos",
+                "pergunta": "Antes de avançar: qual valor inteiro é guardado em minutos (556 / 60)?",
+                "valorEsperado": "9",
+                "dicaErro": "Pense quantas vezes 60 cabe inteiro dentro de 556 (9 × 60 = 540)."
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "O operador % devolve o que sobrou: 556 - 540 = 16 segundos.",
+              "variaveis": {
+                "total": { "tipo": "int", "valor": "556" },
+                "horas": { "tipo": "int", "valor": "0" },
+                "resto": { "tipo": "int", "valor": "556" },
+                "minutos": { "tipo": "int", "valor": "9" },
+                "seg": { "tipo": "int", "valor": "16", "alterada": true }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "O cast (double) converte resto para 556.0 ANTES da divisão: 556.0 / 60 = 9.2666...",
+              "variaveis": {
+                "total": { "tipo": "int", "valor": "556" },
+                "horas": { "tipo": "int", "valor": "0" },
+                "resto": { "tipo": "int", "valor": "556" },
+                "minutos": { "tipo": "int", "valor": "9" },
+                "seg": { "tipo": "int", "valor": "16" },
+                "minFrac": { "tipo": "double", "valor": "9.2667", "alterada": true }
+              }
+            },
+            {
+              "linha": 7,
+              "explicacao": "printf exibe os inteiros e formata minFrac com 2 casas decimais.",
+              "variaveis": {
+                "total": { "tipo": "int", "valor": "556" },
+                "horas": { "tipo": "int", "valor": "0" },
+                "resto": { "tipo": "int", "valor": "556" },
+                "minutos": { "tipo": "int", "valor": "9" },
+                "seg": { "tipo": "int", "valor": "16" },
+                "minFrac": { "tipo": "double", "valor": "9.2667" }
+              },
+              "stdoutAdicional": "0:9:16 | 9.27"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "venn-diagram-M0.1",
+      "motor": "venn-diagram",
+      "rotuloA": "A = Pares {2, 4, 6}",
+      "rotuloB": "B = Múltiplos de 3 {3, 6, 9}",
+      "missoes": [
+        {
+          "id": "m-m01-alocar",
+          "titulo": "Aloque cada número na região correta",
+          "enunciado": "Clique em cada elemento abaixo e posicione-o em Só A, Interseção (A ∩ B), Só B ou Fora.",
+          "modo": "alocar-elementos",
+          "elementos": [
+            { "texto": "2", "regiaoCorreta": "so_A" },
+            { "texto": "6", "regiaoCorreta": "intersecao" },
+            { "texto": "9", "regiaoCorreta": "so_B" },
+            { "texto": "5", "regiaoCorreta": "fora" }
+          ]
+        },
+        {
+          "id": "m-m01-diferenca",
+          "titulo": "Pinte a região da diferença A − B",
+          "enunciado": "Selecione apenas as regiões do diagrama que pertencem a A mas NÃO pertencem a B (A − B).",
+          "modo": "destacar-operacao",
+          "operacaoAlvo": ["so_A"]
+        }
+      ]
+    },
+    {
+      "id": "modulo-clock-M0.2",
+      "motor": "modulo-clock",
+      "baseRelogio": 12,
+      "missoes": [
+        {
+          "id": "m-m02-relogio",
+          "titulo": "Relógio 12h: 10h + 5h",
+          "enunciado": "São 10h e avançamos 5h (total 15) em ciclo base 12. Informe quociente (voltas inteiras /) e resto (hora marcada %).",
+          "valorInicial": 10,
+          "deslocamento": 5,
+          "base": 12,
+          "quocienteEsperado": 1,
+          "restoEsperado": 3
+        },
+        {
+          "id": "m-m02-minutos",
+          "titulo": "Ciclo 60 min: 0 + 125 min",
+          "enunciado": "Converta 125 minutos em horas (quociente / 60) e minutos sobrando (resto % 60).",
+          "valorInicial": 0,
+          "deslocamento": 125,
+          "base": 60,
+          "quocienteEsperado": 2,
+          "restoEsperado": 5
+        },
+        {
+          "id": "m-m02-semana",
+          "titulo": "Ciclo semanal (base 7): dia 5 + 10 dias",
+          "enunciado": "Sexta-feira é dia 5 (seg=1..dom=0). Somando 10 dias (total 15) em base 7, qual é o quociente e o resto?",
+          "valorInicial": 5,
+          "deslocamento": 10,
+          "base": 7,
+          "quocienteEsperado": 2,
+          "restoEsperado": 1
+        }
+      ]
+    },
+    {
+      "id": "bit-lamps-M0.3",
+      "motor": "bit-lamps",
+      "bitsIniciais": [0, 0, 0, 0, 0, 0, 0, 0],
+      "missoes": [
+        {
+          "id": "m-m03-13",
+          "titulo": "Forme o número decimal 13",
+          "enunciado": "Acenda as lâmpadas corretas de 8 bits para que a soma das potências de 2 resulte exatamente em 13.",
+          "alvoDecimal": 13,
+          "exibirAlvoEm": "decimal",
+          "dicaPotencias": "13 = 8 + 4 + 1 (bits 00001101)."
+        },
+        {
+          "id": "m-m03-42",
+          "titulo": "Forme o número decimal 42",
+          "enunciado": "Acenda os bits necessários para formar 42 usando a regra da maior potência que cabe (32...).",
+          "alvoDecimal": 42,
+          "exibirAlvoEm": "decimal",
+          "dicaPotencias": "42 = 32 + 8 + 2 (00101010)."
+        },
+        {
+          "id": "m-m03-a6",
+          "titulo": "Forme o valor Hexadecimal 0xA6",
+          "enunciado": "Converta o código Hex A6 diretamente nas duas metades (nibbles): A (10) nos 4 bits da esquerda e 6 nos 4 da direita.",
+          "alvoDecimal": 166,
+          "exibirAlvoEm": "hex",
+          "dicaPotencias": "A=10 (1010 = 128+32) e 6 (0110 = 4+2) → 128 + 32 + 4 + 2 = 166."
+        }
+      ]
+    },
+    {
+      "id": "logic-circuit-M0.4",
+      "motor": "logic-circuit",
+      "portasPermitidas": ["AND", "OR", "NOT", "XOR"],
+      "missoes": [
+        {
+          "id": "m-m04-and",
+          "titulo": "Ligar alarme só com as duas chaves (AND)",
+          "enunciado": "Com Entrada A fixada em 1, selecione a porta AND e ajuste B para obter Saída = 1.",
+          "entradaAFixa": true,
+          "portaAlvo": "AND",
+          "entradaBAlvo": true,
+          "saidaAlvo": true,
+          "explicacaoSucesso": "Na porta AND, 1 AND 1 = 1! Se qualquer entrada cair para 0, a saída apaga."
+        },
+        {
+          "id": "m-m04-xor",
+          "titulo": "Interruptor de escada (XOR apagado)",
+          "enunciado": "Com Entrada A = 1, escolha a porta XOR e ajuste a Entrada B para que a Saída dê 0 (apagada).",
+          "entradaAFixa": true,
+          "portaAlvo": "XOR",
+          "entradaBAlvo": true,
+          "saidaAlvo": false,
+          "explicacaoSucesso": "Isso! No OU Exclusivo (XOR), duas entradas iguais (1 XOR 1) resultam em 0."
+        },
+        {
+          "id": "m-m04-not",
+          "titulo": "Invertendo o sinal (NOT)",
+          "enunciado": "Selecione a porta inversora NOT e configure A para que a saída final acenda (1).",
+          "portaAlvo": "NOT",
+          "entradaAAlvo": false,
+          "saidaAlvo": true,
+          "explicacaoSucesso": "A porta NOT inverte 0 para 1! Ela ignora a entrada B porque é unária."
+        }
+      ]
+    },
+    {
+      "id": "logic-circuit-L1.1",
+      "motor": "logic-circuit",
+      "portasPermitidas": ["NOT"],
+      "missoes": [
+        {
+          "id": "m-l11-v",
+          "titulo": "Negação simples de proposição Verdadeira",
+          "enunciado": "Suponha p = '2 é um número primo' (1 / V). Qual é o valor de ¬p? Ajuste a entrada para produzir saída 0 (F).",
+          "portaFixa": "NOT",
+          "entradaAAlvo": true,
+          "saidaAlvo": false,
+          "explicacaoSucesso": "Como p = V (1), sua negação ¬p obrigatoriamente vale F (0) pelo Princípio da Não-Contradição."
+        },
+        {
+          "id": "m-l11-f",
+          "titulo": "Negando uma proposição Falsa",
+          "enunciado": "Agora suponha p = 'Brasília fica no litoral' (0 / F). Produza o valor-verdade de ¬p na saída (1 / V).",
+          "portaFixa": "NOT",
+          "entradaAAlvo": false,
+          "saidaAlvo": true,
+          "explicacaoSucesso": "Perfeito! A negação de uma proposição falsa resulta em uma proposição verdadeira (¬F = V)."
+        }
+      ]
+    },
+    {
+      "id": "logic-circuit-L1.2",
+      "motor": "logic-circuit",
+      "portasPermitidas": ["AND", "OR", "IMP", "BICOND"],
+      "missoes": [
+        {
+          "id": "m-l12-quebra-promessa",
+          "titulo": "O único caso falso de p → q",
+          "enunciado": "Selecione o conectivo Condicional (IMP: A → B) e escolha A e B para gerar a ÚNICA saída 0 (Falso) possível.",
+          "portaAlvo": "IMP",
+          "entradaAAlvo": true,
+          "entradaBAlvo": false,
+          "saidaAlvo": false,
+          "explicacaoSucesso": "Exato! V → F (prometeu e não cumpriu) é o único caso em que o condicional dá Falso."
+        },
+        {
+          "id": "m-l12-ff",
+          "titulo": "Comprovando F → F",
+          "enunciado": "Com o Condicional (IMP) fixo e Entrada A = 0 (F), ajuste B = 0 (F) e confirme o resultado na saída.",
+          "portaFixa": "IMP",
+          "entradaAFixa": false,
+          "entradaBAlvo": false,
+          "saidaAlvo": true,
+          "explicacaoSucesso": "Confirmado! F → F resulta em 1 (Verdadeiro), nunca Falso."
+        },
+        {
+          "id": "m-l12-bicond",
+          "titulo": "Bicondicional (A ↔ B) com ambos falsos",
+          "enunciado": "Escolha BICOND e configure A=0, B=0 para comprovar que dois falsos equivalem a Verdadeiro no 'se e somente se'.",
+          "portaAlvo": "BICOND",
+          "entradaAAlvo": false,
+          "entradaBAlvo": false,
+          "saidaAlvo": true,
+          "explicacaoSucesso": "No bicondicional (↔), valores iguais (1↔1 ou 0↔0) sempre resultam em Verdadeiro (1)."
+        }
+      ]
+    },
+    {
+      "id": "truth-table-L1.4",
+      "motor": "truth-table",
+      "missoes": [
+        {
+          "id": "m-l14-tau",
+          "titulo": "Missão 1 — Prove a Tautologia (p ∧ q) → p",
+          "enunciado": "Preencha a tabela completa de (p ∧ q) → p e classifique se o resultado final é Tautologia, Contradição ou Contingência.",
+          "modo": "builder",
+          "expressaoA": "(p ∧ q) → p",
+          "classificacaoEsperada": "tautologia",
+          "explicacaoConclusao": "Todas as 4 linhas dão V! Se p e q são verdadeiros juntos, p certamente é verdadeiro."
+        },
+        {
+          "id": "m-l14-contra",
+          "titulo": "Missão 2 — Detecte a Contradição p ∧ ¬p",
+          "enunciado": "Preencha ¬p e depois p ∧ ¬p, e classifique o resultado final.",
+          "modo": "builder",
+          "expressaoA": "p ∧ ¬p",
+          "classificacaoEsperada": "contradicao",
+          "explicacaoConclusao": "100% F! Nada pode ser verdadeiro e falso ao mesmo tempo."
+        },
+        {
+          "id": "m-l14-cont",
+          "titulo": "Missão 3 — Confirme a Contingência p → q",
+          "enunciado": "Preencha a tabela de p → q e classifique corretamente.",
+          "modo": "builder",
+          "expressaoA": "p → q",
+          "classificacaoEsperada": "contingencia",
+          "explicacaoConclusao": "Tem três linhas V e uma linha F (V→F), logo é uma Contingência."
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.1",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a21-soma",
+          "titulo": "Missão 1 — Fluxo completo do Beecrowd 1001",
+          "enunciado": "Acompanhe passo a passo a leitura de A=10 e B=9 na memória RAM e a saída formatada.",
+          "codigo": "#include <stdio.h>\nint main(void) {\n    int a = 10, b = 9, x = 0;\n    x = a + b;\n    printf(\"X = %d\\n\", x);\n    return 0;\n}",
+          "stdinExemplo": "a=10, b=9",
+          "passos": [
+            {
+              "linha": 3,
+              "explicacao": "Aloca três espaços int na RAM: a=10, b=9 e x=0.",
+              "variaveis": {
+                "a": { "tipo": "int", "valor": "10", "alterada": true },
+                "b": { "tipo": "int", "valor": "9", "alterada": true },
+                "x": { "tipo": "int", "valor": "0", "alterada": true }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacaoPreCheckpoint": "A linha 4 vai executar x = a + b. Qual novo valor será gravado em x?",
+              "explicacao": "Soma 10 + 9 e sobrescreve x com 19.",
+              "variaveis": {
+                "a": { "tipo": "int", "valor": "10" },
+                "b": { "tipo": "int", "valor": "9" },
+                "x": { "tipo": "int", "valor": "19", "alterada": true }
+              },
+              "checkpoint": {
+                "variavelAlvo": "x",
+                "pergunta": "Qual valor inteiro ficará armazenado em x após a linha 4?",
+                "valorEsperado": "19",
+                "dicaErro": "Some a (10) com b (9)."
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "printf substitui %d pelo valor de x (19) mantendo espaços em 'X = ' e fechando com \\n.",
+              "variaveis": {
+                "a": { "tipo": "int", "valor": "10" },
+                "b": { "tipo": "int", "valor": "9" },
+                "x": { "tipo": "int", "valor": "19" }
+              },
+              "stdoutAdicional": "X = 19"
+            }
+          ]
+        },
+        {
+          "id": "m-a21-sobrescrita",
+          "titulo": "Missão 2 — Reatribuição sequencial de variável",
+          "enunciado": "Observe que em C uma variável guarda sempre o último valor atribuído a ela.",
+          "codigo": "int pts = 5;\npts = pts + 3;\nprintf(\"%d\\n\", pts);",
+          "stdinExemplo": "(sem entrada)",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "pts inicia valendo 5.",
+              "variaveis": {
+                "pts": { "tipo": "int", "valor": "5", "alterada": true }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacaoPreCheckpoint": "A linha 2 lê o valor antigo de pts (5), soma 3 e grava de volta em pts.",
+              "explicacao": "pts agora passa a valer 8.",
+              "variaveis": {
+                "pts": { "tipo": "int", "valor": "8", "alterada": true }
+              },
+              "checkpoint": {
+                "variavelAlvo": "pts",
+                "pergunta": "Qual o novo valor de pts depois de pts = pts + 3?",
+                "valorEsperado": "8",
+                "dicaErro": "Use o valor atual 5 + 3."
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "Imprime o valor atualizado 8.",
+              "variaveis": {
+                "pts": { "tipo": "int", "valor": "8" }
+              },
+              "stdoutAdicional": "8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.2",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a22-circulo",
+          "titulo": "Missão 1 — Área do Círculo em double (1002)",
+          "enunciado": "Rastreie o cálculo em dupla precisão com constante pi = 3.14159 e raio = 2.0.",
+          "codigo": "double pi = 3.14159;\ndouble raio = 2.0;\ndouble area = pi * raio * raio;\nprintf(\"A=%.4lf\\n\", area);",
+          "stdinExemplo": "raio = 2.0",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "Declara pi como double para manter precisão de 5 casas decimais.",
+              "variaveis": {
+                "pi": { "tipo": "double", "valor": "3.14159", "alterada": true }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "Armazena raio = 2.0 em double.",
+              "variaveis": {
+                "pi": { "tipo": "double", "valor": "3.14159" },
+                "raio": { "tipo": "double", "valor": "2.0", "alterada": true }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacaoPreCheckpoint": "A linha 3 vai calcular pi * 2.0 * 2.0 (3.14159 * 4).",
+              "explicacao": "area recebe 12.56636.",
+              "variaveis": {
+                "pi": { "tipo": "double", "valor": "3.14159" },
+                "raio": { "tipo": "double", "valor": "2.0" },
+                "area": { "tipo": "double", "valor": "12.56636", "alterada": true }
+              },
+              "checkpoint": {
+                "variavelAlvo": "area",
+                "pergunta": "Quanto vale 3.14159 * 4 (digite com ponto decimal, 5 casas)?",
+                "valorEsperado": "12.56636",
+                "dicaErro": "Multiplique 3.14159 por 4."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "O especificador %.4lf arredonda 12.56636 para 4 casas: 12.5664.",
+              "variaveis": {
+                "pi": { "tipo": "double", "valor": "3.14159" },
+                "raio": { "tipo": "double", "valor": "2.0" },
+                "area": { "tipo": "double", "valor": "12.56636" }
+              },
+              "stdoutAdicional": "A=12.5664"
+            }
+          ]
+        },
+        {
+          "id": "m-a22-calc-simples",
+          "titulo": "Missão 2 — Multiplicação int * double (1010)",
+          "enunciado": "Veja como int (qtd) multiplicado por double (preco) gera valor exato com centavos.",
+          "codigo": "int qtd = 3;\ndouble preco = 15.50;\ndouble total = qtd * preco;\nprintf(\"R$ %.2lf\\n\", total);",
+          "stdinExemplo": "qtd=3, preco=15.50",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "qtd guarda inteiro 3.",
+              "variaveis": {
+                "qtd": { "tipo": "int", "valor": "3", "alterada": true }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "preco guarda double 15.50.",
+              "variaveis": {
+                "qtd": { "tipo": "int", "valor": "3" },
+                "preco": { "tipo": "double", "valor": "15.5", "alterada": true }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacaoPreCheckpoint": "A linha 3 calcula 3 * 15.5. O resultado vai para double total.",
+              "explicacao": "total recebe 46.5 (C promove int * double para double).",
+              "variaveis": {
+                "qtd": { "tipo": "int", "valor": "3" },
+                "preco": { "tipo": "double", "valor": "15.5" },
+                "total": { "tipo": "double", "valor": "46.5", "alterada": true }
+              },
+              "checkpoint": {
+                "variavelAlvo": "total",
+                "pergunta": "Qual o valor numérico de total (3 * 15.5)?",
+                "valorEsperado": "46.5",
+                "dicaErro": "3 vezes 15.5 = 46.5."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "printf com %.2lf completa duas casas: R$ 46.50.",
+              "variaveis": {
+                "qtd": { "tipo": "int", "valor": "3" },
+                "preco": { "tipo": "double", "valor": "15.5" },
+                "total": { "tipo": "double", "valor": "46.5" }
+              },
+              "stdoutAdicional": "R$ 46.50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.4",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a24-if-cadeia",
+          "titulo": "Missão 1 — Ordem da Origem e Eixos (Base 1041)",
+          "enunciado": "Acompanhe qual ramo executa quando x=0 e y=-4. Repare por que testamos Origem/Eixos antes dos quadrantes.",
+          "codigo": "double x = 0.0, y = -4.0;\nif (x == 0 && y == 0) printf(\"Origem\\n\");\nelse if (x == 0) printf(\"Eixo Y\\n\");\nelse if (y == 0) printf(\"Eixo X\\n\");\nelse printf(\"Quadrante\\n\");",
+          "stdinExemplo": "x=0.0, y=-4.0",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "Inicializa x=0.0 e y=-4.0.",
+              "variaveis": {
+                "x": { "tipo": "double", "valor": "0.0", "alterada": true },
+                "y": { "tipo": "double", "valor": "-4.0", "alterada": true }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "x == 0 é V, mas y == 0 é F; na conjunção && dá Falso e pula para o primeiro else if.",
+              "variaveis": {
+                "x": { "tipo": "double", "valor": "0.0" },
+                "y": { "tipo": "double", "valor": "-4.0" }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "x == 0 é Verdadeiro! Imprime Eixo Y e encerra toda a cadeia else if.",
+              "variaveis": {
+                "x": { "tipo": "double", "valor": "0.0" },
+                "y": { "tipo": "double", "valor": "-4.0" }
+              },
+              "stdoutAdicional": "Eixo Y"
+            }
+          ]
+        },
+        {
+          "id": "m-a24-tempo-jogo",
+          "titulo": "Missão 2 — Virada de 24h no Tempo de Jogo (1046)",
+          "enunciado": "Quando hora inicial >= hora final (ex.: 16h até 2h, ou 0h até 0h), somamos 24 antes de subtrair.",
+          "codigo": "int ini = 16, fim = 2, dur = 0;\nif (ini < fim) dur = fim - ini;\nelse dur = (24 - ini) + fim;\nprintf(\"O JOGO DUROU %d HORA(S)\\n\", dur);",
+          "stdinExemplo": "ini=16, fim=2",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "ini=16, fim=2, dur=0.",
+              "variaveis": {
+                "ini": { "tipo": "int", "valor": "16", "alterada": true },
+                "fim": { "tipo": "int", "valor": "2", "alterada": true },
+                "dur": { "tipo": "int", "valor": "0", "alterada": true }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "Testa 16 < 2: Falso! Pula direto para o else (também captura o empate ini == fim dando 24h).",
+              "variaveis": {
+                "ini": { "tipo": "int", "valor": "16" },
+                "fim": { "tipo": "int", "valor": "2" },
+                "dur": { "tipo": "int", "valor": "0" }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacaoPreCheckpoint": "A linha 3 calcula dur = (24 - 16) + 2. Preveja o valor de dur.",
+              "explicacao": "Calcula (24 - 16) + 2 = 10 horas.",
+              "variaveis": {
+                "ini": { "tipo": "int", "valor": "16" },
+                "fim": { "tipo": "int", "valor": "2" },
+                "dur": { "tipo": "int", "valor": "10", "alterada": true }
+              },
+              "checkpoint": {
+                "variavelAlvo": "dur",
+                "pergunta": "Qual valor de duração (dur) é calculado na linha 3?",
+                "valorEsperado": "10",
+                "dicaErro": "(24 - 16) = 8; 8 + 2 = 10."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "Imprime a frase padrão do Beecrowd 1046.",
+              "variaveis": {
+                "ini": { "tipo": "int", "valor": "16" },
+                "fim": { "tipo": "int", "valor": "2" },
+                "dur": { "tipo": "int", "valor": "10" }
+              },
+              "stdoutAdicional": "O JOGO DUROU 10 HORA(S)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.5",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a25-fallthrough",
+          "titulo": "Missão 1 — O perigo de esquecer o break no switch",
+          "enunciado": "Veja o que acontece na RAM quando case 1 não tem break; e o código desliza para case 2!",
+          "codigo": "int cod = 1;\ndouble preco = 0;\nswitch (cod) {\n    case 1: preco = 4.0;\n    case 2: preco = 4.5; break;\n    default: preco = 0;\n}\nprintf(\"%.2lf\\n\", preco);",
+          "stdinExemplo": "cod = 1",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "cod=1 e preco=0.",
+              "variaveis": {
+                "cod": { "tipo": "int", "valor": "1", "alterada": true },
+                "preco": { "tipo": "double", "valor": "0", "alterada": true }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "Entra no case 1 e coloca preco = 4.0. Mas NÃO há break; aqui!",
+              "variaveis": {
+                "cod": { "tipo": "int", "valor": "1" },
+                "preco": { "tipo": "double", "valor": "4.0", "alterada": true }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacaoPreCheckpoint": "Por falta de break na linha 4, o C vai atravessar para o case 2! Qual valor final fica em preco?",
+              "explicacao": "Fall-through executa case 2 e sobrescreve preco com 4.5 antes de achar o break!",
+              "variaveis": {
+                "cod": { "tipo": "int", "valor": "1" },
+                "preco": { "tipo": "double", "valor": "4.5", "alterada": true }
+              },
+              "checkpoint": {
+                "variavelAlvo": "preco",
+                "pergunta": "Mesmo cod sendo 1, qual valor acaba salvo em preco após o fall-through?",
+                "valorEsperado": "4.5",
+                "dicaErro": "O fluxo entra no case 2 logo abaixo e reatribui preco."
+              }
+            },
+            {
+              "linha": 8,
+              "explicacao": "Imprime o valor errado 4.50 por causa da falta do break no case 1!",
+              "variaveis": {
+                "cod": { "tipo": "int", "valor": "1" },
+                "preco": { "tipo": "double", "valor": "4.5" }
+              },
+              "stdoutAdicional": "4.50"
+            }
+          ]
+        },
+        {
+          "id": "m-a25-faixas",
+          "titulo": "Missão 2 — Faixas contínuas com else if (Base 1037)",
+          "enunciado": "Para números double e intervalos [0,25], (25,50], usamos else if ordenado.",
+          "codigo": "double x = 25.0;\nif (x < 0 || x > 100) printf(\"Fora de intervalo\\n\");\nelse if (x <= 25.0) printf(\"Intervalo [0,25]\\n\");\nelse if (x <= 50.0) printf(\"Intervalo (25,50]\\n\");",
+          "stdinExemplo": "x = 25.0",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "x inicia com 25.0 (valor exato de fronteira).",
+              "variaveis": {
+                "x": { "tipo": "double", "valor": "25.0", "alterada": true }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "25.0 não é < 0 nem > 100: condição Falsa.",
+              "variaveis": {
+                "x": { "tipo": "double", "valor": "25.0" }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "25.0 <= 25.0 é Verdadeiro! Imprime [0,25] e encerra, sem precisar repetir x > 25 na linha seguinte.",
+              "variaveis": {
+                "x": { "tipo": "double", "valor": "25.0" }
+              },
+              "stdoutAdicional": "Intervalo [0,25]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web-flow-W3.1",
+      "motor": "web-flow-mini",
+      "variante": "http-cycle",
+      "missoes": [
+        {
+          "id": "m-w31-get",
+          "titulo": "Carregamento inicial de página existente",
+          "enunciado": "Você digitou o endereço correto da página no navegador. Qual requisição e status HTTP correspondem ao sucesso?",
+          "acaoEsperada": "GET /pagina.html -> 200 OK",
+          "explicacao": "Correto! Navegar para uma página envia GET e recebe 200 OK com o HTML."
+        },
+        {
+          "id": "m-w31-post",
+          "titulo": "Envio de novo cadastro via formulário",
+          "enunciado": "Qual método e código HTTP representam o envio de novos dados de cadastro salvos no servidor?",
+          "acaoEsperada": "POST /dados -> 201 Created",
+          "explicacao": "Perfeito! POST envia dados no corpo da requisição e 201 confirma criação de recurso."
+        },
+        {
+          "id": "m-w31-404",
+          "titulo": "Caminho de arquivo inexistente",
+          "enunciado": "O HTML pediu um arquivo cujo nome foi digitado errado. O que aparece na aba Network (Rede) do F12?",
+          "acaoEsperada": "GET /nao-existe -> 404 Not Found",
+          "explicacao": "Exato! 404 Not Found indica que o servidor não achou o arquivo no caminho pedido."
+        }
+      ]
+    },
+    {
+      "id": "git-simulator-P4.1",
+      "motor": "git-simulator",
+      "missoes": [
+        {
+          "id": "m-p41-ciclo",
+          "titulo": "Missão 1 — Salve só o arquivo C e envie para o GitHub",
+          "enunciado": "Você criou 'beecrowd-1001.c' (untracked) e compilou 'app.exe' (já bloqueado pelo .gitignore). Rode add, commit e push para publicar apenas o código-fonte.",
+          "arquivosIniciais": [
+            { "nome": "README.md", "estadoInicial": "committed" },
+            { "nome": "beecrowd-1001.c", "estadoInicial": "untracked" },
+            { "nome": "app.exe", "estadoInicial": "untracked" }
+          ],
+          "gitignoreRegras": ["*.exe"],
+          "branchesIniciais": ["main"],
+          "branchInicial": "main",
+          "objetivo": {
+            "arquivosComitados": ["README.md", "beecrowd-1001.c"],
+            "arquivosIgnoradosIntactos": ["app.exe"],
+            "exigirPushOrigin": true
+          }
+        },
+        {
+          "id": "m-p41-seletivo",
+          "titulo": "Missão 2 — Add seletivo deixando rascunho de fora",
+          "enunciado": "Você editou 'notas.c' e criou um 'rascunho.txt'. Comite APENAS 'notas.c' (sem enviar o rascunho) e faça push.",
+          "arquivosIniciais": [
+            { "nome": "notas.c", "estadoInicial": "modified" },
+            { "nome": "rascunho.txt", "estadoInicial": "untracked" }
+          ],
+          "gitignoreRegras": [],
+          "branchesIniciais": ["main"],
+          "branchInicial": "main",
+          "objetivo": {
+            "arquivosComitados": ["notas.c"],
+            "arquivosIgnoradosIntactos": ["rascunho.txt"],
+            "exigirPushOrigin": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "truth-table-L1.5",
+      "motor": "truth-table",
+      "missoes": [
+        {
+          "id": "m-l15-demorgan",
+          "titulo": "Missão 1 — Prove De Morgan: ¬(p ∧ q) vs. ¬p ∨ ¬q",
+          "enunciado": "Preencha as duas colunas finais e avalie se ¬(p ∧ q) e ¬p ∨ ¬q têm exatamente os mesmos valores.",
+          "modo": "compare",
+          "expressaoA": "¬(p ∧ q)",
+          "expressaoB": "¬p ∨ ¬q",
+          "esperaEquivalencia": true,
+          "explicacaoConclusao": "1ª Lei de De Morgan provada! Negar um E vira um OU com os dois lados negados."
+        },
+        {
+          "id": "m-l15-contrapositiva",
+          "titulo": "Missão 2 — Prove a Contrapositiva: p → q vs. ¬q → ¬p",
+          "enunciado": "Compare p → q com sua Contrapositiva (¬q → ¬p) linha por linha.",
+          "modo": "compare",
+          "expressaoA": "p → q",
+          "expressaoB": "¬q → ¬p",
+          "esperaEquivalencia": true,
+          "explicacaoConclusao": "Equivalentes! Sempre que p → q é F (em p=V, q=F), ¬q → ¬p vira V → F = F também."
+        },
+        {
+          "id": "m-l15-armadilha",
+          "titulo": "Missão 3 — Desmascare a pegadinha: ¬(p → q) vs. ¬p → ¬q",
+          "enunciado": "Muita gente jura que negar 'Se p, então q' é 'Se ¬p, então ¬q'. Compare as tabelas e comprove!",
+          "modo": "compare",
+          "expressaoA": "¬(p → q)",
+          "expressaoB": "¬p → ¬q",
+          "esperaEquivalencia": false,
+          "explicacaoConclusao": "NÃO são equivalentes! A negação real de (p → q) é (p ∧ ¬q)."
+        }
+      ]
+    },
+    {
+      "id": "venn-diagram-L1.6",
+      "motor": "venn-diagram",
+      "rotuloA": "A = Pares {2, 4, 6}",
+      "rotuloB": "B = Primos {2, 3, 5}",
+      "missoes": [
+        {
+          "id": "m-l16-contra",
+          "titulo": "Posicione o contraexemplo de 'Todo primo é ímpar'",
+          "enunciado": "Aloque 2 (par e primo), 4 (par não primo), 3 (primo ímpar) e 9 (ímpar não primo).",
+          "modo": "alocar-elementos",
+          "elementos": [
+            { "texto": "2", "regiaoCorreta": "intersecao" },
+            { "texto": "4", "regiaoCorreta": "so_A" },
+            { "texto": "3", "regiaoCorreta": "so_B" },
+            { "texto": "9", "regiaoCorreta": "fora" }
+          ]
+        },
+        {
+          "id": "m-l16-regiao",
+          "titulo": "Região que refuta 'Todo B é ímpar'",
+          "enunciado": "Destaque a região de Venn onde moram os elementos que são Primos (B) e Pares (A) — o contraexemplo!",
+          "modo": "destacar-operacao",
+          "operacaoAlvo": ["intersecao"]
+        }
+      ]
+    },
+    {
+      "id": "truth-table-L1.7",
+      "motor": "truth-table",
+      "missoes": [
+        {
+          "id": "m-l17-ponens",
+          "titulo": "Missão 1 — Prove que Modus Ponens ((p → q) ∧ p) → q é Válido",
+          "enunciado": "Preencha a tabela completa de ((p → q) ∧ p) → q e confirme se é uma Tautologia.",
+          "modo": "builder",
+          "expressaoA": "((p → q) ∧ p) → q",
+          "classificacaoEsperada": "tautologia",
+          "explicacaoConclusao": "100% V (Tautologia)! Portanto o argumento Modus Ponens é formalmente Válido."
+        },
+        {
+          "id": "m-l17-falacia",
+          "titulo": "Missão 2 — Desmascare a Falácia ((p → q) ∧ q) → p",
+          "enunciado": "Preencha a tabela de Afirmação do Consequente ((p → q) ∧ q) → p e descubra a linha onde as premissas são V e a conclusão falha.",
+          "modo": "builder",
+          "expressaoA": "((p → q) ∧ q) → p",
+          "classificacaoEsperada": "contingencia",
+          "explicacaoConclusao": "Falhou em p=F, q=V! Deu Contingência, logo é uma Falácia Formal."
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.6",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a26-acumulador",
+          "titulo": "Missão 1 — Teste de Mesa de Contador e Acumulador no for",
+          "enunciado": "Acompanhe passo a passo como 'qtd' e 'soma' mudam durante 3 iterações do laço for.",
+          "codigo": "int i, qtd = 0, soma = 0;\nfor (i = 2; i <= 6; i += 2) {\n    qtd++;\n    soma += i;\n}\nprintf(\"%d %d\\n\", qtd, soma);",
+          "stdinExemplo": "(sem leitura externa)",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "Zera qtd e soma ANTES do laço começar.",
+              "variaveis": {
+                "qtd": { "tipo": "int", "valor": "0", "alterada": true },
+                "soma": { "tipo": "int", "valor": "0", "alterada": true }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "1ª volta (i=2): qtd=1, soma=0+2=2.",
+              "variaveis": {
+                "i": { "tipo": "int", "valor": "2", "alterada": true },
+                "qtd": { "tipo": "int", "valor": "1", "alterada": true },
+                "soma": { "tipo": "int", "valor": "2", "alterada": true }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "2ª volta (i=4): qtd=2, soma=2+4=6.",
+              "variaveis": {
+                "i": { "tipo": "int", "valor": "4", "alterada": true },
+                "qtd": { "tipo": "int", "valor": "2", "alterada": true },
+                "soma": { "tipo": "int", "valor": "6", "alterada": true }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacaoPreCheckpoint": "Estamos na 3ª volta (i=6): qtd acabou de virar 3 e vamos somar i (6) em soma (6).",
+              "explicacao": "3ª volta (i=6): qtd=3, soma=6+6=12. Próximo passo faz i=8 e encerra o for.",
+              "variaveis": {
+                "i": { "tipo": "int", "valor": "6", "alterada": true },
+                "qtd": { "tipo": "int", "valor": "3", "alterada": true },
+                "soma": { "tipo": "int", "valor": "12", "alterada": true }
+              },
+              "checkpoint": {
+                "variavelAlvo": "soma",
+                "pergunta": "Qual o valor acumulado em soma após somar i=6?",
+                "valorEsperado": "12",
+                "dicaErro": "Estava em 6 e somou mais 6."
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "Imprime os resultados finais após sair do for.",
+              "variaveis": {
+                "i": { "tipo": "int", "valor": "8" },
+                "qtd": { "tipo": "int", "valor": "3" },
+                "soma": { "tipo": "int", "valor": "12" }
+              },
+              "stdoutAdicional": "3 12"
+            }
+          ]
+        },
+        {
+          "id": "m-a26-negativo",
+          "titulo": "Missão 2 — Ímpar negativo no Beecrowd 1071",
+          "enunciado": "Veja por que i % 2 != 0 captura -3 como ímpar enquanto i % 2 == 1 falharia.",
+          "codigo": "int soma = 0;\nfor (int i = -3; i <= 1; i++) {\n    if (i % 2 != 0) soma += i;\n}\nprintf(\"%d\\n\", soma);",
+          "stdinExemplo": "entre -3 e 1",
+          "passos": [
+            {
+              "linha": 3,
+              "explicacao": "Com i=-3: -3 % 2 vale -1 (!= 0 é Verdadeiro!). Soma recebe -3.",
+              "variaveis": {
+                "i": { "tipo": "int", "valor": "-3", "alterada": true },
+                "soma": { "tipo": "int", "valor": "-3", "alterada": true }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "Com i=-1: -1 % 2 vale -1 (!= 0 é Verdadeiro!). Soma vira -3 + (-1) = -4.",
+              "variaveis": {
+                "i": { "tipo": "int", "valor": "-1", "alterada": true },
+                "soma": { "tipo": "int", "valor": "-4", "alterada": true }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacaoPreCheckpoint": "Pulamos pares (-2 e 0) e chegamos a i=1 (ímpar positivo). Qual valor fica em soma?",
+              "explicacao": "Com i=1: soma = -4 + 1 = -3.",
+              "variaveis": {
+                "i": { "tipo": "int", "valor": "1", "alterada": true },
+                "soma": { "tipo": "int", "valor": "-3", "alterada": true }
+              },
+              "checkpoint": {
+                "variavelAlvo": "soma",
+                "pergunta": "Qual o valor final de soma após incluir i = 1?",
+                "valorEsperado": "-3",
+                "dicaErro": "-4 + 1 = -3."
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "Imprime -3.",
+              "variaveis": {
+                "soma": { "tipo": "int", "valor": "-3" }
+              },
+              "stdoutAdicional": "-3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.7",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a27-sentinela",
+          "titulo": "Missão 1 — Leitura adiantada com Sentinela negativo (Base 1154)",
+          "enunciado": "Acompanhe as idades [20, 40, -5] para ver como o -5 encerra o while SEM contaminar soma/qtd.",
+          "codigo": "int idade = 20, soma = 0, qtd = 0;\nwhile (idade >= 0) {\n    soma += idade;\n    qtd++;\n    idade = (qtd == 1) ? 40 : -5;\n}\nprintf(\"%.2lf\\n\", (double)soma / qtd);",
+          "stdinExemplo": "20, 40, -5",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "1ª leitura traz idade = 20 (>= 0), soma = 0, qtd = 0.",
+              "variaveis": {
+                "idade": { "tipo": "int", "valor": "20", "alterada": true },
+                "soma": { "tipo": "int", "valor": "0" },
+                "qtd": { "tipo": "int", "valor": "0" }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "1ª volta: soma=20, qtd=1 e lê próxima idade = 40.",
+              "variaveis": {
+                "idade": { "tipo": "int", "valor": "40", "alterada": true },
+                "soma": { "tipo": "int", "valor": "20", "alterada": true },
+                "qtd": { "tipo": "int", "valor": "1", "alterada": true }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacaoPreCheckpoint": "2ª volta: soma recebeu 40 (virou 60) e qtd virou 2; agora lê o sentinela idade = -5.",
+              "explicacao": "Idade recebe -5. Na volta ao while (idade >= 0), dá Falso e sai sem somar o -5!",
+              "variaveis": {
+                "idade": { "tipo": "int", "valor": "-5", "alterada": true },
+                "soma": { "tipo": "int", "valor": "60", "alterada": true },
+                "qtd": { "tipo": "int", "valor": "2", "alterada": true }
+              },
+              "checkpoint": {
+                "variavelAlvo": "soma",
+                "pergunta": "Qual o valor preservado em soma quando o sentinela -5 encerra o loop?",
+                "valorEsperado": "60",
+                "dicaErro": "Somou apenas 20 + 40."
+              }
+            },
+            {
+              "linha": 7,
+              "explicacao": "Calcula (double)60 / 2 = 30.00.",
+              "variaveis": {
+                "idade": { "tipo": "int", "valor": "-5" },
+                "soma": { "tipo": "int", "valor": "60" },
+                "qtd": { "tipo": "int", "valor": "2" }
+              },
+              "stdoutAdicional": "30.00"
+            }
+          ]
+        },
+        {
+          "id": "m-a27-val-nota",
+          "titulo": "Missão 2 — Filtro com || ignorando nota fora de [0, 10]",
+          "enunciado": "Observe uma nota inválida (-3.5) sendo descartada antes de somar duas notas válidas.",
+          "codigo": "double nota = -3.5;\nint validas = 0;\nif (nota < 0.0 || nota > 10.0) printf(\"nota invalida\\n\");\nelse validas++;",
+          "stdinExemplo": "nota = -3.5",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "Recebe nota = -3.5 e validas = 0.",
+              "variaveis": {
+                "nota": { "tipo": "double", "valor": "-3.5", "alterada": true },
+                "validas": { "tipo": "int", "valor": "0" }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "Como -3.5 < 0.0 é Verdadeiro no ||, imprime 'nota invalida' e validas continua 0!",
+              "variaveis": {
+                "nota": { "tipo": "double", "valor": "-3.5" },
+                "validas": { "tipo": "int", "valor": "0" }
+              },
+              "stdoutAdicional": "nota invalida"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.8",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a28-menor",
+          "titulo": "Missão 1 — Busca do menor em vetor v[0..3] (Base 1180)",
+          "enunciado": "Acompanhe 'menor' e 'pos' percorrendo um vetor de 4 posições começando no índice 0.",
+          "codigo": "int v[4] = {15, 4, 22, 4};\nint menor = v[0], pos = 0;\nfor (int i = 1; i < 4; i++) {\n    if (v[i] < menor) { menor = v[i]; pos = i; }\n}\nprintf(\"%d pos %d\\n\", menor, pos);",
+          "stdinExemplo": "v = [15, 4, 22, 4]",
+          "passos": [
+            {
+              "linha": 2,
+              "explicacao": "Inicia menor = v[0] (15) e pos = 0.",
+              "variaveis": {
+                "v": { "tipo": "int[]", "valor": "[15, 4, 22, 4]", "alterada": true },
+                "menor": { "tipo": "int", "valor": "15", "alterada": true },
+                "pos": { "tipo": "int", "valor": "0", "alterada": true }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacaoPreCheckpoint": "i=1: compara v[1] (4) < menor (15). Qual índice será salvo em pos?",
+              "explicacao": "Como 4 < 15, menor vira 4 e pos vira 1!",
+              "variaveis": {
+                "v": { "tipo": "int[]", "valor": "[15, 4, 22, 4]" },
+                "i": { "tipo": "int", "valor": "1", "alterada": true },
+                "menor": { "tipo": "int", "valor": "4", "alterada": true },
+                "pos": { "tipo": "int", "valor": "1", "alterada": true }
+              },
+              "checkpoint": {
+                "variavelAlvo": "pos",
+                "pergunta": "Qual índice base-zero fica guardado em pos ao achar o 4 na 2ª casa do vetor?",
+                "valorEsperado": "1",
+                "dicaErro": "Em C, a 1ª casa é 0 e a 2ª casa é 1."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "Em i=2 (22 < 4 é F) e i=3 (4 < 4 é F: empate não troca!), pos segue 1.",
+              "variaveis": {
+                "v": { "tipo": "int[]", "valor": "[15, 4, 22, 4]" },
+                "i": { "tipo": "int", "valor": "3", "alterada": true },
+                "menor": { "tipo": "int", "valor": "4" },
+                "pos": { "tipo": "int", "valor": "1" }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "Imprime o menor valor e sua posição base-0.",
+              "variaveis": {
+                "v": { "tipo": "int[]", "valor": "[15, 4, 22, 4]" },
+                "menor": { "tipo": "int", "valor": "4" },
+                "pos": { "tipo": "int", "valor": "1" }
+              },
+              "stdoutAdicional": "4 pos 1"
+            }
+          ]
+        },
+        {
+          "id": "m-a28-troca",
+          "titulo": "Missão 2 — Troca segura usando variável auxiliar",
+          "enunciado": "Veja por que precisamos de 'aux' para trocar v[0] e v[2] sem sobrescrever nenhum número.",
+          "codigo": "int v[3] = {10, 20, 30};\nint aux = v[0];\nv[0] = v[2];\nv[2] = aux;",
+          "stdinExemplo": "v = [10, 20, 30]",
+          "passos": [
+            {
+              "linha": 2,
+              "explicacao": "Guarda uma cópia de segurança de v[0] (10) em aux.",
+              "variaveis": {
+                "v": { "tipo": "int[]", "valor": "[10, 20, 30]" },
+                "aux": { "tipo": "int", "valor": "10", "alterada": true }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "Copia v[2] (30) para v[0]. O 10 não se perdeu porque está salvo em aux!",
+              "variaveis": {
+                "v": { "tipo": "int[]", "valor": "[30, 20, 30]", "alterada": true },
+                "aux": { "tipo": "int", "valor": "10" }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "Grava aux (10) em v[2], concluindo a inversão das pontas!",
+              "variaveis": {
+                "v": { "tipo": "int[]", "valor": "[30, 20, 10]", "alterada": true },
+                "aux": { "tipo": "int", "valor": "10" }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web-flow-W3.2",
+      "motor": "web-flow-mini",
+      "variante": "semantic-form",
+      "missoes": [
+        {
+          "id": "m-w32-landmarks",
+          "titulo": "Planta geral semântica do Painel SI",
+          "enunciado": "Quais 4 tags HTML5 substituem divs genéricas de topo, menu, miolo principal e rodapé?",
+          "acaoEsperada": "<header> + <nav> + <main> + <footer>",
+          "explicacao": "Perfeito! Essas 4 landmarks definem claramente a anatomia da página."
+        },
+        {
+          "id": "m-w32-article",
+          "titulo": "Card independente de matéria no Painel SI",
+          "enunciado": "Qual tag semântica envolve um card autocontido de disciplina dentro da seção de estudos?",
+          "acaoEsperada": "<article> para conteúdo independente com sentido próprio",
+          "explicacao": "Isso! <article> representa unidades independentes e reutilizáveis."
+        },
+        {
+          "id": "m-w32-alt",
+          "titulo": "Imagem acessível no perfil do painel",
+          "enunciado": "Ao inserir uma foto ou ícone de avatar no cabeçalho, o que é obrigatório na tag <img>?",
+          "acaoEsperada": "Atributo alt descritivo em <img>",
+          "explicacao": "Sempre forneça alt descritivo (ou alt=\"\" se for meramente decorativo)."
+        }
+      ]
+    },
+    {
+      "id": "web-flow-W3.3",
+      "motor": "web-flow-mini",
+      "variante": "semantic-form",
+      "missoes": [
+        {
+          "id": "m-w33-label",
+          "titulo": "Conectando rótulo ao campo de input",
+          "enunciado": "Como garantir que clicar no rótulo foque o campo e leitores de tela anunciem o formulário corretamente?",
+          "acaoEsperada": "<label for=\"email\"> ligado ao <input id=\"email\">",
+          "explicacao": "Exato! O atributo for do label precisa coincidir com o id do input."
+        },
+        {
+          "id": "m-w33-estrutura",
+          "titulo": "Organizando o restante do documento ao redor do formulário",
+          "enunciado": "Dentro de qual conjunto de marcos estruturais o formulário principal da página deve viver?",
+          "acaoEsperada": "<header> + <nav> + <main> + <footer>",
+          "explicacao": "Correto! O formulário de trabalho principal fica dentro do <main>."
+        },
+        {
+          "id": "m-w33-img",
+          "titulo": "Feedback visual acessível junto ao botão",
+          "enunciado": "Se você colocar uma imagem de status dentro do painel, qual atributo nunca pode faltar?",
+          "acaoEsperada": "Atributo alt descritivo em <img>",
+          "explicacao": "Todo <img> informativo exige alt descritivo para acessibilidade."
+        }
+      ]
+    },
+    {
+      "id": "css-playground-W3.4",
+      "motor": "css-playground",
+      "missoes": [
+        {
+          "id": "m-w34-two-cards",
+          "modo": "box-model",
+          "titulo": "Missão 1 — Salve os 2 cards do estouro ativando border-box",
+          "enunciado": "Dois cards de width=200px precisam caber lado a lado no container de 400px mantendo pelo menos 16px de padding interno.",
+          "containerWidthPx": 400,
+          "cardsCount": 2,
+          "initial": {
+            "width": 200,
+            "padding": 16,
+            "border": 2,
+            "margin": 0,
+            "boxSizing": "content-box"
+          },
+          "criterioSucesso": {
+            "semEstouroContainer": true,
+            "larguraRenderizadaExataPx": 200,
+            "boxSizingExigido": "border-box",
+            "paddingMinPx": 16
+          }
+        },
+        {
+          "id": "m-w34-single-card",
+          "modo": "box-model",
+          "titulo": "Missão 2 — Card único com margin externa sem estourar 320px",
+          "enunciado": "Ajuste o card em border-box com pelo menos 12px de padding e reduza margin/width se necessário para ocupar no máximo 320px sem estouro.",
+          "containerWidthPx": 320,
+          "cardsCount": 1,
+          "initial": {
+            "width": 300,
+            "padding": 20,
+            "border": 4,
+            "margin": 20,
+            "boxSizing": "content-box"
+          },
+          "criterioSucesso": {
+            "semEstouroContainer": true,
+            "boxSizingExigido": "border-box",
+            "paddingMinPx": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "css-playground-W3.5",
+      "motor": "css-playground",
+      "missoes": [
+        {
+          "id": "m-w35-navbar",
+          "modo": "flexbox",
+          "titulo": "Missão 1 — Barra do Painel SI distribuída na horizontal",
+          "enunciado": "Alinhe os itens em linha (row), espalhe nas pontas (space-between), centralize na vertical (align-items: center) e use gap >= 12px.",
+          "itemsLabels": ["Logo SI", "Trilhas", "Sair"],
+          "initial": {
+            "flexDirection": "column",
+            "justifyContent": "flex-start",
+            "alignItems": "stretch",
+            "flexWrap": "nowrap",
+            "gapPx": 4
+          },
+          "alvo": {
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "alignItems": "center",
+            "gapMinPx": 12
+          }
+        },
+        {
+          "id": "m-w35-mobile",
+          "modo": "flexbox",
+          "titulo": "Missão 2 — Empilhamento responsivo para celular",
+          "enunciado": "Simule a Media Query mobile: troque para coluna (column), centralize no eixo principal (center), estique os cards (stretch) e use gap >= 8px.",
+          "itemsLabels": ["Card Lógica", "Card C", "Card Web I"],
+          "initial": {
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "alignItems": "flex-start",
+            "flexWrap": "nowrap",
+            "gapPx": 4
+          },
+          "alvo": {
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "alignItems": "stretch",
+            "gapMinPx": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "web-flow-W3.6",
+      "motor": "web-flow-mini",
+      "variante": "dom-events",
+      "missoes": [
+        {
+          "id": "m-w36-select",
+          "titulo": "Capturando o botão pelo ID no DOM",
+          "enunciado": "Qual método moderno do document seleciona o botão #btn no Painel Pessoal SI?",
+          "acaoEsperada": "document.querySelector('#btn')",
+          "explicacao": "Perfeito! querySelector usa qualquer seletor CSS (#id, .classe, tag)."
+        },
+        {
+          "id": "m-w36-event",
+          "titulo": "Escutando o clique sem JS inline no HTML",
+          "enunciado": "Como reagir ao clique do botão mantendo o código JavaScript separado no arquivo app.js?",
+          "acaoEsperada": "btn.addEventListener('click', fn)",
+          "explicacao": "addEventListener mantém o HTML limpo e permite múltiplos ouvintes."
+        },
+        {
+          "id": "m-w36-eq",
+          "titulo": "Comparação segura sem coerção de tipo",
+          "enunciado": "Ao validar se o contador é exatamente 0 ou se texto está vazio, qual operador evita armadilhas de '0' == 0?",
+          "acaoEsperada": "Usar === para igualdade estrita sem coerção",
+          "explicacao": "=== compara valor e tipo juntos, prevenindo bugs silenciosos."
+        }
+      ]
+    },
+    {
+      "id": "git-simulator-P4.2",
+      "motor": "git-simulator",
+      "missoes": [
+        {
+          "id": "m-p42-gitignore",
+          "titulo": "Missão 1 — Proteja o projeto de .exe antes de comitar",
+          "enunciado": "O arquivo 'painel.css' foi modificado e existe um 'teste.exe' compilado na pasta (filtrado pelo .gitignore). Rode 'git add .' (ou add painel.css) e faça o commit.",
+          "arquivosIniciais": [
+            { "nome": ".gitignore", "estadoInicial": "committed" },
+            { "nome": "painel.css", "estadoInicial": "modified" },
+            { "nome": "teste.exe", "estadoInicial": "untracked" }
+          ],
+          "gitignoreRegras": ["*.exe"],
+          "branchesIniciais": ["main"],
+          "branchInicial": "main",
+          "objetivo": {
+            "arquivosComitados": [".gitignore", "painel.css"],
+            "arquivosIgnoradosIntactos": ["teste.exe"],
+            "exigirPushOrigin": false
+          }
+        },
+        {
+          "id": "m-p42-branch-merge",
+          "titulo": "Missão 2 — Crie branch 'feat-painel', comite 'style.css' e faça merge na main",
+          "enunciado": "1) Crie e mude: git switch -c feat-painel | 2) Adicione e comite style.css | 3) Volte para main (git switch main) e rode git merge feat-painel.",
+          "arquivosIniciais": [
+            { "nome": "index.html", "estadoInicial": "committed" },
+            { "nome": "style.css", "estadoInicial": "untracked" }
+          ],
+          "gitignoreRegras": ["*.exe"],
+          "branchesIniciais": ["main"],
+          "branchInicial": "main",
+          "objetivo": {
+            "arquivosComitados": ["index.html", "style.css"],
+            "arquivosIgnoradosIntactos": [],
+            "branchAlvo": "main",
+            "branchMescladaEmMain": "feat-painel",
+            "exigirPushOrigin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "git-simulator-P4.3",
+      "motor": "git-simulator",
+      "missoes": [
+        {
+          "id": "m-p43-readme",
+          "titulo": "Missão 1 — Publique README.md e index.html no GitHub Pages",
+          "enunciado": "Adicione 'README.md' e 'app.js' (já temos index.html comitado), faça commit na main e rode git push para publicar no GitHub.",
+          "arquivosIniciais": [
+            { "nome": "index.html", "estadoInicial": "committed" },
+            { "nome": "README.md", "estadoInicial": "untracked" },
+            { "nome": "app.js", "estadoInicial": "modified" }
+          ],
+          "gitignoreRegras": ["*.log"],
+          "branchesIniciais": ["main"],
+          "branchInicial": "main",
+          "objetivo": {
+            "arquivosComitados": ["index.html", "README.md", "app.js"],
+            "arquivosIgnoradosIntactos": [],
+            "exigirPushOrigin": true
+          }
+        },
+        {
+          "id": "m-p43-limpeza",
+          "titulo": "Missão 2 — Envie só o código ignorando build.log",
+          "enunciado": "Adicione 'style.css' (deixando 'build.log' ignorado fora do repo), comite e faça push para atualizar a vitrine.",
+          "arquivosIniciais": [
+            { "nome": "README.md", "estadoInicial": "committed" },
+            { "nome": "style.css", "estadoInicial": "modified" },
+            { "nome": "build.log", "estadoInicial": "untracked" }
+          ],
+          "gitignoreRegras": ["*.log"],
+          "branchesIniciais": ["main"],
+          "branchInicial": "main",
+          "objetivo": {
+            "arquivosComitados": ["README.md", "style.css"],
+            "arquivosIgnoradosIntactos": ["build.log"],
+            "exigirPushOrigin": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "web-flow-P4.4",
+      "motor": "web-flow-mini",
+      "variante": "semantic-form",
+      "missoes": [
+        {
+          "id": "m-p44-edge",
+          "titulo": "Diagnóstico 1 — Caso de Borda (Edge Case)",
+          "enunciado": "Um colega diz: 'Meu código funciona para 10 e 20, mas falha em 0 e negativos'. Qual conceito explica isso?",
+          "acaoEsperada": "Edge Case (Caso de Borda): entrada extrema/limite que revela falhas ocultas",
+          "explicacao": "Exato! Testar 0, negativos e valores de fronteira garante robustez."
+        },
+        {
+          "id": "m-p44-cast",
+          "titulo": "Diagnóstico 2 — Divisão inteira em C",
+          "enunciado": "Um aluno escreveu 'double m = soma / qtd;' com dois int e deu errado. Como o monitor explica em termos técnicos PT↔EN?",
+          "acaoEsperada": "Integer Division -> aplicar Type Casting explícito com (double) antes do operando",
+          "explicacao": "Perfeito! Nomear Integer Division e ensinar Type Casting resolve o bug na raiz."
+        },
+        {
+          "id": "m-p44-idx",
+          "titulo": "Diagnóstico 3 — Vetor base zero",
+          "enunciado": "Um aluno vindo do Lua começou o loop em i = 1 até N no vetor int v[N]. Qual o nome técnico da correção?",
+          "acaoEsperada": "Zero-Based Indexing: vetores em C começam em v[0] e terminam em v[N-1]",
+          "explicacao": "Isso! Sem invadir v[N] (Out-of-Bounds)."
+        },
+        {
+          "id": "m-p44-feynman",
+          "titulo": "Diagnóstico 4 — Quebrando a Ilusão de Fluência",
+          "enunciado": "Qual postura didática consolida o aprendizado para a prova e seleção de monitoria?",
+          "acaoEsperada": "Técnica Feynman: explicar simples com suas palavras antes de olhar a solução",
+          "explicacao": "Recuperação ativa + autoexplicação em 1 frase vencem qualquer leitura passiva!"
+        }
+      ]
+    }
+  ]
+}

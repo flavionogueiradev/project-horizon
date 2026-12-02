@@ -22,6 +22,7 @@ out/
 # Node / Web
 node_modules/
 dist/
+*.tsbuildinfo
 
 # Bancos de dados locais
 *.db

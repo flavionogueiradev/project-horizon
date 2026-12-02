@@ -1,0 +1,115 @@
+{
+  "id": "W3.6",
+  "trilha": "web-1",
+  "sprint": 4,
+  "titulo": "Primeiros Passos em JS no Navegador (const/let, ===, DOM, eventos)",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Selecionar elementos com querySelector, escutar eventos com addEventListener e salvar estado no localStorage.",
+  "ganchoCuriosidade": "Em JS, usar == aceita '5' == 5 como verdadeiro; usar === evita bugs sutis na interação com o DOM.",
+  "termosChave": [
+    {
+      "pt": "Seleção e Escuta no DOM",
+      "en": "DOM querySelector & addEventListener",
+      "definicaoCurta": "querySelector pega o elemento HTML no JS; addEventListener reage a eventos (click, submit) sem poluir o HTML."
+    },
+    {
+      "pt": "Igualdade Estrita (===)",
+      "en": "Strict Equality (===)",
+      "definicaoCurta": "Compara valor E tipo sem conversão mágica ('5' === 5 é false; '5' == 5 é true perigoso)."
+    },
+    {
+      "pt": "Persistência no Navegador",
+      "en": "localStorage + JSON",
+      "definicaoCurta": "Guarda strings no navegador com setItem/getItem usando JSON.stringify e JSON.parse para arrays/objetos."
+    }
+  ],
+  "analogia": {
+    "titulo": "Dando vida interativa ao Painel Pessoal SI",
+    "texto": "Até aqui o Painel SI tinha estrutura (HTML) e visual (CSS). Com JavaScript, o formulário finalmente adiciona novas metas na lista sem recarregar a página (preventDefault) e salva tudo no localStorage ao atualizar.",
+    "blocosExplicativos": [
+      {
+        "tipo": "nao-confunda",
+        "titulo": "3 armadilhas clássicas de iniciante em JS no DOM",
+        "esquerda": {
+          "rotulo": "Perigos de JS",
+          "simbolo": "var x;  '5' == 5;  localStorage(array)",
+          "definicao": "== faz coerção maluca, e localStorage converte array em string plana sem JSON.stringify!",
+          "exemplo": "Recarregar a página e perder a lista!"
+        },
+        "direita": {
+          "rotulo": "Prática moderna segura",
+          "simbolo": "const x;  '5' === 5;  JSON.stringify()",
+          "definicao": "Use const por padrão (let só se reatribuir), === sempre e serialize com JSON.",
+          "exemplo": "Código previsível e limpo!"
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "web-flow-mini",
+    "configId": "web-flow-W3.6",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D3.6-predict-igualdade-js",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Adicionando e salvando tarefas no Painel Pessoal SI com DOM + localStorage",
+      "linguagem": "js",
+      "codigoOuExpressao": "const form = document.querySelector('#form-tarefa');\nconst input = document.querySelector('#titulo-tarefa');\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  const texto = input.value.trim();\n  if (texto === '') return;\n  localStorage.setItem('ultimaMeta', JSON.stringify(texto));\n});",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "Escutamos o evento 'submit' do formulário em vez de só 'click' no botão (funciona também com Enter!)."
+        },
+        {
+          "linha": 4,
+          "explicacao": "preventDefault() impede o navegador de recarregar a página e apagar a tela."
+        },
+        {
+          "linha": 6,
+          "explicacao": "Comparação estrita === garante que só comparamos strings com strings."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D3.6-faded-dom-listener"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D3.6-p5-bug-form-reload"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Por que preferimos const/let e === em JS, e qual o papel de e.preventDefault() e JSON.stringify no Painel SI?",
+    "pontosChaveMonitoria": [
+      "Use const por padrão, let se o valor mudar, e sempre igualdade estrita === em vez de ==.",
+      "Em eventos 'submit', chame e.preventDefault() para não recarregar a página.",
+      "localStorage só armazena strings: use JSON.stringify() ao salvar e JSON.parse() ao ler."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-w36-dom",
+        "titulo": "Manipulação DOM sem recarga",
+        "criterio": "Uso querySelector + addEventListener + preventDefault no Painel SI."
+      },
+      {
+        "id": "chk-w36-ls",
+        "titulo": "Dados salvos após F5",
+        "criterio": "Salvo e recupero metas no localStorage com JSON.stringify/JSON.parse."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "W3.6-base-1",
+        "frente": "Por que preferir '===' em vez de '==' em JavaScript?",
+        "verso": "'===' compara valor e tipo sem conversão automática ('5' === 5 dá false; '5' == 5 dá true perigoso).",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "W3.6-base-2",
+        "frente": "O que falta em um handler 'submit' de formulário quando a página recarrega e apaga tudo na tela?",
+        "verso": "Faltou chamar event.preventDefault() no listener!",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

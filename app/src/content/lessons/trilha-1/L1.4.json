@@ -1,0 +1,121 @@
+{
+  "id": "L1.4",
+  "trilha": "logica-aplicada",
+  "sprint": 2,
+  "titulo": "Tautologia, Contradição e Contingência",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Classificar qualquer tabela-verdade concluída como Tautologia, Contradição ou Contingência.",
+  "ganchoCuriosidade": "Saber detectar condições sempre verdadeiras ou impossíveis evita bugs silenciosos em if/while.",
+  "termosChave": [
+    {
+      "pt": "Tautologia",
+      "en": "Tautology",
+      "definicaoCurta": "Fórmula cuja coluna final resulta em V em TODAS as linhas da tabela-verdade."
+    },
+    {
+      "pt": "Contradição",
+      "en": "Contradiction",
+      "definicaoCurta": "Fórmula cuja coluna final resulta em F em TODAS as linhas (impossível de satisfazer)."
+    },
+    {
+      "pt": "Contingência",
+      "en": "Contingency",
+      "definicaoCurta": "Fórmula mista cuja coluna final tem pelo menos um V e pelo menos um F."
+    }
+  ],
+  "analogia": {
+    "titulo": "Clima garantido, impossível ou variável",
+    "texto": "Uma tautologia é dizer 'Hoje chove ou não chove' (sempre V, não importa o clima). Uma contradição é 'Hoje chove e não chove ao mesmo tempo' (sempre F). Contingência depende do dia (tem linhas V e linhas F).",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Classificação pela última coluna da tabela-verdade",
+        "colunas": ["Classificação", "Coluna final", "Exemplo clássico", "Reflexo em C (if / while)"],
+        "linhas": [
+          ["Tautologia", "100% V", "p ∨ ¬p  ou  (p ∧ q) → p", "while (1) ou condição que sempre entra"],
+          ["Contradição", "100% F", "p ∧ ¬p", "if (nota < 0 && nota > 10) — código morto!"],
+          ["Contingência", "Mistura V e F", "p ∧ q  ou  p → q", "Desvio condicional normal que depende da entrada"]
+        ]
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Bug real em C nascido de uma Contradição lógica",
+        "esquerda": {
+          "rotulo": "Contradição (NUNCA entra!)",
+          "simbolo": "nota < 0 && nota > 10",
+          "definicao": "Nenhum número pode ser negativo e maior que 10 ao mesmo tempo (p ∧ ¬q incompatível).",
+          "exemplo": "Derruba alunos no Beecrowd 1117!"
+        },
+        "direita": {
+          "rotulo": "Contingência correta",
+          "simbolo": "nota < 0 || nota > 10",
+          "definicao": "Com OU (||), a condição acusa corretamente notas fora de [0, 10].",
+          "exemplo": "Funciona para -2 (V) e para 5 (F)."
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "truth-table",
+    "configId": "truth-table-L1.4",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D1.4-predict-tautologia",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Provando por tabela-verdade que (p ∧ q) → p é Tautologia",
+      "linguagem": "logica",
+      "codigoOuExpressao": "Linha 1 (p=V, q=V): (V ∧ V) → V  =>  V → V = V\nLinha 2 (p=V, q=F): (V ∧ F) → V  =>  F → V = V\nLinha 3 (p=F, q=V): (F ∧ V) → F  =>  F → F = V\nLinha 4 (p=F, q=F): (F ∧ F) → F  =>  F → F = V  [100% V = Tautologia!]",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "Mesmo quando p=F, a conjunção (p ∧ q) dá F, e F → F no condicional resulta em V!"
+        },
+        {
+          "linha": 4,
+          "explicacao": "Como todas as 4 linhas terminam em V, classificamos como Tautologia."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D1.4-classifica-formulas"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D1.4-p5-explain-contradicao-c"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Como você identifica Tautologia, Contradição e Contingência olhando apenas para a última coluna de uma tabela-verdade?",
+    "pontosChaveMonitoria": [
+      "Tautologia tem somente V na coluna final; Contradição tem somente F.",
+      "Contingência possui pelo menos um V e pelo menos um F na coluna final.",
+      "Em C, escrever x < 0 && x > 10 cria uma contradição (if nunca executa)."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-l14-tau",
+        "titulo": "Classificar após preencher",
+        "criterio": "Concluo a tabela no simulador e acerto se é Tautologia, Contradição ou Contingência."
+      },
+      {
+        "id": "chk-l14-c",
+        "titulo": "Reconhecer contradição em if",
+        "criterio": "Evito condições impossíveis com && em validações de intervalo."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "L1.4-base-1",
+        "frente": "A fórmula (p ∧ ¬p) é Tautologia, Contradição ou Contingência?",
+        "verso": "Contradição: resulta em Falso (F) em todas as linhas possíveis.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "L1.4-base-2",
+        "frente": "Se uma tabela de 8 linhas deu V em 7 linhas e F em apenas 1 linha, o que ela é?",
+        "verso": "Contingência! Basta ter um único F para deixar de ser tautologia.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

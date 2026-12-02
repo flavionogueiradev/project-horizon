@@ -1,0 +1,524 @@
+{
+  "terms": [
+    {
+      "id": "membership-subset",
+      "trilha": "base-matematica",
+      "microLicao": "M0.1",
+      "pt": "Pertinência vs. Inclusão (∈ vs. ⊆)",
+      "en": "Membership vs. Subset",
+      "definicaoCurta": "∈ liga um elemento individual ao conjunto (2 ∈ A); ⊆ liga dois conjuntos ({2} ⊆ A)."
+    },
+    {
+      "id": "set-union",
+      "trilha": "base-matematica",
+      "microLicao": "M0.1",
+      "pt": "União de Conjuntos (∪)",
+      "en": "Set Union",
+      "definicaoCurta": "Reúne todos os elementos de A ou B (corresponde ao conectivo lógico OU / ∨)."
+    },
+    {
+      "id": "set-intersection",
+      "trilha": "base-matematica",
+      "microLicao": "M0.1",
+      "pt": "Interseção de Conjuntos (∩)",
+      "en": "Set Intersection",
+      "definicaoCurta": "Retorna apenas elementos presentes simultaneamente em A e B (equivale ao E / ∧)."
+    },
+    {
+      "id": "set-difference",
+      "trilha": "base-matematica",
+      "microLicao": "M0.1",
+      "pt": "Diferença de Conjuntos (A − B)",
+      "en": "Set Difference",
+      "definicaoCurta": "Elementos que pertencem a A mas NÃO pertencem a B."
+    },
+    {
+      "id": "empty-set",
+      "trilha": "base-matematica",
+      "microLicao": "M0.1",
+      "pt": "Conjunto Vazio (∅)",
+      "en": "Empty Set",
+      "definicaoCurta": "Conjunto sem nenhum elemento; é subconjunto (⊆) de qualquer conjunto."
+    },
+    {
+      "id": "modulo-remainder",
+      "trilha": "base-matematica",
+      "microLicao": "M0.2",
+      "pt": "Módulo / Resto (%)",
+      "en": "Modulo / Remainder",
+      "definicaoCurta": "Operador que devolve o resto da divisão inteira (em C aceita apenas inteiros; útil para ciclos e paridade)."
+    },
+    {
+      "id": "euclidean-division",
+      "trilha": "base-matematica",
+      "microLicao": "M0.2",
+      "pt": "Divisão Euclidiana",
+      "en": "Integer Quotient & Remainder",
+      "definicaoCurta": "Relação exata Dividendo = Quociente × Divisor + Resto."
+    },
+    {
+      "id": "parity",
+      "trilha": "base-matematica",
+      "microLicao": "M0.2",
+      "pt": "Paridade (Par vs. Ímpar)",
+      "en": "Parity",
+      "definicaoCurta": "Par tem n % 2 == 0; ímpar em C testa-se com n % 2 != 0 para incluir negativos."
+    },
+    {
+      "id": "bit-byte",
+      "trilha": "base-matematica",
+      "microLicao": "M0.3",
+      "pt": "Bit e Byte",
+      "en": "Bit & Byte",
+      "definicaoCurta": "Bit é 0 ou 1; 1 Byte agrupa 8 bits e representa valores inteiros de 0 a 255 (2⁸ valores)."
+    },
+    {
+      "id": "hexadecimal",
+      "trilha": "base-matematica",
+      "microLicao": "M0.3",
+      "pt": "Sistema Hexadecimal",
+      "en": "Hexadecimal (Base 16)",
+      "definicaoCurta": "Base 16 (0–9 e A–F) onde cada dígito compacta exatamente 4 bits (um nibble)."
+    },
+    {
+      "id": "powers-of-two",
+      "trilha": "base-matematica",
+      "microLicao": "M0.3",
+      "pt": "Potências de 2 (2ⁿ)",
+      "en": "Powers of Two",
+      "definicaoCurta": "Define tanto os pesos binários (1, 2, 4, 8...) quanto o total de linhas de uma tabela-verdade."
+    },
+    {
+      "id": "logic-gates",
+      "trilha": "base-matematica",
+      "microLicao": "M0.4",
+      "pt": "Portas Lógicas (AND, OR, NOT)",
+      "en": "Logic Gates",
+      "definicaoCurta": "Blocos físicos de hardware equivalentes aos operadores &&, || e !."
+    },
+    {
+      "id": "xor-gate",
+      "trilha": "base-matematica",
+      "microLicao": "M0.4",
+      "pt": "OU Exclusivo (XOR)",
+      "en": "Exclusive OR (XOR)",
+      "definicaoCurta": "Só resulta em 1 quando as duas entradas são diferentes (1 XOR 1 = 0!)."
+    },
+    {
+      "id": "proposition",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.1",
+      "pt": "Proposição Lógica",
+      "en": "Proposition / Statement",
+      "definicaoCurta": "Frase declarativa fechada que admite exclusivamente Verdadeiro (V) ou Falso (F)."
+    },
+    {
+      "id": "open-sentence",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.1",
+      "pt": "Sentença Aberta",
+      "en": "Open Sentence",
+      "definicaoCurta": "Expressão com variável livre (ex.: x + 2 = 5) que NÃO é proposição até fixar ou quantificar x."
+    },
+    {
+      "id": "conjunction-disjunction",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.2",
+      "pt": "Conjunção (∧) e Disjunção (∨)",
+      "en": "Conjunction & Disjunction",
+      "definicaoCurta": "Conjunção ('e') só dá V se ambos V; Disjunção ('ou') só dá F se ambos F."
+    },
+    {
+      "id": "implication",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.2",
+      "pt": "Condicional (p → q)",
+      "en": "Implication / Conditional",
+      "definicaoCurta": "Promessa 'Se p, então q': só é falsa quando p=V e q=F (F → F é Verdadeiro!)."
+    },
+    {
+      "id": "biconditional",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.2",
+      "pt": "Bicondicional (p ↔ q)",
+      "en": "Biconditional",
+      "definicaoCurta": "'p se e somente se q': dá V sempre que ambos têm valor igual (V↔V ou F↔F)."
+    },
+    {
+      "id": "precedence",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.3",
+      "pt": "Precedência de Conectivos",
+      "en": "Operator Precedence",
+      "definicaoCurta": "Ordem fixa sem parênteses: ¬ > ∧ > ∨ > → > ↔."
+    },
+    {
+      "id": "subformula",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.3",
+      "pt": "Subfórmula",
+      "en": "Subformula",
+      "definicaoCurta": "Bloco menor de uma expressão composta que ganha coluna intermediária na tabela-verdade."
+    },
+    {
+      "id": "truth-table",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.3",
+      "pt": "Tabela-Verdade",
+      "en": "Truth Table",
+      "definicaoCurta": "Quadro completo com todas as 2ⁿ combinações possíveis de V e F das variáveis."
+    },
+    {
+      "id": "tautology",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.4",
+      "pt": "Tautologia",
+      "en": "Tautology",
+      "definicaoCurta": "Fórmula composta cuja coluna final dá V em todas as linhas."
+    },
+    {
+      "id": "contradiction",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.4",
+      "pt": "Contradição",
+      "en": "Contradiction",
+      "definicaoCurta": "Fórmula cuja coluna final dá F em todas as linhas (como p ∧ ¬p)."
+    },
+    {
+      "id": "contingency",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.4",
+      "pt": "Contingência",
+      "en": "Contingency",
+      "definicaoCurta": "Fórmula mista com pelo menos uma linha V e uma linha F."
+    },
+    {
+      "id": "de-morgan",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.5",
+      "pt": "Leis de De Morgan",
+      "en": "De Morgan's Laws",
+      "definicaoCurta": "¬(p ∧ q) ≡ ¬p ∨ ¬q e ¬(p ∨ q) ≡ ¬p ∧ ¬q."
+    },
+    {
+      "id": "contrapositive",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.5",
+      "pt": "Contrapositiva",
+      "en": "Contrapositive (¬q → ¬p)",
+      "definicaoCurta": "Única inversão equivalente a (p → q): inverte a ordem e nega os dois lados."
+    },
+    {
+      "id": "quantifiers",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.6",
+      "pt": "Quantificadores (∀ e ∃)",
+      "en": "Universal & Existential Quantifiers",
+      "definicaoCurta": "Para todo (∀) e Existe pelo menos um (∃); ao negar, trocam de lugar e negam o predicado."
+    },
+    {
+      "id": "counterexample",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.6",
+      "pt": "Contraexemplo",
+      "en": "Counterexample",
+      "definicaoCurta": "Um único elemento concreto que derruba uma afirmação universal (∀) ou prova uma falácia."
+    },
+    {
+      "id": "modus-ponens-tollens",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.7",
+      "pt": "Modus Ponens & Modus Tollens",
+      "en": "Modus Ponens & Tollens",
+      "definicaoCurta": "Regras válidas: (p→q, p ⊢ q) e (p→q, ¬q ⊢ ¬p)."
+    },
+    {
+      "id": "formal-fallacy",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.7",
+      "pt": "Falácia Formal",
+      "en": "Formal Fallacy",
+      "definicaoCurta": "Argumento inválido onde as premissas podem ser V e a conclusão F (ex.: afirmar o consequente)."
+    },
+    {
+      "id": "compiler",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.1",
+      "pt": "Compilador (gcc -Wall -Wextra)",
+      "en": "Compiler",
+      "definicaoCurta": "Traduz código C para binário antes de rodar e avisa erros com flags -Wall -Wextra."
+    },
+    {
+      "id": "entry-point-main",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.1",
+      "pt": "Ponto de Entrada (main)",
+      "en": "Entry Point",
+      "definicaoCurta": "Função int main(void) onde todo programa C começa a execução."
+    },
+    {
+      "id": "format-specifier",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.2",
+      "pt": "Especificador de Formato",
+      "en": "Format Specifier",
+      "definicaoCurta": "Marcadores %d (int), %lld (long long), %lf (double no scanf) e ' %c' (char)."
+    },
+    {
+      "id": "address-of-operator",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.2",
+      "pt": "Operador de Endereço (&)",
+      "en": "Address-of Operator",
+      "definicaoCurta": "Obrigatório no scanf (&x) para passar o endereço de memória onde guardar o valor lido."
+    },
+    {
+      "id": "presentation-error",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.2",
+      "pt": "Erro de Apresentação",
+      "en": "Presentation Error",
+      "definicaoCurta": "Saída numérica certa no Beecrowd, porém faltando espaço, maiúscula ou \\n final exato."
+    },
+    {
+      "id": "integer-division",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.3",
+      "pt": "Divisão Inteira",
+      "en": "Integer Division",
+      "definicaoCurta": "Dividir int / int em C trunca as casas decimais (7 / 2 = 3)."
+    },
+    {
+      "id": "type-casting",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.3",
+      "pt": "Conversão Explícita de Tipo",
+      "en": "Type Casting",
+      "definicaoCurta": "Prefixar (double) antes de um operando força conta em ponto flutuante: (double)a / b."
+    },
+    {
+      "id": "floating-point-precision",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.3",
+      "pt": "Precisão de Ponto Flutuante",
+      "en": "Floating-Point Precision",
+      "definicaoCurta": "Em dinheiro (Beecrowd 1021), converta R$ para centavos int para evitar erros binários de 0.01."
+    },
+    {
+      "id": "assignment-vs-equality",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.4",
+      "pt": "Atribuição (=) vs. Igualdade (==)",
+      "en": "Assignment vs. Equality",
+      "definicaoCurta": "'=' grava valor na variável; '==' compara sem alterar. if (x = 0) é bug clássico!"
+    },
+    {
+      "id": "short-circuit",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.4",
+      "pt": "Curto-Circuito Lógico",
+      "en": "Short-Circuit Evaluation",
+      "definicaoCurta": "Em A && B ou A || B, se A já decide o resultado, C não avalia B (protege divisão por zero)."
+    },
+    {
+      "id": "switch-fallthrough",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.5",
+      "pt": "Efeito Cascata no switch",
+      "en": "Switch Fall-Through",
+      "definicaoCurta": "Esquecer break; no fim de um case faz o C continuar executando os cases seguintes."
+    },
+    {
+      "id": "counter-accumulator",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.6",
+      "pt": "Contador & Acumulador",
+      "en": "Counter & Accumulator",
+      "definicaoCurta": "Variáveis zeradas (= 0) antes do loop para contar ocorrências (qtd++) ou somar valores (soma += x)."
+    },
+    {
+      "id": "dry-run",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.6",
+      "pt": "Teste de Mesa",
+      "en": "Dry Run / Trace Table",
+      "definicaoCurta": "Simular a execução linha a linha anotando o estado de cada variável na memória."
+    },
+    {
+      "id": "sentinel-value",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.7",
+      "pt": "Valor Sentinela",
+      "en": "Sentinel Value",
+      "definicaoCurta": "Entrada combinada (ex.: idade < 0 ou 2002) que sinaliza a parada do laço while."
+    },
+    {
+      "id": "infinite-loop",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.7",
+      "pt": "Laço Infinito",
+      "en": "Infinite Loop",
+      "definicaoCurta": "Ocorre quando a condição do while nunca fica falsa (ex.: esqueceu de ler nova entrada dentro do laço)."
+    },
+    {
+      "id": "zero-based-indexing",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.8",
+      "pt": "Índice Base Zero",
+      "en": "Zero-Based Indexing",
+      "definicaoCurta": "Em C e JS vetores começam em v[0] até v[N-1], nunca em 1 como em Lua."
+    },
+    {
+      "id": "out-of-bounds",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.8",
+      "pt": "Acesso Fora dos Limites",
+      "en": "Out-of-Bounds Access",
+      "definicaoCurta": "Acessar v[-1] ou v[N] lê/grava memória invasora causando comportamento indefinido."
+    },
+    {
+      "id": "http-cycle",
+      "trilha": "web-1",
+      "microLicao": "W3.1",
+      "pt": "Ciclo HTTP (GET / POST)",
+      "en": "HTTP Request/Response",
+      "definicaoCurta": "Cliente pede via GET ou envia dados via POST; servidor responde com status (200 OK, 404 Not Found)."
+    },
+    {
+      "id": "http-status-codes",
+      "trilha": "web-1",
+      "microLicao": "W3.1",
+      "pt": "Códigos HTTP (200 / 404 / 500)",
+      "en": "HTTP Status Codes",
+      "definicaoCurta": "200=sucesso, 201=criado, 404=arquivo não encontrado no servidor, 500=erro interno."
+    },
+    {
+      "id": "semantic-html",
+      "trilha": "web-1",
+      "microLicao": "W3.2",
+      "pt": "HTML5 Semântico",
+      "en": "Semantic HTML",
+      "definicaoCurta": "Tags com significado estrutural (header, nav, main, section, article, footer) para acessibilidade e SEO."
+    },
+    {
+      "id": "accessible-label",
+      "trilha": "web-1",
+      "microLicao": "W3.3",
+      "pt": "Rótulo Acessível (for/id)",
+      "en": "Accessible Form Label",
+      "definicaoCurta": "Ligar <label for=\"x\"> a <input id=\"x\"> e usar alt em imagens e thead/tbody em tabelas."
+    },
+    {
+      "id": "box-model",
+      "trilha": "web-1",
+      "microLicao": "W3.4",
+      "pt": "Modelo de Caixa CSS",
+      "en": "CSS Box Model",
+      "definicaoCurta": "Camadas de qualquer elemento: content + padding + border + margin."
+    },
+    {
+      "id": "border-box",
+      "trilha": "web-1",
+      "microLicao": "W3.4",
+      "pt": "Box Sizing Border-Box",
+      "en": "box-sizing: border-box",
+      "definicaoCurta": "Inclui padding e border dentro do width declarado para evitar estouro de layout."
+    },
+    {
+      "id": "flexbox-axes",
+      "trilha": "web-1",
+      "microLicao": "W3.5",
+      "pt": "Eixos Flexbox & Gap",
+      "en": "Flexbox Main & Cross Axes",
+      "definicaoCurta": "justify-content alinha no eixo principal (flex-direction); align-items no transversal; gap separa filhos."
+    },
+    {
+      "id": "media-query",
+      "trilha": "web-1",
+      "microLicao": "W3.5",
+      "pt": "Design Responsivo & Media Query",
+      "en": "Responsive Media Queries",
+      "definicaoCurta": "Regras @media (max-width: ...) aliadas a rem/% para adaptar layout ao celular."
+    },
+    {
+      "id": "dom-events",
+      "trilha": "web-1",
+      "microLicao": "W3.6",
+      "pt": "DOM, querySelector e Eventos",
+      "en": "DOM & Event Listeners",
+      "definicaoCurta": "Capturar tags via querySelector e reagir via addEventListener + event.preventDefault()."
+    },
+    {
+      "id": "strict-equality",
+      "trilha": "web-1",
+      "microLicao": "W3.6",
+      "pt": "Igualdade Estrita (===)",
+      "en": "Strict Equality",
+      "definicaoCurta": "Compara valor e tipo em JS sem conversão oculta ('5' === 5 é false)."
+    },
+    {
+      "id": "localstorage-json",
+      "trilha": "web-1",
+      "microLicao": "W3.6",
+      "pt": "localStorage + JSON",
+      "en": "Web Storage & JSON Serialization",
+      "definicaoCurta": "Persistência no navegador serializando arrays/objetos com JSON.stringify e JSON.parse."
+    },
+    {
+      "id": "staging-area",
+      "trilha": "projetos-comunicacao",
+      "microLicao": "P4.1",
+      "pt": "Área de Preparação",
+      "en": "Git Staging Area",
+      "definicaoCurta": "Zona intermediária alimentada por git add que define exatamente o que entra no próximo commit."
+    },
+    {
+      "id": "commit-push-pull",
+      "trilha": "projetos-comunicacao",
+      "microLicao": "P4.1",
+      "pt": "Commit, Push e Pull",
+      "en": "Commit, Push & Pull",
+      "definicaoCurta": "commit sela marco local; push envia para o GitHub remoto; pull baixa atualizações do remoto."
+    },
+    {
+      "id": "gitignore",
+      "trilha": "projetos-comunicacao",
+      "microLicao": "P4.2",
+      "pt": "Arquivo .gitignore",
+      "en": ".gitignore Rules",
+      "definicaoCurta": "Impede que compilados (*.exe, *.out) e pastas pesadas (node_modules/) sejam rastreados."
+    },
+    {
+      "id": "branch-merge",
+      "trilha": "projetos-comunicacao",
+      "microLicao": "P4.2",
+      "pt": "Branch e Merge",
+      "en": "Git Branch & Merge",
+      "definicaoCurta": "Desenvolver features em linha separada (git switch -c) e integrar na main (git merge)."
+    },
+    {
+      "id": "github-pages-readme",
+      "trilha": "projetos-comunicacao",
+      "microLicao": "P4.3",
+      "pt": "README de Vitrine & GitHub Pages",
+      "en": "README Showcase & Static Deploy",
+      "definicaoCurta": "Documentação clara na raiz combinada com index.html publicado em link público."
+    },
+    {
+      "id": "edge-case",
+      "trilha": "projetos-comunicacao",
+      "microLicao": "P4.4",
+      "pt": "Caso de Borda",
+      "en": "Edge Case",
+      "definicaoCurta": "Entrada limite/extrema (0, negativo, vazio, fronteira) que testa se o algoritmo realmente funciona."
+    },
+    {
+      "id": "feynman-technique",
+      "trilha": "projetos-comunicacao",
+      "microLicao": "P4.4",
+      "pt": "Técnica Feynman (Autoexplicação)",
+      "en": "Feynman Self-Explanation",
+      "definicaoCurta": "Explicar um conceito de forma simples em 1 frase própria para eliminar a Ilusão de Fluência."
+    }
+  ]
+}

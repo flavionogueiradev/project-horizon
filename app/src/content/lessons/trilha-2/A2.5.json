@@ -1,0 +1,111 @@
+{
+  "id": "A2.5",
+  "trilha": "algoritmos-1",
+  "sprint": 2,
+  "titulo": "Múltipla Escolha (switch/case, break) e Faixas",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Usar switch/case com break para menus discretos e else if ordenado para faixas contínuas.",
+  "ganchoCuriosidade": "Esquecer um único break no switch faz o C executar todos os casos de baixo em cascata (fall-through).",
+  "termosChave": [
+    {
+      "pt": "Efeito Cascata (Fall-Through)",
+      "en": "Switch Fall-Through",
+      "definicaoCurta": "Sem break; ao fim de um case, o C continua executando os próximos cases logo abaixo dele."
+    },
+    {
+      "pt": "Valores Discretos vs. Faixas",
+      "en": "Discrete Cases vs. Ranges",
+      "definicaoCurta": "switch só aceita inteiros/char exatos (1, 2, 61); intervalos reais [0, 25] exigem if / else if."
+    },
+    {
+      "pt": "Cláusula Padrão",
+      "en": "default Clause",
+      "definicaoCurta": "Equivale ao else final dentro de um switch quando nenhum case combinou (ex.: DDD não cadastrado)."
+    }
+  ],
+  "analogia": {
+    "titulo": "Elevador de andares exatos vs. escada de faixas",
+    "texto": "O switch é um botão de elevador: só aceita andar inteiro exato (1, 2, 3) e precisa do freio break; para não deslizar para os andares de baixo. Se você quer testar faixas com vírgula (ex.: salário entre 0 e 400.00), use else if.",
+    "blocosExplicativos": [
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Quando escolher switch/case e quando escolher else if",
+        "esquerda": {
+          "rotulo": "switch (variavelIntOuChar)",
+          "simbolo": "case 61: ... break;",
+          "definicao": "Ideal para cardápios, códigos de DDD e menus por código fixo.",
+          "exemplo": "Beecrowd 1038 (Lanche) e 1050 (DDD)."
+        },
+        "direita": {
+          "rotulo": "if / else if encadeado",
+          "simbolo": "else if (v <= 25.0)",
+          "definicao": "Obrigatório para double e intervalos contínuos (<, <=, >=).",
+          "exemplo": "Beecrowd 1037 (Intervalo) e 1048 (Aumento de Salário)."
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-A2.5",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D2.5-predict-fallthrough",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Tabela discreta com switch/case + break obrigatório (Base 1038)",
+      "linguagem": "c",
+      "codigoOuExpressao": "switch (codigo) {\n    case 1: preco = 4.00; break;\n    case 2: preco = 4.50; break;\n    case 3: preco = 5.00; break;\n    default: preco = 0.00; break;\n}\nprintf(\"Total: R$ %.2lf\\n\", preco * qtd);",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "Cada case testa um valor inteiro exato e termina com break; para sair do bloco switch."
+        },
+        {
+          "linha": 5,
+          "explicacao": "default captura qualquer código fora dos casos previstos."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D2.5-faded-switch"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [1038],
+    "beecrowdReforco": [1037, 1048, 1050],
+    "desafiosProprios": ["D2.5-p5-bug-fallthrough"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Por que não podemos usar switch/case no Beecrowd 1037 (Intervalo) e o que acontece se esquecermos um break no switch?",
+    "pontosChaveMonitoria": [
+      "switch em C aceita somente constantes inteiras ou char, nunca float/double nem faixas <=.",
+      "Esquecer break causa fall-through: o código atravessa executando os cases seguintes.",
+      "Para imprimir '%' literal no printf (Beecrowd 1048), é preciso escapar com '%%'."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-a25-switch",
+        "titulo": "switch com break e default",
+        "criterio": "Nunca esqueço o break; ao fechar cada case."
+      },
+      {
+        "id": "chk-a25-bee",
+        "titulo": "Essencial 1038 (Lanche)",
+        "criterio": "Resolvi o 1038 no Beecrowd sem fall-through."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "A2.5-base-1",
+        "frente": "O que é o 'fall-through' em um switch/case em C?",
+        "verso": "É quando falta break; no final de um case e o C executa em cascata os cases de baixo até achar um break.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "A2.5-base-2",
+        "frente": "Como imprimir o símbolo '%' literal no printf (como em '15 %' no Beecrowd 1048)?",
+        "verso": "Duplicando o sinal: printf(\"Em percentual: 15 %%\\n\");.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

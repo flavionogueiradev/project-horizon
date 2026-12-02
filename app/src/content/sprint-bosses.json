@@ -1,0 +1,803 @@
+{
+  "bosses": [
+    {
+      "id": "boss-sprint-1",
+      "sprint": 1,
+      "titulo": "Largada Real: Conjuntos, Portas, Conectivos, C e Git",
+      "subtitulo": "Simulado misto cobrindo Base Matemática, Lógica Aplicada, Algoritmos I (C) e Git.",
+      "tempoSugeridoMin": 15,
+      "notaCorteSeloPct": 75,
+      "questoes": [
+        {
+          "id": "boss1-q1",
+          "microLicao": "M0.1",
+          "trilha": "base-matematica",
+          "tipo": "predict-code",
+          "tempoEstimadoMin": 2,
+          "titulo": "Pertinência vs. Subconjunto",
+          "enunciado": "Sejam A = {2, 4, 6} e B = {4, 6, 8}. Qual alternativa abaixo descreve corretamente A − B e uma relação verdadeira?",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "A − B mantém só o que é exclusivo de A ({2}), e um conjunto de 1 elemento ligado a A usa ⊆ ({2} ⊆ A).",
+          "cardRevisaoGerado": {
+            "frente": "Dados A = {2, 4, 6} e B = {4, 6, 8}, qual é o conjunto A − B?",
+            "verso": "{2}, pois 4 e 6 também estão em B.",
+            "tituloArmadilha": "Incluir elementos da interseção em A − B"
+          },
+          "payload": {
+            "linguagem": "logica",
+            "codigo": "A = {2, 4, 6}\nB = {4, 6, 8}",
+            "modoResposta": "alternativas",
+            "alternativas": [
+              "A − B = {2} e {2, 4} ⊆ A",
+              "A − B = {4, 6} e 2 ⊆ A",
+              "A − B = {2, 8} e {2} ∈ A",
+              "A − B = ∅ e {6} ⊆ B"
+            ],
+            "respostaEsperada": "A − B = {2} e {2, 4} ⊆ A",
+            "explicacaoAcerto": "Perfeito! A − B = {2} e {2, 4} é subconjunto (⊆) de A."
+          }
+        },
+        {
+          "id": "boss1-q2",
+          "microLicao": "M0.4",
+          "trilha": "base-matematica",
+          "tipo": "predict-code",
+          "tempoEstimadoMin": 2,
+          "titulo": "Porta XOR vs. OR em Circuito",
+          "enunciado": "No circuito abaixo, A = 1 e B = 1. Qual é o par (S1, S2)?",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "1 OR 1 resulta em 1, mas 1 XOR 1 resulta em 0 (entradas iguais apagam o XOR).",
+          "cardRevisaoGerado": {
+            "frente": "Quando A = 1 e B = 1, quanto vale A OR B e quanto vale A XOR B?",
+            "verso": "A OR B = 1; A XOR B = 0.",
+            "tituloArmadilha": "Responder 1 para A XOR B quando ambos valem 1"
+          },
+          "payload": {
+            "linguagem": "logica",
+            "codigo": "A = 1, B = 1\nS1 = A OR B\nS2 = A XOR B",
+            "modoResposta": "alternativas",
+            "alternativas": ["S1 = 1, S2 = 0", "S1 = 1, S2 = 1", "S1 = 0, S2 = 0", "S1 = 0, S2 = 1"],
+            "respostaEsperada": "S1 = 1, S2 = 0",
+            "explicacaoAcerto": "Exato! OR aceita 1+1 como 1; XOR devolve 0 porque exige sinais opostos."
+          }
+        },
+        {
+          "id": "boss1-q3",
+          "microLicao": "L1.1",
+          "trilha": "logica-aplicada",
+          "tipo": "classify-match",
+          "tempoEstimadoMin": 3,
+          "titulo": "Proposição vs. Não-Proposição",
+          "enunciado": "Separe as frases abaixo conforme tenham valor-verdade V/F ou não sejam proposições.",
+          "pedirNivelCerteza": false,
+          "feedbackErroComum": "Afirmativa falsa continua sendo proposição (valor F); sentença aberta (x + 1 = 0) e ordem não são.",
+          "cardRevisaoGerado": {
+            "frente": "A frase 'Todo número par é divisível por 4' é proposição?",
+            "verso": "Sim! É uma proposição de valor Falso (ex.: 6 é par e não divide por 4).",
+            "tituloArmadilha": "Confundir proposição falsa com não-proposição"
+          },
+          "payload": {
+            "categorias": ["Proposição (V ou F)", "Não-Proposição"],
+            "itens": [
+              { "id": "q3a", "texto": "O número 9 é primo.", "categoriaCorreta": "Proposição (V ou F)", "explicacao": "Afirmativa falsa (valor F) -> é proposição." },
+              { "id": "q3b", "texto": "x² - 4 = 0", "categoriaCorreta": "Não-Proposição", "explicacao": "Sentença aberta com x livre." },
+              { "id": "q3c", "texto": "Compile o código agora!", "categoriaCorreta": "Não-Proposição", "explicacao": "Ordem imperativa não possui valor V/F." }
+            ]
+          }
+        },
+        {
+          "id": "boss1-q4",
+          "microLicao": "L1.2",
+          "trilha": "logica-aplicada",
+          "tipo": "predict-code",
+          "tempoEstimadoMin": 2,
+          "titulo": "Condicional e Bicondicional com Falsos",
+          "enunciado": "Se p = F e q = V, quais os valores de (p → q) e (p ↔ q)?",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "F → V vale V (só V → F é F). Já no bicondicional F ↔ V dá F porque p e q são diferentes.",
+          "cardRevisaoGerado": {
+            "frente": "Com p = F e q = V, quanto valem (p → q) e (p ↔ q)?",
+            "verso": "(p → q) = V e (p ↔ q) = F.",
+            "tituloArmadilha": "Confundir comportamento de → e ↔ quando antecedente é F"
+          },
+          "payload": {
+            "linguagem": "logica",
+            "codigo": "p = F, q = V\nR1 = p → q\nR2 = p ↔ q",
+            "modoResposta": "alternativas",
+            "alternativas": ["R1 = V, R2 = F", "R1 = F, R2 = F", "R1 = V, R2 = V", "R1 = F, R2 = V"],
+            "respostaEsperada": "R1 = V, R2 = F",
+            "explicacaoAcerto": "Correto! F → V é V, mas F ↔ V é F porque os lados não combinam."
+          }
+        },
+        {
+          "id": "boss1-q5",
+          "microLicao": "A2.1",
+          "trilha": "algoritmos-1",
+          "tipo": "bug-hunt",
+          "tempoEstimadoMin": 3,
+          "titulo": "Caça ao Bug no Beecrowd 1001",
+          "enunciado": "Identifique a linha com erro grave de leitura em C e escolha a correção certa.",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "Toda leitura de variável escalar com scanf exige o operador de endereço &.",
+          "cardRevisaoGerado": {
+            "frente": "Por que scanf(\"%d %d\", a, b); quebra ou lê lixo em C?",
+            "verso": "Faltou o operador & antes de cada variável: scanf(\"%d %d\", &a, &b);",
+            "tituloArmadilha": "Omitir & em uma das variáveis do scanf"
+          },
+          "payload": {
+            "linguagem": "c",
+            "codigo": "#include <stdio.h>\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, b);\n    printf(\"X = %d\\n\", a + b);\n    return 0;\n}",
+            "linhaBug": 4,
+            "opcoesCorrecao": [
+              "scanf(\"%d %d\", &a, &b);",
+              "printf(\"X = %d\\n\", &a + &b);",
+              "int &a, &b;"
+            ],
+            "correcaoCorretaIndex": 0,
+            "avisoGccTraduzido": "warning: format '%d' expects argument of type 'int *', but argument 3 has type 'int' (faltou & em b)."
+          }
+        },
+        {
+          "id": "boss1-q6",
+          "microLicao": "A2.2",
+          "trilha": "algoritmos-1",
+          "tipo": "faded-code",
+          "tempoEstimadoMin": 3,
+          "titulo": "Leitura mista e formatação do Beecrowd 1010",
+          "enunciado": "Complete os especificadores corretos para ler 2 ints + 1 double e imprimir com 2 casas.",
+          "pedirNivelCerteza": false,
+          "feedbackErroComum": "Em scanf use %lf para double; em printf use %.2lf (ou %.2f).",
+          "cardRevisaoGerado": {
+            "frente": "Quais especificadores usar no scanf e printf para um preço double com 2 casas?",
+            "verso": "%lf no scanf e %.2lf no printf.",
+            "tituloArmadilha": "Usar %d ou %f no scanf de double"
+          },
+          "payload": {
+            "linguagem": "c",
+            "codigoComLacunas": "int cod, qtd;\ndouble preco;\nscanf(\"%d %d {{in}}\", &cod, &qtd, &preco);\nprintf(\"R$ {{out}}\\n\", qtd * preco);",
+            "lacunas": [
+              { "id": "in", "respostasAceitas": ["%lf"], "placeholder": "%...", "dicaCurta": "Especificador de leitura de double." },
+              { "id": "out", "respostasAceitas": ["%.2lf", "%.2f"], "placeholder": "%...", "dicaCurta": "Exibir com 2 casas decimais." }
+            ],
+            "explicacaoCompleta": "scanf usa %lf para double e printf usa %.2lf para formatar em R$ X.XX."
+          }
+        },
+        {
+          "id": "boss1-q7",
+          "microLicao": "P4.1",
+          "trilha": "projetos-comunicacao",
+          "tipo": "parsons",
+          "tempoEstimadoMin": 3,
+          "titulo": "Ordem limpa do ciclo Git diário",
+          "enunciado": "Ordene os comandos para salvar apenas o arquivo C no histórico local e enviar ao GitHub (deixe o comando arriscado de fora!).",
+          "pedirNivelCerteza": false,
+          "feedbackErroComum": "Use git status antes, adicione só o arquivo específico com git add, faça commit com mensagem e só depois git push.",
+          "cardRevisaoGerado": {
+            "frente": "Por que evitar 'git add .' sem conferir 'git status' quando compilamos C na pasta?",
+            "verso": "Sem .gitignore configurado, 'git add .' adiciona binários .exe ao repositório.",
+            "tituloArmadilha": "Rodar git add . às cegas e subir executáveis"
+          },
+          "payload": {
+            "linguagem": "logica",
+            "blocos": [
+              { "id": "g1", "codigo": "git status", "indentacao": 0 },
+              { "id": "g2", "codigo": "git add ex1001.c", "indentacao": 0 },
+              { "id": "g3", "codigo": "git commit -m \"feat: resolve 1001\"", "indentacao": 0 },
+              { "id": "g4", "codigo": "git push", "indentacao": 0 },
+              { "id": "g_trap", "codigo": "git add app.exe", "indentacao": 0, "distrator": true }
+            ],
+            "ordemCorretaIds": ["g1", "g2", "g3", "g4"],
+            "dicaOrdem": "Conferir → preparar arquivo C → comitar → enviar para o remoto."
+          }
+        }
+      ]
+    },
+    {
+      "id": "boss-sprint-2",
+      "sprint": 2,
+      "titulo": "Mestre de Tabelas, Módulo & Decisões em C",
+      "subtitulo": "Simulado misto integrando Bin/Hex, Tabelas-Verdade, / vs %, Condicionais C e HTTP.",
+      "tempoSugeridoMin": 18,
+      "notaCorteSeloPct": 75,
+      "questoes": [
+        {
+          "id": "boss2-q1",
+          "microLicao": "M0.3",
+          "trilha": "base-matematica",
+          "tipo": "predict-code",
+          "tempoEstimadoMin": 2,
+          "titulo": "Hexadecimal ↔ Binário de 8 bits",
+          "enunciado": "Quanto vale o código de cor CSS #A6 (0xA6) convertido para decimal?",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "A em Hex vale 10 (16×10 = 160); somando a unidade 6 resulta em 166!",
+          "cardRevisaoGerado": {
+            "frente": "Como converter rapidamente 0xA6 para decimal?",
+            "verso": "(10 × 16) + 6 = 166 (pois A = 10 na base 16).",
+            "tituloArmadilha": "Ler 0xA6 como 106 em decimal"
+          },
+          "payload": {
+            "linguagem": "logica",
+            "codigo": "Hex:  0xA6\nNibbles:  A (1010) | 6 (0110)",
+            "modoResposta": "alternativas",
+            "alternativas": ["106", "166", "156", "26"],
+            "respostaEsperada": "166",
+            "explicacaoAcerto": "Exato! 10 × 16 + 6 = 166 (128 + 32 + 4 + 2)."
+          }
+        },
+        {
+          "id": "boss2-q2",
+          "microLicao": "L1.3",
+          "trilha": "logica-aplicada",
+          "tipo": "predict-code",
+          "tempoEstimadoMin": 2,
+          "titulo": "Precedência sem parênteses",
+          "enunciado": "Com p = V, q = F e r = V, qual o valor final de ¬p ∧ q → r?",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "Precedência ¬ > ∧ > →: primeiro ¬p = F; depois F ∧ q = F; por fim F → V = V!",
+          "cardRevisaoGerado": {
+            "frente": "Na fórmula ¬p ∧ q → r, qual conectivo é avaliado por ÚLTIMO?",
+            "verso": "O condicional → (fica agrupado como ((¬p) ∧ q) → r).",
+            "tituloArmadilha": "Avaliar q → r antes de ∧"
+          },
+          "payload": {
+            "linguagem": "logica",
+            "codigo": "p = V, q = F, r = V\nAvalie:  ¬p ∧ q → r",
+            "modoResposta": "alternativas",
+            "alternativas": ["V", "F"],
+            "respostaEsperada": "V",
+            "explicacaoAcerto": "Isso! ¬V=F, F∧F=F, e F→V=V."
+          }
+        },
+        {
+          "id": "boss2-q3",
+          "microLicao": "L1.4",
+          "trilha": "logica-aplicada",
+          "tipo": "classify-match",
+          "tempoEstimadoMin": 3,
+          "titulo": "Classifique resultados da tabela-verdade",
+          "enunciado": "Associe cada situação à classificação correta.",
+          "pedirNivelCerteza": false,
+          "feedbackErroComum": "Todas V = Tautologia; todas F = Contradição; mistura V e F = Contingência.",
+          "cardRevisaoGerado": {
+            "frente": "O que caracteriza uma Contingência na tabela-verdade?",
+            "verso": "A coluna final possui pelo menos um V e pelo menos um F.",
+            "tituloArmadilha": "Chamar tabela mista de contradição parcial"
+          },
+          "payload": {
+            "categorias": ["Tautologia", "Contradição", "Contingência"],
+            "itens": [
+              { "id": "b2t1", "texto": "(p ∧ q) → p", "categoriaCorreta": "Tautologia", "explicacao": "100% V em todas as 4 linhas." },
+              { "id": "b2t2", "texto": "p ∧ ¬p", "categoriaCorreta": "Contradição", "explicacao": "100% F." },
+              { "id": "b2t3", "texto": "(p ∨ q) → p", "categoriaCorreta": "Contingência", "explicacao": "Quando p=F e q=V, dá V→F = F; nas demais dá V." }
+            ]
+          }
+        },
+        {
+          "id": "boss2-q4",
+          "microLicao": "A2.3",
+          "trilha": "algoritmos-1",
+          "tipo": "faded-code",
+          "tempoEstimadoMin": 3,
+          "titulo": "Casting e conversão para centavos (1021)",
+          "enunciado": "Complete a linha para converter 'valor' (double) para centavos inteiros sem erro de 0.01 e calcular média real entre ints.",
+          "pedirNivelCerteza": false,
+          "feedbackErroComum": "Use (int)(valor * 100 + 0.5) para evitar truncamento e (double)a / b para divisão real.",
+          "cardRevisaoGerado": {
+            "frente": "Por que somar + 0.5 antes do cast (int) no Beecrowd 1021?",
+            "verso": "Para compensar casos onde valor * 100 vira 57672.99999 em binário antes de truncar.",
+            "tituloArmadilha": "Fazer (int)(valor * 100) sem arredondar + 0.5"
+          },
+          "payload": {
+            "linguagem": "c",
+            "codigoComLacunas": "int centavos = (int)(valor * 100 + {{aj}});\ndouble media = ({{cast}})soma / qtd;",
+            "lacunas": [
+              { "id": "aj", "respostasAceitas": ["0.5"], "placeholder": "0.?", "dicaCurta": "Ajuste clássico de arredondamento antes de truncar para int." },
+              { "id": "cast", "respostasAceitas": ["double"], "placeholder": "tipo", "dicaCurta": "Cast explícito para evitar divisão inteira." }
+            ],
+            "explicacaoCompleta": "Arredondamento +0.5 protege centavos exatos e (double) antes do operando garante divisão real."
+          }
+        },
+        {
+          "id": "boss2-q5",
+          "microLicao": "A2.4",
+          "trilha": "algoritmos-1",
+          "tipo": "bug-hunt",
+          "tempoEstimadoMin": 3,
+          "titulo": "Caça ao Bug: Bhaskara desprotegido (1036)",
+          "enunciado": "Encontre a linha que pode quebrar com NaN ou divisão antes da hora no Beecrowd 1036.",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "Nunca chame sqrt(delta) antes de testar se a == 0 || delta < 0!",
+          "cardRevisaoGerado": {
+            "frente": "Qual a ordem obrigatória no Beecrowd 1036 antes de chamar sqrt(delta)?",
+            "verso": "Testar if (a == 0 || delta < 0) primeiro; só no else calcular sqrt(delta).",
+            "tituloArmadilha": "Chamar sqrt(delta) fora do else"
+          },
+          "payload": {
+            "linguagem": "c",
+            "codigo": "double delta = b * b - 4 * a * c;\ndouble r1 = (-b + sqrt(delta)) / (2 * a);\nif (a == 0 || delta < 0) {\n    printf(\"Impossivel calcular\\n\");\n}",
+            "linhaBug": 2,
+            "opcoesCorrecao": [
+              "Mover cálculo de r1 para dentro do else após testar (a == 0 || delta < 0)",
+              "Trocar double delta por int delta",
+              "Substituir || por && no if"
+            ],
+            "correcaoCorretaIndex": 0,
+            "avisoGccTraduzido": "Bug lógico: sqrt(delta) é executado mesmo quando delta < 0 (gera -nan) ou a == 0 (divisão por zero)."
+          }
+        },
+        {
+          "id": "boss2-q6",
+          "microLicao": "A2.5",
+          "trilha": "algoritmos-1",
+          "tipo": "predict-code",
+          "tempoEstimadoMin": 2,
+          "titulo": "Switch com fall-through",
+          "enunciado": "Qual será a saída para cod = 3 neste código?",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "case 3 soma 10 em v (vira 10), NÃO tem break, cai no case 4 somando +5 (vira 15) e para no break do case 4!",
+          "cardRevisaoGerado": {
+            "frente": "Se faltar break no case 3 e houver break no case 4, o que executa quando cod == 3?",
+            "verso": "Executa o código do case 3 E também o código do case 4 em cascata!",
+            "tituloArmadilha": "Ignorar efeito acumulativo de fall-through"
+          },
+          "payload": {
+            "linguagem": "c",
+            "codigo": "int cod = 3, v = 0;\nswitch (cod) {\n    case 3: v += 10;\n    case 4: v += 5; break;\n    default: v = -1;\n}\nprintf(\"%d\\n\", v);",
+            "modoResposta": "alternativas",
+            "alternativas": ["10", "15", "5", "-1"],
+            "respostaEsperada": "15",
+            "linhaDestaque": 3,
+            "explicacaoAcerto": "Faltou break no case 3! v começa 0, recebe +10 e no case 4 recebe +5, imprimindo 15."
+          }
+        },
+        {
+          "id": "boss2-q7",
+          "microLicao": "W3.1",
+          "trilha": "web-1",
+          "tipo": "predict-code",
+          "tempoEstimadoMin": 2,
+          "titulo": "HTTP GET e Status 404",
+          "enunciado": "Ao abrir uma página no navegador, o HTML carrega com sucesso, mas a imagem logo.png foi movida para /img/logo.png. Quais status aparecem para o HTML e para logo.png?",
+          "pedirNivelCerteza": false,
+          "feedbackErroComum": "O HTML encontrado retorna 200 OK; a imagem ausente no caminho antigo retorna 404 Not Found.",
+          "cardRevisaoGerado": {
+            "frente": "O que significa receber HTTP 200 no HTML e HTTP 404 em um recurso filho?",
+            "verso": "A página principal foi entregue (200 OK), mas o arquivo secundário (CSS/imagem/JS) não foi encontrado naquele caminho (404 Not Found).",
+            "tituloArmadilha": "Achar que um 404 em imagem derruba a página inteira"
+          },
+          "payload": {
+            "linguagem": "html",
+            "codigo": "GET /index.html -> ???\nGET /logo.png   -> ???",
+            "modoResposta": "alternativas",
+            "alternativas": [
+              "200 OK e 404 Not Found",
+              "404 Not Found e 200 OK",
+              "201 Created e 500 Internal Error",
+              "Ambos dão 404"
+            ],
+            "respostaEsperada": "200 OK e 404 Not Found",
+            "explicacaoAcerto": "Exato! O HTML veio com 200 OK e o recurso no caminho antigo devolveu 404 Not Found."
+          }
+        }
+      ]
+    },
+    {
+      "id": "boss-sprint-3",
+      "sprint": 3,
+      "titulo": "De Morgan, Laços em C, Painel HTML/CSS & Branches",
+      "subtitulo": "Simulado misto cobrindo Equivalências/Quantificadores, for/while, Box Model e Branches Git.",
+      "tempoSugeridoMin": 18,
+      "notaCorteSeloPct": 75,
+      "questoes": [
+        {
+          "id": "boss3-q1",
+          "microLicao": "L1.5",
+          "trilha": "logica-aplicada",
+          "tipo": "predict-code",
+          "tempoEstimadoMin": 2,
+          "titulo": "Equivalente real de ¬(p → q)",
+          "enunciado": "Qual expressão equivale à negação da promessa 'Se entregar hoje (p), ganha bônus (q)'?",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "Negação de p → q é (p ∧ ¬q): entregou hoje E não ganhou bônus.",
+          "cardRevisaoGerado": {
+            "frente": "Qual a fórmula equivalente a ¬(p → q)?",
+            "verso": "p ∧ ¬q.",
+            "tituloArmadilha": "Responder ¬p → ¬q para negar condicional"
+          },
+          "payload": {
+            "linguagem": "logica",
+            "codigo": "Negar:  p → q",
+            "modoResposta": "alternativas",
+            "alternativas": ["p ∧ ¬q", "¬p → ¬q", "¬q → ¬p", "¬p ∨ q"],
+            "respostaEsperada": "p ∧ ¬q",
+            "explicacaoAcerto": "Perfeito! ¬(p → q) ≡ p ∧ ¬q."
+          }
+        },
+        {
+          "id": "boss3-q2",
+          "microLicao": "L1.6",
+          "trilha": "logica-aplicada",
+          "tipo": "predict-code",
+          "tempoEstimadoMin": 2,
+          "titulo": "Negando o Quantificador Universal",
+          "enunciado": "Qual a negação correta de 'Todos os problemas do Bloco D são fáceis'?",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "Negar ∀ exige ∃ com negação da propriedade: 'Existe pelo menos um problema que não é fácil'.",
+          "cardRevisaoGerado": {
+            "frente": "Como negar 'Todo elemento de A satisfaz P'?",
+            "verso": "'Existe pelo menos um elemento de A que NÃO satisfaz P'.",
+            "tituloArmadilha": "Trocar 'Todo é' por 'Nenhum é'"
+          },
+          "payload": {
+            "linguagem": "logica",
+            "codigo": "∀x ∈ D: Facil(x)  ->  Negação?",
+            "modoResposta": "alternativas",
+            "alternativas": [
+              "Existe pelo menos um problema do Bloco D que não é fácil",
+              "Nenhum problema do Bloco D é fácil",
+              "Todos os problemas do Bloco D são difíceis",
+              "Não existe nenhum problema no Bloco D"
+            ],
+            "respostaEsperada": "Existe pelo menos um problema do Bloco D que não é fácil",
+            "explicacaoAcerto": "Exato! Negação de ∀ é ∃ + ¬P(x)."
+          }
+        },
+        {
+          "id": "boss3-q3",
+          "microLicao": "A2.6",
+          "trilha": "algoritmos-1",
+          "tipo": "bug-hunt",
+          "tempoEstimadoMin": 3,
+          "titulo": "Ímpar negativo no Beecrowd 1071",
+          "enunciado": "O código abaixo erra quando o intervalo tem ímpares negativos (-3, -1). Clique na linha com bug e escolha a correção.",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "Em C, -3 % 2 dá -1! Por isso i % 2 == 1 ignora negativos ímpares; use i % 2 != 0.",
+          "cardRevisaoGerado": {
+            "frente": "Qual expressão em C testa corretamente se qualquer inteiro (positivo ou negativo) é ímpar?",
+            "verso": "i % 2 != 0",
+            "tituloArmadilha": "Escrever i % 2 == 1 para inteiros negativos"
+          },
+          "payload": {
+            "linguagem": "c",
+            "codigo": "int soma = 0;\nfor (int i = -4; i <= 0; i++) {\n    if (i % 2 == 1) soma += i;\n}\nprintf(\"%d\\n\", soma);",
+            "linhaBug": 3,
+            "opcoesCorrecao": [
+              "if (i % 2 != 0) soma += i;",
+              "if (i % 2 == 0) soma += i;",
+              "for (int i = -4; i < 0; i += 2)"
+            ],
+            "correcaoCorretaIndex": 0,
+            "avisoGccTraduzido": "Bug lógico: em C o resto de número negativo é negativo (-3 % 2 == -1 ≠ 1)."
+          }
+        },
+        {
+          "id": "boss3-q4",
+          "microLicao": "A2.7",
+          "trilha": "algoritmos-1",
+          "tipo": "faded-code",
+          "tempoEstimadoMin": 3,
+          "titulo": "Validação de nota com while no 1117",
+          "enunciado": "Preencha o operador lógico que rejeita notas inválidas e a variável acumuladora incrementada no else.",
+          "pedirNivelCerteza": false,
+          "feedbackErroComum": "Fora de [0,10] usa || (menor que 0 OU maior que 10) e só soma em 'validas' quando aceita.",
+          "cardRevisaoGerado": {
+            "frente": "Por que usamos 'nota < 0 || nota > 10' e não '&&' na validação?",
+            "verso": "Porque nenhuma nota é < 0 e > 10 ao mesmo tempo; queremos rejeitar qualquer uma das duas pontas.",
+            "tituloArmadilha": "Escrever && na validação de intervalo inválido"
+          },
+          "payload": {
+            "linguagem": "c",
+            "codigoComLacunas": "if (nota < 0.0 {{op}} nota > 10.0)\n    printf(\"nota invalida\\n\");\nelse {\n    soma += nota;\n    {{cnt}}++;\n}",
+            "lacunas": [
+              { "id": "op", "respostasAceitas": ["||"], "placeholder": "op", "dicaCurta": "OU lógico em C." },
+              { "id": "cnt", "respostasAceitas": ["validas"], "placeholder": "var", "dicaCurta": "Contador de notas válidas (até 2)." }
+            ],
+            "explicacaoCompleta": "Usar || rejeita ambos extremos fora de [0, 10] e 'validas++' conta só notas corretas."
+          }
+        },
+        {
+          "id": "boss3-q5",
+          "microLicao": "W3.3",
+          "trilha": "web-1",
+          "tipo": "bug-hunt",
+          "tempoEstimadoMin": 2,
+          "titulo": "Vínculo for/id no Painel SI",
+          "enunciado": "Clique na linha onde o <label> não se conecta ao input e corrija.",
+          "pedirNivelCerteza": false,
+          "feedbackErroComum": "O atributo for do label precisa coincidir exatamente com o id do input.",
+          "cardRevisaoGerado": {
+            "frente": "Com o que o atributo 'for' do <label> deve combinar exatamente?",
+            "verso": "Com o atributo 'id' do <input> correspondente.",
+            "tituloArmadilha": "Apontar for para um id inexistente"
+          },
+          "payload": {
+            "linguagem": "html",
+            "codigo": "<form>\n  <label for=\"disciplina\">Disciplina</label>\n  <input id=\"campo\" name=\"disciplina\" type=\"text\">\n</form>",
+            "linhaBug": 2,
+            "opcoesCorrecao": [
+              "<label for=\"campo\">Disciplina</label>",
+              "<label id=\"disciplina\">Disciplina</label>",
+              "<input for=\"campo\">"
+            ],
+            "correcaoCorretaIndex": 0,
+            "avisoGccTraduzido": "Auditoria HTML: <label for=\"disciplina\"> aponta para id inexistente (o input tem id=\"campo\")."
+          }
+        },
+        {
+          "id": "boss3-q6",
+          "microLicao": "W3.4",
+          "trilha": "web-1",
+          "tipo": "predict-code",
+          "tempoEstimadoMin": 2,
+          "titulo": "Box Model: border-box vs content-box",
+          "enunciado": "Qual a largura final renderizada dessa caixa em pixels?",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "Com box-sizing: border-box ativo, padding e border cabem DENTRO de width: 180px — logo a largura externa fica exatamente 180px!",
+          "cardRevisaoGerado": {
+            "frente": "Quanto mede externamente um card com box-sizing: border-box, width: 180px, padding: 16px e border: 2px?",
+            "verso": "180px exatos (padding e border ficam internos ao width).",
+            "tituloArmadilha": "Somar padding e border novamente mesmo com border-box ativo"
+          },
+          "payload": {
+            "linguagem": "css",
+            "codigo": ".card {\n  box-sizing: border-box;\n  width: 180px;\n  padding: 16px;\n  border: 2px solid #323846;\n}",
+            "modoResposta": "alternativas",
+            "alternativas": ["180px", "216px", "198px", "212px"],
+            "respostaEsperada": "180px",
+            "explicacaoAcerto": "Isso! border-box trava a largura total renderizada em 180px."
+          }
+        },
+        {
+          "id": "boss3-q7",
+          "microLicao": "P4.2",
+          "trilha": "projetos-comunicacao",
+          "tipo": "parsons",
+          "tempoEstimadoMin": 3,
+          "titulo": "Sequência segura de branch + merge",
+          "enunciado": "Ordene os comandos para desenvolver 'card.css' em uma branch isolada e integrá-la à main (deixe o distrator de fora).",
+          "pedirNivelCerteza": false,
+          "feedbackErroComum": "Crie a branch com switch -c, comite nela, volte à main com git switch main, e então rode git merge.",
+          "cardRevisaoGerado": {
+            "frente": "Qual erro acontece se você rodar 'git merge feature' enquanto ainda está na própria branch 'feature'?",
+            "verso": "Não mescla na main; para atualizar a main você precisa dar 'git switch main' antes do merge.",
+            "tituloArmadilha": "Executar git merge dentro da branch de origem em vez da main"
+          },
+          "payload": {
+            "linguagem": "logica",
+            "blocos": [
+              { "id": "b31", "codigo": "git switch -c feat-box", "indentacao": 0 },
+              { "id": "b32", "codigo": "git add style.css && git commit -m \"style: box-model\"", "indentacao": 0 },
+              { "id": "b33", "codigo": "git switch main", "indentacao": 0 },
+              { "id": "b34", "codigo": "git merge feat-box", "indentacao": 0 },
+              { "id": "b3_trap", "codigo": "git add programa.exe", "indentacao": 0, "distrator": true }
+            ],
+            "ordemCorretaIds": ["b31", "b32", "b33", "b34"],
+            "dicaOrdem": "Criar branch → commitar nela → voltar para main → mergear."
+          }
+        }
+      ]
+    },
+    {
+      "id": "boss-sprint-4",
+      "sprint": 4,
+      "titulo": "Simulado Geral do 1º Período (Nível Monitoria)",
+      "subtitulo": "Integração final das 5 trilhas: Lógica, Vetores em C, Flexbox/JS, Portfólio e Comunicação PT↔EN.",
+      "tempoSugeridoMin": 20,
+      "notaCorteSeloPct": 75,
+      "questoes": [
+        {
+          "id": "boss4-q1",
+          "microLicao": "L1.7",
+          "trilha": "logica-aplicada",
+          "tipo": "classify-match",
+          "tempoEstimadoMin": 3,
+          "titulo": "Regras de Inferência vs. Falácias",
+          "enunciado": "Classifique cada forma lógica de argumento em Válido ou Falácia.",
+          "pedirNivelCerteza": false,
+          "feedbackErroComum": "Ponens e Tollens são válidos; Afirmar Consequente e Negar Antecedente são falácias.",
+          "cardRevisaoGerado": {
+            "frente": "Quando a conclusão ¬p segue de (p → q) e (¬q), qual regra válida foi aplicada?",
+            "verso": "Modus Tollens.",
+            "tituloArmadilha": "Confundir Modus Tollens com Negação do Antecedente"
+          },
+          "payload": {
+            "categorias": ["Argumento Válido", "Falácia Formal"],
+            "itens": [
+              { "id": "b4a1", "texto": "(p → q), p ⊢ q  (Modus Ponens)", "categoriaCorreta": "Argumento Válido", "explicacao": "Afirma o antecedente." },
+              { "id": "b4a2", "texto": "(p → q), ¬q ⊢ ¬p  (Modus Tollens)", "categoriaCorreta": "Argumento Válido", "explicacao": "Nega o consequente." },
+              { "id": "b4a3", "texto": "(p → q), q ⊢ p  (Afirmar Consequente)", "categoriaCorreta": "Falácia Formal", "explicacao": "Contraexemplo: p=F, q=V." }
+            ]
+          }
+        },
+        {
+          "id": "boss4-q2",
+          "microLicao": "M0.3",
+          "trilha": "base-matematica",
+          "tipo": "predict-code",
+          "tempoEstimadoMin": 2,
+          "titulo": "Hexadecimal em CSS e Byte",
+          "enunciado": "Quantos bits formam a cor completa #FF0080 e qual o valor decimal de cada par FF, 00 e 80?",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "Cada par Hex equivale a 1 byte (8 bits): 0xFF = 255, 0x00 = 0, 0x80 = 128 (total 24 bits RGB).",
+          "cardRevisaoGerado": {
+            "frente": "Quanto vale 0x80 em decimal e por que #FF0080 usa 6 dígitos Hex?",
+            "verso": "0x80 = 8 × 16 = 128; são 3 bytes (R, G, B), e cada byte usa 2 dígitos Hex (total 24 bits).",
+            "tituloArmadilha": "Ler 0x80 como 80 decimal"
+          },
+          "payload": {
+            "linguagem": "css",
+            "codigo": "color: #FF0080; /* RGB: FF | 00 | 80 */",
+            "modoResposta": "alternativas",
+            "alternativas": [
+              "24 bits (3 bytes): 255, 0 e 128",
+              "6 bits: 255, 0 e 80",
+              "16 bits: 15, 0 e 8",
+              "32 bits: 256, 0 e 128"
+            ],
+            "respostaEsperada": "24 bits (3 bytes): 255, 0 e 128",
+            "explicacaoAcerto": "Perfeito! FF=255, 00=0 e 80=128."
+          }
+        },
+        {
+          "id": "boss4-q3",
+          "microLicao": "A2.8",
+          "trilha": "algoritmos-1",
+          "tipo": "bug-hunt",
+          "tempoEstimadoMin": 3,
+          "titulo": "Caça ao Bug em Vetor 1D (Base-0 vs Base-1)",
+          "enunciado": "Um aluno traduziu de Lua para C mas invadiu memória fora do vetor no for! Clique na linha com erro e corrija.",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "Para 5 elementos, índices válidos vão de 0 a 4 (i < 5)! Começar em 1 e ir até <= 5 lê v[5] fora do vetor e pula v[0].",
+          "cardRevisaoGerado": {
+            "frente": "Qual o erro de traduzir 'for i = 1, 5 do' do Lua para 'for (int i = 1; i <= 5; i++)' em C?",
+            "verso": "Pula o índice v[0] e acessa memória inválida em v[5]. O certo em C é i = 0; i < 5; i++.",
+            "tituloArmadilha": "Usar i <= N ao percorrer vetor int v[N] em C"
+          },
+          "payload": {
+            "linguagem": "c",
+            "codigo": "int v[5] = {2, 4, 6, 8, 10};\nint soma = 0;\nfor (int i = 1; i <= 5; i++) {\n    soma += v[i];\n}",
+            "linhaBug": 3,
+            "opcoesCorrecao": [
+              "for (int i = 0; i < 5; i++) {",
+              "for (int i = 0; i <= 5; i++) {",
+              "int v[6] = {2, 4, 6, 8, 10};"
+            ],
+            "correcaoCorretaIndex": 0,
+            "avisoGccTraduzido": "Out-of-Bounds Access: v[5] invade memória além do vetor v[0..4] e pula v[0]."
+          }
+        },
+        {
+          "id": "boss4-q4",
+          "microLicao": "A2.3",
+          "trilha": "algoritmos-1",
+          "tipo": "predict-code",
+          "tempoEstimadoMin": 2,
+          "titulo": "Revisão de C: Divisão inteira vs. (double) cast",
+          "enunciado": "Qual será a saída exata impressa pelas duas linhas de printf?",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "No primeiro printf, (9 / 4) é int/int = 2 antes do cast -> 2.0. No segundo, (double)9 / 4 faz 9.0 / 4 -> 2.25.",
+          "cardRevisaoGerado": {
+            "frente": "Compare '(double)(9 / 4)' vs '(double)9 / 4' em C.",
+            "verso": "2.00 vs 2.25 (parênteses ao redor de 9 / 4 forçam divisão inteira antes do cast).",
+            "tituloArmadilha": "Envolver a/b entre parênteses no cast (double)"
+          },
+          "payload": {
+            "linguagem": "c",
+            "codigo": "int a = 9, b = 4;\nprintf(\"%.2lf | %.2lf\\n\", (double)(a / b), (double)a / b);",
+            "modoResposta": "alternativas",
+            "alternativas": ["2.00 | 2.25", "2.25 | 2.25", "2.00 | 2.00", "2.25 | 2.00"],
+            "respostaEsperada": "2.00 | 2.25",
+            "explicacaoAcerto": "Domínio cirúrgico de Type Casting!"
+          }
+        },
+        {
+          "id": "boss4-q5",
+          "microLicao": "W3.5",
+          "trilha": "web-1",
+          "tipo": "faded-code",
+          "tempoEstimadoMin": 3,
+          "titulo": "Layout Flexbox + Responsivo do Painel SI",
+          "enunciado": "Complete as regras para distribuir os cards em linha com espaço nas pontas no desktop e empilhar no celular.",
+          "pedirNivelCerteza": false,
+          "feedbackErroComum": "justify-content: space-between no desktop e flex-direction: column dentro da media query.",
+          "cardRevisaoGerado": {
+            "frente": "Qual valor de justify-content coloca o 1º item na esquerda, o último na direita e espaça o restante igual?",
+            "verso": "space-between.",
+            "tituloArmadilha": "Tentar simular space-between chutando margin-left manual"
+          },
+          "payload": {
+            "linguagem": "css",
+            "codigoComLacunas": ".cards { display: flex; justify-content: {{jc}}; gap: 1rem; }\n@media (max-width: 720px) {\n  .cards { flex-direction: {{dir}}; }\n}",
+            "lacunas": [
+              { "id": "jc", "respostasAceitas": ["space-between"], "placeholder": "valor", "dicaCurta": "Espalha itens deixando primeiro e último nas pontas." },
+              { "id": "dir", "respostasAceitas": ["column"], "placeholder": "dir", "dicaCurta": "Empilha na vertical em telas estreitas." }
+            ],
+            "explicacaoCompleta": "space-between organiza na linha e column empilha suavemente no mobile."
+          }
+        },
+        {
+          "id": "boss4-q6",
+          "microLicao": "W3.6",
+          "trilha": "web-1",
+          "tipo": "bug-hunt",
+          "tempoEstimadoMin": 3,
+          "titulo": "JS no DOM: Bug de localStorage e ===",
+          "enunciado": "Ao salvar um array de metas no Painel SI, ao recarregar o usuário só lê a string '[object Object]' ou lista quebrada! Onde corrigir?",
+          "pedirNivelCerteza": true,
+          "feedbackErroComum": "localStorage guarda apenas texto! Arrays/objetos precisam ser serializados com JSON.stringify(metas).",
+          "cardRevisaoGerado": {
+            "frente": "Quais duas funções JSON usamos para salvar e ler listas/objetos no localStorage?",
+            "verso": "JSON.stringify(obj) no setItem e JSON.parse(texto) no getItem.",
+            "tituloArmadilha": "Passar array/objeto direto ao localStorage.setItem"
+          },
+          "payload": {
+            "linguagem": "js",
+            "codigo": "const metas = ['L1.7', 'A2.8'];\nlocalStorage.setItem('metas', metas);\nconst salvo = JSON.parse(localStorage.getItem('metas') || '[]');",
+            "linhaBug": 2,
+            "opcoesCorrecao": [
+              "localStorage.setItem('metas', JSON.stringify(metas));",
+              "localStorage.setItem('metas', metas == true);",
+              "localStorage.getItem('metas', JSON.stringify(metas));"
+            ],
+            "correcaoCorretaIndex": 0,
+            "avisoGccTraduzido": "SyntaxError no JSON.parse: sem JSON.stringify(), localStorage gravou texto plano 'L1.7,A2.8' inválido em JSON."
+          }
+        },
+        {
+          "id": "boss4-q7",
+          "microLicao": "P4.3",
+          "trilha": "projetos-comunicacao",
+          "tipo": "predict-code",
+          "tempoEstimadoMin": 2,
+          "titulo": "Deploy limpo no GitHub Pages",
+          "enunciado": "Para que seu Painel Pessoal SI abra direto ao acessar a URL do GitHub Pages sem erro 404, o que deve estar correto na raiz publicada?",
+          "pedirNivelCerteza": false,
+          "feedbackErroComum": "A raiz publicada precisa ter 'index.html' em minúsculas e todas as referências de CSS/JS sem barra inicial quebrada ou maiúsculas divergentes.",
+          "cardRevisaoGerado": {
+            "frente": "Qual arquivo a hospedagem estática (GitHub Pages) busca por padrão na pasta raiz?",
+            "verso": "index.html (em letras minúsculas).",
+            "tituloArmadilha": "Subir apenas pagina-principal.html esperando abrir na raiz sem index.html"
+          },
+          "payload": {
+            "linguagem": "html",
+            "codigo": "https://usuario.github.io/painel-si/",
+            "modoResposta": "alternativas",
+            "alternativas": [
+              "Arquivo index.html minúsculo na raiz + links relativos exatos + README.md",
+              "Arquivo Painel.C compilado em .exe na raiz",
+              "Pasta node_modules inteira enviada via git add .",
+              "Não precisa de arquivo HTML se houver README.md"
+            ],
+            "respostaEsperada": "Arquivo index.html minúsculo na raiz + links relativos exatos + README.md",
+            "explicacaoAcerto": "Perfeito! Portfólio no ar com zero 404."
+          }
+        },
+        {
+          "id": "boss4-q8",
+          "microLicao": "P4.4",
+          "trilha": "projetos-comunicacao",
+          "tipo": "classify-match",
+          "tempoEstimadoMin": 3,
+          "titulo": "Vocabulário Técnico PT ↔ EN (Modo Monitoria)",
+          "enunciado": "Ligue cada termo em inglês à armadilha real que ele descreve no 1º período.",
+          "pedirNivelCerteza": false,
+          "feedbackErroComum": "Edge Case = Caso de Borda; Fall-Through = switch sem break; Strict Equality = ===; Contrapositive = ¬q → ¬p.",
+          "cardRevisaoGerado": {
+            "frente": "Como traduzir e exemplificar 'Edge Case' e 'Strict Equality'?",
+            "verso": "Caso de Borda (ex.: 0, negativo, 100%) e Igualdade Estrita (=== em JS sem coerção).",
+            "tituloArmadilha": "Não conseguir explicar com exemplo concreto um termo técnico que você decorou"
+          },
+          "payload": {
+            "categorias": ["Edge Case (Caso de Borda)", "Switch Fall-Through", "Strict Equality (===)", "Contrapositive"],
+            "itens": [
+              { "id": "b4v1", "texto": "Testar entrada 0 0 no Beecrowd 1046 ou 2 no teste de primo", "categoriaCorreta": "Edge Case (Caso de Borda)", "explicacao": "Entradas extremas/especiais." },
+              { "id": "b4v2", "texto": "Esquecer break e executar o case de baixo em C", "categoriaCorreta": "Switch Fall-Through", "explicacao": "Deslizamento entre cases." },
+              { "id": "b4v3", "texto": "Evitar '5' == 5 usando operador que compara valor e tipo no JS", "categoriaCorreta": "Strict Equality (===)", "explicacao": "Igualdade estrita em JavaScript." },
+              { "id": "b4v4", "texto": "Reescrever (p → q) de forma equivalente como (¬q → ¬p)", "categoriaCorreta": "Contrapositive", "explicacao": "Contrapositiva em Lógica Aplicada." }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

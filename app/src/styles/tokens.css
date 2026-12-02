@@ -1,0 +1,54 @@
+:root {
+  /* === Superfícies (Grafite Escuro de Baixo Brilho) === */
+  --bg-canvas: #090A0D;      /* Fundo geral da página */
+  --bg-surface: #111318;     /* Cards de lição, simuladores e tabelas */
+  --bg-elevated: #181B22;    /* Modais, Command Palette (Ctrl+K), popovers */
+  --bg-inset: #0D0F14;       /* Área de código, terminal Git e células vazias */
+
+  /* === Bordas === */
+  --border-subtle: #222631;  /* Separação padrão entre cards e linhas de tabela */
+  --border-strong: #323846;  /* Hover de cards, botões secundários e inputs */
+
+  /* === Tipografia === */
+  --text-primary: #F3F4F6;   /* Títulos e texto principal (alto contraste) */
+  --text-secondary: #9CA3AF; /* Subtítulos, descrições e rótulos de apoio */
+  --text-muted: #6B7280;     /* Metadados discretos, timestamps e placeholders */
+
+  /* === Cores Semânticas Invariantes === */
+  /* AZUL: Entrada / Conjunto A / Bit / Fio Energizado / Tag / Foco / Pedindo Revisão */
+  --sem-blue: #3B82F6;
+  --sem-blue-text: #60A5FA;
+  --sem-blue-bg: rgba(59, 130, 246, 0.12);
+  --sem-blue-border: rgba(59, 130, 246, 0.35);
+
+  /* VERDE: Saída / Conjunto B / Ligado (1) / Byte / Válido / Tautologia / Memória Fresca */
+  --sem-green: #22C55E;
+  --sem-green-text: #4ADE80;
+  --sem-green-bg: rgba(34, 197, 94, 0.12);
+  --sem-green-border: rgba(34, 197, 94, 0.35);
+
+  /* AMARELO / ÂMBAR: Sinal ON no nó / Alerta de Armadilha / Atenção / Linha Destacada */
+  --sem-amber: #F59E0B;
+  --sem-amber-text: #FACC15;
+  --sem-amber-bg: rgba(250, 204, 21, 0.12);
+  --sem-amber-border: rgba(250, 204, 21, 0.35);
+
+  /* CORAL SUAVE: Erro lógico / Contradição / Bug / Divergência / Memória Esfriando */
+  --sem-coral: #EF4444;
+  --sem-coral-text: #F87171;
+  --sem-coral-bg: rgba(248, 113, 113, 0.12);
+  --sem-coral-border: rgba(248, 113, 113, 0.35);
+
+  /* CINZA APAGADO: Desligado (0 / OFF) / Fio inativo / Bloqueado */
+  --sem-off: #4B5563;
+  --sem-off-bg: rgba(75, 85, 99, 0.14);
+
+  /* === Tipografia & Espaçamento === */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --topbar-height: 48px;
+}

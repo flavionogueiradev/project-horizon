@@ -1,0 +1,151 @@
+{
+  "id": "L1.3",
+  "trilha": "logica-aplicada",
+  "sprint": 2,
+  "titulo": "Precedência de Conectivos e Tabelas-Verdade (2ⁿ linhas)",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Construir tabelas-verdade de 4 e 8 linhas aplicando a precedência ¬ > ∧ > ∨ > → > ↔.",
+  "ganchoCuriosidade": "Trocar o escopo de ¬p ∧ q por ¬(p ∧ q) muda totalmente a resposta na prova de Lógica e no if em C.",
+  "termosChave": [
+    {
+      "pt": "Precedência de Operadores",
+      "en": "Operator Precedence",
+      "definicaoCurta": "Ordem fixa de avaliação sem parênteses: ¬ primeiro, depois ∧, ∨, → e por último ↔."
+    },
+    {
+      "pt": "Subfórmula",
+      "en": "Subformula",
+      "definicaoCurta": "Cada bloco menor dentro da fórmula que ganha uma coluna intermediária na tabela."
+    },
+    {
+      "pt": "Tabela-Verdade",
+      "en": "Truth Table",
+      "definicaoCurta": "Mapa completo com todas as 2^n combinações possíveis de V e F das variáveis."
+    }
+  ],
+  "analogia": {
+    "titulo": "Expressão numérica da escola: × vem antes de +",
+    "texto": "Na aritmética, 2 + 3 × 4 não dá 20 porque a multiplicação manda antes da soma. Na lógica é igual: se não houver parênteses, cada conectivo tem uma fila de prioridade fixa.",
+    "blocosExplicativos": [
+      {
+        "tipo": "katex",
+        "formula": "\\neg \\;>\\; \\land \\;>\\; \\lor \\;>\\; \\to \\;>\\; \\leftrightarrow",
+        "legenda": "Ordem de força da esquerda (mais forte) para a direita (mais fraco). Parênteses () sempre vencem todos."
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Não confunda escopo da negação com e sem parênteses",
+        "esquerda": {
+          "rotulo": "Sem parênteses",
+          "simbolo": "¬p ∧ q",
+          "definicao": "O ¬ agarra apenas a variável p; equivale a (¬p) ∧ q.",
+          "exemplo": "Se p=V e q=V → F ∧ V = F"
+        },
+        "direita": {
+          "rotulo": "Com parênteses",
+          "simbolo": "¬(p ∧ q)",
+          "definicao": "Primeiro resolve p ∧ q; depois nega o resultado inteiro.",
+          "exemplo": "Se p=V e q=F → ¬(F) = V"
+        }
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Tamanho da tabela-verdade e casos de atenção",
+        "colunas": ["Variáveis (n)", "Linhas (2ⁿ)", "Exemplo", "Caso que mais derruba em prova"],
+        "linhas": [
+          ["1 (p)", "2 linhas", "p ∨ ¬p", "¬p apenas inverte V ↔ F"],
+          ["2 (p, q)", "4 linhas", "p → q", "F → F resulta em V (só V → F dá F)"],
+          ["3 (p, q, r)", "8 linhas", "(p ∧ q) → r", "p → q → r agrupa à direita: p → (q → r)"]
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "truth-table",
+    "configId": "truth-table-L1.3",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D1.3-predict-precedencia",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Montando passo a passo a tabela de ¬p ∧ q",
+      "linguagem": "logica",
+      "codigoOuExpressao": "1. Liste as colunas base: p | q (4 linhas: VV, VF, FV, FF)\n2. Como ¬ tem maior precedência, calcule primeiro a coluna ¬p\n3. Combine ¬p com q usando ∧ (só é V se ambos forem V)\n4. Resultado final ¬p ∧ q: F, F, V, F (só é V quando p=F e q=V!)",
+      "anotacoesLinha": [
+        {
+          "linha": 1,
+          "explicacao": "Com 2 variáveis, sempre começamos com 2² = 4 linhas na ordem VV, VF, FV, FF."
+        },
+        {
+          "linha": 2,
+          "explicacao": "Sem parênteses, ¬ agarra apenas o p antes do ∧: ¬p vira F, F, V, V."
+        },
+        {
+          "linha": 3,
+          "explicacao": "Na conjunção (∧), comparamos a coluna ¬p com a coluna q linha por linha."
+        },
+        {
+          "linha": 4,
+          "explicacao": "A única linha onde ¬p = V e q = V é a 3ª linha (p=F, q=V)."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D1.3-classifica-conectivos"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D1.3-p5-tabela-precedencia"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique em 1 ou 2 frases: qual é a ordem de precedência dos conectivos e por que ¬p ∧ q é diferente de ¬(p ∧ q)?",
+    "pontosChaveMonitoria": [
+      "Citar a ordem ¬ > ∧ > ∨ > → > ↔ (parênteses sempre primeiro).",
+      "Explicar que em ¬p ∧ q a negação atinge somente p, enquanto ¬(p ∧ q) nega a conjunção inteira.",
+      "Mencionar que o número de linhas cresce como 2ⁿ para n variáveis."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-prec",
+        "titulo": "Ordem de precedência sem dúvida",
+        "criterio": "Consigo indicar qual conectivo resolver primeiro em fórmulas sem parênteses."
+      },
+      {
+        "id": "chk-cond",
+        "titulo": "Condicional F → F dominado",
+        "criterio": "Sei que apenas V → F resulta em F; todos os outros 3 casos dão V."
+      },
+      {
+        "id": "chk-linhas",
+        "titulo": "Contagem de 2ⁿ linhas",
+        "criterio": "Acerto de cabeça que 2 variáveis geram 4 linhas e 3 variáveis geram 8 linhas."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "L1.3-base-1",
+        "frente": "Qual é a ordem de precedência dos conectivos lógicos (do mais forte ao mais fraco)?",
+        "verso": "Parênteses () → ¬ (negação) → ∧ (e) → ∨ (ou) → → (condicional) → ↔ (bicondicional).",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "L1.3-base-2",
+        "frente": "Quantas linhas tem a tabela-verdade de uma fórmula com 3 variáveis (p, q, r)?",
+        "verso": "2³ = 8 linhas.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "L1.3-base-3",
+        "frente": "No condicional p → q, qual é o ÚNICO caso que resulta em Falso (F)?",
+        "verso": "Quando p = V e q = F (antecedente verdadeiro e consequente falso). F → F resulta em V.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "L1.3-base-4",
+        "frente": "O que significa 'Operator Precedence' e 'Subformula' em Lógica?",
+        "verso": "Precedência de Operadores (ordem de avaliação) e Subfórmula (parte menor que vira coluna na tabela).",
+        "tagTipo": "vocabulario"
+      }
+    ]
+  }
+}

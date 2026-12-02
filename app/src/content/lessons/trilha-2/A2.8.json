@@ -1,0 +1,123 @@
+{
+  "id": "A2.8",
+  "trilha": "algoritmos-1",
+  "sprint": 4,
+  "titulo": "Vetores 1D em C (índice 0, for, menor/maior)",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Declarar e percorrer vetores v[0..n-1] em C superando o índice 1 do Lua e buscando o menor elemento.",
+  "ganchoCuriosidade": "Em Lua listas começam no 1; em C começam no 0 e acessar v[n] invade memória que não é sua.",
+  "termosChave": [
+    {
+      "pt": "Índice Base Zero",
+      "en": "Zero-Based Indexing",
+      "definicaoCurta": "Em C, um vetor int v[5] tem posições válidas de v[0] até v[4] (nunca v[5]!)."
+    },
+    {
+      "pt": "Estouro de Limite",
+      "en": "Out-of-Bounds Access",
+      "definicaoCurta": "Ler v[-1] ou v[N] acessa lixo de memória fora do vetor, gerando comportamento indefinido."
+    },
+    {
+      "pt": "Troca In-Place (Auxiliar)",
+      "en": "In-Place Swap",
+      "definicaoCurta": "Para trocar v[i] com v[j] em C sem apagar dado, salve antes em aux: aux = v[i]; v[i] = v[j]; v[j] = aux;."
+    }
+  ],
+  "analogia": {
+    "titulo": "Prédio europeu onde o térreo é o andar 0",
+    "texto": "Em Lua você entrava no apartamento 1 primeiro. Em C (e JavaScript!), o primeiro elemento sempre mora no índice 0 — se o prédio tem N apartamentos, eles vão do 0 até N - 1.",
+    "blocosExplicativos": [
+      {
+        "tipo": "codigo-comparativo",
+        "titulo": "Diferença crítica Lua (índice 1) → C (índice 0)",
+        "origemLinguagem": "lua",
+        "codigoOrigem": "local v = {10, 20, 30}\nfor i = 1, #v do\n    print(v[i])\nend",
+        "codigoC": "int v[3] = {10, 20, 30};\nfor (int i = 0; i < 3; i++) {\n    printf(\"%d\\n\", v[i]);\n}",
+        "observacao": "Note i < 3 (estritamente menor!), percorrendo os índices 0, 1 e 2. Usar i <= 3 invade v[3]!"
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Armadilhas clássicas em Vetores (Beecrowd 1173 / 1175 / 1180)",
+        "esquerda": {
+          "rotulo": "Acessar antes de 0 ou além de N-1",
+          "simbolo": "for (i = 0; i <= N; i++)",
+          "definicao": "No último passo lê/escreve em v[N], fora do vetor!",
+          "exemplo": "No 1173, fazer N[i-1] com i=0 lê lixo N[-1]!"
+        },
+        "direita": {
+          "rotulo": "Laço seguro base-zero",
+          "simbolo": "for (i = 0; i < N; i++)",
+          "definicao": "Garante exatamente N voltas de 0 até N-1.",
+          "exemplo": "No 1175, inverter de 20 posições vai só até i < 10!"
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-A2.8",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D2.8-predict-indice-zero",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Buscando o menor valor e sua posição (Base Beecrowd 1180)",
+      "linguagem": "c",
+      "codigoOuExpressao": "int v[1000], n, menor, pos = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) scanf(\"%d\", &v[i]);\nmenor = v[0];\nfor (int i = 1; i < n; i++) {\n    if (v[i] < menor) { menor = v[i]; pos = i; }\n}\nprintf(\"Menor valor: %d\\nPosicao: %d\\n\", menor, pos);",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "Preenche da posição 0 até n-1 passando &v[i] no scanf."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Inicializa 'menor' com o primeiro elemento real v[0] e pos = 0."
+        },
+        {
+          "linha": 5,
+          "explicacao": "Compara de i = 1 até n-1 atualizando tanto o menor quanto o índice 'pos'."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D2.8-faded-inversao-vetor"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [1180],
+    "beecrowdReforco": [1172, 1173, 1174, 1175],
+    "desafiosProprios": ["D2.8-p5-bug-limite-vetor"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Por que ao inverter um vetor de 20 posições (Beecrowd 1175) o laço for vai apenas até i < 10 e por que usamos i < n em C?",
+    "pontosChaveMonitoria": [
+      "Em C, um vetor int v[N] vai de v[0] até v[N-1]; usar i <= N causa acesso fora dos limites.",
+      "Inicialize menor/maior com v[0] (e pos = 0) em vez de chutar 0.",
+      "Para inverter um vetor in-place, troque i com (tam - 1 - i) percorrendo somente a primeira metade (i < tam / 2)."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-a28-idx",
+        "titulo": "Índices 0 até N-1 sem invasão",
+        "criterio": "Percorro vetores com i = 0; i < n; i++ sem cair no hábito de começar no 1."
+      },
+      {
+        "id": "chk-a28-bee",
+        "titulo": "Essencial 1180 (Menor e Posição)",
+        "criterio": "Resolvi o 1180 no Beecrowd reportando posição base-0 correta."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "A2.8-base-1",
+        "frente": "Se declararmos 'int v[10];' em C, quais são o primeiro e o último índices válidos?",
+        "verso": "Primeiro: v[0]. Último: v[9]. Acessar v[10] é fora dos limites (Out-of-Bounds).",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "A2.8-base-2",
+        "frente": "Ao inverter um vetor de 20 posições (0..19) trocando v[i] com v[19 - i], até qual índice o 'for' deve ir?",
+        "verso": "Apenas até i < 10 (metade)! Se for até i < 20, você destroca tudo e o vetor volta ao original.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

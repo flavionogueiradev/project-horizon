@@ -1,0 +1,689 @@
+{
+  "challenges": [
+    {
+      "id": "D2.1-divisao-inteira",
+      "microLicao": "A2.3",
+      "trilha": "algoritmos-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Armadilha da divisão inteira antes do cast",
+      "enunciado": "Observe o trecho em C abaixo. O que será impresso exatamente no terminal?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Como (a / b) está entre parênteses, C executa primeiro int / int (7 / 2 = 3, truncando o .5) e só depois converte o 3 para double (3.0).",
+      "cardRevisaoGerado": {
+        "frente": "Por que (double)(7 / 2) imprime 3.0 e não 3.5 em C?",
+        "verso": "Porque os parênteses forçam 7 / 2 (int / int = 3) antes do cast. O correto é (double)a / b.",
+        "tituloArmadilha": "Cast (double) fora dos parênteses de (a / b)"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int a = 7, b = 2;\nprintf(\"%.1f\\n\", (double)(a / b));",
+        "modoResposta": "alternativas",
+        "alternativas": ["3.5", "3.0", "3", "Erro de compilação"],
+        "respostaEsperada": "3.0",
+        "linhaDestaque": 2,
+        "explicacaoAcerto": "Exato! Dentro de (a / b), ambos são int, então C calcula 3 primeiro; só depois (double) transforma 3 em 3.0."
+      }
+    },
+    {
+      "id": "D2.4-parsons-tempo",
+      "microLicao": "A2.3",
+      "trilha": "algoritmos-1",
+      "tipo": "parsons",
+      "tempoEstimadoMin": 4,
+      "titulo": "Monte a decomposição de tempo sem cair no distrator",
+      "enunciado": "Ordene os blocos necessários para ler totalSeg e calcular horas, minutos e segundos. Cuidado: há 1 bloco armadilha que não deve ser usado!",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Lembre da cascata: calcule horas com / 3600, extraia o resto com % 3600 e só então divida esse resto por 60.",
+      "cardRevisaoGerado": {
+        "frente": "Na conversão de segundos em horas:minutos:segundos, qual variável dividimos por 60 para achar os minutos?",
+        "verso": "Dividimos o resto (totalSeg % 3600) por 60, e não o totalSeg original.",
+        "tituloArmadilha": "Dividir totalSeg direto por 60 ao calcular minutos"
+      },
+      "payload": {
+        "linguagem": "c",
+        "blocos": [
+          {
+            "id": "p1",
+            "codigo": "scanf(\"%d\", &totalSeg);",
+            "indentacao": 0
+          },
+          {
+            "id": "p2",
+            "codigo": "horas = totalSeg / 3600;",
+            "indentacao": 0
+          },
+          {
+            "id": "p3",
+            "codigo": "resto = totalSeg % 3600;",
+            "indentacao": 0
+          },
+          {
+            "id": "p4",
+            "codigo": "minutos = resto / 60;",
+            "indentacao": 0
+          },
+          {
+            "id": "p5",
+            "codigo": "segundos = resto % 60;",
+            "indentacao": 0
+          },
+          {
+            "id": "p_trap",
+            "codigo": "minutos = totalSeg / 60;",
+            "indentacao": 0,
+            "distrator": true
+          }
+        ],
+        "ordemCorretaIds": ["p1", "p2", "p3", "p4", "p5"],
+        "dicaOrdem": "Leia totalSeg, extraia horas e resto por 3600, depois use esse resto para minutos e segundos (deixe o distrator de fora)."
+      }
+    },
+    {
+      "id": "D2.3-p5-bug-centavos",
+      "microLicao": "A2.3",
+      "trilha": "algoritmos-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 4,
+      "titulo": "Caça ao Bug: Por que o Beecrowd 1021 perde 1 centavo?",
+      "enunciado": "Um aluno tentou usar módulo % diretamente em double no 1021. Clique na linha inválida e escolha a correção segura.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Em C, o operador % não funciona em double e subtrair 0.01 diretamente perde precisão. Converta o valor para centavos inteiros (int) antes!",
+      "cardRevisaoGerado": {
+        "frente": "Por que 'valor % 100' com valor double não compila em C no Beecrowd 1021?",
+        "verso": "Porque % só aceita inteiros; multiplique valor por 100 (+ 0.5) para um int centavos antes de usar / e %.",
+        "tituloArmadilha": "Usar operador % em double no Beecrowd 1021"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "double valor;\nscanf(\"%lf\", &valor);\nint notas100 = valor / 100;\nint resto = valor % 100;",
+        "linhaBug": 4,
+        "opcoesCorrecao": [
+          "int centavos = (int)(valor * 100 + 0.5); // e usar / e % em centavos",
+          "double resto = valor % 100.0;",
+          "int resto = (double)valor % 100;"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "error: invalid operands to binary % (have 'double' and 'int') — % exige inteiros.",
+        "dicaPrimeiroErro": "Verifique em qual linha o operador % está sendo aplicado sobre uma variável double."
+      }
+    },
+    {
+      "id": "D2.1-predict-hello-newline",
+      "microLicao": "A2.1",
+      "trilha": "algoritmos-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o veredito no Beecrowd 1000",
+      "enunciado": "Um aluno submeteu o código abaixo no Beecrowd 1000 (que exige 'Hello World!\\n'). Qual veredito ele receberá?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "O texto 'Hello World!' bate, mas faltou o '\\n' no final — no Beecrowd isso gera Presentation Error!",
+      "cardRevisaoGerado": {
+        "frente": "O que acontece no Beecrowd 1000 ao escrever printf(\"Hello World!\"); sem \\n?",
+        "verso": "Recebe Presentation Error porque o juiz exige a quebra de linha final (\\n).",
+        "tituloArmadilha": "Omitir \\n no último printf no Beecrowd"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "#include <stdio.h>\nint main(void) {\n    printf(\"Hello World!\");\n    return 0;\n}",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "Accepted",
+          "Presentation Error (faltou \\n)",
+          "Wrong Answer (W maiúsculo errado)",
+          "Erro de compilação"
+        ],
+        "respostaEsperada": "Presentation Error (faltou \\n)",
+        "linhaDestaque": 3,
+        "explicacaoAcerto": "Correto! Sem o \\n final o Beecrowd devolve Presentation Error."
+      }
+    },
+    {
+      "id": "D2.1-parsons-soma",
+      "microLicao": "A2.1",
+      "trilha": "algoritmos-1",
+      "tipo": "parsons",
+      "tempoEstimadoMin": 4,
+      "titulo": "Monte o programa completo do Beecrowd 1001",
+      "enunciado": "Ordene os blocos para ler A e B, somar em X e imprimir 'X = ...' corretamente (ignore o distrator!).",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Comece com #include <stdio.h> e int main(void) {, leia A e B com &, some e imprima com \\n.",
+      "cardRevisaoGerado": {
+        "frente": "No Beecrowd 1001, qual o erro de escrever printf(\"X=%d\\n\", x);?",
+        "verso": "Faltam os espaços ao redor do '=': o enunciado exige \"X = %d\\n\".",
+        "tituloArmadilha": "Esquecer os espaços em 'X = %d\\n'"
+      },
+      "payload": {
+        "linguagem": "c",
+        "blocos": [
+          { "id": "b1", "codigo": "#include <stdio.h>", "indentacao": 0 },
+          { "id": "b2", "codigo": "int main(void) {", "indentacao": 0 },
+          { "id": "b3", "codigo": "int a, b, x;", "indentacao": 1 },
+          { "id": "b4", "codigo": "scanf(\"%d %d\", &a, &b);", "indentacao": 1 },
+          { "id": "b5", "codigo": "x = a + b;\nprintf(\"X = %d\\n\", x);", "indentacao": 1 },
+          { "id": "b6", "codigo": "return 0;\n}", "indentacao": 0 },
+          { "id": "b_trap", "codigo": "scanf(\"%d %d\", a, b);", "indentacao": 1, "distrator": true }
+        ],
+        "ordemCorretaIds": ["b1", "b2", "b3", "b4", "b5", "b6"],
+        "dicaOrdem": "Header → main → declara variáveis → scanf com & → soma + printf → return 0."
+      }
+    },
+    {
+      "id": "D2.1-p5-bug-ponto-virgula",
+      "microLicao": "A2.1",
+      "trilha": "algoritmos-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao Bug: Instrução sem ponto e vírgula",
+      "enunciado": "Um programador vindo do Python esqueceu um ';' neste código C. Clique na linha com erro e escolha a correção.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Em C, toda instrução dentro de main termina com ponto e vírgula (;).",
+      "cardRevisaoGerado": {
+        "frente": "Se o gcc acusar \"expected ';' before 'return'\", onde quase sempre está o erro?",
+        "verso": "Na linha IMEDIATAMENTE ANTERIOR ao return, onde faltou o ';'.",
+        "tituloArmadilha": "Procurar o erro só na linha do return"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "#include <stdio.h>\nint main(void) {\n    int a = 5, b = 3;\n    printf(\"%d\\n\", a + b)\n    return 0;\n}",
+        "linhaBug": 4,
+        "opcoesCorrecao": [
+          "printf(\"%d\\n\", a + b);",
+          "return 0",
+          "int main(void);"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "error: expected ';' before 'return' — faltou ponto e vírgula no fim do printf na linha 4."
+      }
+    },
+    {
+      "id": "D2.2-predict-float-precisao",
+      "microLicao": "A2.2",
+      "trilha": "algoritmos-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o risco de usar float no Beecrowd 1002",
+      "enunciado": "Qual o erro grave escondido no scanf abaixo quando 'raio' foi declarado como double?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Para ler double no scanf é obrigatório usar \"%lf\" (long float). Usar \"%f\" lê lixo de 32 bits!",
+      "cardRevisaoGerado": {
+        "frente": "Qual especificador é obrigatório para ler um double com scanf em C?",
+        "verso": "\"%lf\" (ex.: scanf(\"%lf\", &raio);). Usar \"%f\" causa erro silencioso na leitura.",
+        "tituloArmadilha": "Usar %f no scanf para ler variável double"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "double raio;\nscanf(\"%f\", &raio);\nprintf(\"%.4lf\\n\", 3.14159 * raio * raio);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "scanf(\"%f\", &raio) lê errado porque double exige \"%lf\"",
+          "printf não aceita %.4lf",
+          "Não pode multiplicar 3 variáveis juntas",
+          "O código está 100% perfeito"
+        ],
+        "respostaEsperada": "scanf(\"%f\", &raio) lê errado porque double exige \"%lf\"",
+        "linhaDestaque": 2,
+        "explicacaoAcerto": "Exato! Em scanf, double exige obrigatoriamente \"%lf\"!"
+      }
+    },
+    {
+      "id": "D2.2-faded-scanf-double",
+      "microLicao": "A2.2",
+      "trilha": "algoritmos-1",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete a leitura e formatação em double (Base 1002)",
+      "enunciado": "Preencha as 3 lacunas para ler 'raio' em double e imprimir 'A=...' com 4 casas decimais.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Use double no tipo, %lf com &raio no scanf, e %.4lf no printf.",
+      "cardRevisaoGerado": {
+        "frente": "Como imprimir um double com exatamente 4 casas decimais em C?",
+        "verso": "Com %.4lf (ou %.4f) no printf, nunca esquecendo \\n ao final.",
+        "tituloArmadilha": "Esquecer o ponto em %.4lf e escrever %4lf"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "{{tipo}} raio, area;\nscanf(\"{{spec}}\", &raio);\narea = 3.14159 * raio * raio;\nprintf(\"A={{fmt}}\\n\", area);",
+        "lacunas": [
+          { "id": "tipo", "respostasAceitas": ["double"], "placeholder": "tipo", "dicaCurta": "Tipo decimal de 64 bits padrão no Beecrowd." },
+          { "id": "spec", "respostasAceitas": ["%lf"], "placeholder": "%...", "dicaCurta": "Especificador de leitura de double no scanf." },
+          { "id": "fmt", "respostasAceitas": ["%.4lf", "%.4f"], "placeholder": "%...", "dicaCurta": "Formato com 4 casas decimais." }
+        ],
+        "explicacaoCompleta": "double + %lf no scanf + %.4lf no printf garante precisão máxima no Beecrowd 1002."
+      }
+    },
+    {
+      "id": "D2.2-p5-bug-falta-ecomercial",
+      "microLicao": "A2.2",
+      "trilha": "algoritmos-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao Bug: Falta de & no scanf",
+      "enunciado": "Encontre a linha que faz o programa travar ou gravar lixo ao ler dois inteiros e uma letra.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Toda variável no scanf precisa de & antes do nome (exceto strings/arrays).",
+      "cardRevisaoGerado": {
+        "frente": "O que o aviso do gcc 'format %d expects argument of type int *, but argument 2 has type int' quer dizer?",
+        "verso": "Você esqueceu o & antes da variável no scanf!",
+        "tituloArmadilha": "Passar variável sem & para o scanf"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int idade;\nchar turma;\nscanf(\"%d\", idade);\nscanf(\" %c\", &turma);",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "scanf(\"%d\", &idade);",
+          "scanf(\"%d\", *idade);",
+          "scanf(\"%lf\", &idade);"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "warning: format '%d' expects argument of type 'int *', but argument 2 has type 'int' — faltou & em idade."
+      }
+    },
+    {
+      "id": "D2.4-predict-atribuicao-if",
+      "microLicao": "A2.4",
+      "trilha": "algoritmos-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Preveja o estrago de 'if (x = 0)' em C",
+      "enunciado": "Observe com atenção o operador dentro do if. O que será impresso na tela?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "if (x = 0) NÃO compara! Ele atribui 0 a x e avalia 0 como Falso — logo entra no else e imprime x atualizado para 0!",
+      "cardRevisaoGerado": {
+        "frente": "Por que 'int x = 10; if (x = 0) ... else printf(\"%d\", x);' imprime 0?",
+        "verso": "Porque '=' atribui 0 a x e retorna 0 (Falso), caindo no else com x já alterado para 0.",
+        "tituloArmadilha": "Escrever = no lugar de == dentro de if"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int x = 10;\nif (x = 0) {\n    printf(\"Igual a zero\\n\");\n} else {\n    printf(\"Diferente: %d\\n\", x);\n}",
+        "modoResposta": "alternativas",
+        "alternativas": ["Diferente: 0", "Diferente: 10", "Igual a zero", "Erro de compilação"],
+        "respostaEsperada": "Diferente: 0",
+        "linhaDestaque": 2,
+        "explicacaoAcerto": "Armadilha clássica desarmada! x = 0 atribui 0 em x (Falso) e vai para o else imprimindo x = 0."
+      }
+    },
+    {
+      "id": "D2.4-parsons-bhaskara",
+      "microLicao": "A2.4",
+      "trilha": "algoritmos-1",
+      "tipo": "parsons",
+      "tempoEstimadoMin": 4,
+      "titulo": "Ordene a proteção segura da Fórmula de Bhaskara (1036)",
+      "enunciado": "Monte os blocos para calcular delta, proteger casos impossíveis e só então calcular R1 (deixe o distrator de fora).",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Sempre calcule delta e verifique (a == 0 || delta < 0) ANTES de chamar sqrt(delta).",
+      "cardRevisaoGerado": {
+        "frente": "Quais as duas condições que tornam Bhaskara 'Impossivel calcular' no Beecrowd 1036?",
+        "verso": "a == 0 (divisão por zero) OU delta < 0 (raiz quadrada de número negativo).",
+        "tituloArmadilha": "Calcular sqrt(delta) antes de testar delta < 0"
+      },
+      "payload": {
+        "linguagem": "c",
+        "blocos": [
+          { "id": "bh1", "codigo": "double delta = b * b - 4 * a * c;", "indentacao": 0 },
+          { "id": "bh2", "codigo": "if (a == 0 || delta < 0) {", "indentacao": 0 },
+          { "id": "bh3", "codigo": "printf(\"Impossivel calcular\\n\");", "indentacao": 1 },
+          { "id": "bh4", "codigo": "} else {", "indentacao": 0 },
+          { "id": "bh5", "codigo": "double r1 = (-b + sqrt(delta)) / (2 * a);", "indentacao": 1 },
+          { "id": "bh6", "codigo": "}", "indentacao": 0 },
+          { "id": "bh_trap", "codigo": "double r1 = (-b + sqrt(delta)) / 2 * a;", "indentacao": 1, "distrator": true }
+        ],
+        "ordemCorretaIds": ["bh1", "bh2", "bh3", "bh4", "bh5", "bh6"],
+        "dicaOrdem": "Calcule delta → proteja (a == 0 || delta < 0) → calcule r1 no else com parênteses em (2 * a)."
+      }
+    },
+    {
+      "id": "D2.4-p5-bug-parenteses-bhaskara",
+      "microLicao": "A2.4",
+      "trilha": "algoritmos-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao Bug: Fórmula de Bhaskara sem parênteses no divisor",
+      "enunciado": "Clique na linha onde o cálculo de R1 erra por precedência entre / e * e corrija-a.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Sem parênteses em (2 * a), o compilador faz primeiro dividir por 2 e depois multiplica por a.",
+      "cardRevisaoGerado": {
+        "frente": "Na fórmula de Bhaskara em C, por que / 2 * a gera Wrong Answer?",
+        "verso": "Porque / e * são avaliados da esquerda para a direita: ((...)/2) * a. O correto é / (2 * a).",
+        "tituloArmadilha": "Omitir parênteses em (2 * a) no denominador"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "double delta = b * b - 4 * a * c;\nif (a == 0 || delta < 0)\n    printf(\"Impossivel calcular\\n\");\nelse\n    printf(\"R1 = %.5lf\\n\", (-b + sqrt(delta)) / 2 * a);",
+        "linhaBug": 5,
+        "opcoesCorrecao": [
+          "printf(\"R1 = %.5lf\\n\", (-b + sqrt(delta)) / (2 * a));",
+          "printf(\"R1 = %.5lf\\n\", -b + sqrt(delta) / (2 * a));",
+          "printf(\"R1 = %.5lf\\n\", (-b + sqrt(delta)) * 2 / a);"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Erro lógico de precedência: / 2 * a equivale a dividir por 2 e multiplicar por 'a'!"
+      }
+    },
+    {
+      "id": "D2.5-predict-fallthrough",
+      "microLicao": "A2.5",
+      "trilha": "algoritmos-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o fall-through no switch sem break",
+      "enunciado": "Com op = 2, qual é a saída exata impressa por este switch com um bug?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Como case 2 não tem break;, o código executa 'B', desliza para case 3 e imprime 'C', e só para no break; do case 3!",
+      "cardRevisaoGerado": {
+        "frente": "Em C, se um 'case 2' não tiver 'break;' ao final, o que acontece quando op == 2?",
+        "verso": "Executa o bloco do case 2 e cai direto nos cases seguintes (fall-through) até achar um break ou o fim do switch.",
+        "tituloArmadilha": "Achar que o switch para automaticamente no próximo 'case'"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int op = 2;\nswitch (op) {\n    case 1: printf(\"A\"); break;\n    case 2: printf(\"B\");\n    case 3: printf(\"C\"); break;\n    default: printf(\"D\");\n}",
+        "modoResposta": "alternativas",
+        "alternativas": ["BC", "B", "BCD", "Erro de compilação"],
+        "respostaEsperada": "BC",
+        "linhaDestaque": 4,
+        "explicacaoAcerto": "Exato! Sem break no case 2, ele imprime B e cai no case 3 imprimindo C até encontrar o break."
+      }
+    },
+    {
+      "id": "D2.5-faded-switch",
+      "microLicao": "A2.5",
+      "trilha": "algoritmos-1",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete o switch do DDD (Base Beecrowd 1050)",
+      "enunciado": "Preencha as 3 palavras-chave que fecham a estrutura switch/case com caso padrão.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Cada case precisa de break; e códigos fora da tabela caem no default:.",
+      "cardRevisaoGerado": {
+        "frente": "Qual palavra-chave captura valores não listados em nenhum 'case' do switch?",
+        "verso": "default:",
+        "tituloArmadilha": "Escrever 'else:' dentro de um bloco switch"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "switch (ddd) {\n    {{c1}} 61: printf(\"Brasilia\\n\"); {{c2}};\n    case 34: printf(\"Uberlandia\\n\"); break;\n    {{c3}}: printf(\"DDD nao cadastrado\\n\"); break;\n}",
+        "lacunas": [
+          { "id": "c1", "respostasAceitas": ["case"], "placeholder": "palavra", "dicaCurta": "Introduz uma opção exata no switch." },
+          { "id": "c2", "respostasAceitas": ["break"], "placeholder": "palavra", "dicaCurta": "Freia o fall-through." },
+          { "id": "c3", "respostasAceitas": ["default"], "placeholder": "palavra", "dicaCurta": "Captura qualquer DDD restante." }
+        ],
+        "explicacaoCompleta": "switch usa case + break para valores discretos e default: para os demais."
+      }
+    },
+    {
+      "id": "D2.5-p5-bug-fallthrough",
+      "microLicao": "A2.5",
+      "trilha": "algoritmos-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao Bug: Porcentagem no printf do Beecrowd 1048",
+      "enunciado": "Ao imprimir 'Em percentual: 15 %', um aluno escreveu apenas um '%'. Encontre a linha com comportamento indefinido e corrija.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Em printf, '%' inicia um especificador de formato! Para imprimir o símbolo literal %, use '%%'.",
+      "cardRevisaoGerado": {
+        "frente": "Como imprimir um sinal de porcentagem '%' literal dentro de printf em C?",
+        "verso": "Escrevendo %% (ex.: printf(\"Em percentual: %d %%\\n\", p);).",
+        "tituloArmadilha": "Deixar '%' solitário em uma string do printf"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int pct = 15;\ndouble novo = sal * 1.15;\nprintf(\"Novo salario: %.2lf\\n\", novo);\nprintf(\"Em percentual: %d %\\n\", pct);",
+        "linhaBug": 4,
+        "opcoesCorrecao": [
+          "printf(\"Em percentual: %d %%\\n\", pct);",
+          "printf(\"Em percentual: %d \\%\\n\", pct);",
+          "printf(\"Em percentual: %%d %\\n\", pct);"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "warning: spurious trailing '%' in format [-Wformat=] — escape o '%' literal usando '%%'."
+      }
+    },
+    {
+      "id": "D2.6-predict-impar-negativo",
+      "microLicao": "A2.6",
+      "trilha": "algoritmos-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o bug do ímpar negativo no Beecrowd 1071",
+      "enunciado": "Um aluno escreveu 'if (i % 2 == 1)' para somar os ímpares entre -4 e 0. O que será impresso em C?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Em C, -3 % 2 resulta em -1 e -1 % 2 resulta em -1! Nenhum deles é igual a 1 — logo soma termina em 0! Use i % 2 != 0.",
+      "cardRevisaoGerado": {
+        "frente": "Por que 'if (i % 2 == 1)' falha para ímpares negativos em C?",
+        "verso": "Porque em C o operador % preserva o sinal do dividendo: -3 % 2 dá -1 (não 1). Use sempre i % 2 != 0!",
+        "tituloArmadilha": "Testar número ímpar em C com % 2 == 1"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int soma = 0;\nfor (int i = -3; i <= -1; i++) {\n    if (i % 2 == 1) soma += i;\n}\nprintf(\"%d\\n\", soma);",
+        "modoResposta": "alternativas",
+        "alternativas": ["0", "-4", "-3", "-1"],
+        "respostaEsperada": "0",
+        "linhaDestaque": 3,
+        "explicacaoAcerto": "Armadilha clássica do 1071! -3 % 2 dá -1 e -1 % 2 dá -1, então o if nunca entra e soma fica 0."
+      }
+    },
+    {
+      "id": "D2.6-parsons-positivos-media",
+      "microLicao": "A2.6",
+      "trilha": "algoritmos-1",
+      "tipo": "parsons",
+      "tempoEstimadoMin": 4,
+      "titulo": "Monte o loop do Beecrowd 1064 (Positivos e Média)",
+      "enunciado": "Ordene os blocos para contar os positivos dentre 6 números e imprimir a média correta (deixe o distrator de fora!).",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Zere qtd e soma antes do for, e no final divida soma por qtd (nunca por 6).",
+      "cardRevisaoGerado": {
+        "frente": "No Beecrowd 1064, por qual variável dividimos a soma dos positivos?",
+        "verso": "Por 'qtdPositivos' (nunca pelo total fixo 6!).",
+        "tituloArmadilha": "Dividir a soma dos positivos por 6 no 1064"
+      },
+      "payload": {
+        "linguagem": "c",
+        "blocos": [
+          { "id": "p64a", "codigo": "int qtd = 0; double x, soma = 0.0;", "indentacao": 0 },
+          { "id": "p64b", "codigo": "for (int i = 0; i < 6; i++) {", "indentacao": 0 },
+          { "id": "p64c", "codigo": "scanf(\"%lf\", &x);", "indentacao": 1 },
+          { "id": "p64d", "codigo": "if (x > 0) { soma += x; qtd++; }", "indentacao": 1 },
+          { "id": "p64e", "codigo": "}\nprintf(\"%d valores positivos\\n%.1lf\\n\", qtd, soma / qtd);", "indentacao": 0 },
+          { "id": "p64_trap", "codigo": "}\nprintf(\"%d valores positivos\\n%.1lf\\n\", qtd, soma / 6.0);", "indentacao": 0, "distrator": true }
+        ],
+        "ordemCorretaIds": ["p64a", "p64b", "p64c", "p64d", "p64e"],
+        "dicaOrdem": "Inicialize zerado → for de 6 voltas → scanf → acumule se > 0 → divida por qtd."
+      }
+    },
+    {
+      "id": "D2.6-p5-bug-lixo-acumulador",
+      "microLicao": "A2.6",
+      "trilha": "algoritmos-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao Bug: Acumulador não inicializado com lixo de RAM",
+      "enunciado": "Clique na linha onde 'soma' começa sem valor zero (lendo lixo da memória) e corrija.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Em C, variáveis locais não começam em 0 automaticamente! É obrigatório escrever 'int soma = 0;'.",
+      "cardRevisaoGerado": {
+        "frente": "O que acontece ao declarar 'int soma;' sem '= 0' e fazer 'soma += x;' dentro de um loop em C?",
+        "verso": "C soma x em cima de lixo aleatório que estava na memória RAM, gerando resultado absurdo!",
+        "tituloArmadilha": "Esquecer '= 0' em acumuladores e contadores em C"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int i, n = 5;\nint soma;\nfor (i = 1; i <= n; i++) {\n    soma += i;\n}\nprintf(\"%d\\n\", soma);",
+        "linhaBug": 2,
+        "opcoesCorrecao": [
+          "int soma = 0;",
+          "int i = 0, n = 5;",
+          "printf(\"%d\\n\", soma = 0);"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "warning: 'soma' is used uninitialized [-Wuninitialized] — acumulador local sempre precisa iniciar em 0!"
+      }
+    },
+    {
+      "id": "D2.7-predict-sentinela",
+      "microLicao": "A2.7",
+      "trilha": "algoritmos-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o perigo de somar o sentinela",
+      "enunciado": "A entrada digitada é '10 20 -1' (onde -1 deve encerrar). O que este loop com erro acaba acumulando em 'soma'?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Como ele leu e somou DENTRO do while antes de verificar se é negativo, o -1 foi somado dando 29 em vez de 30!",
+      "cardRevisaoGerado": {
+        "frente": "Por que ler e somar direto num 'while' sem testar antes do '+=' soma o valor sentinela?",
+        "verso": "Porque quando o sentinela (-1) é lido, a soma executa antes de o cabeçalho do while checar a condição de parada.",
+        "tituloArmadilha": "Somar o valor sentinela antes de checar parada no while"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "// Entrada: 10 20 -1\nint x = 0, soma = 0;\nwhile (x >= 0) {\n    scanf(\"%d\", &x);\n    soma += x;\n}",
+        "modoResposta": "alternativas",
+        "alternativas": ["29 (somou o -1!)", "30", "0", "Loop infinito"],
+        "respostaEsperada": "29 (somou o -1!)",
+        "linhaDestaque": 5,
+        "explicacaoAcerto": "Exato! Ele soma 10, depois +20 (30), depois lê -1 e soma -1 dando 29 antes de testar x >= 0!"
+      }
+    },
+    {
+      "id": "D2.7-parsons-validacao-nota",
+      "microLicao": "A2.7",
+      "trilha": "algoritmos-1",
+      "tipo": "parsons",
+      "tempoEstimadoMin": 4,
+      "titulo": "Ordene a validação do Beecrowd 1117",
+      "enunciado": "Monte o loop que ignora notas fora de [0, 10] até acumular 2 válidas (descarte o distrator com &&!).",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Use 'nota < 0 || nota > 10' (com OU ||) e só incremente 'validas' no else!",
+      "cardRevisaoGerado": {
+        "frente": "No Beecrowd 1117, qual condição identifica corretamente uma nota inválida?",
+        "verso": "nota < 0.0 || nota > 10.0 (OU lógico, jamais &&).",
+        "tituloArmadilha": "Trocar || por && na validação de faixa"
+      },
+      "payload": {
+        "linguagem": "c",
+        "blocos": [
+          { "id": "w1", "codigo": "int validas = 0; double n, soma = 0;", "indentacao": 0 },
+          { "id": "w2", "codigo": "while (validas < 2) {", "indentacao": 0 },
+          { "id": "w3", "codigo": "scanf(\"%lf\", &n);", "indentacao": 1 },
+          { "id": "w4", "codigo": "if (n < 0.0 || n > 10.0) printf(\"nota invalida\\n\");", "indentacao": 1 },
+          { "id": "w5", "codigo": "else { soma += n; validas++; }", "indentacao": 1 },
+          { "id": "w6", "codigo": "}\nprintf(\"media = %.2lf\\n\", soma / 2.0);", "indentacao": 0 },
+          { "id": "w_trap", "codigo": "if (n < 0.0 && n > 10.0) printf(\"nota invalida\\n\");", "indentacao": 1, "distrator": true }
+        ],
+        "ordemCorretaIds": ["w1", "w2", "w3", "w4", "w5", "w6"],
+        "dicaOrdem": "Contadores → while validas < 2 → scanf → rejeitar com || → aceitar no else → média final."
+      }
+    },
+    {
+      "id": "D2.7-p5-bug-primo-reset",
+      "microLicao": "A2.7",
+      "trilha": "algoritmos-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao Bug: Flag de primo não zerada entre casos (1165)",
+      "enunciado": "Neste loop externo do Beecrowd 1165, depois que aparece UM número não primo, todos os seguintes são ditos não primos! Encontre onde está o erro.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "A flag 'ehPrimo = 1' precisa ser reiniciada DENTRO do laço externo para cada novo número x lido!",
+      "cardRevisaoGerado": {
+        "frente": "No Beecrowd 1165 (N testes de Número Primo), onde devemos colocar 'ehPrimo = 1;'?",
+        "verso": "DENTRO do laço externo (logo após ler x), para resetar o estado antes de testar o próximo número.",
+        "tituloArmadilha": "Declarar ehPrimo = 1 apenas fora do loop de casos de teste"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int n, x, ehPrimo = 1;\nscanf(\"%d\", &n);\nwhile (n--) {\n    scanf(\"%d\", &x);\n    for (int d = 2; d * d <= x; d++) {\n        if (x % d == 0) ehPrimo = 0;\n    }\n    printf(\"%d %s\\n\", x, ehPrimo ? \"eh primo\" : \"nao eh primo\");\n}",
+        "linhaBug": 4,
+        "opcoesCorrecao": [
+          "scanf(\"%d\", &x); ehPrimo = (x > 1);",
+          "ehPrimo = 0; // fora do while",
+          "for (int d = 1; d <= x; d++)"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Bug de estado persistente: ehPrimo fica preso em 0 após o 1º número composto!"
+      }
+    },
+    {
+      "id": "D2.8-predict-indice-zero",
+      "microLicao": "A2.8",
+      "trilha": "algoritmos-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o acesso base-zero em vetor C",
+      "enunciado": "Qual o valor impresso por v[2] + v[0] abaixo?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Em C, v[0] é o 1º (5) e v[2] é o 3º (15): 15 + 5 = 20 (em Lua, v[2] seria 10!).",
+      "cardRevisaoGerado": {
+        "frente": "No vetor 'int v[4] = {5, 10, 15, 20};', quais valores estão em v[0] e v[2]?",
+        "verso": "v[0] = 5 e v[2] = 15 (índice base 0).",
+        "tituloArmadilha": "Contar posições do vetor a partir do 1 (hábito de Lua)"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int v[4] = {5, 10, 15, 20};\nprintf(\"%d\\n\", v[2] + v[0]);",
+        "modoResposta": "alternativas",
+        "alternativas": ["20", "15", "25", "Erro: v[0] não existe"],
+        "respostaEsperada": "20",
+        "linhaDestaque": 2,
+        "explicacaoAcerto": "Isso! v[2] = 15 e v[0] = 5, soma = 20."
+      }
+    },
+    {
+      "id": "D2.8-faded-inversao-vetor",
+      "microLicao": "A2.8",
+      "trilha": "algoritmos-1",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete a inversão segura de um vetor de 20 posições (1175)",
+      "enunciado": "Preencha o limite do 'for' para trocar até a metade e os dois índices corretos da troca com aux.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Para 20 elementos (0..19), vá de i = 0 até i < 10 e troque v[i] com v[19 - i].",
+      "cardRevisaoGerado": {
+        "frente": "Qual o índice oposto de v[i] em um vetor C de 20 posições?",
+        "verso": "v[19 - i] (pois o último índice válido é 19, não 20!).",
+        "tituloArmadilha": "Usar v[20 - i] (invade v[20] quando i=0)"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "for (int i = 0; i < {{metade}}; i++) {\n    int aux = v[i];\n    v[i] = v[{{oposto}}];\n    v[{{oposto}}] = aux;\n}",
+        "lacunas": [
+          { "id": "metade", "respostasAceitas": ["10"], "placeholder": "?", "dicaCurta": "Metade de 20 elementos." },
+          { "id": "oposto", "respostasAceitas": ["19 - i", "19-i"], "placeholder": "?", "dicaCurta": "Último índice (19) menos i." }
+        ],
+        "explicacaoCompleta": "Indo até i < 10 e trocando v[i] com v[19 - i], cada par troca uma única vez sem sair dos limites."
+      }
+    },
+    {
+      "id": "D2.8-p5-bug-limite-vetor",
+      "microLicao": "A2.8",
+      "trilha": "algoritmos-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao Bug: Invasão Out-of-Bounds no Beecrowd 1173",
+      "enunciado": "Um aluno tentou preencher N[i] = N[i - 1] * 2 começando em i = 0. Clique na linha inválida e corrija.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Com i = 0, N[i - 1] acessa N[-1] (memória inválida)! Defina N[0] antes e comece o for em i = 1!",
+      "cardRevisaoGerado": {
+        "frente": "No Beecrowd 1173 (N[i] = N[i - 1] * 2), por que o 'for' deve começar em i = 1?",
+        "verso": "Porque N[0] vem da entrada (scanf) e começar em i = 0 tentaria ler o índice inválido N[-1]!",
+        "tituloArmadilha": "Acessar índice [i - 1] quando i vale 0"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int N[10];\nscanf(\"%d\", &N[0]);\nfor (int i = 0; i < 10; i++) {\n    N[i] = N[i - 1] * 2;\n}",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "for (int i = 1; i < 10; i++) {",
+          "for (int i = 0; i <= 10; i++) {",
+          "N[i] = N[i + 1] * 2;"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Undefined behavior / array subscript -1 is below array bounds [-Warray-bounds] quando i == 0."
+      }
+    }
+  ]
+}

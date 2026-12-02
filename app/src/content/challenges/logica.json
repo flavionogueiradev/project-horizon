@@ -1,0 +1,558 @@
+{
+  "challenges": [
+    {
+      "id": "D1.3-predict-precedencia",
+      "microLicao": "L1.3",
+      "trilha": "logica-aplicada",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Preveja o valor respeitando a precedência",
+      "enunciado": "Considere p = V e q = V. Sem parênteses extras, qual é o valor-verdade final da fórmula abaixo?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Atenção à precedência! O símbolo ¬ liga-se apenas ao átomo imediatamente à direita (p), antes de avaliar ∧. Portanto, ¬p ∧ q significa (¬p) ∧ q, que com p=V, q=V vira F ∧ V = F.",
+      "cardRevisaoGerado": {
+        "frente": "Na fórmula ¬p ∧ q (sem parênteses), o operador ¬ nega apenas p ou toda a conjunção (p ∧ q)?",
+        "verso": "Nega apenas p: ¬ tem maior precedência que ∧, então ¬p ∧ q equivale a (¬p) ∧ q.",
+        "tituloArmadilha": "Precedência do ¬ sobre ∧ em ¬p ∧ q"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": "// Dados: p = V, q = V\nFórmula:  ¬p ∧ q",
+        "modoResposta": "alternativas",
+        "alternativas": ["V", "F"],
+        "respostaEsperada": "F",
+        "explicacaoAcerto": "Correto! Como ¬ tem precedência maior que ∧, primeiro fazemos ¬V = F e depois F ∧ V = F."
+      }
+    },
+    {
+      "id": "D1.3-classifica-conectivos",
+      "microLicao": "L1.3",
+      "trilha": "logica-aplicada",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 4,
+      "titulo": "Classifique os casos críticos das tabelas-verdade",
+      "enunciado": "Para cada afirmação abaixo, classifique se o resultado lógico é Verdadeiro (V) ou Falso (F).",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Revise principalmente os dois casos do condicional (→): F → F é Verdadeiro; apenas V → F é Falso.",
+      "cardRevisaoGerado": {
+        "frente": "Qual o valor-verdade de F → F (antecedente falso e consequente falso)?",
+        "verso": "Verdadeiro (V). No condicional p → q, a promessa só é quebrada em V → F.",
+        "tituloArmadilha": "Confundir F → F com Falso no condicional"
+      },
+      "payload": {
+        "categorias": ["Verdadeiro (V)", "Falso (F)"],
+        "itens": [
+          {
+            "id": "i1",
+            "texto": "F → F (Se 2 é ímpar, então 5 é par)",
+            "categoriaCorreta": "Verdadeiro (V)",
+            "explicacao": "No condicional, se a condição inicial já é falsa, a promessa não foi quebrada."
+          },
+          {
+            "id": "i2",
+            "texto": "V → F (Se 2 é par, então 2 é ímpar)",
+            "categoriaCorreta": "Falso (F)",
+            "explicacao": "Esse é o único caso em que p → q resulta em Falso."
+          },
+          {
+            "id": "i3",
+            "texto": "F ↔ F (Duas proposições falsas ligadas por se e somente se)",
+            "categoriaCorreta": "Verdadeiro (V)",
+            "explicacao": "No bicondicional (↔), valores iguais (V↔V ou F↔F) dão Verdadeiro."
+          },
+          {
+            "id": "i4",
+            "texto": "¬(V ∨ F)",
+            "categoriaCorreta": "Falso (F)",
+            "explicacao": "Primeiro resolve os parênteses (V ∨ F = V) e depois nega (¬V = F)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "D1.3-p5-tabela-precedencia",
+      "microLicao": "L1.3",
+      "trilha": "logica-aplicada",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 4,
+      "titulo": "Desafio Integrador: Associatividade à direita no condicional",
+      "enunciado": "Considere p = F, q = V e r = F. Sem parênteses extras, qual é o valor-verdade final da expressão p → q → r?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "O condicional → associa à direita! Então p → q → r significa p → (q → r). Como q=V e r=F, (q → r) dá F; depois p → F vira F → F = V!",
+      "cardRevisaoGerado": {
+        "frente": "Como a fórmula p → q → r (sem parênteses) é agrupada?",
+        "verso": "À direita: p → (q → r). Com p=F, q=V, r=F resulta em F → F = V.",
+        "tituloArmadilha": "Agrupar p → q → r à esquerda em vez da direita"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": "// Dados: p = F, q = V, r = F\nFórmula:  p → q → r",
+        "modoResposta": "alternativas",
+        "alternativas": ["V", "F"],
+        "respostaEsperada": "V",
+        "explicacaoAcerto": "Isso! Agrupando à direita temos p → (q → r): V → F dá F, e F → F dá V."
+      }
+    },
+    {
+      "id": "D1.1-predict-proposicao",
+      "microLicao": "L1.1",
+      "trilha": "logica-aplicada",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja: 'x + 2 = 5' é proposição falsa ou não-proposição?",
+      "enunciado": "Analise a expressão 'x + 2 = 5' na 1ª prova de Lógica Aplicada. Como classificá-la?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Como não sabemos o valor de x, não dá para afirmar se é V ou F — logo é Sentença Aberta (Não-Proposição), não proposição falsa!",
+      "cardRevisaoGerado": {
+        "frente": "Por que 'x + 2 = 5' NÃO é uma proposição lógica?",
+        "verso": "É uma sentença aberta: contém variável livre (x) e seu valor-verdade depende de quem substitui x.",
+        "tituloArmadilha": "Chamar sentença aberta de 'proposição falsa'"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": "Frase analisada:  \"x + 2 = 5\"",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "Não-Proposição (Sentença Aberta)",
+          "Proposição Falsa (F)",
+          "Proposição Verdadeira (V)",
+          "Tautologia"
+        ],
+        "respostaEsperada": "Não-Proposição (Sentença Aberta)",
+        "explicacaoAcerto": "Na mosca! Sem definir quem é x, ela viola o princípio do Terceiro Excluído (não tem V nem F fixo)."
+      }
+    },
+    {
+      "id": "D1.1-radar-proposicoes",
+      "microLicao": "L1.1",
+      "trilha": "logica-aplicada",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Radar de Proposições (V, F ou Não-Proposição)",
+      "enunciado": "Classifique cada frase separando Proposições (mesmo falsas!) de Não-Proposições.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Frases falsas declarativas SÃO proposições (de valor F). Ordens, perguntas e incógnitas soltas NÃO são proposições.",
+      "cardRevisaoGerado": {
+        "frente": "Uma afirmação declarativa falsa como 'O Sol é menor que a Lua' é proposição?",
+        "verso": "Sim! Toda frase declarativa fechada que admite valor F ou V é uma proposição.",
+        "tituloArmadilha": "Excluir frases falsas da categoria de proposição"
+      },
+      "payload": {
+        "categorias": ["Proposição (V ou F)", "Não-Proposição"],
+        "itens": [
+          { "id": "r1", "texto": "Todo número par maior que 2 é composto.", "categoriaCorreta": "Proposição (V ou F)", "explicacao": "Afirmativa fechada e julgável (valor V)." },
+          { "id": "r2", "texto": "A capital do Brasil é o Rio de Janeiro.", "categoriaCorreta": "Proposição (V ou F)", "explicacao": "É falsa (F), mas é proposição!" },
+          { "id": "r3", "texto": "Entregue o trabalho antes de sexta!", "categoriaCorreta": "Não-Proposição", "explicacao": "Frase imperativa (ordem) não tem valor V ou F." },
+          { "id": "r4", "texto": "y - 10 > 0", "categoriaCorreta": "Não-Proposição", "explicacao": "Sentença aberta com variável livre y." }
+        ]
+      }
+    },
+    {
+      "id": "D1.1-p5-explain-sentenca-aberta",
+      "microLicao": "L1.1",
+      "trilha": "logica-aplicada",
+      "tipo": "self-explain",
+      "tempoEstimadoMin": 3,
+      "titulo": "Modo Monitoria: Como transformar sentença aberta em proposição?",
+      "enunciado": "Explique em 1 frase como 'x + 2 = 5' deixa de ser sentença aberta e vira uma proposição com valor V ou F.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Existem duas formas: atribuir um valor fixo a x (ex.: x = 3) ou aplicar um quantificador (∀x ou ∃x).",
+      "cardRevisaoGerado": {
+        "frente": "Quais são os 2 jeitos de fechar uma sentença aberta como 'x + 2 = 5'?",
+        "verso": "1) Substituir x por um valor concreto (ex.: x = 4); 2) Usar quantificadores (∀x ou ∃x).",
+        "tituloArmadilha": "Não citar quantificadores como fechamento"
+      },
+      "payload": {
+        "pergunta": "Como transformar a sentença aberta 'x + 2 = 5' em uma proposição com valor V ou F?",
+        "pontosChave": [
+          "Atribuir um valor específico a x (ex.: se x = 3 vira V)",
+          "Ou aplicar um quantificador (Todo x / Existe x)"
+        ],
+        "exemploResposta": "Basta substituir x por um valor concreto (ex.: para x = 3 vira proposição V) ou prender a variável com um quantificador como Existe x ou Para todo x."
+      }
+    },
+    {
+      "id": "D1.2-predict-condicional",
+      "microLicao": "L1.2",
+      "trilha": "logica-aplicada",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja o condicional com antecedente falso",
+      "enunciado": "Considere p: '5 é par' (F) e q: '3 é negativo' (F). Qual é o valor-verdade da frase 'Se 5 é par, então 3 é negativo' (p → q)?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "No condicional p → q, F → F resulta em V! Só dá F quando p=V e q=F (promessa quebrada).",
+      "cardRevisaoGerado": {
+        "frente": "Qual o valor-verdade de F → F?",
+        "verso": "Verdadeiro (V)! O condicional só é falso no caso V → F.",
+        "tituloArmadilha": "Achar que F → F dá Falso"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": "p = F  (5 é par)\nq = F  (3 é negativo)\nAvalie:  p → q",
+        "modoResposta": "alternativas",
+        "alternativas": ["V (Verdadeiro)", "F (Falso)"],
+        "respostaEsperada": "V (Verdadeiro)",
+        "explicacaoAcerto": "Isso! Como a condição p já é falsa, a promessa p → q não foi quebrada — portanto vale V."
+      }
+    },
+    {
+      "id": "D1.2-faded-traducao",
+      "microLicao": "L1.2",
+      "trilha": "logica-aplicada",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete a tradução Português → Lógica",
+      "enunciado": "Dada a frase 'Vou à aula SE não chover e eu tiver carona', use ¬, ∧, → para completar os símbolos (copie: ¬, ∧, →).",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Quem vem logo depois de 'SE' é o antecedente! Logo (¬c ∧ r) → a.",
+      "cardRevisaoGerado": {
+        "frente": "Como traduzir 'Acontece A se ocorrer B' em símbolos lógicos?",
+        "verso": "B → A (o que segue a palavra 'se' é sempre o antecedente).",
+        "tituloArmadilha": "Escrever A → B ao ler 'A se B'"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigoComLacunas": "// a = vou à aula | c = chove | r = tenho carona\n({{op1}}c {{op2}} r) {{op3}} a",
+        "lacunas": [
+          { "id": "op1", "respostasAceitas": ["¬", "~", "!"], "placeholder": "op", "dicaCurta": "Negação ('não chover')." },
+          { "id": "op2", "respostasAceitas": ["∧", "^", "e"], "placeholder": "op", "dicaCurta": "Conjunção ('e')." },
+          { "id": "op3", "respostasAceitas": ["→", "->"], "placeholder": "op", "dicaCurta": "Condicional (leva para a)." }
+        ],
+        "explicacaoCompleta": "(¬c ∧ r) → a: se não chover e houver carona, então vou à aula."
+      }
+    },
+    {
+      "id": "D1.2-p5-classifica-conectivos",
+      "microLicao": "L1.2",
+      "trilha": "logica-aplicada",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Classifique expressões de Português em conectivos",
+      "enunciado": "Ligue cada expressão em Português ao conectivo lógico correspondente.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "'somente se' indica →; 'se e somente se' indica ↔; 'mas' em lógica equivale a 'e' (∧).",
+      "cardRevisaoGerado": {
+        "frente": "Qual conectivo traduz a palavra 'mas' em Lógica (ex.: 'Estudei, mas não dormi')?",
+        "verso": "Conjunção (∧): em Lógica, 'mas' afirma os dois fatos simultaneamente.",
+        "tituloArmadilha": "Tratar 'mas' como disjunção ou condicional"
+      },
+      "payload": {
+        "categorias": ["Conjunção (∧)", "Condicional (→)", "Bicondicional (↔)"],
+        "itens": [
+          { "id": "k1", "texto": "\"Estudou, mas esqueceu o arquivo\"", "categoriaCorreta": "Conjunção (∧)", "explicacao": "'mas' junta duas afirmações simultâneas (p ∧ q)." },
+          { "id": "k2", "texto": "\"p é condição suficiente para q\"", "categoriaCorreta": "Condicional (→)", "explicacao": "Condição suficiente traduz para p → q." },
+          { "id": "k3", "texto": "\"Passo se, e somente se, atingir média\"", "categoriaCorreta": "Bicondicional (↔)", "explicacao": "Equivalência mútua (p ↔ q)." }
+        ]
+      }
+    },
+    {
+      "id": "D1.4-predict-tautologia",
+      "microLicao": "L1.4",
+      "trilha": "logica-aplicada",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja a classificação de (p ∧ q) ∨ ¬(p ∧ q)",
+      "enunciado": "Sem montar toda a tabela, repare na estrutura X ∨ ¬X acima. O que ela é?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Qualquer fórmula da forma X ∨ ¬X cobre todas as possibilidades (ou é V, ou sua negação é V) — logo é sempre Tautologia!",
+      "cardRevisaoGerado": {
+        "frente": "Por que qualquer fórmula no molde X ∨ ¬X é uma Tautologia?",
+        "verso": "Pelo Terceiro Excluído, ou X é V ou ¬X é V; na disjunção (∨), ao menos um lado será V em 100% das linhas.",
+        "tituloArmadilha": "Perder tempo fazendo 8 linhas antes de enxergar X ∨ ¬X"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": "Seja X = (p ∧ q)\nFórmula:  X ∨ ¬X",
+        "modoResposta": "alternativas",
+        "alternativas": ["Tautologia", "Contradição", "Contingência", "Sentença Aberta"],
+        "respostaEsperada": "Tautologia",
+        "explicacaoAcerto": "Exato! X ∨ ¬X dá V em 100% das linhas."
+      }
+    },
+    {
+      "id": "D1.4-classifica-formulas",
+      "microLicao": "L1.4",
+      "trilha": "logica-aplicada",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Classifique Tautologia, Contradição e Contingência",
+      "enunciado": "Relacione cada fórmula ou condição à sua classificação correta.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Tudo V = Tautologia; Tudo F = Contradição; Mistura V e F = Contingência.",
+      "cardRevisaoGerado": {
+        "frente": "Uma tabela-verdade com 7 linhas V e 1 linha F é Tautologia ou Contingência?",
+        "verso": "Contingência (basta 1 linha F para não ser tautologia).",
+        "tituloArmadilha": "Chamar fórmula 'quase toda V' de tautologia"
+      },
+      "payload": {
+        "categorias": ["Tautologia", "Contradição", "Contingência"],
+        "itens": [
+          { "id": "t1", "texto": "p ∨ ¬p", "categoriaCorreta": "Tautologia", "explicacao": "Sempre V em todas as linhas." },
+          { "id": "t2", "texto": "p ∧ ¬p", "categoriaCorreta": "Contradição", "explicacao": "Sempre F em todas as linhas." },
+          { "id": "t3", "texto": "p → q", "categoriaCorreta": "Contingência", "explicacao": "Tem três linhas V e uma F." },
+          { "id": "t4", "texto": "if (x < 0 && x > 10)", "categoriaCorreta": "Contradição", "explicacao": "Impossível x ser < 0 e > 10 ao mesmo tempo." }
+        ]
+      }
+    },
+    {
+      "id": "D1.4-p5-explain-contradicao-c",
+      "microLicao": "L1.4",
+      "trilha": "logica-aplicada",
+      "tipo": "self-explain",
+      "tempoEstimadoMin": 3,
+      "titulo": "Ponte com C: Por que 'nota < 0 && nota > 10' nunca funciona?",
+      "enunciado": "Explique usando o conceito de Contradição por que o aluno erra ao validar notas com && em vez de || no Beecrowd 1117.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Nenhum número real consegue ser menor que 0 E maior que 10 ao mesmo tempo — logo a expressão é uma contradição (sempre falsa).",
+      "cardRevisaoGerado": {
+        "frente": "Qual operador lógico valida se nota está fora do intervalo [0, 10]?",
+        "verso": "OU lógico (||): nota < 0 || nota > 10 (usar && cria uma contradição sempre falsa).",
+        "tituloArmadilha": "Usar && para validar intervalos abertos nos extremos"
+      },
+      "payload": {
+        "pergunta": "Por que 'if (nota < 0 && nota > 10)' é uma contradição lógica e qual operador usar no lugar?",
+        "pontosChave": [
+          "Nenhum número é < 0 e > 10 simultaneamente (sempre F = Contradição)",
+          "Usar || (OU lógico): nota < 0 || nota > 10"
+        ],
+        "exemploResposta": "Porque nenhum número pode ser menor que 0 e maior que 10 ao mesmo tempo, tornando a condição uma contradição (sempre Falsa); o correto é usar || (nota < 0 || nota > 10)."
+      }
+    },
+    {
+      "id": "D1.5-predict-negacao-cond",
+      "microLicao": "L1.5",
+      "trilha": "logica-aplicada",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Preveja a negação correta de 'Se estudo, então passo'",
+      "enunciado": "Dada p → q ('Se estudo, então passo'), qual alternativa representa a NEGAÇÃO ¬(p → q)?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Para quebrar a promessa 'Se estudo, então passo', basta estudar (p) E não passar (¬q): p ∧ ¬q!",
+      "cardRevisaoGerado": {
+        "frente": "Qual a negação equivalente da proposição 'Se estudo (p), então passo (q)'?",
+        "verso": "'Estudo E não passo' (p ∧ ¬q). Nunca 'Se não estudo, não passo'!",
+        "tituloArmadilha": "Negar p → q respondendo ¬p → ¬q"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": "Frase: Se estudo (p), então passo (q)\nObjetivo: ¬(p → q)",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "Estudo E não passo (p ∧ ¬q)",
+          "Se não estudo, então não passo (¬p → ¬q)",
+          "Se passo, então estudo (q → p)",
+          "Não estudo OU passo (¬p ∨ q)"
+        ],
+        "respostaEsperada": "Estudo E não passo (p ∧ ¬q)",
+        "explicacaoAcerto": "Armadilha desarmada! ¬(p → q) ≡ p ∧ ¬q."
+      }
+    },
+    {
+      "id": "D1.5-faded-demorgan",
+      "microLicao": "L1.5",
+      "trilha": "logica-aplicada",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Aplique as Leis de De Morgan e a Contrapositiva",
+      "enunciado": "Preencha as 2 equivalências clássicas abaixo (copie símbolos se precisar: ¬, ∧, ∨, →).",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "De Morgan nega os termos e inverte ∧ ↔ ∨; na contrapositiva de p → q, inverta e negue os dois: ¬q → ¬p.",
+      "cardRevisaoGerado": {
+        "frente": "Em C, como reescrever !(a && b) usando De Morgan?",
+        "verso": "(!a || !b) — inverte o E (&&) para OU (||) e nega ambos.",
+        "tituloArmadilha": "Esquecer de trocar && por || ao distribuir !"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigoComLacunas": "// De Morgan:\n¬(p ∧ q) ≡ ¬p {{op1}} ¬q\n// Contrapositiva:\n(p → q) ≡ ¬q → {{term}}",
+        "lacunas": [
+          { "id": "op1", "respostasAceitas": ["∨", "ou", "||"], "placeholder": "op", "dicaCurta": "O ∧ vira seu oposto." },
+          { "id": "term", "respostasAceitas": ["¬p", "~p", "!p"], "placeholder": "¬?", "dicaCurta": "Negação do antecedente original." }
+        ],
+        "explicacaoCompleta": "De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q; Contrapositiva: (p → q) ≡ (¬q → ¬p)."
+      }
+    },
+    {
+      "id": "D1.5-p5-classify-equivalencias",
+      "microLicao": "L1.5",
+      "trilha": "logica-aplicada",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Equivalente a (p → q) ou NÃO equivalente?",
+      "enunciado": "Classifique cada fórmula comparada com p → q.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Apenas Contrapositiva (¬q → ¬p) e Disjunção (¬p ∨ q) equivalem a p → q! Recíproca (q → p) e Inversa (¬p → ¬q) não equivalem.",
+      "cardRevisaoGerado": {
+        "frente": "Além da Contrapositiva (¬q → ¬p), qual disjunção equivale a (p → q)?",
+        "verso": "¬p ∨ q.",
+        "tituloArmadilha": "Achar que recíproca q → p equivale a p → q"
+      },
+      "payload": {
+        "categorias": ["Equivalente a (p → q)", "NÃO equivale a (p → q)"],
+        "itens": [
+          { "id": "e1", "texto": "¬q → ¬p (Contrapositiva)", "categoriaCorreta": "Equivalente a (p → q)", "explicacao": "Mesma tabela-verdade que p → q." },
+          { "id": "e2", "texto": "¬p ∨ q", "categoriaCorreta": "Equivalente a (p → q)", "explicacao": "Só dá F quando ¬p=F (p=V) e q=F!" },
+          { "id": "e3", "texto": "q → p (Recíproca)", "categoriaCorreta": "NÃO equivale a (p → q)", "explicacao": "Diverge quando p=F e q=V." },
+          { "id": "e4", "texto": "¬p → ¬q (Inversa)", "categoriaCorreta": "NÃO equivale a (p → q)", "explicacao": "Diverge quando p=F e q=V." }
+        ]
+      }
+    },
+    {
+      "id": "D1.6-predict-negacao-todo",
+      "microLicao": "L1.6",
+      "trilha": "logica-aplicada",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja a negação de 'Todo aluno estuda à noite'",
+      "enunciado": "Qual alternativa nega logicamente 'Todo aluno estuda à noite' (∀x P(x))?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Negar 'Todo' nunca vira 'Nenhum'! Troca ∀ por ∃ e nega P(x): 'Existe pelo menos um aluno que NÃO estuda à noite'.",
+      "cardRevisaoGerado": {
+        "frente": "Como negar logicamente uma afirmação começando com 'Todo' / 'Sempre'?",
+        "verso": "Troque por 'Existe / Pelo menos um / Algum' e negue a ação (∃x ¬P(x)). Nunca responda 'Nenhum'!",
+        "tituloArmadilha": "Responder 'Nenhum' ao negar uma frase com 'Todo'"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": "Proposição: ∀x (Aluno(x) → EstudaANoite(x))",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "Existe pelo menos um aluno que não estuda à noite",
+          "Nenhum aluno estuda à noite",
+          "Todo aluno estuda de manhã",
+          "Todos os professores não estudam à noite"
+        ],
+        "respostaEsperada": "Existe pelo menos um aluno que não estuda à noite",
+        "explicacaoAcerto": "Exato! Basta 1 aluno contraexemplo para derrubar o 'Todo'."
+      }
+    },
+    {
+      "id": "D1.6-classify-quantificadores",
+      "microLicao": "L1.6",
+      "trilha": "logica-aplicada",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Julgue Verdadeiro ou Falso em Quantificadores (Domínio: Inteiros Positivos)",
+      "enunciado": "Classifique cada proposição quantificada sobre os números inteiros positivos {1, 2, 3, ...}.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Para refutar ∀ basta 1 contraexemplo; para validar ∃ basta achar 1 exemplo que dê certo!",
+      "cardRevisaoGerado": {
+        "frente": "Qual número é o contraexemplo que torna falsa a frase 'Todo número primo é ímpar'?",
+        "verso": "O número 2 (único primo par).",
+        "tituloArmadilha": "Esquecer que 2 é primo ao analisar paridade de primos"
+      },
+      "payload": {
+        "categorias": ["Verdadeira", "Falsa (tem contraexemplo)"],
+        "itens": [
+          { "id": "q1", "texto": "∃x (x é primo e x é par)", "categoriaCorreta": "Verdadeira", "explicacao": "Basta x = 2 para confirmar!" },
+          { "id": "q2", "texto": "∀x (se x é primo, então x é ímpar)", "categoriaCorreta": "Falsa (tem contraexemplo)", "explicacao": "Contraexemplo: x = 2." },
+          { "id": "q3", "texto": "∃x (x + 2 = 5)", "categoriaCorreta": "Verdadeira", "explicacao": "Com ∃, x=3 fecha e torna verdadeira (3 + 2 = 5)." },
+          { "id": "q4", "texto": "∀x (x² > x)", "categoriaCorreta": "Falsa (tem contraexemplo)", "explicacao": "Para x = 1, 1² = 1 não é > 1!" }
+        ]
+      }
+    },
+    {
+      "id": "D1.6-p5-faded-contraexemplo",
+      "microLicao": "L1.6",
+      "trilha": "logica-aplicada",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Complete o símbolo e o contraexemplo",
+      "enunciado": "Preencha a regra formal da negação universal e o número que refuta 'Todo primo é ímpar'.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "¬(∀x P(x)) equivale a ∃x ¬P(x); e 2 é o único primo par.",
+      "cardRevisaoGerado": {
+        "frente": "Qual é a equivalência formal de ¬(∀x P(x))?",
+        "verso": "∃x ¬P(x).",
+        "tituloArmadilha": "Escrever ∀x ¬P(x) como negação de ∀x P(x)"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigoComLacunas": "¬(∀x P(x)) ≡ {{q}}x ¬P(x)\nContraexemplo de 'Todo primo é ímpar': n = {{num}}",
+        "lacunas": [
+          { "id": "q", "respostasAceitas": ["∃", "E", "existe"], "placeholder": "∀/∃", "dicaCurta": "Quantificador existencial." },
+          { "id": "num", "respostasAceitas": ["2"], "placeholder": "?", "dicaCurta": "Menor número primo." }
+        ],
+        "explicacaoCompleta": "Negar ∀ gera ∃x ¬P(x), e 2 prova que nem todo primo é ímpar."
+      }
+    },
+    {
+      "id": "D1.7-predict-falacia",
+      "microLicao": "L1.7",
+      "trilha": "logica-aplicada",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja se o argumento da rua molhada é válido",
+      "enunciado": "Premissa 1: 'Se chove, a rua molha (p → q)'. Premissa 2: 'A rua está molhada (q)'. Conclusão: 'Logo, choveu (p)'. O que é isso?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Afirmar o consequente (q) NÃO prova o antecedente (p): é uma Falácia Formal! (Caminhão-pipa pode molhar a rua sem chover).",
+      "cardRevisaoGerado": {
+        "frente": "Por que (p → q, q ⊢ p) é uma Falácia Formal (Afirmação do Consequente)?",
+        "verso": "Porque quando p=F e q=V, as duas premissas (F→V e V) são verdadeiras, mas a conclusão p é falsa!",
+        "tituloArmadilha": "Achar válido afirmar o lado direito da seta para concluir o esquerdo"
+      },
+      "payload": {
+        "linguagem": "logica",
+        "codigo": "P1: p → q\nP2: q\n-----------\nC:  p",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "Falácia (Afirmação do Consequente)",
+          "Argumento Válido (Modus Ponens)",
+          "Argumento Válido (Modus Tollens)",
+          "Contradição"
+        ],
+        "respostaEsperada": "Falácia (Afirmação do Consequente)",
+        "explicacaoAcerto": "Exato! Quando p=F e q=V as premissas valem V, mas a conclusão p vale F."
+      }
+    },
+    {
+      "id": "D1.7-classify-argumentos",
+      "microLicao": "L1.7",
+      "trilha": "logica-aplicada",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Tribunal de Argumentos: Válido vs. Falácia",
+      "enunciado": "Julgue cada argumento considerando a regra base p → q ('Se compilar sem erro, então gera app.exe').",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Modus Ponens (afirma p → conclui q) e Modus Tollens (nega q → conclui ¬p) são Válidos. Os outros dois são falácias.",
+      "cardRevisaoGerado": {
+        "frente": "O argumento 'p → q, ¬q ⊢ ¬p' é válido ou falácia?",
+        "verso": "Válido! É a regra Modus Tollens (baseada na contrapositiva).",
+        "tituloArmadilha": "Confundir Modus Tollens (¬q ⊢ ¬p) com Negação do Antecedente (¬p ⊢ ¬q)"
+      },
+      "payload": {
+        "categorias": ["Argumento Válido", "Falácia Formal"],
+        "itens": [
+          { "id": "a1", "texto": "Modus Ponens: p → q, p ⊢ q", "categoriaCorreta": "Argumento Válido", "explicacao": "Afirma o antecedente p." },
+          { "id": "a2", "texto": "Modus Tollens: p → q, ¬q ⊢ ¬p", "categoriaCorreta": "Argumento Válido", "explicacao": "Nega o consequente q." },
+          { "id": "a3", "texto": "Afirmar Consequente: p → q, q ⊢ p", "categoriaCorreta": "Falácia Formal", "explicacao": "Falha se p=F e q=V." },
+          { "id": "a4", "texto": "Negar Antecedente: p → q, ¬p ⊢ ¬q", "categoriaCorreta": "Falácia Formal", "explicacao": "Falha se p=F e q=V." }
+        ]
+      }
+    },
+    {
+      "id": "D1.7-p5-explain-falacia",
+      "microLicao": "L1.7",
+      "trilha": "logica-aplicada",
+      "tipo": "self-explain",
+      "tempoEstimadoMin": 3,
+      "titulo": "Modo Monitoria: Como provar que um argumento é inválido?",
+      "enunciado": "Explique em 1 ou 2 frases como você demonstra que um argumento tem estrutura inválida usando a tabela-verdade.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Basta mostrar uma única linha da tabela onde TODAS as premissas (P1, P2) são V, mas a conclusão C é F.",
+      "cardRevisaoGerado": {
+        "frente": "O que basta encontrar na tabela-verdade para provar que um argumento é INVÁLIDO?",
+        "verso": "Pelo menos 1 linha em que todas as premissas sejam V e a conclusão seja F (não-tautologia em (P1∧P2)→C).",
+        "tituloArmadilha": "Achar que premissa falsa torna o argumento inválido"
+      },
+      "payload": {
+        "pergunta": "Como provar via tabela-verdade que um argumento (P1, P2 ⊢ C) é inválido (falácia)?",
+        "pontosChave": [
+          "Encontrar uma linha onde todas as premissas P1 e P2 valham V e a conclusão C valha F",
+          "Isso faz o condicional ((P1 ∧ P2) → C) resultar em F, deixando de ser Tautologia"
+        ],
+        "exemploResposta": "Um argumento é inválido quando existe ao menos uma linha na tabela-verdade onde todas as premissas são Verdadeiras e a conclusão é Falsa, provando que ((P1 ∧ P2) → C) não é uma tautologia."
+      }
+    }
+  ]
+}

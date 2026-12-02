@@ -1,0 +1,106 @@
+{
+  "id": "L1.7",
+  "trilha": "logica-aplicada",
+  "sprint": 4,
+  "titulo": "Validade de Argumentos (Modus Ponens, Tollens e Falácias)",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Provar se uma conclusão segue das premissas via tabela (P1 ∧ P2) → C e desarmar falácias comuns.",
+  "ganchoCuriosidade": "Saber diferenciar argumento válido de conclusão apenas plausível é o ápice da disciplina de Lógica.",
+  "termosChave": [
+    {
+      "pt": "Argumento Válido",
+      "en": "Valid Argument",
+      "definicaoCurta": "A fórmula (P1 ∧ P2) → C é Tautologia: sempre que todas as premissas forem V, a conclusão é obrigatoriamente V."
+    },
+    {
+      "pt": "Modus Ponens & Modus Tollens",
+      "en": "Modus Ponens / Tollens",
+      "definicaoCurta": "Ponens: (p→q, p) ⊢ q. Tollens: (p→q, ¬q) ⊢ ¬p. Ambas são regras válidas clássicas!"
+    },
+    {
+      "pt": "Falácia Formal",
+      "en": "Formal Fallacy",
+      "definicaoCurta": "Erro de estrutura lógica (ex.: afirmar o consequente (p→q, q) ⊢ p) que admite premissas V com conclusão F."
+    }
+  ],
+  "analogia": {
+    "titulo": "Se a rua está molhada, não garante que choveu",
+    "texto": "Regra: 'Se chove (p), a rua molha (q)'. Se choveu (p), você conclui que molhou (Modus Ponens — válido!). Se não molhou (¬q), não choveu (Modus Tollens — válido!). Mas ver a rua molhada (q) NÃO prova chuva (p): pode ter sido um caminhão-pipa!",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Os 4 padrões clássicos de argumentos com premissa p → q",
+        "colunas": ["Nome", "Premissas + Conclusão", "Status", "Por quê?"],
+        "linhas": [
+          ["Modus Ponens", "p → q, p ⊢ q", "VÁLIDO", "Afirma o antecedente → conclusão garantida"],
+          ["Modus Tollens", "p → q, ¬q ⊢ ¬p", "VÁLIDO", "Nega o consequente → contrapositiva garante ¬p"],
+          ["Afirmar Consequente", "p → q, q ⊢ p", "FALÁCIA!", "Falha quando p=F e q=V (caminhão-pipa!)"],
+          ["Negar Antecedente", "p → q, ¬p ⊢ ¬q", "FALÁCIA!", "Falha quando p=F e q=V (rua molhada sem chuva)"]
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "truth-table",
+    "configId": "truth-table-L1.7",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D1.7-predict-falacia",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Testando validade de argumento via condicional associada",
+      "linguagem": "logica",
+      "codigoOuExpressao": "Premissa 1 (P1): p → q\nPremissa 2 (P2): ¬q\nConclusão (C):  ¬p\nCondicional:    ((p → q) ∧ ¬q) → ¬p  [Tautologia = VÁLIDO!]",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "No Modus Tollens, negamos o lado direito (¬q) para concluir a negação do esquerdo (¬p)."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Se o condicional ((P1 ∧ P2) → C) der Tautologia (100% V), o argumento é válido; qualquer F revela um contraexemplo!"
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D1.7-classify-argumentos"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": ["D1.7-p5-explain-falacia"]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique a diferença entre Modus Tollens (válido) e Afirmação do Consequente (falácia) usando um exemplo concreto.",
+    "pontosChaveMonitoria": [
+      "Um argumento é válido quando ((P1 ∧ P2) → C) é uma Tautologia (nenhuma linha tem premissas V e conclusão F).",
+      "Modus Ponens (p→q, p ⊢ q) e Modus Tollens (p→q, ¬q ⊢ ¬p) são sempre válidos.",
+      "Afirmação do Consequente (p→q, q ⊢ p) e Negação do Antecedente (p→q, ¬p ⊢ ¬q) são falácias."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-l17-prova",
+        "titulo": "Prova via tabela-verdade",
+        "criterio": "Verifico validade construindo a tabela de ((P1 ∧ P2) → C)."
+      },
+      {
+        "id": "chk-l17-fal",
+        "titulo": "Desarmar falácias na leitura",
+        "criterio": "Identifico imediatamente Afirmação do Consequente e Negação do Antecedente."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "L1.7-base-1",
+        "frente": "Em Lógica, quando o argumento com premissas P1, P2 e conclusão C é considerado VÁLIDO?",
+        "verso": "Quando (P1 ∧ P2) → C é uma Tautologia (não existe nenhuma linha onde P1 e P2 são V e C é F).",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "L1.7-base-2",
+        "frente": "O argumento 'Se estuda, passa. Passou, logo estudou' é válido ou falácia?",
+        "verso": "Falácia formal (Afirmação do Consequente: p→q, q ⊢ p). Falha no caso p=F, q=V.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}
