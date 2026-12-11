@@ -14,6 +14,8 @@ import type {
 } from '../../storage/persistence-port.ts';
 import { getCardRetrievability, hydrateCardDates, toLocalDayKey } from '../fsrs/engine.ts';
 
+export const DEFAULT_TOTAL_VOCAB_CARDS = 7;
+
 export type MemoryHealthStatus = 'fresco' | 'pedindo_revisao' | 'esfriando' | 'sem_cards';
 
 export interface TrailDomainMetric {
@@ -21,6 +23,8 @@ export interface TrailDomainMetric {
   tituloCurto: string;
   licoesConcluidas: number;
   totalLicoes: number;
+  praticasConcluidas: number;
+  totalPraticas: number;
   dominioPct: number;
   memoriaMediaR: number | null;
   memoriaStatus: MemoryHealthStatus;
@@ -165,7 +169,7 @@ export function computeWeeklyConsistency(
 
 export function computeDomainMetrics(params: {
   trails: Trail[];
-  beecrowdProblems: BeecrowdProblem[];
+  beecrowdProblems: readonly Pick<BeecrowdProblem, 'id' | 'prioridade' | 'microLicaoRef'>[];
   lessonProgress: LessonProgressRecord[];
   beecrowdProgress: BeecrowdProgressRecord[];
   fsrsCards: FsrsCardRecord[];
@@ -174,7 +178,8 @@ export function computeDomainMetrics(params: {
   settings: Pick<UserSettingsRecord, 'metaSemanalTipo' | 'metaSemanalAlvo'>;
   challengeProgress?: ChallengeProgressRecord[];
   reviewLogs?: ReviewLogRecord[];
-  ownChallenges?: OwnChallenge[];
+  ownChallenges?: readonly Pick<OwnChallenge, 'id' | 'trilha'>[];
+  totalVocabCards?: number;
   now?: Date;
 }): DomainDashboardMetrics {
   const now = params.now ?? new Date();
@@ -205,16 +210,12 @@ export function computeDomainMetrics(params: {
         ? desafiosDaTrilha.filter((ch) => completedChallengeIds.has(ch.id)).length
         : challengeProgress.filter((cp) => cp.trilha === trail.id).length;
 
-    const totalPraticas =
-      trail.totalLicoes +
-      beeEssenciaisDaTrilha.length +
-      (desafiosDaTrilha.length > 0 ? desafiosDaTrilha.length : 0);
-    const praticasValidadas =
-      licoesConcluidas + beeEssenciaisResolvidos + desafiosResolvidosDaTrilha;
+    const totalPraticas = beeEssenciaisDaTrilha.length + desafiosDaTrilha.length;
+    const praticasValidadas = beeEssenciaisResolvidos + desafiosResolvidosDaTrilha;
 
     const licaoRatio = trail.totalLicoes > 0 ? licoesConcluidas / trail.totalLicoes : 0;
     const praticaRatio =
-      totalPraticas > 0 ? Math.min(1, praticasValidadas / totalPraticas) : 0;
+      totalPraticas > 0 ? Math.min(1, praticasValidadas / totalPraticas) : licaoRatio;
     const dominioPct = Math.round((0.6 * licaoRatio + 0.4 * praticaRatio) * 100);
 
     // Saúde da Memória por Trilha (cards ativos = reps > 0 ou não-novos/desbloqueados)
@@ -235,6 +236,8 @@ export function computeDomainMetrics(params: {
       tituloCurto: trail.tituloCurto,
       licoesConcluidas,
       totalLicoes: trail.totalLicoes,
+      praticasConcluidas: Math.min(totalPraticas, praticasValidadas),
+      totalPraticas,
       dominioPct,
       memoriaMediaR,
       memoriaStatus: classifyMemoryHealth(memoriaMediaR),
@@ -275,21 +278,37 @@ export function computeDomainMetrics(params: {
   const taxaAutoexplicacaoPct =
     totalLicoesSistema > 0 ? (autoexplicacoesConcluidas / totalLicoesSistema) * 100 : 0;
 
+  const latestReviewByCard = new Map<string, { ts: number; rating: ReviewLogRecord['rating'] }>();
+  for (const log of reviewLogs) {
+    const ts = Date.parse(log.reviewedAt);
+    if (Number.isNaN(ts)) continue;
+    const prev = latestReviewByCard.get(log.cardId);
+    if (!prev || ts >= prev.ts) {
+      latestReviewByCard.set(log.cardId, { ts, rating: log.rating });
+    }
+  }
+
   const vocabCards = params.fsrsCards.filter((c) => c.origem === 'vocabulario');
-  const vocabReviewed = vocabCards.filter((c) => {
+  const vocabMastered = vocabCards.filter((c) => {
+    const latest = latestReviewByCard.get(c.id);
+    if (latest) {
+      return latest.rating >= 3;
+    }
     const hydrated = hydrateCardDates(c.cardState);
-    return hydrated.reps > 0 || hydrated.state !== State.New;
+    return hydrated.reps > 0 && hydrated.lapses === 0 && hydrated.state === State.Review;
   });
+  const totalVocabExpected = Math.max(
+    params.totalVocabCards ?? DEFAULT_TOTAL_VOCAB_CARDS,
+    vocabCards.length,
+  );
   const p44Done = lessonById.get('P4.4')?.status === 'concluida';
-  const vocabScorePct =
-    vocabCards.length > 0
-      ? Math.min(
-          100,
-          Math.round((vocabReviewed.length / vocabCards.length) * 80 + (p44Done ? 20 : 0)),
-        )
-      : p44Done
-        ? 100
-        : 0;
+  const vocabScorePct = Math.min(
+    100,
+    Math.round(
+      (totalVocabExpected > 0 ? (vocabMastered.length / totalVocabExpected) * 80 : 0) +
+        (p44Done ? 20 : 0),
+    ),
+  );
 
   const termometroMonitoriaPct = Math.round(
     0.35 * domLogica +

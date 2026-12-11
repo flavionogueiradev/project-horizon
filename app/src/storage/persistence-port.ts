@@ -15,8 +15,6 @@ export interface UserSettingsRecord {
   tetoRevisoesDia: number;
   tetoNovosDia: number;
   ultimoBackupEm: string | null;
-  lastVisitedRoute: string;
-  lastActiveLabel: string;
 }
 
 export interface LessonProgressRecord {
@@ -29,6 +27,7 @@ export interface LessonProgressRecord {
   autoexplicacaoTexto: string;
   iniciadaEm: string;
   concluidaEm: string | null;
+  atualizadaEm?: string;
 }
 
 export interface BeecrowdProgressRecord {
@@ -150,17 +149,18 @@ export interface PersistencePort {
   ): Promise<void>;
 
   getAllBeecrowdProgress(): Promise<BeecrowdProgressRecord[]>;
-  getBeecrowdProgress(problemId: number): Promise<BeecrowdProgressRecord | undefined>;
   saveBeecrowdProgress(record: BeecrowdProgressRecord): Promise<void>;
 
   getAllFsrsCards(): Promise<FsrsCardRecord[]>;
-  upsertFsrsCards(cards: NewFsrsCardInput[]): Promise<void>;
   recordChallengeMistake(input: RecordMistakeInput): Promise<void>;
-  submitFsrsReview(cardId: string, rating: 1 | 2 | 3 | 4, now?: Date): Promise<void>;
+  submitFsrsReview(
+    cardId: string,
+    rating: 1 | 2 | 3 | 4,
+    now?: Date,
+  ): Promise<FsrsCardRecord | undefined>;
 
   getAllReviewLogs(): Promise<ReviewLogRecord[]>;
   getAllTraps(): Promise<TrapVaultRecord[]>;
-  saveTrap(trap: TrapVaultRecord): Promise<void>;
 
   getAllStudySessions(): Promise<StudySessionRecord[]>;
   addStudySession(session: Omit<StudySessionRecord, 'id'>): Promise<number>;

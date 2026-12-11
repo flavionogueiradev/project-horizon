@@ -10,10 +10,9 @@
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
     "test:watch": "vitest",
-    "status:content": "tsx scripts/status-content.ts",
     "validate:content": "tsx scripts/validate-content.ts",
     "validate:content:strict": "tsx scripts/validate-content.ts --strict-full",
-    "check": "npm run typecheck && npm run test && npm run validate:content"
+    "check": "npm run typecheck && npm run test && npm run validate:content:strict"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

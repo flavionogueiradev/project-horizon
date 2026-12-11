@@ -57,7 +57,7 @@ export function MasteryChecklist({
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => onToggle(idx)}
-                  className="mt-0.5 h-4 w-4 accent-[var(--sem-green)]"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--sem-green)]"
                 />
                 <div>
                   <div className="text-sm font-medium text-[var(--text-primary)]">

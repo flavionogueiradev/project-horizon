@@ -49,10 +49,10 @@
           "exemplo": "'Se estudo, passo' vira p → q."
         },
         "direita": {
-          "rotulo": "Inversão com 'somente se'",
+          "rotulo": "Inversão com 'se' no meio (sem 'somente')",
           "simbolo": "q se p  ==  p → q",
-          "definicao": "Quem vem depois da palavra 'se' é sempre o antecedente!",
-          "exemplo": "'Fico em casa SE chover' significa: chover → fico."
+          "definicao": "Quando há apenas 'se' (sem 'somente'), quem vem depois do 'se' é o antecedente! Já em 'p somente se q', a ordem mantém p → q.",
+          "exemplo": "'Fico em casa SE chover' vira chover → fico; já 'Vou SOMENTE SE não chover' vira vou → ¬chover."
         }
       }
     ]

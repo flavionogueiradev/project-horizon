@@ -1,9 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Code2, Languages, Search, Shield, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { BEECROWD_PROBLEMS, GLOSSARY_TERMS, SPRINTS } from '../../content/catalog.ts';
+import { BEECROWD_INDEX, SPRINTS } from '../../content/catalog-index.ts';
+import glossaryJson from '../../content/glossary.json';
 import { LESSON_CATALOG } from '../../content/lessons/index.ts';
 import { normalizeSearchText } from '../../lib/keyboard.ts';
+import type { GlossaryTerm } from '../../schemas/lesson.schema.ts';
+
+const GLOSSARY_TERMS = glossaryJson.terms as GlossaryTerm[];
 
 interface CommandPaletteProps {
   open: boolean;
@@ -23,6 +27,7 @@ interface SearchResultItem {
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const navigate = useNavigate();
 
   const allItems = useMemo<SearchResultItem[]>(() => {
@@ -54,7 +59,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       };
     });
 
-    const problems: SearchResultItem[] = BEECROWD_PROBLEMS.map((p) => {
+    const problems: SearchResultItem[] = BEECROWD_INDEX.map((p) => {
       const title = `Beecrowd ${p.id} — ${p.titulo}`;
       const subtitle = `${p.prioridade === 'essencial' ? 'Essencial' : 'Reforço'} • Bloco ${p.bloco} • ${p.conceitoPrincipal}`;
       return {
@@ -98,6 +103,11 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   }, [query, open]);
 
   useEffect(() => {
+    if (!open) return;
+    itemRefs.current[activeIndex]?.scrollIntoView?.({ block: 'nearest' });
+  }, [open, activeIndex]);
+
+  useEffect(() => {
     if (!open) {
       setQuery('');
       return;
@@ -118,6 +128,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           setActiveIndex((i) => Math.max(0, i - 1));
         }
       } else if (e.key === 'Enter' && results.length > 0 && results[activeIndex]) {
+        if (document.activeElement?.tagName === 'BUTTON') return;
         e.preventDefault();
         navigate(results[activeIndex].route);
         onClose();
@@ -175,6 +186,9 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               return (
                 <li key={item.id}>
                   <button
+                    ref={(el) => {
+                      itemRefs.current[idx] = el;
+                    }}
                     type="button"
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => {

@@ -1,0 +1,272 @@
+{
+  "problems": [
+    {
+      "id": 1035,
+      "titulo": "Teste de Seleção 1",
+      "prioridade": "essencial",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1035",
+      "conceitoPrincipal": "Condicional composta com operador lógico E (&&) e teste de paridade (%)",
+      "armadilhaClassica": "Esquecer uma das 4 exigências simultâneas ou testar igualdade usando apenas '='",
+      "resumoEnunciado": "Leia 4 inteiros A, B, C, D. Aceite apenas se B > C, D > A, (C + D) > (A + B), C > 0, D > 0 e A for par.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 4 inteiros (%d). Saída: 'Valores aceitos\\n' ou 'Valores nao aceitos\\n' (sem til!).",
+        "camada2Armadilha": "O texto 'Valores nao aceitos' NÃO tem acento til! Além disso, verifique todas as condições unidas com && e use A % 2 == 0 para checar se A é par.",
+        "camada3RoteiroLogico": [
+          "Leia os quatro inteiros A, B, C e D.",
+          "Monte uma única condição unindo com E lógico: B maior que C, D maior que A, soma C+D maior que A+B, C positivo, D positivo e resto de A por 2 igual a zero.",
+          "Imprima 'Valores aceitos' se tudo for verdadeiro ou 'Valores nao aceitos' no caso contrário."
+        ]
+      },
+      "checklistBordas": [
+        "Escreveu 'nao' sem til (~)?",
+        "Verificou se C e D são estritamente maiores que zero (> 0)?"
+      ]
+    },
+    {
+      "id": 1036,
+      "titulo": "Fórmula de Bhaskara",
+      "prioridade": "essencial",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1036",
+      "conceitoPrincipal": "Proteção antes de raiz quadrada/divisão por zero e precedência em (2 * A)",
+      "armadilhaClassica": "Calcular raiz de delta negativo antes do if ou dividir por 2 * A sem parênteses",
+      "resumoEnunciado": "Leia 3 reais A, B e C. Se não for possível calcular raízes reais (A == 0 ou delta < 0), avise; senão imprima R1 e R2.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: três double (%lf). Saída: 'Impossivel calcular\\n' OU duas linhas 'R1 = %.5lf\\n' e 'R2 = %.5lf\\n'.",
+        "camada2Armadilha": "Duas pegadinhas mortais: teste (A == 0 || delta < 0) ANTES de calcular a raiz, e envolva (2 * A) em parênteses no denominador!",
+        "camada3RoteiroLogico": [
+          "Leia os três coeficientes reais A, B e C.",
+          "Calcule o discriminante delta antes do desvio condicional.",
+          "Se A for zero ou delta for negativo, imprima 'Impossivel calcular'.",
+          "Caso contrário, calcule R1 e R2 dividindo por (2 * A) entre parênteses e imprima com 5 casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Envolveu (2 * A) entre parênteses no cálculo das duas raízes?",
+        "Escreveu 'Impossivel' sem acento agudo no i?"
+      ]
+    },
+    {
+      "id": 1038,
+      "titulo": "Lanche",
+      "prioridade": "essencial",
+      "bloco": "C",
+      "microLicaoRef": "A2.5",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1038",
+      "conceitoPrincipal": "Múltipla escolha discreta com switch/case + break obrigatório",
+      "armadilhaClassica": "Esquecer break em algum case (fall-through) ou esquecer R$ e 2 casas na saída",
+      "resumoEnunciado": "Dado o código de um item (1 a 5) e a quantidade, calcule e imprima o valor a pagar segundo a tabela da lanchonete.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 2 inteiros (código e quantidade). Saída: 'Total: R$ %.2lf\\n'.",
+        "camada2Armadilha": "Se esquecer break no switch, o código entra em cascata e sobrescreve o preço pelo último case! Tabela: 1=4.00, 2=4.50, 3=5.00, 4=2.00, 5=1.50.",
+        "camada3RoteiroLogico": [
+          "Leia os inteiros código e quantidade.",
+          "Use uma estrutura de múltipla escolha pelo código para definir o preço unitário decimal, encerrando cada opção com pausa (break).",
+          "Multiplique o preço unitário pela quantidade e imprima 'Total: R$ ' com duas casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Conferiu todos os 5 preços da tabela?",
+        "Colocou break no final de todo case?"
+      ]
+    },
+    {
+      "id": 1041,
+      "titulo": "Coordenadas de um Ponto",
+      "prioridade": "essencial",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1041",
+      "conceitoPrincipal": "Classificação ordenada de casos especiais (Origem e Eixos) antes dos quadrantes",
+      "armadilhaClassica": "Testar quadrantes com >= 0 ou testar eixos antes da Origem (0.0, 0.0)",
+      "resumoEnunciado": "Leia as coordenadas reais (x, y) e imprima Origem, Eixo X, Eixo Y ou o quadrante (Q1, Q2, Q3, Q4).",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: dois double (%lf). Saída: 'Origem\\n', 'Eixo X\\n', 'Eixo Y\\n' ou 'Q1\\n'..'Q4\\n'.",
+        "camada2Armadilha": "Se x=0 e y=0, precisa imprimir 'Origem' e NÃO 'Eixo X'. Por isso teste (x == 0 && y == 0) em primeiro lugar!",
+        "camada3RoteiroLogico": [
+          "Leia as coordenadas x e y em double.",
+          "Teste primeiro se ambos são zero (Origem); depois se apenas y é zero (Eixo X) e se apenas x é zero (Eixo Y).",
+          "Nos demais casos com else if, teste os sinais de x e y para imprimir Q1 (+,+), Q2 (-,+), Q3 (-,-) ou Q4 (+,-)."
+        ]
+      },
+      "checklistBordas": [
+        "Lembrou que ponto sobre o eixo horizontal (y == 0) pertence ao Eixo X?",
+        "Testou a Origem antes dos eixos?"
+      ]
+    },
+    {
+      "id": 1046,
+      "titulo": "Tempo de Jogo",
+      "prioridade": "essencial",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1046",
+      "conceitoPrincipal": "Diferença horária em ciclo de 24h tratando virada de dia e jogo de 24h inteiras",
+      "armadilhaClassica": "Quando início == fim (ex.: 0 e 0), responder 0 horas em vez da regra do enunciado (24 horas)",
+      "resumoEnunciado": "Leia a hora inicial e a hora final de um jogo (inteiros de 0 a 23), sabendo que a duração mínima é 1h e máxima 24h.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: dois inteiros (%d). Saída: 'O JOGO DUROU %d HORA(S)\\n' (tudo em maiúsculas).",
+        "camada2Armadilha": "Quando horaInicial >= horaFinal (inclui tanto virada de madrugada quanto início == fim), some 24 horas ao final antes de subtrair!",
+        "camada3RoteiroLogico": [
+          "Leia a hora inicial e a hora final inteiras.",
+          "Se a hora inicial for menor que a final, a duração é simplesmente final menos inicial.",
+          "Senão (quando for igual ou cruzar a meia-noite), calcule (24 - inicial) + final.",
+          "Imprima a frase exata em maiúsculas com HORA(S)."
+        ]
+      },
+      "checklistBordas": [
+        "Testou entrada 0 0 (deve sair 24 horas)?",
+        "Testou entrada 16 2 (deve sair 10 horas)?"
+      ]
+    },
+    {
+      "id": 1037,
+      "titulo": "Intervalo",
+      "prioridade": "reforco",
+      "bloco": "C",
+      "microLicaoRef": "A2.5",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1037",
+      "conceitoPrincipal": "Faixas contínuas mutuamente exclusivas com else if encadeado",
+      "armadilhaClassica": "Sobrepor fronteiras como 25.0 ou errar colchete fechado vs parêntese aberto",
+      "resumoEnunciado": "Leia um valor real e informe em qual intervalo ele se encontra: [0,25], (25,50], (50,75], (75,100] ou Fora de intervalo.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um double (%lf). Saída: 'Intervalo [0,25]\\n', 'Intervalo (25,50]\\n', '(50,75]', '(75,100]' ou 'Fora de intervalo\\n'.",
+        "camada2Armadilha": "Não há espaço depois da vírgula dentro dos colchetes/parênteses! E note que 25.0 pertence ao [0,25] (fechado), não ao (25,50].",
+        "camada3RoteiroLogico": [
+          "Leia o número real em double.",
+          "Primeiro verifique se é menor que 0 ou maior que 100 para imprimir 'Fora de intervalo'.",
+          "Na sequência em else if, teste <= 25.0, depois <= 50.0, depois <= 75.0 e por último o else para (75,100]."
+        ]
+      },
+      "checklistBordas": [
+        "Testou exatamente 25.0 (esperado [0,25]) e 25.01 (esperado (25,50])?",
+        "Garantiu ausência de espaço após a vírgula nos rótulos?"
+      ]
+    },
+    {
+      "id": 1040,
+      "titulo": "Média 3",
+      "prioridade": "reforco",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1040",
+      "conceitoPrincipal": "Condicionais aninhados com leitura condicional da nota de exame",
+      "armadilhaClassica": "Tentar ler a 5ª nota (exame) quando o aluno já foi aprovado ou reprovado direto",
+      "resumoEnunciado": "Calcule média ponderada de 4 notas (pesos 2, 3, 4, 1). Se ficar entre 5.0 e 6.9, leia a nota do exame e recalcule média final.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 4 double e (+1 double só se entrar em exame). Saída (1 casa decimal, '%.1lf', sem acento em Media e com ponto final): 'Media: X.X\\n', 'Aluno aprovado.\\n', 'Aluno reprovado.\\n' ou 'Aluno em exame.\\n' seguido de 'Nota do exame: X.X\\n', resultado final e 'Media final: X.X\\n'.",
+        "camada2Armadilha": "Só faça a leitura da nota de exame DENTRO do bloco else if de exame! Lembre de testar >= 7.0 (aprovado), < 5.0 (reprovado) e >= 5.0 na média final.",
+        "camada3RoteiroLogico": [
+          "Leia as quatro notas iniciais e calcule a média ponderada dividindo por 10.0.",
+          "Imprima imediatamente a média inicial com 1 casa decimal.",
+          "Se média >= 7.0 imprima aprovado; se < 5.0 imprima reprovado.",
+          "Apenas no caso intermediário imprima 'Aluno em exame.', leia a nota extra, imprima a nota lida, recalcule a média aritmética e informe o resultado final."
+        ]
+      },
+      "checklistBordas": [
+        "Aprovado no exame exige nova média >= 5.0 (e não 7.0!)?",
+        "Só lê a 5ª entrada quando entra em exame?"
+      ]
+    },
+    {
+      "id": 1042,
+      "titulo": "Sort Simples",
+      "prioridade": "reforco",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1042",
+      "conceitoPrincipal": "Ordenação de 3 inteiros preservando os valores originais para impressão ao final",
+      "armadilhaClassica": "Trocar os valores dentro das variáveis originais e perder a ordem de entrada",
+      "resumoEnunciado": "Leia 3 inteiros, imprima-os em ordem crescente, deixe uma linha em branco e depois imprima na ordem original de leitura.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 3 inteiros. Saída: 3 linhas ordenadas + 1 linha em branco (\\n) + 3 linhas na ordem original.",
+        "camada2Armadilha": "Copie os 3 valores para variáveis auxiliares (x, y, z) antes de ordenar por trocas, assim a, b, c originais continuam intactos!",
+        "camada3RoteiroLogico": [
+          "Leia os três inteiros originais e copie para três cópias ordenáveis.",
+          "Faça comparações com troca usando variável temporária para ordenar as cópias (se primeiro > segundo troca; depois segundo > terceiro; depois primeiro > segundo de novo).",
+          "Imprima as três cópias ordenadas, depois uma linha em branco e por fim as três variáveis originais."
+        ]
+      },
+      "checklistBordas": [
+        "Imprimiu uma linha totalmente vazia separando os dois blocos?",
+        "Preservou a ordem original sem modificá-la?"
+      ]
+    },
+    {
+      "id": 1044,
+      "titulo": "Múltiplos",
+      "prioridade": "reforco",
+      "bloco": "C",
+      "microLicaoRef": "A2.4",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1044",
+      "conceitoPrincipal": "Simetria do teste de divisibilidade com operador OU lógico (||) e módulo (%)",
+      "armadilhaClassica": "Testar apenas A % B == 0 e esquecer B % A == 0 quando B é maior que A",
+      "resumoEnunciado": "Leia 2 inteiros A e B e informe se são múltiplos entre si ('Sao Multiplos') ou não ('Nao sao Multiplos').",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: dois inteiros (%d). Saída: 'Sao Multiplos\\n' ou 'Nao sao Multiplos\\n' (sem acentos/til!).",
+        "camada2Armadilha": "A entrada pode vir '6 24' ou '24 6'! Como 6 % 24 dá 6, você precisa testar os dois sentidos com OU (||).",
+        "camada3RoteiroLogico": [
+          "Leia os dois inteiros A e B.",
+          "Verifique se o resto de A por B é zero OU se o resto de B por A é zero.",
+          "Imprima a mensagem correspondente sem til no 'Sao'/'Nao' e sem acento agudo em 'Multiplos'."
+        ]
+      },
+      "checklistBordas": [
+        "Testou tanto '6 24' quanto '24 6'?",
+        "Removeu acentos de 'Sao', 'Nao' e 'Multiplos'?"
+      ]
+    },
+    {
+      "id": 1048,
+      "titulo": "Aumento de Salário",
+      "prioridade": "reforco",
+      "bloco": "C",
+      "microLicaoRef": "A2.5",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1048",
+      "conceitoPrincipal": "Faixas contínuas de reajuste salarial e impressão literal de '%' com '%%'",
+      "armadilhaClassica": "Escrever apenas um '%' em 'Em percentual: %d %' em vez de escapar '%%'",
+      "resumoEnunciado": "Leia o salário atual e aplique o percentual da faixa (15%, 12%, 10%, 7% ou 4%), exibindo novo salário, ganho e percentual.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 1 double (%lf). Saída: 'Novo salario: %.2lf\\n', 'Reajuste ganho: %.2lf\\n', 'Em percentual: %d %%\\n'.",
+        "camada2Armadilha": "Na terceira linha existe um sinal '%' literal no fim! Para o C imprimi-lo corretamente no formato, escreva dois sinais seguidos ('%%').",
+        "camada3RoteiroLogico": [
+          "Leia o salário atual em double.",
+          "Use else if ordenado pelas faixas (<= 400.00, <= 800.00, <= 1200.00, <= 2000.00 e acima) para escolher a taxa inteira.",
+          "Calcule o valor do reajuste e o novo salário.",
+          "Imprima as três linhas escapando corretamente o símbolo de porcentagem na última."
+        ]
+      },
+      "checklistBordas": [
+        "Escapou o símbolo de porcentagem como '%%' na terceira linha?",
+        "Conferiu ausência de acento em 'salario'?"
+      ]
+    },
+    {
+      "id": 1050,
+      "titulo": "DDD",
+      "prioridade": "reforco",
+      "bloco": "C",
+      "microLicaoRef": "A2.5",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1050",
+      "conceitoPrincipal": "Tabela discreta switch/case com break e cláusula default",
+      "armadilhaClassica": "Errar maiúsculas, acentuação ou esquecer 'break;' entre as cidades",
+      "resumoEnunciado": "Leia um código DDD inteiro e imprima a cidade correspondente da tabela (61, 71, 11, 21, 32, 19, 27, 31) ou 'DDD nao cadastrado'.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um inteiro (%d). Saída: nome da cidade exatamente como na tabela ou 'DDD nao cadastrado\\n' (sem til!).",
+        "camada2Armadilha": "Atenção à grafia sem acentos: 'Brasilia', 'Sao Paulo', 'Juiz de Fora', 'Vitoria', 'DDD nao cadastrado'. Sempre feche cada case com break!",
+        "camada3RoteiroLogico": [
+          "Leia o número inteiro do DDD.",
+          "Construa um switch mapeando os 8 códigos exatos às respectivas cidades com break ao fim de cada opção.",
+          "No default, imprima 'DDD nao cadastrado' com quebra de linha."
+        ]
+      },
+      "checklistBordas": [
+        "Removeu acentos e cedilhas de Brasilia, Sao Paulo, Vitoria e nao?",
+        "Incluiu todos os 8 DDDs e o caso default?"
+      ]
+    }
+  ]
+}

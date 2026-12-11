@@ -1,13 +1,13 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { Download, Info, Menu, Search } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  BEECROWD_PROBLEMS,
-  OWN_CHALLENGES,
+  BEECROWD_INDEX,
+  CHALLENGE_INDEX,
   TRAILS,
-  getBeecrowdById,
+  getBeecrowdIndexById,
   getSprintByNumber,
-} from '../../content/catalog.ts';
+} from '../../content/catalog-index.ts';
 import { getLessonCatalogItem } from '../../content/lessons/index.ts';
 import { buildDailyQueue } from '../../engines/fsrs/engine.ts';
 import { computeDomainMetrics } from '../../engines/metrics/engine.ts';
@@ -16,8 +16,11 @@ import { usePersistence } from '../../storage/PersistenceContext.tsx';
 import { PauseZeigarnikModal } from '../session/PauseZeigarnikModal.tsx';
 import { useSessionActions } from '../session/SessionContext.tsx';
 import { SessionTimerPill } from '../session/SessionTimerPill.tsx';
-import { CommandPalette } from './CommandPalette.tsx';
 import { TrailsDrawer } from './TrailsDrawer.tsx';
+
+const CommandPalette = lazy(() =>
+  import('./CommandPalette.tsx').then((m) => ({ default: m.CommandPalette })),
+);
 
 function resolveRouteLabel(pathname: string): string {
   if (pathname === '/') return 'Home';
@@ -35,7 +38,7 @@ function resolveRouteLabel(pathname: string): string {
   if (pathname === '/beecrowd') return 'Beecrowd';
   if (pathname.startsWith('/beecrowd/')) {
     const beeId = Number(pathname.replace('/beecrowd/', ''));
-    const prob = getBeecrowdById(beeId);
+    const prob = getBeecrowdIndexById(beeId);
     return prob ? `Beecrowd ${prob.id} — ${prob.titulo}` : `Beecrowd ${beeId}`;
   }
   if (pathname === '/revisao') return 'Revisão FSRS';
@@ -71,7 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     () =>
       computeDomainMetrics({
         trails: TRAILS,
-        beecrowdProblems: BEECROWD_PROBLEMS,
+        beecrowdProblems: BEECROWD_INDEX,
         lessonProgress: snapshot.lessonProgress,
         beecrowdProgress: snapshot.beecrowdProgress,
         fsrsCards: snapshot.fsrsCards,
@@ -80,38 +83,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         settings: snapshot.settings,
         challengeProgress: snapshot.challengeProgress,
         reviewLogs: snapshot.reviewLogs,
-        ownChallenges: OWN_CHALLENGES,
+        ownChallenges: CHALLENGE_INDEX,
       }),
     [snapshot],
   );
-
-  // Salvar última rota visitada apenas se mudou (evita loops de render)
-  useEffect(() => {
-    if (
-      location.pathname.startsWith('/licao/') ||
-      location.pathname.startsWith('/beecrowd/') ||
-      (location.pathname.startsWith('/sprint/') && location.pathname.endsWith('/boss'))
-    ) {
-      const label = resolveRouteLabel(location.pathname);
-      if (
-        snapshot.settings.lastVisitedRoute !== location.pathname ||
-        snapshot.settings.lastActiveLabel !== label
-      ) {
-        void port
-          .saveSettings({
-            lastVisitedRoute: location.pathname,
-            lastActiveLabel: label,
-          })
-          .then(() => refresh());
-      }
-    }
-  }, [
-    location.pathname,
-    port,
-    refresh,
-    snapshot.settings.lastActiveLabel,
-    snapshot.settings.lastVisitedRoute,
-  ]);
 
   // Atalho global Ctrl + K
   useEffect(() => {
@@ -150,13 +125,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Topbar fixa de 48px sem sidebar permanente */}
       <header className="sticky top-0 z-30 h-[var(--topbar-height)] border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur">
-        <div className="mx-auto flex h-full max-w-[1120px] items-center justify-between gap-2 px-3 sm:px-6">
-          <div className="flex min-w-0 items-center gap-2">
+        <div className="mx-auto flex h-full max-w-[1120px] items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-6">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Abrir trilhas e menu"
-              className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 sm:px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
             >
               <Menu className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Trilhas</span>
@@ -165,13 +140,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="flex min-w-0 items-center gap-1.5 text-xs sm:text-sm">
               <Link
                 to="/"
-                className="font-semibold text-[var(--text-primary)] hover:text-[var(--sem-blue-text)] truncate"
+                className={`font-semibold text-[var(--text-primary)] hover:text-[var(--sem-blue-text)] truncate ${
+                  breadcrumb !== 'Home' ? 'hidden min-[480px]:inline shrink-0' : ''
+                }`}
               >
                 Project Horizon
               </Link>
               {breadcrumb !== 'Home' ? (
                 <>
-                  <span className="text-[var(--text-muted)]">/</span>
+                  <span className="hidden min-[480px]:inline text-[var(--text-muted)]">/</span>
                   <span className="truncate font-medium text-[var(--text-secondary)]">
                     {breadcrumb}
                   </span>
@@ -180,11 +157,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              aria-label="Buscar conteúdo (Ctrl+K)"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 sm:px-2.5 text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
             >
               <Search className="h-3.5 w-3.5" />
               <span className="hidden md:inline">Buscar</span>
@@ -195,7 +173,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             <Link
               to="/revisao"
-              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] tabular-nums"
+              aria-label={`Abrir fila de revisão FSRS (${dailyQueue.queue.length} pendentes)`}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 sm:px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] tabular-nums"
               title="Abrir fila de revisão FSRS"
             >
               <span
@@ -203,7 +182,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   dailyQueue.queue.length > 0 ? 'bg-[var(--sem-green)]' : 'bg-[var(--sem-off)]'
                 }`}
               />
-              <span>{dailyQueue.queue.length} FSRS</span>
+              <span>{dailyQueue.queue.length}</span>
+              <span className="hidden min-[480px]:inline">FSRS</span>
             </Link>
 
             <SessionTimerPill />
@@ -257,9 +237,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
             <div className="flex items-center gap-2">
               <Link
-                to="/revisao"
+                to="/revisao?modo=recuperacao"
                 onClick={() => void startMode('arranque_5')}
-                className="rounded bg-[var(--sem-blue)] px-2.5 py-1 font-semibold text-white hover:opacity-90"
+                className="rounded bg-[var(--sem-blue-solid)] px-2.5 py-1 font-semibold text-white hover:opacity-90"
               >
                 Aquecimento 5 min
               </Link>
@@ -307,7 +287,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main className="mx-auto max-w-[1120px] px-4 py-5 sm:px-6">{children}</main>
 
       <TrailsDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      {paletteOpen ? (
+        <Suspense fallback={null}>
+          <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+        </Suspense>
+      ) : null}
       <PauseZeigarnikModal />
     </div>
   );

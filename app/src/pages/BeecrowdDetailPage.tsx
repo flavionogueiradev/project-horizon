@@ -4,7 +4,8 @@ import { Link, useParams } from 'react-router-dom';
 import { SpoilerHintLayers } from '../components/didactic/SpoilerHintLayers.tsx';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
 import { Button, Card, Modal, Toast } from '../components/ui/index.ts';
-import { getBeecrowdById } from '../content/catalog.ts';
+import { loadBeecrowdById } from '../content/catalog.ts';
+import type { BeecrowdProblem } from '../schemas/beecrowd.schema.ts';
 import { analyzeCommonCBugs } from '../engines/c-linter-local.ts';
 import { buildSurgicalPrompt } from '../engines/surgical-prompt.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
@@ -21,8 +22,9 @@ const SYMPTOM_OPTIONS = [
 export function BeecrowdDetailPage() {
   const { id = '' } = useParams();
   const problemId = Number(id);
-  const problem = getBeecrowdById(problemId);
-  const { port, snapshot, refresh } = usePersistence();
+  const [problem, setProblem] = useState<BeecrowdProblem | null>(null);
+  const [loadingProblem, setLoadingProblem] = useState(true);
+  const { port, snapshot, loading, refresh } = usePersistence();
 
   const existing = useMemo(
     () => snapshot.beecrowdProgress.find((b) => b.problemId === problemId),
@@ -36,6 +38,14 @@ export function BeecrowdDetailPage() {
   const [showTrapCapture, setShowTrapCapture] = useState(false);
   const [trapSavedToast, setTrapSavedToast] = useState(false);
 
+  const statusRef = useRef<'pendente' | 'tentando' | 'resolvido'>('pendente');
+  const camadaMaxRef = useRef<0 | 1 | 2 | 3>(0);
+  const bordasRef = useRef<boolean[]>([]);
+  const armadilhaNotaRef = useRef<string>('');
+  const resolvidoEmRef = useRef<string | null>(null);
+  const loadedProblemIdRef = useRef<number | null>(null);
+  const persistQueueRef = useRef<Promise<void>>(Promise.resolve());
+
   // Modal do Prompt Cirúrgico
   const [promptOpen, setPromptOpen] = useState(false);
   const [sintoma, setSintoma] = useState(SYMPTOM_OPTIONS[0]);
@@ -45,8 +55,12 @@ export function BeecrowdDetailPage() {
   const [copyFallbackHint, setCopyFallbackHint] = useState<string | null>(null);
   const promptPreRef = useRef<HTMLPreElement>(null);
 
-  // Resetar estado transitório ao trocar de problema
+  // Carregar problema sob demanda + resetar estado transitório ao trocar de problema
   useEffect(() => {
+    let cancelled = false;
+    loadedProblemIdRef.current = null;
+    setProblem(null);
+    setLoadingProblem(true);
     setShowTrapCapture(false);
     setTrapSavedToast(false);
     setPromptOpen(false);
@@ -55,29 +69,73 @@ export function BeecrowdDetailPage() {
     setTrechoCodigo('');
     setCopiedPrompt(false);
     setCopyFallbackHint(null);
+
+    if (!Number.isFinite(problemId)) {
+      setLoadingProblem(false);
+      return;
+    }
+
+    void loadBeecrowdById(problemId)
+      .then((loaded) => {
+        if (cancelled) return;
+        setProblem(loaded ?? null);
+        setLoadingProblem(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setProblem(null);
+        setLoadingProblem(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [problemId]);
 
   useEffect(() => {
-    if (!problem) return;
+    if (!problem || loading) return;
+    if (loadedProblemIdRef.current === problem.id) return;
+    loadedProblemIdRef.current = problem.id;
+
     if (existing) {
+      const nextBordas = problem.checklistBordas.map((_, idx) =>
+        Boolean(existing.bordasMarcadas[idx]),
+      );
+      statusRef.current = existing.status;
+      camadaMaxRef.current = existing.camadaMaximaAberta;
+      bordasRef.current = nextBordas;
+      armadilhaNotaRef.current = existing.armadilhaNota;
+      resolvidoEmRef.current = existing.resolvidoEm;
       setStatus(existing.status);
       setCamadaMax(existing.camadaMaximaAberta);
-      setBordas(
-        problem.checklistBordas.map((_, idx) => Boolean(existing.bordasMarcadas[idx])),
-      );
+      setBordas(nextBordas);
       setArmadilhaNota(existing.armadilhaNota);
     } else {
+      const emptyBordas = problem.checklistBordas.map(() => false);
+      statusRef.current = 'pendente';
+      camadaMaxRef.current = 0;
+      bordasRef.current = emptyBordas;
+      armadilhaNotaRef.current = '';
+      resolvidoEmRef.current = null;
       setStatus('pendente');
       setCamadaMax(0);
-      setBordas(problem.checklistBordas.map(() => false));
+      setBordas(emptyBordas);
       setArmadilhaNota('');
     }
-  }, [problem, existing]);
+  }, [problem, existing, loading]);
 
   const localLintAlerts = useMemo(
     () => analyzeCommonCBugs(trechoCodigo),
     [trechoCodigo],
   );
+
+  if (loadingProblem) {
+    return (
+      <div className="py-12 text-center text-sm text-[var(--text-secondary)]">
+        Carregando problema Beecrowd {id}...
+      </div>
+    );
+  }
 
   if (!problem) {
     return (
@@ -97,26 +155,46 @@ export function BeecrowdDetailPage() {
     );
   }
 
-  async function saveProgress(patch: Partial<BeecrowdProgressRecord>) {
-    if (!problem) return;
-    const nextStatus = patch.status ?? status;
+  function saveProgress(patch: Partial<BeecrowdProgressRecord>): Promise<void> {
+    if (!problem) return Promise.resolve();
+    const targetProblem = problem;
+    const nextStatus = patch.status ?? statusRef.current;
+    const nextCamada = patch.camadaMaximaAberta ?? camadaMaxRef.current;
+    const nextBordas = patch.bordasMarcadas ?? bordasRef.current;
+    const nextNota = patch.armadilhaNota ?? armadilhaNotaRef.current;
+    const nextResolvidoEm =
+      nextStatus === 'resolvido'
+        ? resolvidoEmRef.current ?? new Date().toISOString()
+        : null;
+
+    statusRef.current = nextStatus;
+    camadaMaxRef.current = nextCamada;
+    bordasRef.current = nextBordas;
+    armadilhaNotaRef.current = nextNota;
+    resolvidoEmRef.current = nextResolvidoEm;
+
     const nextRecord: BeecrowdProgressRecord = {
-      problemId: problem.id,
-      prioridade: problem.prioridade,
+      problemId: targetProblem.id,
+      prioridade: targetProblem.prioridade,
       status: nextStatus,
-      camadaMaximaAberta: patch.camadaMaximaAberta ?? camadaMax,
-      bordasMarcadas: patch.bordasMarcadas ?? bordas,
-      armadilhaNota: patch.armadilhaNota ?? armadilhaNota,
-      resolvidoEm:
-        nextStatus === 'resolvido'
-          ? existing?.resolvidoEm ?? new Date().toISOString()
-          : null,
+      camadaMaximaAberta: nextCamada,
+      bordasMarcadas: nextBordas,
+      armadilhaNota: nextNota,
+      resolvidoEm: nextResolvidoEm,
     };
-    await port.saveBeecrowdProgress(nextRecord);
-    await refresh();
+
+    const run = persistQueueRef.current
+      .catch(() => {})
+      .then(async () => {
+        await port.saveBeecrowdProgress(nextRecord);
+        await refresh();
+      });
+    persistQueueRef.current = run.catch(() => {});
+    return run;
   }
 
   function handleChangeStatus(next: 'pendente' | 'tentando' | 'resolvido') {
+    statusRef.current = next;
     setStatus(next);
     setTrapSavedToast(false);
     void saveProgress({ status: next });
@@ -125,7 +203,9 @@ export function BeecrowdDetailPage() {
 
   async function handleSaveSolvedTrap() {
     if (!problem) return;
-    const note = armadilhaNota.trim() || problem.armadilhaClassica;
+    const note = armadilhaNotaRef.current.trim() || problem.armadilhaClassica;
+    armadilhaNotaRef.current = note;
+    setArmadilhaNota(note);
     await saveProgress({ armadilhaNota: note });
     await port.recordChallengeMistake({
       card: {
@@ -278,7 +358,10 @@ export function BeecrowdDetailPage() {
           <input
             type="text"
             value={armadilhaNota}
-            onChange={(e) => setArmadilhaNota(e.target.value)}
+            onChange={(e) => {
+              armadilhaNotaRef.current = e.target.value;
+              setArmadilhaNota(e.target.value);
+            }}
             placeholder={`Ex.: ${problem.armadilhaClassica}`}
             className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-3 py-2 text-xs text-[var(--text-primary)]"
           />
@@ -309,17 +392,18 @@ export function BeecrowdDetailPage() {
         <ul className="mt-2.5 space-y-2">
           {problem.checklistBordas.map((item, idx) => (
             <li key={idx}>
-              <label className="flex items-center gap-2.5 text-sm text-[var(--text-primary)] cursor-pointer">
+              <label className="flex items-start gap-2.5 text-sm text-[var(--text-primary)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={Boolean(bordas[idx])}
                   onChange={() => {
-                    const next = [...bordas];
+                    const next = [...bordasRef.current];
                     next[idx] = !next[idx];
+                    bordasRef.current = next;
                     setBordas(next);
                     void saveProgress({ bordasMarcadas: next });
                   }}
-                  className="h-4 w-4 accent-[var(--sem-green)]"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--sem-green)]"
                 />
                 <span>{item}</span>
               </label>
@@ -337,7 +421,8 @@ export function BeecrowdDetailPage() {
           camada3RoteiroLogico={problem.dicas3Camadas.camada3RoteiroLogico}
           camadaMaximaAberta={camadaMax}
           onOpenLayer={(layer) => {
-            const nextMax = Math.max(camadaMax, layer) as 0 | 1 | 2 | 3;
+            const nextMax = Math.max(camadaMaxRef.current, layer) as 0 | 1 | 2 | 3;
+            camadaMaxRef.current = nextMax;
             setCamadaMax(nextMax);
             void saveProgress({ camadaMaximaAberta: nextMax });
           }}

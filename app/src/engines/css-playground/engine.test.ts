@@ -73,5 +73,26 @@ describe('Motor css-playground', () => {
     expect(css).toContain('display: flex;');
     expect(css).toContain('flex-direction: column;');
     expect(css).toContain('gap: 16px;');
+
+    const withWrap = evaluateFlexboxMission(solved, { ...alvo, flexWrap: 'wrap' });
+    expect(withWrap.ok).toBe(false);
+    expect(evaluateFlexboxMission({ ...solved, flexWrap: 'wrap' }, { ...alvo, flexWrap: 'wrap' }).ok).toBe(true);
+  });
+
+  it('limita renderedWidth em border-box quando padding + border excede width', () => {
+    const m = computeBoxModelMetrics(
+      {
+        width: 80,
+        padding: 30,
+        border: 15,
+        margin: 0,
+        boxSizing: 'border-box',
+      },
+      400,
+      1,
+    );
+    // 2*30 + 2*15 = 90 > 80
+    expect(m.renderedWidth).toBe(90);
+    expect(m.contentWidth).toBe(0);
   });
 });

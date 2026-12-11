@@ -37,6 +37,7 @@ export interface SessionActionsValue {
   dismissFinishedBanner: () => void;
   completePauseWithHook: (hookText: string) => Promise<void>;
   endBreak: () => void;
+  resetSessionState: () => void;
 }
 
 export interface SessionTickValue {
@@ -67,8 +68,10 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [pauseModalOpen, setPauseModalOpen] = useState<boolean>(false);
 
   const activeSessionIdRef = useRef<number | null>(null);
+  const lastCompletedSessionIdRef = useRef<number | null>(null);
   const elapsedSecondsRef = useRef<number>(0);
   const reachedBlockEndRef = useRef<boolean>(false);
+  const startingModeRef = useRef<boolean>(false);
   const modeRef = useRef<SessionMode>(mode);
   const phaseRef = useRef<SessionPhase>(phase);
   const runningRef = useRef<boolean>(running);
@@ -96,32 +99,39 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
 
   const startMode = useCallback(
     async (nextMode: SessionMode) => {
-      if (activeSessionIdRef.current !== null) {
-        await persistProgress(
-          reachedBlockEndRef.current || elapsedSecondsRef.current >= 60,
-        );
+      if (startingModeRef.current) return;
+      startingModeRef.current = true;
+      try {
+        if (activeSessionIdRef.current !== null) {
+          await persistProgress(
+            reachedBlockEndRef.current || elapsedSecondsRef.current >= 60,
+          );
+        }
+
+        const totalSec = SESSION_MODES[nextMode].minutes * 60;
+        setMode(nextMode);
+        setPhase('focus');
+        setSecondsLeft(totalSec);
+        setRunning(true);
+        setFinishedBannerVisible(false);
+        setPauseModalOpen(false);
+        lastCompletedSessionIdRef.current = null;
+        elapsedSecondsRef.current = 0;
+        reachedBlockEndRef.current = false;
+
+        const id = await port.addStudySession({
+          dataDia: todayLocalKey(),
+          modo: nextMode,
+          iniciadaEm: new Date().toISOString(),
+          duracaoSeg: 0,
+          concluida: false,
+          ganchoZeigarnik: '',
+        });
+        activeSessionIdRef.current = id;
+        await refresh();
+      } finally {
+        startingModeRef.current = false;
       }
-
-      const totalSec = SESSION_MODES[nextMode].minutes * 60;
-      setMode(nextMode);
-      setPhase('focus');
-      setSecondsLeft(totalSec);
-      setRunning(true);
-      setFinishedBannerVisible(false);
-      setPauseModalOpen(false);
-      elapsedSecondsRef.current = 0;
-      reachedBlockEndRef.current = false;
-
-      const id = await port.addStudySession({
-        dataDia: todayLocalKey(),
-        modo: nextMode,
-        iniciadaEm: new Date().toISOString(),
-        duracaoSeg: 0,
-        concluida: false,
-        ganchoZeigarnik: '',
-      });
-      activeSessionIdRef.current = id;
-      await refresh();
     },
     [persistProgress, port, refresh],
   );
@@ -131,7 +141,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     if (currentlyRunning) {
       setRunning(false);
       if (phaseRef.current === 'focus' && activeSessionIdRef.current !== null) {
-        void persistProgress(false);
+        void persistProgress(reachedBlockEndRef.current);
       }
       return;
     }
@@ -145,10 +155,13 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   }, [persistProgress, startMode]);
 
   const addTenMinutes = useCallback(() => {
+    if (activeSessionIdRef.current === null && lastCompletedSessionIdRef.current !== null) {
+      activeSessionIdRef.current = lastCompletedSessionIdRef.current;
+      lastCompletedSessionIdRef.current = null;
+    }
     setPhase('focus');
     setSecondsLeft((s) => s + 10 * 60);
     setFinishedBannerVisible(false);
-    reachedBlockEndRef.current = false;
     setRunning(true);
   }, []);
 
@@ -171,8 +184,9 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       const clean = hookText.trim();
       const realElapsed = elapsedSecondsRef.current;
       const isCompleted = reachedBlockEndRef.current || realElapsed >= 60;
+      const targetId = activeSessionIdRef.current ?? lastCompletedSessionIdRef.current;
 
-      if (activeSessionIdRef.current === null) {
+      if (targetId === null) {
         await port.addStudySession({
           dataDia: todayLocalKey(),
           modo: modeRef.current,
@@ -182,7 +196,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
           ganchoZeigarnik: clean,
         });
       } else {
-        await port.updateStudySession(activeSessionIdRef.current, {
+        await port.updateStudySession(targetId, {
           duracaoSeg: realElapsed,
           concluida: isCompleted,
           ganchoZeigarnik: clean,
@@ -190,6 +204,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       }
 
       activeSessionIdRef.current = null;
+      lastCompletedSessionIdRef.current = null;
       elapsedSecondsRef.current = 0;
       reachedBlockEndRef.current = false;
       setPauseModalOpen(false);
@@ -211,6 +226,20 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     setSecondsLeft(SESSION_MODES[modeRef.current].minutes * 60);
   }, []);
 
+  const resetSessionState = useCallback(() => {
+    activeSessionIdRef.current = null;
+    lastCompletedSessionIdRef.current = null;
+    elapsedSecondsRef.current = 0;
+    reachedBlockEndRef.current = false;
+    startingModeRef.current = false;
+    setRunning(false);
+    setPhase('focus');
+    setMode('foco_25');
+    setSecondsLeft(SESSION_MODES.foco_25.minutes * 60);
+    setFinishedBannerVisible(false);
+    setPauseModalOpen(false);
+  }, []);
+
   // Tick puro de 1s (sem side-effects dentro do updater)
   useEffect(() => {
     if (!running) return;
@@ -229,14 +258,24 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     setRunning(false);
 
     if (phase === 'focus') {
+      const finishedId = activeSessionIdRef.current;
       reachedBlockEndRef.current = true;
+      lastCompletedSessionIdRef.current = finishedId;
+      activeSessionIdRef.current = null;
       setFinishedBannerVisible(true);
-      void persistProgress(true);
+      if (finishedId !== null) {
+        void port
+          .updateStudySession(finishedId, {
+            duracaoSeg: elapsedSecondsRef.current,
+            concluida: true,
+          })
+          .then(() => refresh());
+      }
     } else {
       setPhase('focus');
       setSecondsLeft(SESSION_MODES[mode].minutes * 60);
     }
-  }, [running, secondsLeft, phase, mode, persistProgress]);
+  }, [running, secondsLeft, phase, mode, port, refresh]);
 
   // Atalho global Alt + T com guarda de inputs/modais
   useEffect(() => {
@@ -268,6 +307,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       dismissFinishedBanner,
       completePauseWithHook,
       endBreak,
+      resetSessionState,
     }),
     [
       mode,
@@ -283,6 +323,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       dismissFinishedBanner,
       completePauseWithHook,
       endBreak,
+      resetSessionState,
     ],
   );
 
@@ -312,11 +353,4 @@ export function useSessionTick(): SessionTickValue {
     throw new Error('useSessionTick deve ser usado dentro de SessionProvider');
   }
   return ctx;
-}
-
-/** Compatibilidade retroativa para componentes que leem ambos. */
-export function useSession(): SessionActionsValue & SessionTickValue {
-  const actions = useSessionActions();
-  const tick = useSessionTick();
-  return { ...actions, ...tick };
 }

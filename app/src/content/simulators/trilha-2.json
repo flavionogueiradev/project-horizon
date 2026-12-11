@@ -1,0 +1,1266 @@
+{
+  "configs": [
+    {
+      "id": "c-dry-run-A2.3",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a23-dryrun",
+          "titulo": "Missão 1 — Rastreamento de Divisão Inteira, % e Casting",
+          "enunciado": "Avance linha por linha observando como C separa horas, minutos e segundos com / e %, e como (double) muda a média final.",
+          "codigo": "int total = 556;\nint horas = total / 3600;\nint resto = total % 3600;\nint minutos = resto / 60;\nint seg = resto % 60;\ndouble minFrac = (double)resto / 60;\nprintf(\"%d:%d:%d | %.2f\\n\", horas, minutos, seg, minFrac);",
+          "stdinExemplo": "(sem leitura externa; total = 556)",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "Inicializa a variável inteira total com 556 segundos.",
+              "variaveis": {
+                "total": {
+                  "tipo": "int",
+                  "valor": "556",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "Divisão inteira: 556 / 3600 resulta em 0 (a parte decimal é truncada).",
+              "variaveis": {
+                "total": {
+                  "tipo": "int",
+                  "valor": "556"
+                },
+                "horas": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "Operador módulo %: como 556 < 3600, o resto da divisão é o próprio 556.",
+              "variaveis": {
+                "total": {
+                  "tipo": "int",
+                  "valor": "556"
+                },
+                "horas": {
+                  "tipo": "int",
+                  "valor": "0"
+                },
+                "resto": {
+                  "tipo": "int",
+                  "valor": "556",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacaoPreCheckpoint": "A linha 4 vai calcular minutos = resto / 60 usando divisão inteira. Preveja o valor antes de ver a RAM.",
+              "explicacao": "Agora minutos = 556 / 60 (divisão inteira: 9 * 60 = 540).",
+              "variaveis": {
+                "total": {
+                  "tipo": "int",
+                  "valor": "556"
+                },
+                "horas": {
+                  "tipo": "int",
+                  "valor": "0"
+                },
+                "resto": {
+                  "tipo": "int",
+                  "valor": "556"
+                },
+                "minutos": {
+                  "tipo": "int",
+                  "valor": "9",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "minutos",
+                "pergunta": "Antes de avançar: qual valor inteiro é guardado em minutos (556 / 60)?",
+                "valorEsperado": "9",
+                "dicaErro": "Pense quantas vezes 60 cabe inteiro dentro de 556 (9 × 60 = 540)."
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "O operador % devolve o que sobrou: 556 - 540 = 16 segundos.",
+              "variaveis": {
+                "total": {
+                  "tipo": "int",
+                  "valor": "556"
+                },
+                "horas": {
+                  "tipo": "int",
+                  "valor": "0"
+                },
+                "resto": {
+                  "tipo": "int",
+                  "valor": "556"
+                },
+                "minutos": {
+                  "tipo": "int",
+                  "valor": "9"
+                },
+                "seg": {
+                  "tipo": "int",
+                  "valor": "16",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "O cast (double) converte resto para 556.0 ANTES da divisão: 556.0 / 60 = 9.2666...",
+              "variaveis": {
+                "total": {
+                  "tipo": "int",
+                  "valor": "556"
+                },
+                "horas": {
+                  "tipo": "int",
+                  "valor": "0"
+                },
+                "resto": {
+                  "tipo": "int",
+                  "valor": "556"
+                },
+                "minutos": {
+                  "tipo": "int",
+                  "valor": "9"
+                },
+                "seg": {
+                  "tipo": "int",
+                  "valor": "16"
+                },
+                "minFrac": {
+                  "tipo": "double",
+                  "valor": "9.2667",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 7,
+              "explicacao": "printf exibe os inteiros e formata minFrac com 2 casas decimais.",
+              "variaveis": {
+                "total": {
+                  "tipo": "int",
+                  "valor": "556"
+                },
+                "horas": {
+                  "tipo": "int",
+                  "valor": "0"
+                },
+                "resto": {
+                  "tipo": "int",
+                  "valor": "556"
+                },
+                "minutos": {
+                  "tipo": "int",
+                  "valor": "9"
+                },
+                "seg": {
+                  "tipo": "int",
+                  "valor": "16"
+                },
+                "minFrac": {
+                  "tipo": "double",
+                  "valor": "9.2667"
+                }
+              },
+              "stdoutAdicional": "0:9:16 | 9.27"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.1",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a21-soma",
+          "titulo": "Missão 1 — Fluxo completo do Beecrowd 1001",
+          "enunciado": "Acompanhe passo a passo a leitura de A=10 e B=9 na memória RAM e a saída formatada.",
+          "codigo": "#include <stdio.h>\nint main(void) {\n    int a = 10, b = 9, x = 0;\n    x = a + b;\n    printf(\"X = %d\\n\", x);\n    return 0;\n}",
+          "stdinExemplo": "a=10, b=9",
+          "passos": [
+            {
+              "linha": 3,
+              "explicacao": "Aloca três espaços int na RAM: a=10, b=9 e x=0.",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "10",
+                  "alterada": true
+                },
+                "b": {
+                  "tipo": "int",
+                  "valor": "9",
+                  "alterada": true
+                },
+                "x": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacaoPreCheckpoint": "A linha 4 vai executar x = a + b. Qual novo valor será gravado em x?",
+              "explicacao": "Soma 10 + 9 e sobrescreve x com 19.",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "10"
+                },
+                "b": {
+                  "tipo": "int",
+                  "valor": "9"
+                },
+                "x": {
+                  "tipo": "int",
+                  "valor": "19",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "x",
+                "pergunta": "Qual valor inteiro ficará armazenado em x após a linha 4?",
+                "valorEsperado": "19",
+                "dicaErro": "Some a (10) com b (9)."
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "printf substitui %d pelo valor de x (19) mantendo espaços em 'X = ' e fechando com \\n.",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "10"
+                },
+                "b": {
+                  "tipo": "int",
+                  "valor": "9"
+                },
+                "x": {
+                  "tipo": "int",
+                  "valor": "19"
+                }
+              },
+              "stdoutAdicional": "X = 19"
+            }
+          ]
+        },
+        {
+          "id": "m-a21-sobrescrita",
+          "titulo": "Missão 2 — Reatribuição sequencial de variável",
+          "enunciado": "Observe que em C uma variável guarda sempre o último valor atribuído a ela.",
+          "codigo": "int pts = 5;\npts = pts + 3;\nprintf(\"%d\\n\", pts);",
+          "stdinExemplo": "(sem entrada)",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "pts inicia valendo 5.",
+              "variaveis": {
+                "pts": {
+                  "tipo": "int",
+                  "valor": "5",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacaoPreCheckpoint": "A linha 2 lê o valor antigo de pts (5), soma 3 e grava de volta em pts.",
+              "explicacao": "pts agora passa a valer 8.",
+              "variaveis": {
+                "pts": {
+                  "tipo": "int",
+                  "valor": "8",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "pts",
+                "pergunta": "Qual o novo valor de pts depois de pts = pts + 3?",
+                "valorEsperado": "8",
+                "dicaErro": "Use o valor atual 5 + 3."
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "Imprime o valor atualizado 8.",
+              "variaveis": {
+                "pts": {
+                  "tipo": "int",
+                  "valor": "8"
+                }
+              },
+              "stdoutAdicional": "8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.2",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a22-circulo",
+          "titulo": "Missão 1 — Área do Círculo em double (1002)",
+          "enunciado": "Rastreie o cálculo em dupla precisão com constante pi = 3.14159 e raio = 2.0.",
+          "codigo": "double pi = 3.14159;\ndouble raio = 2.0;\ndouble area = pi * raio * raio;\nprintf(\"A=%.4lf\\n\", area);",
+          "stdinExemplo": "raio = 2.0",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "Declara pi como double para manter precisão de 5 casas decimais.",
+              "variaveis": {
+                "pi": {
+                  "tipo": "double",
+                  "valor": "3.14159",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "Armazena raio = 2.0 em double.",
+              "variaveis": {
+                "pi": {
+                  "tipo": "double",
+                  "valor": "3.14159"
+                },
+                "raio": {
+                  "tipo": "double",
+                  "valor": "2.0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacaoPreCheckpoint": "A linha 3 vai calcular pi * 2.0 * 2.0 (3.14159 * 4).",
+              "explicacao": "area recebe 12.56636.",
+              "variaveis": {
+                "pi": {
+                  "tipo": "double",
+                  "valor": "3.14159"
+                },
+                "raio": {
+                  "tipo": "double",
+                  "valor": "2.0"
+                },
+                "area": {
+                  "tipo": "double",
+                  "valor": "12.56636",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "area",
+                "pergunta": "Quanto vale 3.14159 * 4 (digite com ponto decimal, 5 casas)?",
+                "valorEsperado": "12.56636",
+                "dicaErro": "Multiplique 3.14159 por 4."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "O especificador %.4lf arredonda 12.56636 para 4 casas: 12.5664.",
+              "variaveis": {
+                "pi": {
+                  "tipo": "double",
+                  "valor": "3.14159"
+                },
+                "raio": {
+                  "tipo": "double",
+                  "valor": "2.0"
+                },
+                "area": {
+                  "tipo": "double",
+                  "valor": "12.56636"
+                }
+              },
+              "stdoutAdicional": "A=12.5664"
+            }
+          ]
+        },
+        {
+          "id": "m-a22-calc-simples",
+          "titulo": "Missão 2 — Multiplicação int * double (1010)",
+          "enunciado": "Veja como int (qtd) multiplicado por double (preco) gera valor exato com centavos.",
+          "codigo": "int qtd = 3;\ndouble preco = 15.50;\ndouble total = qtd * preco;\nprintf(\"R$ %.2lf\\n\", total);",
+          "stdinExemplo": "qtd=3, preco=15.50",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "qtd guarda inteiro 3.",
+              "variaveis": {
+                "qtd": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "preco guarda double 15.50.",
+              "variaveis": {
+                "qtd": {
+                  "tipo": "int",
+                  "valor": "3"
+                },
+                "preco": {
+                  "tipo": "double",
+                  "valor": "15.5",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacaoPreCheckpoint": "A linha 3 calcula 3 * 15.5. O resultado vai para double total.",
+              "explicacao": "total recebe 46.5 (C promove int * double para double).",
+              "variaveis": {
+                "qtd": {
+                  "tipo": "int",
+                  "valor": "3"
+                },
+                "preco": {
+                  "tipo": "double",
+                  "valor": "15.5"
+                },
+                "total": {
+                  "tipo": "double",
+                  "valor": "46.5",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "total",
+                "pergunta": "Qual o valor numérico de total (3 * 15.5)?",
+                "valorEsperado": "46.5",
+                "dicaErro": "3 vezes 15.5 = 46.5."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "printf com %.2lf completa duas casas: R$ 46.50.",
+              "variaveis": {
+                "qtd": {
+                  "tipo": "int",
+                  "valor": "3"
+                },
+                "preco": {
+                  "tipo": "double",
+                  "valor": "15.5"
+                },
+                "total": {
+                  "tipo": "double",
+                  "valor": "46.5"
+                }
+              },
+              "stdoutAdicional": "R$ 46.50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.4",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a24-if-cadeia",
+          "titulo": "Missão 1 — Ordem da Origem e Eixos (Base 1041)",
+          "enunciado": "Acompanhe qual ramo executa quando x=0 e y=-4. Repare por que testamos Origem/Eixos antes dos quadrantes.",
+          "codigo": "double x = 0.0, y = -4.0;\nif (x == 0 && y == 0) printf(\"Origem\\n\");\nelse if (x == 0) printf(\"Eixo Y\\n\");\nelse if (y == 0) printf(\"Eixo X\\n\");\nelse printf(\"Quadrante\\n\");",
+          "stdinExemplo": "x=0.0, y=-4.0",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "Inicializa x=0.0 e y=-4.0.",
+              "variaveis": {
+                "x": {
+                  "tipo": "double",
+                  "valor": "0.0",
+                  "alterada": true
+                },
+                "y": {
+                  "tipo": "double",
+                  "valor": "-4.0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "x == 0 é V, mas y == 0 é F; na conjunção && dá Falso e pula para o primeiro else if.",
+              "variaveis": {
+                "x": {
+                  "tipo": "double",
+                  "valor": "0.0"
+                },
+                "y": {
+                  "tipo": "double",
+                  "valor": "-4.0"
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "x == 0 é Verdadeiro! Imprime Eixo Y e encerra toda a cadeia else if.",
+              "variaveis": {
+                "x": {
+                  "tipo": "double",
+                  "valor": "0.0"
+                },
+                "y": {
+                  "tipo": "double",
+                  "valor": "-4.0"
+                }
+              },
+              "stdoutAdicional": "Eixo Y"
+            }
+          ]
+        },
+        {
+          "id": "m-a24-tempo-jogo",
+          "titulo": "Missão 2 — Virada de 24h no Tempo de Jogo (1046)",
+          "enunciado": "Quando hora inicial >= hora final (ex.: 16h até 2h, ou 0h até 0h), somamos 24 antes de subtrair.",
+          "codigo": "int ini = 16, fim = 2, dur = 0;\nif (ini < fim) dur = fim - ini;\nelse dur = (24 - ini) + fim;\nprintf(\"O JOGO DUROU %d HORA(S)\\n\", dur);",
+          "stdinExemplo": "ini=16, fim=2",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "ini=16, fim=2, dur=0.",
+              "variaveis": {
+                "ini": {
+                  "tipo": "int",
+                  "valor": "16",
+                  "alterada": true
+                },
+                "fim": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                },
+                "dur": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "Testa 16 < 2: Falso! Pula direto para o else (também captura o empate ini == fim dando 24h).",
+              "variaveis": {
+                "ini": {
+                  "tipo": "int",
+                  "valor": "16"
+                },
+                "fim": {
+                  "tipo": "int",
+                  "valor": "2"
+                },
+                "dur": {
+                  "tipo": "int",
+                  "valor": "0"
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacaoPreCheckpoint": "A linha 3 calcula dur = (24 - 16) + 2. Preveja o valor de dur.",
+              "explicacao": "Calcula (24 - 16) + 2 = 10 horas.",
+              "variaveis": {
+                "ini": {
+                  "tipo": "int",
+                  "valor": "16"
+                },
+                "fim": {
+                  "tipo": "int",
+                  "valor": "2"
+                },
+                "dur": {
+                  "tipo": "int",
+                  "valor": "10",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "dur",
+                "pergunta": "Qual valor de duração (dur) é calculado na linha 3?",
+                "valorEsperado": "10",
+                "dicaErro": "(24 - 16) = 8; 8 + 2 = 10."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "Imprime a frase padrão do Beecrowd 1046.",
+              "variaveis": {
+                "ini": {
+                  "tipo": "int",
+                  "valor": "16"
+                },
+                "fim": {
+                  "tipo": "int",
+                  "valor": "2"
+                },
+                "dur": {
+                  "tipo": "int",
+                  "valor": "10"
+                }
+              },
+              "stdoutAdicional": "O JOGO DUROU 10 HORA(S)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.5",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a25-fallthrough",
+          "titulo": "Missão 1 — O perigo de esquecer o break no switch",
+          "enunciado": "Veja o que acontece na RAM quando case 1 não tem break; e o código desliza para case 2!",
+          "codigo": "int cod = 1;\ndouble preco = 0;\nswitch (cod) {\n    case 1: preco = 4.0;\n    case 2: preco = 4.5; break;\n    default: preco = 0;\n}\nprintf(\"%.2lf\\n\", preco);",
+          "stdinExemplo": "cod = 1",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "Declara cod = 1 na memória RAM.",
+              "variaveis": {
+                "cod": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "Declara preco = 0 (ainda sem preço definido).",
+              "variaveis": {
+                "cod": {
+                  "tipo": "int",
+                  "valor": "1"
+                },
+                "preco": {
+                  "tipo": "double",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "Entra no case 1 e coloca preco = 4.0. Mas NÃO há break; aqui!",
+              "variaveis": {
+                "cod": {
+                  "tipo": "int",
+                  "valor": "1"
+                },
+                "preco": {
+                  "tipo": "double",
+                  "valor": "4.0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacaoPreCheckpoint": "Por falta de break na linha 4, o C vai atravessar para o case 2! Qual valor final fica em preco?",
+              "explicacao": "Fall-through executa case 2 e sobrescreve preco com 4.5 antes de achar o break!",
+              "variaveis": {
+                "cod": {
+                  "tipo": "int",
+                  "valor": "1"
+                },
+                "preco": {
+                  "tipo": "double",
+                  "valor": "4.5",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "preco",
+                "pergunta": "Mesmo cod sendo 1, qual valor acaba salvo em preco após o fall-through?",
+                "valorEsperado": "4.5",
+                "dicaErro": "O fluxo entra no case 2 logo abaixo e reatribui preco."
+              }
+            },
+            {
+              "linha": 8,
+              "explicacao": "Imprime o valor errado 4.50 por causa da falta do break no case 1!",
+              "variaveis": {
+                "cod": {
+                  "tipo": "int",
+                  "valor": "1"
+                },
+                "preco": {
+                  "tipo": "double",
+                  "valor": "4.5"
+                }
+              },
+              "stdoutAdicional": "4.50"
+            }
+          ]
+        },
+        {
+          "id": "m-a25-faixas",
+          "titulo": "Missão 2 — Faixas contínuas com else if (Base 1037)",
+          "enunciado": "Para números double e intervalos [0,25], (25,50], usamos else if ordenado.",
+          "codigo": "double x = 25.0;\nif (x < 0 || x > 100) printf(\"Fora de intervalo\\n\");\nelse if (x <= 25.0) printf(\"Intervalo [0,25]\\n\");\nelse if (x <= 50.0) printf(\"Intervalo (25,50]\\n\");",
+          "stdinExemplo": "x = 25.0",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "x inicia com 25.0 (valor exato de fronteira).",
+              "variaveis": {
+                "x": {
+                  "tipo": "double",
+                  "valor": "25.0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "25.0 não é < 0 nem > 100: condição Falsa.",
+              "variaveis": {
+                "x": {
+                  "tipo": "double",
+                  "valor": "25.0"
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "25.0 <= 25.0 é Verdadeiro! Imprime [0,25] e encerra, sem precisar repetir x > 25 na linha seguinte.",
+              "variaveis": {
+                "x": {
+                  "tipo": "double",
+                  "valor": "25.0"
+                }
+              },
+              "stdoutAdicional": "Intervalo [0,25]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.6",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a26-acumulador",
+          "titulo": "Missão 1 — Teste de Mesa de Contador e Acumulador no for",
+          "enunciado": "Acompanhe passo a passo como 'qtd' e 'soma' mudam durante 3 iterações do laço for.",
+          "codigo": "int i, qtd = 0, soma = 0;\nfor (i = 2; i <= 6; i += 2) {\n    qtd++;\n    soma += i;\n}\nprintf(\"%d %d\\n\", qtd, soma);",
+          "stdinExemplo": "(sem leitura externa)",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "Zera qtd e soma ANTES do laço começar.",
+              "variaveis": {
+                "qtd": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "1ª volta (i=2): qtd=1, soma=0+2=2.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                },
+                "qtd": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "2ª volta (i=4): qtd=2, soma=2+4=6.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "4",
+                  "alterada": true
+                },
+                "qtd": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "6",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacaoPreCheckpoint": "Estamos na 3ª volta (i=6): qtd acabou de virar 3 e vamos somar i (6) em soma (6).",
+              "explicacao": "3ª volta (i=6): qtd=3, soma=6+6=12. Próximo passo faz i=8 e encerra o for.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "6",
+                  "alterada": true
+                },
+                "qtd": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "12",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "soma",
+                "pergunta": "Qual o valor acumulado em soma após somar i=6?",
+                "valorEsperado": "12",
+                "dicaErro": "Estava em 6 e somou mais 6."
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "Imprime os resultados finais após sair do for.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "8"
+                },
+                "qtd": {
+                  "tipo": "int",
+                  "valor": "3"
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "12"
+                }
+              },
+              "stdoutAdicional": "3 12"
+            }
+          ]
+        },
+        {
+          "id": "m-a26-negativo",
+          "titulo": "Missão 2 — Ímpar negativo no Beecrowd 1071",
+          "enunciado": "Veja por que i % 2 != 0 captura -3 como ímpar enquanto i % 2 == 1 falharia.",
+          "codigo": "int soma = 0;\nfor (int i = -3; i <= 1; i++) {\n    if (i % 2 != 0) soma += i;\n}\nprintf(\"%d\\n\", soma);",
+          "stdinExemplo": "entre -3 e 1",
+          "passos": [
+            {
+              "linha": 3,
+              "explicacao": "Com i=-3: -3 % 2 vale -1 (!= 0 é Verdadeiro!). Soma recebe -3.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "-3",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "-3",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "Com i=-1: -1 % 2 vale -1 (!= 0 é Verdadeiro!). Soma vira -3 + (-1) = -4.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "-1",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "-4",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacaoPreCheckpoint": "Pulamos pares (-2 e 0) e chegamos a i=1 (ímpar positivo). Qual valor fica em soma?",
+              "explicacao": "Com i=1: soma = -4 + 1 = -3.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "-3",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "soma",
+                "pergunta": "Qual o valor final de soma após incluir i = 1?",
+                "valorEsperado": "-3",
+                "dicaErro": "-4 + 1 = -3."
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "Imprime -3.",
+              "variaveis": {
+                "soma": {
+                  "tipo": "int",
+                  "valor": "-3"
+                }
+              },
+              "stdoutAdicional": "-3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.7",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a27-sentinela",
+          "titulo": "Missão 1 — Leitura adiantada com Sentinela negativo (Base 1154)",
+          "enunciado": "Acompanhe as idades [20, 40, -5] para ver como o -5 encerra o while SEM contaminar soma/qtd.",
+          "codigo": "int idade = 20, soma = 0, qtd = 0;\nwhile (idade >= 0) {\n    soma += idade;\n    qtd++;\n    idade = (qtd == 1) ? 40 : -5;\n}\nprintf(\"%.2lf\\n\", (double)soma / qtd);",
+          "stdinExemplo": "20, 40, -5",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "1ª leitura traz idade = 20 (>= 0), soma = 0, qtd = 0.",
+              "variaveis": {
+                "idade": {
+                  "tipo": "int",
+                  "valor": "20",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "0"
+                },
+                "qtd": {
+                  "tipo": "int",
+                  "valor": "0"
+                }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "1ª volta: soma=20, qtd=1 e lê próxima idade = 40.",
+              "variaveis": {
+                "idade": {
+                  "tipo": "int",
+                  "valor": "40",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "20",
+                  "alterada": true
+                },
+                "qtd": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacaoPreCheckpoint": "2ª volta: soma acumula a 2ª idade (40), qtd passa para 2 e a leitura seguinte traz o sentinela idade = -5. Qual valor fica preservado em soma?",
+              "explicacao": "Idade recebe -5. Na volta ao while (idade >= 0), dá Falso e sai sem somar o -5!",
+              "variaveis": {
+                "idade": {
+                  "tipo": "int",
+                  "valor": "-5",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "60",
+                  "alterada": true
+                },
+                "qtd": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "soma",
+                "pergunta": "Qual o valor preservado em soma quando o sentinela -5 encerra o loop?",
+                "valorEsperado": "60",
+                "dicaErro": "Somou apenas 20 + 40."
+              }
+            },
+            {
+              "linha": 7,
+              "explicacao": "Calcula (double)60 / 2 = 30.00.",
+              "variaveis": {
+                "idade": {
+                  "tipo": "int",
+                  "valor": "-5"
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "60"
+                },
+                "qtd": {
+                  "tipo": "int",
+                  "valor": "2"
+                }
+              },
+              "stdoutAdicional": "30.00"
+            }
+          ]
+        },
+        {
+          "id": "m-a27-val-nota",
+          "titulo": "Missão 2 — Filtro com || ignorando nota fora de [0, 10]",
+          "enunciado": "Observe uma nota inválida (-3.5) sendo descartada antes de somar duas notas válidas.",
+          "codigo": "double nota = -3.5;\nint validas = 0;\nif (nota < 0.0 || nota > 10.0) printf(\"nota invalida\\n\");\nelse validas++;",
+          "stdinExemplo": "nota = -3.5",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "Recebe nota = -3.5 e validas = 0.",
+              "variaveis": {
+                "nota": {
+                  "tipo": "double",
+                  "valor": "-3.5",
+                  "alterada": true
+                },
+                "validas": {
+                  "tipo": "int",
+                  "valor": "0"
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "Como -3.5 < 0.0 é Verdadeiro no ||, imprime 'nota invalida' e validas continua 0!",
+              "variaveis": {
+                "nota": {
+                  "tipo": "double",
+                  "valor": "-3.5"
+                },
+                "validas": {
+                  "tipo": "int",
+                  "valor": "0"
+                }
+              },
+              "stdoutAdicional": "nota invalida"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.8",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a28-menor",
+          "titulo": "Missão 1 — Busca do menor em vetor v[0..3] (Base 1180)",
+          "enunciado": "Acompanhe 'menor' e 'pos' percorrendo um vetor de 4 posições começando no índice 0.",
+          "codigo": "int v[4] = {15, 4, 22, 4};\nint menor = v[0], pos = 0;\nfor (int i = 1; i < 4; i++) {\n    if (v[i] < menor) { menor = v[i]; pos = i; }\n}\nprintf(\"%d pos %d\\n\", menor, pos);",
+          "stdinExemplo": "v = [15, 4, 22, 4]",
+          "passos": [
+            {
+              "linha": 2,
+              "explicacao": "Inicia menor = v[0] (15) e pos = 0.",
+              "variaveis": {
+                "v": {
+                  "tipo": "int[]",
+                  "valor": "[15, 4, 22, 4]",
+                  "alterada": true
+                },
+                "menor": {
+                  "tipo": "int",
+                  "valor": "15",
+                  "alterada": true
+                },
+                "pos": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacaoPreCheckpoint": "Na 2ª casa do vetor (valor 4), o if compara 4 < menor (15) e atualiza menor e pos. Qual índice base-zero será salvo em pos?",
+              "explicacao": "Como 4 < 15, menor vira 4 e pos vira 1!",
+              "variaveis": {
+                "v": {
+                  "tipo": "int[]",
+                  "valor": "[15, 4, 22, 4]"
+                },
+                "i": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "menor": {
+                  "tipo": "int",
+                  "valor": "4",
+                  "alterada": true
+                },
+                "pos": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "pos",
+                "pergunta": "Qual índice base-zero fica guardado em pos ao achar o 4 na 2ª casa do vetor?",
+                "valorEsperado": "1",
+                "dicaErro": "Em C, a 1ª casa é 0 e a 2ª casa é 1."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "Em i=2 (22 < 4 é F) e i=3 (4 < 4 é F: empate não troca!), pos segue 1.",
+              "variaveis": {
+                "v": {
+                  "tipo": "int[]",
+                  "valor": "[15, 4, 22, 4]"
+                },
+                "i": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                },
+                "menor": {
+                  "tipo": "int",
+                  "valor": "4"
+                },
+                "pos": {
+                  "tipo": "int",
+                  "valor": "1"
+                }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "Imprime o menor valor e sua posição base-0.",
+              "variaveis": {
+                "v": {
+                  "tipo": "int[]",
+                  "valor": "[15, 4, 22, 4]"
+                },
+                "menor": {
+                  "tipo": "int",
+                  "valor": "4"
+                },
+                "pos": {
+                  "tipo": "int",
+                  "valor": "1"
+                }
+              },
+              "stdoutAdicional": "4 pos 1"
+            }
+          ]
+        },
+        {
+          "id": "m-a28-troca",
+          "titulo": "Missão 2 — Troca segura usando variável auxiliar",
+          "enunciado": "Veja por que precisamos de 'aux' para trocar v[0] e v[2] sem sobrescrever nenhum número.",
+          "codigo": "int v[3] = {10, 20, 30};\nint aux = v[0];\nv[0] = v[2];\nv[2] = aux;",
+          "stdinExemplo": "v = [10, 20, 30]",
+          "passos": [
+            {
+              "linha": 2,
+              "explicacao": "Guarda uma cópia de segurança de v[0] (10) em aux.",
+              "variaveis": {
+                "v": {
+                  "tipo": "int[]",
+                  "valor": "[10, 20, 30]"
+                },
+                "aux": {
+                  "tipo": "int",
+                  "valor": "10",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "Copia v[2] (30) para v[0]. O 10 não se perdeu porque está salvo em aux!",
+              "variaveis": {
+                "v": {
+                  "tipo": "int[]",
+                  "valor": "[30, 20, 30]",
+                  "alterada": true
+                },
+                "aux": {
+                  "tipo": "int",
+                  "valor": "10"
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "Grava aux (10) em v[2], concluindo a inversão das pontas!",
+              "variaveis": {
+                "v": {
+                  "tipo": "int[]",
+                  "valor": "[30, 20, 10]",
+                  "alterada": true
+                },
+                "aux": {
+                  "tipo": "int",
+                  "valor": "10"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

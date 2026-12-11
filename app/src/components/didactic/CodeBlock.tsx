@@ -1,4 +1,18 @@
-import { Highlight, themes } from 'prism-react-renderer';
+import { Highlight, themes, type PrismTheme } from 'prism-react-renderer';
+
+const ACCESSIBLE_DARK_THEME: PrismTheme = {
+  ...themes.vsDark,
+  plain: {
+    ...themes.vsDark.plain,
+    color: '#E5E7EB',
+    backgroundColor: 'transparent',
+  },
+  styles: [
+    ...themes.vsDark.styles,
+    { types: ['prolog'], style: { color: '#93C5FD' } },
+    { types: ['constant'], style: { color: '#7DD3FC' } },
+  ],
+};
 
 type SupportedInputLang = 'c' | 'python' | 'lua' | 'html' | 'css' | 'js' | 'logica' | 'git';
 
@@ -78,27 +92,35 @@ export function CodeBlock({
               }
               className={[
                 typeof extraProps.className === 'string' ? extraProps.className : '',
-                'flex items-start px-3 transition-colors duration-150',
-                canSelect
-                  ? 'cursor-pointer hover:bg-[var(--bg-elevated)] focus-visible:outline-2 focus-visible:outline-[var(--sem-blue)]'
-                  : '',
+                'flex min-w-full w-max items-start border-l-2 border-transparent px-3 transition-colors duration-150',
+                canSelect && !isSelected
+                  ? 'cursor-pointer hover:border-[var(--sem-blue)] hover:bg-[var(--sem-blue-bg)] focus-visible:outline-2 focus-visible:outline-[var(--sem-blue)]'
+                  : canSelect
+                    ? 'cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--sem-blue)]'
+                    : '',
                 isHighlighted
-                  ? 'bg-[var(--sem-blue-bg)] border-l-2 border-[var(--sem-blue)]'
+                  ? 'bg-[var(--sem-blue-bg)] !border-[var(--sem-blue)]'
                   : '',
                 isSelected
-                  ? 'bg-[var(--sem-coral-bg)] border-l-2 border-[var(--sem-coral)]'
+                  ? 'bg-[var(--sem-coral-bg)] !border-[var(--sem-coral)]'
                   : '',
               ]
                 .filter(Boolean)
                 .join(' ')}
             >
-              <span className="w-8 shrink-0 select-none text-right pr-3 text-xs text-[var(--text-muted)]">
+              <span
+                className={`w-8 shrink-0 select-none text-right pr-3 text-xs ${
+                  isSelected
+                    ? 'font-bold text-[var(--sem-coral-text)]'
+                    : 'text-[var(--text-muted)]'
+                }`}
+              >
                 {lineNum}
               </span>
               <span className="flex-1 whitespace-pre">{renderContent(i)}</span>
             </div>
             {note ? (
-              <div className="ml-11 mr-3 mb-1.5 mt-0.5 rounded-[var(--radius-sm)] border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-2.5 py-1 text-xs text-[var(--sem-blue-text)]">
+              <div className="ml-11 mr-3 mb-1.5 mt-0.5 whitespace-normal font-sans leading-relaxed rounded-[var(--radius-sm)] border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-2.5 py-1 text-xs text-[var(--sem-blue-text)]">
                 Linha {lineNum}: {note}
               </div>
             ) : null}
@@ -111,7 +133,7 @@ export function CodeBlock({
   return (
     <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] overflow-hidden">
       {prismLang ? (
-        <Highlight theme={themes.vsDark} code={code.trimEnd()} language={prismLang}>
+        <Highlight theme={ACCESSIBLE_DARK_THEME} code={code.trimEnd()} language={prismLang}>
           {({ tokens, getLineProps, getTokenProps }) =>
             renderLines(
               (idx) =>

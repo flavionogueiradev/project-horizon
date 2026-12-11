@@ -1,22 +1,21 @@
 import { useMemo, useState } from 'react';
-import { Award, Download, RotateCw, Shield } from 'lucide-react';
+import { Award, RotateCw, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
 import { Button, Card, ProgressBar } from '../components/ui/index.ts';
-import { BEECROWD_PROBLEMS, OWN_CHALLENGES, SPRINTS, TRAILS } from '../content/catalog.ts';
+import { BEECROWD_INDEX, CHALLENGE_INDEX, SPRINTS, TRAILS } from '../content/catalog-index.ts';
 import { computeDomainMetrics } from '../engines/metrics/engine.ts';
-import { exportAndDownloadBackup } from '../storage/backup.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
 
 export function DomainPage() {
-  const { snapshot, port, refresh } = usePersistence();
+  const { snapshot } = usePersistence();
   const [trapFilter, setTrapFilter] = useState<'todas' | 'superada' | 'ativa'>('todas');
 
   const metrics = useMemo(
     () =>
       computeDomainMetrics({
         trails: TRAILS,
-        beecrowdProblems: BEECROWD_PROBLEMS,
+        beecrowdProblems: BEECROWD_INDEX,
         lessonProgress: snapshot.lessonProgress,
         beecrowdProgress: snapshot.beecrowdProgress,
         fsrsCards: snapshot.fsrsCards,
@@ -25,7 +24,7 @@ export function DomainPage() {
         settings: snapshot.settings,
         challengeProgress: snapshot.challengeProgress,
         reviewLogs: snapshot.reviewLogs,
-        ownChallenges: OWN_CHALLENGES,
+        ownChallenges: CHALLENGE_INDEX,
       }),
     [snapshot],
   );
@@ -41,26 +40,13 @@ export function DomainPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-[var(--text-primary)]">
-            Painel de Domínio Real (1º Período)
-          </h1>
-          <p className="text-sm text-[var(--text-secondary)]">
-            5 indicadores objetivos de preparo para provas, Beecrowd e monitoria (zero XP vazio).
-          </p>
-        </div>
-
-        <Button
-          variant="secondary"
-          size="sm"
-          leftIcon={<Download className="h-3.5 w-3.5" />}
-          onClick={() => {
-            void exportAndDownloadBackup(port).then(() => refresh());
-          }}
-        >
-          Exportar JSON
-        </Button>
+      <div>
+        <h1 className="text-xl font-bold text-[var(--text-primary)]">
+          Painel de Domínio Real (1º Período)
+        </h1>
+        <p className="text-sm text-[var(--text-secondary)]">
+          5 indicadores objetivos de preparo para provas, Beecrowd e monitoria (zero XP vazio).
+        </p>
       </div>
 
       {/* Indicadores 1 e 2 */}
@@ -130,14 +116,16 @@ export function DomainPage() {
           {metrics.trilhas.map((t) => (
             <div
               key={t.trilha}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3 last:border-b-0 last:pb-0"
+              className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 border-b border-[var(--border-subtle)] pb-3 last:border-b-0 last:pb-0"
             >
-              <div className="min-w-[180px]">
+              <div className="md:min-w-[180px]">
                 <div className="text-sm font-medium text-[var(--text-primary)]">
                   {t.tituloCurto}
                 </div>
                 <div className="text-xs text-[var(--text-muted)] tabular-nums">
-                  {t.licoesConcluidas}/{t.totalLicoes} lições • {t.cardsAtivos} cards FSRS ativos
+                  {t.licoesConcluidas}/{t.totalLicoes} lições
+                  {t.totalPraticas > 0 ? ` • ${t.praticasConcluidas}/${t.totalPraticas} práticas` : ''}
+                  {` • ${t.cardsAtivos} cards FSRS ativos`}
                 </div>
               </div>
 
@@ -237,6 +225,9 @@ export function DomainPage() {
             <div className="mt-0.5 text-sm font-semibold text-[var(--text-primary)] tabular-nums">
               {metrics.armadilhasSuperadas} superadas • {metrics.armadilhasEmTreino} em treino
             </div>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
+              Apenas revisões marcadas como &quot;Bom&quot; ou &quot;Fácil&quot; em dias distintos contam para superar (marcar &quot;Errei&quot; zera a sequência).
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">

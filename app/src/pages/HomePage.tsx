@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
 import { useSessionActions } from '../components/session/SessionContext.tsx';
 import { Button, Card, ProgressBar } from '../components/ui/index.ts';
-import { BEECROWD_PROBLEMS, OWN_CHALLENGES, SPRINTS, TRAILS } from '../content/catalog.ts';
+import { BEECROWD_INDEX, CHALLENGE_INDEX, SPRINTS, TRAILS } from '../content/catalog-index.ts';
 import { LESSON_CATALOG, getLessonCatalogItem } from '../content/lessons/index.ts';
 import { buildDailyQueue } from '../engines/fsrs/engine.ts';
 import { computeDomainMetrics } from '../engines/metrics/engine.ts';
@@ -13,14 +13,14 @@ import { usePersistence } from '../storage/PersistenceContext.tsx';
 const DAY_LABELS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
 
 export function HomePage() {
-  const { snapshot } = usePersistence();
+  const { snapshot, loading } = usePersistence();
   const { running, startMode } = useSessionActions();
 
   const metrics = useMemo(
     () =>
       computeDomainMetrics({
         trails: TRAILS,
-        beecrowdProblems: BEECROWD_PROBLEMS,
+        beecrowdProblems: BEECROWD_INDEX,
         lessonProgress: snapshot.lessonProgress,
         beecrowdProgress: snapshot.beecrowdProgress,
         fsrsCards: snapshot.fsrsCards,
@@ -29,7 +29,7 @@ export function HomePage() {
         settings: snapshot.settings,
         challengeProgress: snapshot.challengeProgress,
         reviewLogs: snapshot.reviewLogs,
-        ownChallenges: OWN_CHALLENGES,
+        ownChallenges: CHALLENGE_INDEX,
       }),
     [snapshot],
   );
@@ -49,7 +49,7 @@ export function HomePage() {
     snapshot.beecrowdProgress.length === 0;
 
   // Determinar Sprint Ativo + Próximo Passo Recomendado
-  const activeSprint = useMemo(() => {
+  const activeSprintOrNull = useMemo(() => {
     for (const sp of SPRINTS) {
       const doneCount = sp.licoesOrdenadas.filter(
         (id) => snapshot.lessonProgress.find((lp) => lp.lessonId === id)?.status === 'concluida',
@@ -61,8 +61,11 @@ export function HomePage() {
         return sp;
       }
     }
-    return SPRINTS[0];
+    return null;
   }, [snapshot.lessonProgress, snapshot.sprintBossResults]);
+
+  const allSprintsCompleted = activeSprintOrNull === null;
+  const activeSprint = activeSprintOrNull ?? SPRINTS[SPRINTS.length - 1];
 
   const activeSprintDoneCount = activeSprint.licoesOrdenadas.filter(
     (id) => snapshot.lessonProgress.find((lp) => lp.lessonId === id)?.status === 'concluida',
@@ -72,7 +75,13 @@ export function HomePage() {
   );
   const allSprintLessonsDone = activeSprintDoneCount === activeSprint.licoesOrdenadas.length;
 
-  const inProgressLesson = snapshot.lessonProgress.find((lp) => lp.status === 'em_andamento');
+  const inProgressLesson = [...snapshot.lessonProgress]
+    .filter((lp) => lp.status === 'em_andamento')
+    .sort((a, b) => {
+      const ta = Date.parse(a.atualizadaEm ?? a.iniciadaEm) || 0;
+      const tb = Date.parse(b.atualizadaEm ?? b.iniciadaEm) || 0;
+      return tb - ta;
+    })[0];
   const nextPendingInSprint = activeSprint.licoesOrdenadas
     .map((id) => getLessonCatalogItem(id))
     .find(
@@ -103,6 +112,14 @@ export function HomePage() {
     if (!running) {
       void startMode('foco_25');
     }
+  }
+
+  if (loading) {
+    return (
+      <div className="py-12 text-center text-sm text-[var(--text-secondary)]">
+        Carregando seu painel de estudos...
+      </div>
+    );
   }
 
   // Caso A — Primeira Visita (Onboarding de 1 Passo)
@@ -210,16 +227,35 @@ export function HomePage() {
       {/* Hero Card Único ("Próximo Passo Recomendado") */}
       <Card variant="highlight" padding="lg" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.08em]">
-          <span className="text-[var(--sem-blue-text)]">
-            SPRINT {activeSprint.sprint} ATIVO • {activeSprintDoneCount}/
-            {activeSprint.licoesOrdenadas.length} lições • Marco: "{activeSprint.marcoSprint.titulo}"
+          <span className={allSprintsCompleted ? 'text-[var(--sem-green-text)]' : 'text-[var(--sem-blue-text)]'}>
+            {allSprintsCompleted
+              ? 'TODOS OS 4 SPRINTS CONCLUÍDOS • REVISÃO & BEECROWD'
+              : `SPRINT ${activeSprint.sprint} ATIVO • ${activeSprintDoneCount}/${activeSprint.licoesOrdenadas.length} lições • Marco: "${activeSprint.marcoSprint.titulo}"`}
           </span>
           <span className="font-mono text-[var(--text-muted)] tabular-nums">
             {dailyQueue.queue.length} FSRS hoje
           </span>
         </div>
 
-        {recommendBoss ? (
+        {allSprintsCompleted ? (
+          <div>
+            <h1 className="text-xl font-bold text-[var(--text-primary)]">
+              Ciclo completo do 1º Período concluído!
+            </h1>
+            <p className="mt-1 text-sm text-[var(--text-secondary)] prose-66ch">
+              {lastZeigarnikHook ? (
+                <>
+                  <strong className="text-[var(--sem-green-text)] font-medium">
+                    Gancho salvo:
+                  </strong>{' '}
+                  "{lastZeigarnikHook}"
+                </>
+              ) : (
+                'Mantenha a memória fresca na revisão FSRS ou avance nos problemas de Reforço do Beecrowd.'
+              )}
+            </p>
+          </div>
+        ) : recommendBoss ? (
           <div>
             <h1 className="text-xl font-bold text-[var(--text-primary)]">
               Chefão do Sprint {activeSprint.sprint} liberado!
@@ -250,7 +286,13 @@ export function HomePage() {
         ) : null}
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {recommendBoss ? (
+          {allSprintsCompleted ? (
+            <Link to="/beecrowd">
+              <Button variant="primary" size="md" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                Praticar no Beecrowd
+              </Button>
+            </Link>
+          ) : recommendBoss ? (
             <Link to={`/sprint/${activeSprint.sprint}/boss`}>
               <Button variant="primary" size="md" leftIcon={<Shield className="h-4 w-4" />}>
                 Enfrentar Chefão do Sprint {activeSprint.sprint}

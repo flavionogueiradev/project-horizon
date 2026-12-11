@@ -66,10 +66,10 @@
       },
       "payload": {
         "linguagem": "logica",
-        "codigoComLacunas": "A = {1,2,3}, B = {3,4,5}\nA ∩ B = {{{inter}}}\nA - B = {{{diff}}}",
+        "codigoComLacunas": "A = {1,2,3}, B = {3,4,5}\nA ∩ B = { {{inter}} }\nA - B = { {{diff}} }",
         "lacunas": [
-          { "id": "inter", "respostasAceitas": ["3"], "placeholder": "?", "dicaCurta": "Único número presente tanto em A quanto em B." },
-          { "id": "diff", "respostasAceitas": ["1,2", "1, 2"], "placeholder": "?,?", "dicaCurta": "Itens de A depois de remover o 3." }
+          { "id": "inter", "respostasAceitas": ["3", "{3}"], "placeholder": "?", "dicaCurta": "Único número presente tanto em A quanto em B." },
+          { "id": "diff", "respostasAceitas": ["1,2", "1, 2", "2,1", "2, 1", "{1,2}", "{1, 2}"], "placeholder": "?,?", "dicaCurta": "Itens de A depois de remover o 3." }
         ],
         "explicacaoCompleta": "Na interseção fica só {3}; na diferença A − B restam {1, 2}."
       }
@@ -154,7 +154,7 @@
       "trilha": "base-matematica",
       "tipo": "predict-code",
       "tempoEstimadoMin": 2,
-      "titulo": "Preveja o valor decimal de 00001101 e 0xFF",
+      "titulo": "Preveja o valor decimal do byte 00001101",
       "enunciado": "Lembrando os pesos 128-64-32-16-8-4-2-1: quanto vale o byte 00001101 em decimal?",
       "pedirNivelCerteza": true,
       "feedbackErroComum": "Da direita para a esquerda ligaram os pesos 1, 4 e 8: 8 + 4 + 1 = 13.",

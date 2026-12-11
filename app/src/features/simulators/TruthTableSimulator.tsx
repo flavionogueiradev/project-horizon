@@ -8,6 +8,7 @@ import {
   type FormulaClassification,
 } from '../../engines/truth-table/index.ts';
 import type { TruthTableConfig, TruthTableMission } from '../../schemas/challenge.schema.ts';
+import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
 
 interface TruthTableSimulatorProps {
   config: TruthTableConfig;
@@ -26,57 +27,30 @@ export function TruthTableSimulator({
   completedMissionIds,
   onCompleteMission,
 }: TruthTableSimulatorProps) {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const mission: TruthTableMission = config.missoes[activeIdx] ?? config.missoes[0];
-
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
-        <div className="text-xs font-medium text-[var(--text-secondary)]">
-          Missão {activeIdx + 1} de {config.missoes.length}:{' '}
-          <span className="text-[var(--text-primary)]">{mission.titulo}</span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {config.missoes.map((m, i) => {
-            const done = completedMissionIds.includes(m.id);
-            const active = i === activeIdx;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setActiveIdx(i)}
-                className={`inline-flex items-center gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors ${
-                  active
-                    ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
-                    : done
-                      ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)]'
-                }`}
-              >
-                {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
-                <span>Missão {i + 1}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {mission.modo === 'builder' ? (
-        <BuilderMissionView
-          key={mission.id}
-          mission={mission}
-          alreadyCompleted={completedMissionIds.includes(mission.id)}
-          onSuccess={() => onCompleteMission(mission.id)}
-        />
-      ) : (
-        <CompareMissionView
-          key={mission.id}
-          mission={mission}
-          alreadyCompleted={completedMissionIds.includes(mission.id)}
-          onSuccess={() => onCompleteMission(mission.id)}
-        />
-      )}
-    </div>
+    <SimulatorMissionShell
+      missions={config.missoes}
+      completedMissionIds={completedMissionIds}
+      onCompleteMission={onCompleteMission}
+    >
+      {({ mission, alreadyCompleted, onSuccess }) =>
+        mission.modo === 'builder' ? (
+          <BuilderMissionView
+            key={mission.id}
+            mission={mission}
+            alreadyCompleted={alreadyCompleted}
+            onSuccess={onSuccess}
+          />
+        ) : (
+          <CompareMissionView
+            key={mission.id}
+            mission={mission}
+            alreadyCompleted={alreadyCompleted}
+            onSuccess={onSuccess}
+          />
+        )
+      }
+    </SimulatorMissionShell>
   );
 }
 
@@ -105,6 +79,7 @@ function BuilderMissionView({
       [key]: cycleCell(prev[key]),
     }));
     setValidation(null);
+    setClassFeedback(null);
   }
 
   function handleValidate() {
@@ -173,7 +148,7 @@ function BuilderMissionView({
               {model.variables.map((v) => (
                 <th
                   key={v}
-                  className="px-3 py-2 text-xs font-semibold text-[var(--sem-blue-text)] bg-[var(--bg-inset)]"
+                  className="whitespace-nowrap px-3 py-2 text-xs font-semibold text-[var(--sem-blue-text)] bg-[var(--bg-inset)]"
                 >
                   {v}
                 </th>
@@ -181,7 +156,7 @@ function BuilderMissionView({
               {model.editableColumns.map((sub) => (
                 <th
                   key={sub.text}
-                  className="px-3 py-2 text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-inset)]"
+                  className="whitespace-nowrap px-3 py-2 text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-inset)]"
                 >
                   {sub.text}
                 </th>
@@ -251,7 +226,10 @@ function BuilderMissionView({
               <button
                 key={opt.id}
                 type="button"
-                onClick={() => setClassificationChoice(opt.id)}
+                onClick={() => {
+                  setClassificationChoice(opt.id);
+                  setClassFeedback(null);
+                }}
                 className={`min-h-[36px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   classificationChoice === opt.id
                     ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
@@ -372,17 +350,17 @@ function CompareMissionView({
           <thead>
             <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-inset)]">
               {comparison.variables.map((v) => (
-                <th key={v} className="px-3 py-2 text-xs text-[var(--sem-blue-text)]">
+                <th key={v} className="whitespace-nowrap px-3 py-2 text-xs text-[var(--sem-blue-text)]">
                   {v}
                 </th>
               ))}
-              <th className="px-3 py-2 text-xs text-[var(--text-primary)]">
+              <th className="whitespace-nowrap px-3 py-2 text-xs text-[var(--text-primary)]">
                 {comparison.expressionA}
               </th>
-              <th className="px-3 py-2 text-xs text-[var(--text-primary)]">
+              <th className="whitespace-nowrap px-3 py-2 text-xs text-[var(--text-primary)]">
                 {comparison.expressionB}
               </th>
-              <th className="px-3 py-2 text-xs text-[var(--text-muted)]">
+              <th className="whitespace-nowrap px-3 py-2 text-xs text-[var(--text-muted)]">
                 Iguais? (marque)
               </th>
             </tr>

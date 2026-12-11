@@ -126,10 +126,11 @@
       },
       "payload": {
         "linguagem": "git",
-        "codigoComLacunas": "git {{c1}} -c feat-ui\ngit add style.css && git commit -m \"style: card\"\ngit {{c1}} main\ngit {{c2}} feat-ui",
+        "codigoComLacunas": "git {{c1}} feat-ui\ngit add style.css && git commit -m \"style: card\"\ngit {{c2}} main\ngit {{c3}} feat-ui",
         "lacunas": [
-          { "id": "c1", "respostasAceitas": ["switch", "checkout"], "placeholder": "cmd", "dicaCurta": "Comando moderno para trocar/criar branch (-c)." },
-          { "id": "c2", "respostasAceitas": ["merge"], "placeholder": "cmd", "dicaCurta": "Une os commits da feat-ui dentro da main." }
+          { "id": "c1", "respostasAceitas": ["switch -c", "checkout -b"], "placeholder": "switch -c", "dicaCurta": "Cria e entra na branch feat-ui (switch -c ou checkout -b)." },
+          { "id": "c2", "respostasAceitas": ["switch", "checkout"], "placeholder": "switch", "dicaCurta": "Volta para a branch main." },
+          { "id": "c3", "respostasAceitas": ["merge"], "placeholder": "merge", "dicaCurta": "Une os commits da feat-ui dentro da main." }
         ],
         "explicacaoCompleta": "Você desenvolve isolado em feat-ui, volta à main e mescla com segurança."
       }
@@ -301,7 +302,7 @@
       "tipo": "self-explain",
       "tempoEstimadoMin": 3,
       "titulo": "Desafio Final de Monitoria: Explique 1 conceito de Lógica e 1 de C em 1 frase",
-      "enunciado": "Como futuro monitor, formule uma resposta objetiva explicando por que (p → q) equivale a (¬q → ¬p) OU por que testar ímpar negativo com % 2 != 0.",
+      "enunciado": "Como futuro monitor, formule uma resposta objetiva explicando a Contrapositiva (¬q → ¬p) em Lógica e a Divisão Inteira / Type Casting em C.",
       "pedirNivelCerteza": false,
       "feedbackErroComum": "Seja preciso e simples: inclua o motivo prático + caso concreto/contraexemplo.",
       "cardRevisaoGerado": {

@@ -7,14 +7,24 @@ import type { PersistencePort } from './persistence-port.ts';
 
 export function normalizeBackupToV2(payload: BackupPayload): BackupPayloadV2 {
   const syncedCards = payload.data.fsrsCards.map((c) => {
-    const dueDate =
-      c.cardState.due instanceof Date ? c.cardState.due : new Date(c.cardState.due);
-    const dueIso = Number.isNaN(dueDate.getTime()) ? c.dueAt : dueDate.toISOString();
-    const lastReview = c.cardState.last_review
-      ? c.cardState.last_review instanceof Date
-        ? c.cardState.last_review.toISOString()
-        : c.cardState.last_review
-      : undefined;
+    const rawDue = c.cardState.due instanceof Date ? c.cardState.due : new Date(c.cardState.due);
+    const fallbackDue = new Date(c.dueAt);
+    const dueIso = !Number.isNaN(rawDue.getTime())
+      ? rawDue.toISOString()
+      : !Number.isNaN(fallbackDue.getTime())
+        ? fallbackDue.toISOString()
+        : payload.exportedAt;
+
+    let lastReview: string | undefined;
+    if (c.cardState.last_review !== undefined && c.cardState.last_review !== null) {
+      const lrDate =
+        c.cardState.last_review instanceof Date
+          ? c.cardState.last_review
+          : new Date(c.cardState.last_review);
+      if (!Number.isNaN(lrDate.getTime())) {
+        lastReview = lrDate.toISOString();
+      }
+    }
 
     return {
       ...c,

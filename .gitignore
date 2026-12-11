@@ -5,32 +5,16 @@
 *.obj
 *.pdb
 
-# Compilados Java
-*.class
-*.jar
-*.war
-
-# Build & IDEs
-bin/
-obj/
-build/
-out/
-.vs/
-*.user
-*.suo
-
 # Node / Web
 node_modules/
 dist/
+coverage/
 *.tsbuildinfo
 
-# Bancos de dados locais
-*.db
-*.db-journal
-*.db-wal
-*.db-shm
-*.sqlite
-*.sqlite3
+# Variáveis de ambiente
+.env
+.env.local
+.env.*.local
 
 # Sistema e logs
 .DS_Store

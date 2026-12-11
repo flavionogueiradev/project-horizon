@@ -1,4 +1,6 @@
 :root {
+  color-scheme: dark;
+
   /* === Superfícies (Grafite Escuro de Baixo Brilho) === */
   --bg-canvas: #090A0D;      /* Fundo geral da página */
   --bg-surface: #111318;     /* Cards de lição, simuladores e tabelas */
@@ -11,12 +13,14 @@
 
   /* === Tipografia === */
   --text-primary: #F3F4F6;   /* Títulos e texto principal (alto contraste) */
-  --text-secondary: #9CA3AF; /* Subtítulos, descrições e rótulos de apoio */
-  --text-muted: #6B7280;     /* Metadados discretos, timestamps e placeholders */
+  --text-secondary: #B4BCC8; /* Subtítulos, descrições e rótulos de apoio */
+  --text-muted: #94A3B8;     /* Metadados discretos, timestamps e placeholders (≥ 4.5:1) */
 
   /* === Cores Semânticas Invariantes === */
   /* AZUL: Entrada / Conjunto A / Bit / Fio Energizado / Tag / Foco / Pedindo Revisão */
   --sem-blue: #3B82F6;
+  --sem-blue-solid: #2563EB;
+  --sem-blue-solid-hover: #1D4ED8;
   --sem-blue-text: #60A5FA;
   --sem-blue-bg: rgba(59, 130, 246, 0.12);
   --sem-blue-border: rgba(59, 130, 246, 0.35);
@@ -35,6 +39,8 @@
 
   /* CORAL SUAVE: Erro lógico / Contradição / Bug / Divergência / Memória Esfriando */
   --sem-coral: #EF4444;
+  --sem-coral-solid: #DC2626;
+  --sem-coral-solid-hover: #B91C1C;
   --sem-coral-text: #F87171;
   --sem-coral-bg: rgba(248, 113, 113, 0.12);
   --sem-coral-border: rgba(248, 113, 113, 0.35);

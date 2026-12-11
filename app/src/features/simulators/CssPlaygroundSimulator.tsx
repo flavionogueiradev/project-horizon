@@ -13,6 +13,7 @@ import type {
   CssFlexboxMission,
   CssPlaygroundConfig,
 } from '../../schemas/challenge.schema.ts';
+import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
 
 interface CssPlaygroundSimulatorProps {
   config: CssPlaygroundConfig;
@@ -25,57 +26,30 @@ export function CssPlaygroundSimulator({
   completedMissionIds,
   onCompleteMission,
 }: CssPlaygroundSimulatorProps) {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const mission = config.missoes[activeIdx] ?? config.missoes[0];
-
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
-        <div className="text-xs font-medium text-[var(--text-secondary)]">
-          Missão {activeIdx + 1} de {config.missoes.length}:{' '}
-          <span className="text-[var(--text-primary)]">{mission.titulo}</span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {config.missoes.map((m, i) => {
-            const done = completedMissionIds.includes(m.id);
-            const active = i === activeIdx;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setActiveIdx(i)}
-                className={`inline-flex items-center gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors ${
-                  active
-                    ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
-                    : done
-                      ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)]'
-                }`}
-              >
-                {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
-                <span>Missão {i + 1}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {mission.modo === 'box-model' ? (
-        <BoxModelMissionView
-          key={mission.id}
-          mission={mission}
-          alreadyCompleted={completedMissionIds.includes(mission.id)}
-          onSuccess={() => onCompleteMission(mission.id)}
-        />
-      ) : (
-        <FlexboxMissionView
-          key={mission.id}
-          mission={mission}
-          alreadyCompleted={completedMissionIds.includes(mission.id)}
-          onSuccess={() => onCompleteMission(mission.id)}
-        />
-      )}
-    </div>
+    <SimulatorMissionShell
+      missions={config.missoes}
+      completedMissionIds={completedMissionIds}
+      onCompleteMission={onCompleteMission}
+    >
+      {({ mission, alreadyCompleted, onSuccess }) =>
+        mission.modo === 'box-model' ? (
+          <BoxModelMissionView
+            key={mission.id}
+            mission={mission}
+            alreadyCompleted={alreadyCompleted}
+            onSuccess={onSuccess}
+          />
+        ) : (
+          <FlexboxMissionView
+            key={mission.id}
+            mission={mission}
+            alreadyCompleted={alreadyCompleted}
+            onSuccess={onSuccess}
+          />
+        )
+      }
+    </SimulatorMissionShell>
   );
 }
 
@@ -186,31 +160,35 @@ function BoxModelMissionView({
             </div>
 
             <div
-              className={`border-2 border-dashed p-1 flex items-start ${
+              className={`inline-block border-2 border-dashed p-1 ${
                 metrics.overflowPx > 0
                   ? 'border-[var(--sem-coral)] bg-[var(--sem-coral-bg)]'
                   : 'border-[var(--sem-green)] bg-[var(--bg-surface)]'
               }`}
-              style={{ width: `${mission.containerWidthPx}px`, maxWidth: '100%' }}
             >
-              {Array.from({ length: mission.cardsCount }, (_, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    boxSizing: state.boxSizing,
-                    width: `${state.width}px`,
-                    padding: `${state.padding}px`,
-                    borderWidth: `${state.border}px`,
-                    borderStyle: 'solid',
-                    borderColor: 'var(--sem-blue)',
-                    margin: `${state.margin}px`,
-                    flexShrink: 0,
-                  }}
-                  className="bg-[var(--sem-blue-bg)] text-center font-mono text-[11px] text-[var(--text-primary)]"
-                >
-                  Card {idx + 1} ({metrics.renderedWidth}px)
-                </div>
-              ))}
+              <div
+                className="flex items-start"
+                style={{ width: `${mission.containerWidthPx}px` }}
+              >
+                {Array.from({ length: mission.cardsCount }, (_, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      boxSizing: state.boxSizing,
+                      width: `${state.width}px`,
+                      padding: `${state.padding}px`,
+                      borderWidth: `${state.border}px`,
+                      borderStyle: 'solid',
+                      borderColor: 'var(--sem-blue)',
+                      margin: `${state.margin}px`,
+                      flexShrink: 0,
+                    }}
+                    className="bg-[var(--sem-blue-bg)] text-center font-mono text-[11px] text-[var(--text-primary)]"
+                  >
+                    Card {idx + 1} ({metrics.renderedWidth}px)
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -332,6 +310,24 @@ function FlexboxMissionView({
               <option value="flex-start">flex-start</option>
               <option value="center">center</option>
               <option value="flex-end">flex-end</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-[var(--text-secondary)] mb-1">flex-wrap</label>
+            <select
+              value={state.flexWrap}
+              onChange={(e) => {
+                setState((s) => ({
+                  ...s,
+                  flexWrap: e.target.value as FlexboxState['flexWrap'],
+                }));
+                setFeedback(null);
+              }}
+              className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[var(--text-primary)]"
+            >
+              <option value="nowrap">nowrap</option>
+              <option value="wrap">wrap</option>
             </select>
           </div>
 

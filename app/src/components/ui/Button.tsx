@@ -9,7 +9,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_CLASSES: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary:
-    'bg-[var(--sem-blue)] border border-[var(--sem-blue)] text-white hover:opacity-90',
+    'bg-[var(--sem-blue-solid)] border border-[var(--sem-blue-solid)] text-white hover:bg-[var(--sem-blue-solid-hover)] hover:border-[var(--sem-blue-solid-hover)]',
   secondary:
     'bg-[var(--bg-inset)] border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--sem-blue)]',
   ghost:
@@ -17,7 +17,7 @@ const VARIANT_CLASSES: Record<NonNullable<ButtonProps['variant']>, string> = {
   success:
     'bg-[var(--sem-green)] border border-[var(--sem-green)] text-black hover:opacity-90',
   danger:
-    'bg-[var(--sem-coral)] border border-[var(--sem-coral)] text-white hover:opacity-90',
+    'bg-[var(--sem-coral-solid)] border border-[var(--sem-coral-solid)] text-white hover:bg-[var(--sem-coral-solid-hover)] hover:border-[var(--sem-coral-solid-hover)]',
 };
 
 const SIZE_CLASSES: Record<NonNullable<ButtonProps['size']>, string> = {

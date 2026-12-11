@@ -52,7 +52,14 @@ describe('Motor bit-lamps', () => {
       dicaPotencias: 'Use 8 + 4 + 1.',
     };
 
-    expect(checkBitLampsMission(step2, mission).ok).toBe(false);
+    const wrongFirst = checkBitLampsMission(step2, mission);
+    expect(wrongFirst.ok).toBe(false);
+    expect(wrongFirst.feedback).not.toContain('Use 8 + 4 + 1.');
+
+    const wrongRevealed = checkBitLampsMission(step2, mission, { revealHint: true });
+    expect(wrongRevealed.ok).toBe(false);
+    expect(wrongRevealed.feedback).toContain('Use 8 + 4 + 1.');
+
     expect(checkBitLampsMission(step3, mission).ok).toBe(true);
   });
 });

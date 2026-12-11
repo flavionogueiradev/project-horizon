@@ -1,0 +1,106 @@
+{
+  "problems": [
+    {
+      "id": 1018,
+      "titulo": "Cédulas",
+      "prioridade": "essencial",
+      "bloco": "B",
+      "microLicaoRef": "A2.3",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1018",
+      "conceitoPrincipal": "Decomposição gulosa com divisão inteira (/) e módulo (%)",
+      "armadilhaClassica": "Sobrescrever o valor lido N antes de imprimi-lo na primeira linha, ou errar a grafia exata 'nota(s) de R$ X,00'",
+      "resumoEnunciado": "Leia um valor inteiro N (0 < N < 1000000). Calcule o menor número possível de notas (100, 50, 20, 10, 5, 2 e 1) em que N pode ser decomposto, imprimindo primeiro N e depois a quantidade de cada cédula.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um único inteiro (%d). Saída: primeira linha imprime só o N original seguido de \\n; depois exatamente 7 linhas no padrão '%d nota(s) de R$ %d,00\\n' para 100, 50, 20, 10, 5, 2 e 1.",
+        "camada2Armadilha": "Não modifique N diretamente antes de imprimir a primeira linha! Copie para uma variável 'resto = N'. Cuidado também com espaços e ',00' literal no final de cada linha.",
+        "camada3RoteiroLogico": [
+          "Leia o valor inteiro original e imprima-o imediatamente na primeira linha.",
+          "Crie uma variável auxiliar para guardar o saldo restante a decompor.",
+          "Para cada valor de nota, da maior (100) até a menor (1), divida o saldo pelo valor da nota usando divisão inteira para achar a quantidade.",
+          "Imprima a quantidade no formato exigido e atualize o saldo restante usando o operador de resto (%) pelo valor da nota atual."
+        ]
+      },
+      "checklistBordas": [
+        "Imprimiu o valor N original intacto na primeira linha?",
+        "Todas as 7 notas aparecem na ordem decrescente (100 até 1), mesmo quando a quantidade for 0?",
+        "Conferiu a grafia exata 'nota(s) de R$ 100,00' com vírgula e duas casas?"
+      ]
+    },
+    {
+      "id": 1019,
+      "titulo": "Conversão de Tempo",
+      "prioridade": "essencial",
+      "bloco": "B",
+      "microLicaoRef": "A2.3",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1019",
+      "conceitoPrincipal": "Divisão inteira e resto em cascata (3600s e 60s)",
+      "armadilhaClassica": "Dividir os segundos originais por 60 sem tirar as horas primeiro, ou imprimir espaços ao redor dos dois-pontos ':'",
+      "resumoEnunciado": "Leia um inteiro representando a duração em segundos de um evento e converta para o formato horas:minutos:segundos.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um inteiro (%d) com o total de segundos. Saída: uma única linha no formato '%d:%d:%d\\n' (horas:minutos:segundos), sem zeros à esquerda obrigatórios.",
+        "camada2Armadilha": "1 hora tem 3600 segundos (60 * 60). Se você fizer 'total / 60' direto para os minutos, vai misturar as horas dentro dos minutos!",
+        "camada3RoteiroLogico": [
+          "Leia o total de segundos.",
+          "Calcule as horas dividindo o total por 3600 com divisão inteira.",
+          "Pegue o resto da divisão por 3600 para obter apenas os segundos que sobraram após extrair as horas.",
+          "Divida essa sobra por 60 para obter os minutos e use o resto por 60 para obter os segundos finais."
+        ]
+      },
+      "checklistBordas": [
+        "Testou com entrada 556 (deve imprimir 0:9:16)?",
+        "Testou com entrada 140153 (deve imprimir 38:55:53)?",
+        "Verificou se não há espaços antes ou depois dos ':'?"
+      ]
+    },
+    {
+      "id": 1021,
+      "titulo": "Notas e Moedas",
+      "prioridade": "essencial",
+      "bloco": "B",
+      "microLicaoRef": "A2.3",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1021",
+      "conceitoPrincipal": "Conversão de valor decimal para centavos inteiros para evitar imprecisão de ponto flutuante",
+      "armadilhaClassica": "Subtrair 0.01 ou 0.05 usando double diretamente, perdendo 1 centavo por erro binário (ex.: 0.009999999)",
+      "resumoEnunciado": "Leia um valor monetário com duas casas decimais (ex.: 576.73) e decomponha no menor número de notas (100 a 2) e moedas (1.00, 0.50, 0.25, 0.10, 0.05, 0.01).",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um ponto flutuante double (%lf). Saída: cabeçalho 'NOTAS:\\n', 6 linhas '%d nota(s) de R$ ...\\n', cabeçalho 'MOEDAS:\\n', e 6 linhas '%d moeda(s) de R$ ...\\n' usando ponto decimal (ex.: 0.50).",
+        "camada2Armadilha": "Em binário, centavos como 0.01 não são exatos em double. Converta o valor lido para centavos inteiros somando um pequeno ajuste antes do cast (ex.: multiplicar por 100 e somar 0.5 antes de converter para inteiro) e trabalhe só com divisão inteira e %!",
+        "camada3RoteiroLogico": [
+          "Leia o valor monetário em ponto flutuante e converta tudo para centavos inteiros arredondando corretamente.",
+          "Imprima o cabeçalho das notas e decomponha usando os valores em centavos (10000, 5000, 2000, 1000, 500, 200) via divisão inteira e resto.",
+          "Imprima o cabeçalho das moedas e continue decompondo o saldo restante pelos valores em centavos das moedas (100, 50, 25, 10, 5, 1)."
+        ]
+      },
+      "checklistBordas": [
+        "Converteu para centavos inteiros antes de fazer / e %?",
+        "Usou ponto (.) e não vírgula (,) nos valores das notas/moedas do 1021 (R$ 100.00, R$ 0.50)?",
+        "Diferenciou 'nota(s)' na parte 1 e 'moeda(s)' na parte 2 (incluindo moeda de 1.00)?"
+      ]
+    },
+    {
+      "id": 1020,
+      "titulo": "Idade em Dias",
+      "prioridade": "reforco",
+      "bloco": "B",
+      "microLicaoRef": "A2.3",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1020",
+      "conceitoPrincipal": "Decomposição sequencial em anos (365), meses (30) e dias",
+      "armadilhaClassica": "Esquecer o plural fixo 'ano(s)', 'mes(es)', 'dia(s)' ou calcular meses sobre o total sem tirar os anos",
+      "resumoEnunciado": "Leia a idade de uma pessoa expressa em dias e informe em anos, meses e dias (considerando todo ano com 365 dias e todo mês com 30 dias).",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um inteiro (%d). Saída: três linhas no formato '%d ano(s)\\n', '%d mes(es)\\n' (sem acento!) e '%d dia(s)\\n'.",
+        "camada2Armadilha": "Atenção dupla: a palavra 'mes(es)' não leva acento circunflexo no Beecrowd, e o cálculo dos meses deve usar o resto da divisão por 365.",
+        "camada3RoteiroLogico": [
+          "Leia o total de dias.",
+          "Divida por 365 para achar a quantidade de anos e guarde o resto por 365.",
+          "Divida esse resto por 30 para achar os meses.",
+          "O resto final por 30 é a quantidade de dias."
+        ]
+      },
+      "checklistBordas": [
+        "Escreveu 'mes(es)' sem acento?",
+        "Testou com 400 dias (1 ano, 1 mês, 5 dias) e 30 dias (0 anos, 1 mês, 0 dias)?"
+      ]
+    }
+  ]
+}

@@ -38,7 +38,7 @@
         "colunas": ["Problema", "Expressão", "Resultado", "O que representa"],
         "linhas": [
           ["Último dígito", "2026 % 10", "6", "Extrai a unidade de qualquer inteiro"],
-          ["Minutos inteiros", "125 / 60", "2", "2 horas completas"],
+          ["Horas inteiras", "125 / 60", "2", "2 horas completas"],
           ["Minutos que sobram", "125 % 60", "5", "5 minutos após tirar as 2 horas"],
           ["Testar ímpar negativo", "-5 % 2", "-1 (em C)", "Por isso em C usamos n % 2 != 0!"]
         ]

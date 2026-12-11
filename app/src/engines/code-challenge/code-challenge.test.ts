@@ -106,6 +106,44 @@ describe('Motor code-challenge', () => {
 
     const ok = evaluateBugHunt(bugPayload, 2, 0, 'Erro comum');
     expect(ok.correto).toBe(true);
+    expect(ok.feedback).toContain('Tradução do gcc:');
+
+    const webBugPayload: BugHuntPayload = {
+      linguagem: 'js',
+      codigo: 'if (x = 5) {}',
+      linhaBug: 1,
+      opcoesCorrecao: ['if (x === 5) {}', 'if (x == 5) {}'],
+      correcaoCorretaIndex: 0,
+      avisoGccTraduzido: 'Atribuição no lugar de comparação estrita.',
+    };
+    const webOk = evaluateBugHunt(webBugPayload, 1, 0, 'Erro');
+    expect(webOk.correto).toBe(true);
+    expect(webOk.feedback).toContain('Diagnóstico:');
+    expect(webOk.feedback).not.toContain('gcc');
+  });
+
+  it('normaliza faded-code com case-insensitive em logica/html/css, espaços em operadores e ordem em conjunto', () => {
+    const logicSet: FadedCodePayload = {
+      linguagem: 'logica',
+      codigoComLacunas: 'A - B = {{{diff}}}\nHex = {{hex}}',
+      lacunas: [
+        { id: 'diff', respostasAceitas: ['1,2'], placeholder: '?,?', dicaCurta: 'Elementos de A' },
+        { id: 'hex', respostasAceitas: ['FF'], placeholder: '??', dicaCurta: 'Hex 255' },
+      ],
+      explicacaoCompleta: 'Conjunto e hex.',
+    };
+
+    const hitSet = evaluateFadedCode(logicSet, { diff: ' 2 , 1 ', hex: 'ff' }, 'Erro');
+    expect(hitSet.correto).toBe(true);
+
+    const cStrict: FadedCodePayload = {
+      linguagem: 'c',
+      codigoComLacunas: 'int r = a {{op}} b;',
+      lacunas: [{ id: 'op', respostasAceitas: ['printf'], placeholder: 'fn', dicaCurta: 'Função' }],
+      explicacaoCompleta: 'Case sensitive em C.',
+    };
+    expect(evaluateFadedCode(cStrict, { op: 'PRINTF' }, 'Erro').correto).toBe(false);
+    expect(evaluateFadedCode(cStrict, { op: 'printf' }, 'Erro').correto).toBe(true);
   });
 
   it('avalia faded-code com acerto total, erro parcial e hipercorreção com certeza', () => {

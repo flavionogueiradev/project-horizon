@@ -88,4 +88,33 @@ describe('Motor c-dry-run', () => {
     const reset = createInitialDryRunState();
     expect(computeStdoutAtStep(mockMission, reset.stepIndex)).toEqual([]);
   });
+
+  it('aceita equivalência numérica com vírgula ou casas decimais e rejeita divergentes', () => {
+    const floatStep = {
+      linha: 4,
+      explicacao: 'Calcula área',
+      variaveis: { area: { tipo: 'double' as const, valor: '12.56636' } },
+      checkpoint: {
+        variavelAlvo: 'area',
+        pergunta: 'Qual valor?',
+        valorEsperado: '12.56636',
+        dicaErro: 'Use pi * r * r',
+      },
+    };
+    expect(validateDryRunCheckpoint(floatStep, '12,56636').ok).toBe(true);
+    expect(validateDryRunCheckpoint(floatStep, '12.57').ok).toBe(false);
+
+    const trailingZeroStep = {
+      ...floatStep,
+      checkpoint: {
+        variavelAlvo: 'media',
+        pergunta: 'Qual média?',
+        valorEsperado: '46.5',
+        dicaErro: 'Calcule a média.',
+      },
+    };
+    expect(validateDryRunCheckpoint(trailingZeroStep, '46.50').ok).toBe(true);
+    expect(validateDryRunCheckpoint(trailingZeroStep, '46,5').ok).toBe(true);
+    expect(validateDryRunCheckpoint(trailingZeroStep, '46.6').ok).toBe(false);
+  });
 });

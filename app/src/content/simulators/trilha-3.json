@@ -1,0 +1,217 @@
+{
+  "configs": [
+    {
+      "id": "web-flow-W3.1",
+      "motor": "web-flow-mini",
+      "variante": "http-cycle",
+      "missoes": [
+        {
+          "id": "m-w31-get",
+          "titulo": "Carregamento inicial de página existente",
+          "enunciado": "Você digitou o endereço correto da página no navegador. Qual requisição e status HTTP correspondem ao sucesso?",
+          "acaoEsperada": "GET /pagina.html -> 200 OK",
+          "explicacao": "Correto! Navegar para uma página envia GET e recebe 200 OK com o HTML."
+        },
+        {
+          "id": "m-w31-post",
+          "titulo": "Envio de novo cadastro via formulário",
+          "enunciado": "Qual método e código HTTP representam o envio de novos dados de cadastro salvos no servidor?",
+          "acaoEsperada": "POST /dados -> 201 Created",
+          "explicacao": "Perfeito! POST envia dados no corpo da requisição e 201 confirma criação de recurso."
+        },
+        {
+          "id": "m-w31-404",
+          "titulo": "Caminho de arquivo inexistente",
+          "enunciado": "O HTML pediu um arquivo cujo nome foi digitado errado. O que aparece na aba Network (Rede) do F12?",
+          "acaoEsperada": "GET /nao-existe -> 404 Not Found",
+          "explicacao": "Exato! 404 Not Found indica que o servidor não achou o arquivo no caminho pedido."
+        }
+      ]
+    },
+    {
+      "id": "web-flow-W3.2",
+      "motor": "web-flow-mini",
+      "variante": "semantic-form",
+      "missoes": [
+        {
+          "id": "m-w32-landmarks",
+          "titulo": "Planta geral semântica do Painel SI",
+          "enunciado": "Quais 4 tags HTML5 substituem divs genéricas de topo, menu, miolo principal e rodapé?",
+          "acaoEsperada": "<header> + <nav> + <main> + <footer>",
+          "explicacao": "Perfeito! Essas 4 landmarks definem claramente a anatomia da página."
+        },
+        {
+          "id": "m-w32-article",
+          "titulo": "Card independente de matéria no Painel SI",
+          "enunciado": "Qual tag semântica envolve um card autocontido de disciplina dentro da seção de estudos?",
+          "acaoEsperada": "<article> para conteúdo independente com sentido próprio",
+          "explicacao": "Isso! <article> representa unidades independentes e reutilizáveis."
+        },
+        {
+          "id": "m-w32-alt",
+          "titulo": "Imagem acessível no perfil do painel",
+          "enunciado": "Ao inserir uma foto ou ícone de avatar no cabeçalho, o que é obrigatório na tag <img>?",
+          "acaoEsperada": "Atributo alt descritivo em <img>",
+          "explicacao": "Sempre forneça alt descritivo (ou alt=\"\" se for meramente decorativo)."
+        }
+      ]
+    },
+    {
+      "id": "web-flow-W3.3",
+      "motor": "web-flow-mini",
+      "variante": "semantic-form",
+      "missoes": [
+        {
+          "id": "m-w33-label",
+          "titulo": "Conectando rótulo ao campo de input",
+          "enunciado": "Como garantir que clicar no rótulo foque o campo e leitores de tela anunciem o formulário corretamente?",
+          "acaoEsperada": "<label for=\"email\"> ligado ao <input id=\"email\">",
+          "explicacao": "Exato! O atributo for do label precisa coincidir com o id do input."
+        },
+        {
+          "id": "m-w33-estrutura",
+          "titulo": "Organizando o restante do documento ao redor do formulário",
+          "enunciado": "Dentro de qual conjunto de marcos estruturais o formulário principal da página deve viver?",
+          "acaoEsperada": "<header> + <nav> + <main> + <footer>",
+          "explicacao": "Correto! O formulário de trabalho principal fica dentro do <main>."
+        },
+        {
+          "id": "m-w33-img",
+          "titulo": "Feedback visual acessível junto ao botão",
+          "enunciado": "Se você colocar uma imagem de status dentro do painel, qual atributo nunca pode faltar?",
+          "acaoEsperada": "Atributo alt descritivo em <img>",
+          "explicacao": "Todo <img> informativo exige alt descritivo para acessibilidade."
+        }
+      ]
+    },
+    {
+      "id": "css-playground-W3.4",
+      "motor": "css-playground",
+      "missoes": [
+        {
+          "id": "m-w34-two-cards",
+          "modo": "box-model",
+          "titulo": "Missão 1 — Salve os 2 cards do estouro ativando border-box",
+          "enunciado": "Dois cards de width=200px precisam caber lado a lado no container de 400px mantendo pelo menos 16px de padding interno.",
+          "containerWidthPx": 400,
+          "cardsCount": 2,
+          "initial": {
+            "width": 200,
+            "padding": 16,
+            "border": 2,
+            "margin": 0,
+            "boxSizing": "content-box"
+          },
+          "criterioSucesso": {
+            "semEstouroContainer": true,
+            "larguraRenderizadaExataPx": 200,
+            "boxSizingExigido": "border-box",
+            "paddingMinPx": 16
+          }
+        },
+        {
+          "id": "m-w34-single-card",
+          "modo": "box-model",
+          "titulo": "Missão 2 — Card único com margin externa sem estourar 320px",
+          "enunciado": "Ajuste o card em border-box com pelo menos 12px de padding e reduza margin/width se necessário para ocupar no máximo 320px sem estouro.",
+          "containerWidthPx": 320,
+          "cardsCount": 1,
+          "initial": {
+            "width": 300,
+            "padding": 20,
+            "border": 4,
+            "margin": 20,
+            "boxSizing": "content-box"
+          },
+          "criterioSucesso": {
+            "semEstouroContainer": true,
+            "boxSizingExigido": "border-box",
+            "paddingMinPx": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "css-playground-W3.5",
+      "motor": "css-playground",
+      "missoes": [
+        {
+          "id": "m-w35-navbar",
+          "modo": "flexbox",
+          "titulo": "Missão 1 — Barra do Painel SI distribuída na horizontal",
+          "enunciado": "Alinhe os itens em linha (row), espalhe nas pontas (space-between), centralize na vertical (align-items: center) e use gap >= 12px.",
+          "itemsLabels": [
+            "Logo SI",
+            "Trilhas",
+            "Sair"
+          ],
+          "initial": {
+            "flexDirection": "column",
+            "justifyContent": "flex-start",
+            "alignItems": "stretch",
+            "flexWrap": "nowrap",
+            "gapPx": 4
+          },
+          "alvo": {
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "alignItems": "center",
+            "gapMinPx": 12
+          }
+        },
+        {
+          "id": "m-w35-mobile",
+          "modo": "flexbox",
+          "titulo": "Missão 2 — Empilhamento responsivo para celular",
+          "enunciado": "Simule a Media Query mobile: troque para coluna (column), centralize no eixo principal (center), estique os cards (stretch) e use gap >= 8px.",
+          "itemsLabels": [
+            "Card Lógica",
+            "Card C",
+            "Card Web I"
+          ],
+          "initial": {
+            "flexDirection": "row",
+            "justifyContent": "space-between",
+            "alignItems": "flex-start",
+            "flexWrap": "nowrap",
+            "gapPx": 4
+          },
+          "alvo": {
+            "flexDirection": "column",
+            "justifyContent": "center",
+            "alignItems": "stretch",
+            "gapMinPx": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "web-flow-W3.6",
+      "motor": "web-flow-mini",
+      "variante": "dom-events",
+      "missoes": [
+        {
+          "id": "m-w36-select",
+          "titulo": "Capturando o botão pelo ID no DOM",
+          "enunciado": "Qual método moderno do document seleciona o botão #btn no Painel Pessoal SI?",
+          "acaoEsperada": "document.querySelector('#btn')",
+          "explicacao": "Perfeito! querySelector usa qualquer seletor CSS (#id, .classe, tag)."
+        },
+        {
+          "id": "m-w36-event",
+          "titulo": "Escutando o clique sem JS inline no HTML",
+          "enunciado": "Como reagir ao clique do botão mantendo o código JavaScript separado no arquivo app.js?",
+          "acaoEsperada": "btn.addEventListener('click', fn)",
+          "explicacao": "addEventListener mantém o HTML limpo e permite múltiplos ouvintes."
+        },
+        {
+          "id": "m-w36-eq",
+          "titulo": "Comparação segura sem coerção de tipo",
+          "enunciado": "Ao validar se o contador é exatamente 0 ou se texto está vazio, qual operador evita armadilhas de '0' == 0?",
+          "acaoEsperada": "Usar === para igualdade estrita sem coerção",
+          "explicacao": "=== compara valor e tipo juntos, prevenindo bugs silenciosos."
+        }
+      ]
+    }
+  ]
+}

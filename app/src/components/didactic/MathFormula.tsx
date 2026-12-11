@@ -1,4 +1,6 @@
+import { useMemo } from 'react';
 import katex from 'katex';
+import 'katex/dist/katex.min.css';
 
 interface MathFormulaProps {
   formula: string;
@@ -7,11 +9,15 @@ interface MathFormulaProps {
 }
 
 export function MathFormula({ formula, displayMode = true, legenda }: MathFormulaProps) {
-  const html = katex.renderToString(formula, {
-    displayMode,
-    throwOnError: false,
-    strict: false,
-  });
+  const html = useMemo(
+    () =>
+      katex.renderToString(formula, {
+        displayMode,
+        throwOnError: false,
+        strict: false,
+      }),
+    [formula, displayMode],
+  );
 
   if (!displayMode) {
     return <span dangerouslySetInnerHTML={{ __html: html }} />;

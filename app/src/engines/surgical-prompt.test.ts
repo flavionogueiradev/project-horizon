@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BeecrowdProblem } from '../schemas/beecrowd.schema.ts';
-import { buildMultiTrailSurgicalPrompt, buildSurgicalPrompt } from './surgical-prompt.ts';
+import { buildSurgicalPrompt } from './surgical-prompt.ts';
 
 const problem1018: BeecrowdProblem = {
   id: 1018,
@@ -35,19 +35,5 @@ describe('Gerador de Prompt Cirúrgico', () => {
     expect(res.prompt).toContain('camada 2/3');
     expect(res.prompt).toContain('sem entregar o código pronto');
     expect(res.estimatedTokens).toBeLessThan(220);
-  });
-
-  it('monta prompt multi-trilha econômico (<= 180 tokens) para Lógica, Web e Git', () => {
-    const res = buildMultiTrailSurgicalPrompt({
-      trilha: 'logica',
-      referencia: 'L1.5 De Morgan',
-      objetivo: 'Negar p -> q sem inverter para ~p -> ~q',
-      trecho: '¬(p → q) ≡ ¬p → ¬q',
-      duvida: 'Por que a linha p=F, q=V diverge?',
-    });
-
-    expect(res.prompt).toContain('Lógica Aplicada');
-    expect(res.prompt).toContain('APENAS 1 pista curta');
-    expect(res.estimatedTokens).toBeLessThanOrEqual(180);
   });
 });

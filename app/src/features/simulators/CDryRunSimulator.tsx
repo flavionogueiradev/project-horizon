@@ -14,6 +14,7 @@ import {
 } from '../../engines/c-dry-run/engine.ts';
 import { shouldIgnorePageShortcut } from '../../lib/keyboard.ts';
 import type { CDryRunConfig, CDryRunMission } from '../../schemas/challenge.schema.ts';
+import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
 
 interface CDryRunSimulatorProps {
   config: CDryRunConfig;
@@ -26,50 +27,21 @@ export function CDryRunSimulator({
   completedMissionIds,
   onCompleteMission,
 }: CDryRunSimulatorProps) {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const mission = config.missoes[activeIdx] ?? config.missoes[0];
-
   return (
-    <div className="space-y-4">
-      {config.missoes.length > 1 ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
-          <div className="text-xs font-medium text-[var(--text-secondary)]">
-            Missão {activeIdx + 1} de {config.missoes.length}:{' '}
-            <span className="text-[var(--text-primary)]">{mission.titulo}</span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {config.missoes.map((m, i) => {
-              const done = completedMissionIds.includes(m.id);
-              const active = i === activeIdx;
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setActiveIdx(i)}
-                  className={`inline-flex items-center gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors ${
-                    active
-                      ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
-                      : done
-                        ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
-                        : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)]'
-                  }`}
-                >
-                  {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
-                  <span>Missão {i + 1}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      ) : null}
-
-      <CDryRunMissionView
-        key={mission.id}
-        mission={mission}
-        alreadyDone={completedMissionIds.includes(mission.id)}
-        onCompleteMission={onCompleteMission}
-      />
-    </div>
+    <SimulatorMissionShell
+      missions={config.missoes}
+      completedMissionIds={completedMissionIds}
+      onCompleteMission={onCompleteMission}
+    >
+      {({ mission, alreadyCompleted, onSuccess }) => (
+        <CDryRunMissionView
+          key={mission.id}
+          mission={mission}
+          alreadyDone={alreadyCompleted}
+          onCompleteMission={onSuccess}
+        />
+      )}
+    </SimulatorMissionShell>
   );
 }
 
@@ -80,7 +52,7 @@ function CDryRunMissionView({
 }: {
   mission: CDryRunMission;
   alreadyDone: boolean;
-  onCompleteMission: (missionId: string) => void;
+  onCompleteMission: () => void;
 }) {
   const [state, setState] = useState(() => createInitialDryRunState());
   const [checkpointInput, setCheckpointInput] = useState('');
@@ -96,10 +68,10 @@ function CDryRunMissionView({
   const isLastStep = state.stepIndex === mission.passos.length - 1;
 
   useEffect(() => {
-    if (isLastStep && !alreadyDone) {
-      onCompleteMission(mission.id);
+    if (isLastStep && !checkpointPending && !alreadyDone) {
+      onCompleteMission();
     }
-  }, [isLastStep, alreadyDone, mission.id, onCompleteMission]);
+  }, [isLastStep, checkpointPending, alreadyDone, onCompleteMission]);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -131,11 +103,8 @@ function CDryRunMissionView({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
-        <div>
-          <div className="text-xs font-semibold text-[var(--text-primary)]">{mission.titulo}</div>
-          <p className="text-xs text-[var(--text-secondary)]">{mission.enunciado}</p>
-        </div>
-        <div className="flex items-center gap-2">
+        <p className="text-xs text-[var(--text-secondary)] prose-66ch">{mission.enunciado}</p>
+        <div className="flex items-center gap-2 shrink-0">
           <span className="font-mono text-xs text-[var(--text-secondary)] tabular-nums">
             Passo {state.stepIndex + 1} / {mission.passos.length}
           </span>
@@ -232,6 +201,7 @@ function CDryRunMissionView({
               onClick={() => {
                 setState((s) => stepPrevDryRun(s));
                 setCheckpointFeedback(null);
+                setCheckpointInput('');
               }}
               className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] disabled:opacity-40"
             >
@@ -277,10 +247,13 @@ function CDryRunMissionView({
             <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {Object.entries(currentStep.variaveis).map(([name, info]) => {
                 const isMasked = maskedVarName === name;
+                const isWide = info.tipo.includes('[]') || info.valor.length > 10;
                 return (
                   <div
                     key={name}
                     className={`rounded-[var(--radius-sm)] border p-2.5 transition-colors duration-150 ${
+                      isWide ? 'col-span-full' : ''
+                    } ${
                       isMasked
                         ? 'border-[var(--sem-amber)] bg-[var(--sem-amber-bg)]'
                         : info.alterada
@@ -295,7 +268,7 @@ function CDryRunMissionView({
                       <span className="font-mono text-[var(--text-muted)]">{info.tipo}</span>
                     </div>
                     <div
-                      className={`mt-1 font-mono text-base font-bold tabular-nums ${
+                      className={`mt-1 font-mono text-base font-bold tabular-nums break-words ${
                         isMasked ? 'text-[var(--sem-amber-text)]' : 'text-[var(--sem-green-text)]'
                       }`}
                     >

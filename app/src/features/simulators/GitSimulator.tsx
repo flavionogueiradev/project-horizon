@@ -6,6 +6,7 @@ import {
   executeGitCommand,
 } from '../../engines/git-simulator/engine.ts';
 import type { GitMission, GitSimulatorConfig } from '../../schemas/challenge.schema.ts';
+import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
 
 interface GitSimulatorProps {
   config: GitSimulatorConfig;
@@ -18,48 +19,21 @@ export function GitSimulator({
   completedMissionIds,
   onCompleteMission,
 }: GitSimulatorProps) {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const mission = config.missoes[activeIdx] ?? config.missoes[0];
-
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
-        <div className="text-xs font-medium text-[var(--text-secondary)]">
-          Missão {activeIdx + 1} de {config.missoes.length}:{' '}
-          <span className="text-[var(--text-primary)]">{mission.titulo}</span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {config.missoes.map((m, i) => {
-            const done = completedMissionIds.includes(m.id);
-            const active = i === activeIdx;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setActiveIdx(i)}
-                className={`inline-flex items-center gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors ${
-                  active
-                    ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
-                    : done
-                      ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)]'
-                }`}
-              >
-                {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
-                <span>Missão {i + 1}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <GitMissionView
-        key={mission.id}
-        mission={mission}
-        alreadyCompleted={completedMissionIds.includes(mission.id)}
-        onSuccess={() => onCompleteMission(mission.id)}
-      />
-    </div>
+    <SimulatorMissionShell
+      missions={config.missoes}
+      completedMissionIds={completedMissionIds}
+      onCompleteMission={onCompleteMission}
+    >
+      {({ mission, alreadyCompleted, onSuccess }) => (
+        <GitMissionView
+          key={mission.id}
+          mission={mission}
+          alreadyCompleted={alreadyCompleted}
+          onSuccess={onSuccess}
+        />
+      )}
+    </SimulatorMissionShell>
   );
 }
 
@@ -99,6 +73,12 @@ function GitMissionView({
   const stagedFiles = Object.entries(gitState.files).filter(([, st]) => st === 'staged');
   const localCommits = gitState.commitsByBranch[gitState.currentBranch] ?? [];
   const remoteCommits = gitState.remoteCommitsByBranch[gitState.currentBranch] ?? [];
+
+  const canUndoMainCommit =
+    Boolean(mission.objetivo.branchMescladaEmMain) &&
+    gitState.currentBranch === 'main' &&
+    localCommits.length > 1 &&
+    !localCommits.some((c) => c.branch === mission.objetivo.branchMescladaEmMain);
 
   return (
     <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-4">
@@ -169,8 +149,16 @@ function GitMissionView({
               <li className="text-[var(--text-muted)]">(vazio)</li>
             ) : (
               stagedFiles.map(([name]) => (
-                <li key={name} className="text-[var(--sem-blue-text)]">
-                  + {name}
+                <li key={name} className="flex items-center justify-between gap-2 text-[var(--sem-blue-text)]">
+                  <span>+ {name}</span>
+                  <button
+                    type="button"
+                    onClick={() => runCommand(`git restore --staged ${name}`)}
+                    className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    title={`Remover ${name} da Staging Area`}
+                  >
+                    unstage
+                  </button>
                 </li>
               ))
             )}
@@ -225,6 +213,24 @@ function GitMissionView({
           >
             git add .
           </button>
+          {stagedFiles.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => runCommand('git restore --staged .')}
+              className="rounded-[var(--radius-sm)] border border-[var(--sem-amber-border)] bg-[var(--sem-amber-bg)] px-2.5 py-1 font-mono text-xs text-[var(--sem-amber-text)] hover:opacity-90"
+            >
+              git restore --staged .
+            </button>
+          ) : null}
+          {canUndoMainCommit ? (
+            <button
+              type="button"
+              onClick={() => runCommand('git reset HEAD~1')}
+              className="rounded-[var(--radius-sm)] border border-[var(--sem-coral-border)] bg-[var(--sem-coral-bg)] px-2.5 py-1 font-mono text-xs text-[var(--sem-coral-text)] hover:opacity-90"
+            >
+              git reset HEAD~1
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={() => runCommand(`git commit -m "${commitMessage}"`)}

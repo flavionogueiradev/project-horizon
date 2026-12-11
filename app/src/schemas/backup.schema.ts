@@ -6,17 +6,25 @@ export const IfThenPlanSchema = z.object({
   entao: z.string().min(1),
 });
 
-export const UserSettingsRecordSchema = z.object({
-  id: z.literal('default'),
-  planosSeEntao: z.array(IfThenPlanSchema).max(2),
-  metaSemanalTipo: z.enum(['dias', 'blocos']),
-  metaSemanalAlvo: z.number().int().min(1).max(20),
-  tetoRevisoesDia: z.number().int().min(5).max(40),
-  tetoNovosDia: z.number().int().min(1).max(15),
-  ultimoBackupEm: z.string().nullable(),
-  lastVisitedRoute: z.string(),
-  lastActiveLabel: z.string(),
-});
+export const UserSettingsRecordSchema = z
+  .object({
+    id: z.literal('default'),
+    planosSeEntao: z.array(IfThenPlanSchema).max(2),
+    metaSemanalTipo: z.enum(['dias', 'blocos']),
+    metaSemanalAlvo: z.number().int().min(1).max(20),
+    tetoRevisoesDia: z.number().int().min(5).max(40),
+    tetoNovosDia: z.number().int().min(1).max(15),
+    ultimoBackupEm: z.string().nullable(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.metaSemanalTipo === 'dias' && data.metaSemanalAlvo > 7) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['metaSemanalAlvo'],
+        message: 'Meta semanal em dias deve estar entre 1 e 7.',
+      });
+    }
+  });
 
 export const LessonProgressRecordSchema = z.object({
   lessonId: z.string().min(1),
@@ -35,6 +43,7 @@ export const LessonProgressRecordSchema = z.object({
   autoexplicacaoTexto: z.string(),
   iniciadaEm: z.string(),
   concluidaEm: z.string().nullable(),
+  atualizadaEm: z.string().optional(),
 });
 
 export const BeecrowdProgressRecordSchema = z.object({

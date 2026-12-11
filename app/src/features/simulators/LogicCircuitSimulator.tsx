@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Lock } from 'lucide-react';
 import {
   buildGateTruthTable,
   evaluateGate,
@@ -12,6 +12,7 @@ import type {
   LogicCircuitMission,
   LogicGateType,
 } from '../../schemas/challenge.schema.ts';
+import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
 
 interface LogicCircuitSimulatorProps {
   config: LogicCircuitConfig;
@@ -24,49 +25,22 @@ export function LogicCircuitSimulator({
   completedMissionIds,
   onCompleteMission,
 }: LogicCircuitSimulatorProps) {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const mission = config.missoes[activeIdx] ?? config.missoes[0];
-
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
-        <div className="text-xs font-medium text-[var(--text-secondary)]">
-          Missão {activeIdx + 1} de {config.missoes.length}:{' '}
-          <span className="text-[var(--text-primary)]">{mission.titulo}</span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {config.missoes.map((m, i) => {
-            const done = completedMissionIds.includes(m.id);
-            const active = i === activeIdx;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setActiveIdx(i)}
-                className={`inline-flex items-center gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors ${
-                  active
-                    ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
-                    : done
-                      ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)]'
-                }`}
-              >
-                {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
-                <span>Missão {i + 1}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <LogicCircuitMissionView
-        key={mission.id}
-        mission={mission}
-        allowedGates={config.portasPermitidas}
-        alreadyCompleted={completedMissionIds.includes(mission.id)}
-        onSuccess={() => onCompleteMission(mission.id)}
-      />
-    </div>
+    <SimulatorMissionShell
+      missions={config.missoes}
+      completedMissionIds={completedMissionIds}
+      onCompleteMission={onCompleteMission}
+    >
+      {({ mission, alreadyCompleted, onSuccess }) => (
+        <LogicCircuitMissionView
+          key={mission.id}
+          mission={mission}
+          allowedGates={config.portasPermitidas}
+          alreadyCompleted={alreadyCompleted}
+          onSuccess={onSuccess}
+        />
+      )}
+    </SimulatorMissionShell>
   );
 }
 
@@ -84,8 +58,16 @@ function LogicCircuitMissionView({
   const [selectedGate, setSelectedGate] = useState<LogicGateType>(
     mission.portaFixa ?? allowedGates[0],
   );
-  const [inputA, setInputA] = useState<boolean>(mission.entradaAFixa ?? false);
-  const [inputB, setInputB] = useState<boolean>(mission.entradaBFixa ?? false);
+  const [inputA, setInputA] = useState<boolean>(
+    mission.entradaAFixa ??
+      mission.entradaAInicial ??
+      (mission.entradaAAlvo !== undefined ? !mission.entradaAAlvo : false),
+  );
+  const [inputB, setInputB] = useState<boolean>(
+    mission.entradaBFixa ??
+      mission.entradaBInicial ??
+      (mission.entradaBAlvo !== undefined ? !mission.entradaBAlvo : false),
+  );
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
   const effectiveGate = mission.portaFixa ?? selectedGate;
@@ -134,8 +116,8 @@ function LogicCircuitMissionView({
 
       {/* Circuito SVG Interativo */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
-        <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 space-y-3">
-          <div className="flex items-center justify-between gap-2">
+        <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 space-y-3 overflow-x-auto">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-col gap-2">
               <button
                 type="button"
@@ -144,13 +126,19 @@ function LogicCircuitMissionView({
                   setInputA((v) => !v);
                   setFeedback(null);
                 }}
-                className={`min-h-[36px] rounded-[var(--radius-sm)] border px-3 py-1.5 font-mono text-xs font-bold transition-colors ${
+                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 py-1.5 font-mono text-xs font-bold transition-colors disabled:opacity-60 disabled:cursor-not-allowed ${
                   effectiveA
                     ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
                 }`}
               >
-                Entrada A: {effectiveA ? '1 (V)' : '0 (F)'}
+                {mission.entradaAFixa !== undefined ? (
+                  <Lock className="h-3.5 w-3.5 shrink-0" />
+                ) : null}
+                <span>
+                  Entrada A: {effectiveA ? '1 (V)' : '0 (F)'}
+                  {mission.entradaAFixa !== undefined ? ' (fixa)' : ''}
+                </span>
               </button>
 
               {hasB ? (
@@ -161,13 +149,19 @@ function LogicCircuitMissionView({
                     setInputB((v) => !v);
                     setFeedback(null);
                   }}
-                  className={`min-h-[36px] rounded-[var(--radius-sm)] border px-3 py-1.5 font-mono text-xs font-bold transition-colors ${
+                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 py-1.5 font-mono text-xs font-bold transition-colors disabled:opacity-60 disabled:cursor-not-allowed ${
                     effectiveB
                       ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
                   }`}
                 >
-                  Entrada B: {effectiveB ? '1 (V)' : '0 (F)'}
+                  {mission.entradaBFixa !== undefined ? (
+                    <Lock className="h-3.5 w-3.5 shrink-0" />
+                  ) : null}
+                  <span>
+                    Entrada B: {effectiveB ? '1 (V)' : '0 (F)'}
+                    {mission.entradaBFixa !== undefined ? ' (fixa)' : ''}
+                  </span>
                 </button>
               ) : (
                 <div className="rounded-[var(--radius-sm)] border border-dashed border-[var(--border-subtle)] px-3 py-1.5 text-[11px] text-[var(--text-muted)]">

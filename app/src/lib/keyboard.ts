@@ -27,7 +27,13 @@ export function isInteractiveElement(el: Element | null): boolean {
     return true;
   }
   const role = el.getAttribute('role');
-  return role === 'button' || role === 'tab';
+  return (
+    role === 'button' ||
+    role === 'tab' ||
+    role === 'radio' ||
+    role === 'checkbox' ||
+    role === 'menuitem'
+  );
 }
 
 export function hasOpenModalInDom(): boolean {

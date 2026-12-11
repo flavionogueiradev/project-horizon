@@ -1,10 +1,10 @@
 @import "tailwindcss";
 @import "./tokens.css";
-@import "katex/dist/katex.min.css";
 
 @layer base {
   html,
   body {
+    color-scheme: dark;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-sans);
@@ -52,6 +52,10 @@
 
 .katex-display-card .katex {
   font-size: 1.05rem;
+}
+
+.katex-display-card .katex-display {
+  margin: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

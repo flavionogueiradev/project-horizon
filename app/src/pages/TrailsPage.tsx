@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { Award, Clock, Lock, Shield } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Award, CheckCircle2, Clock, Lock, Shield } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
 import { Accordion, Button, Card, Tabs } from '../components/ui/index.ts';
-import { SPRINTS, TRAILS } from '../content/catalog.ts';
+import { SPRINTS, TRAILS } from '../content/catalog-index.ts';
 import { getLessonCatalogItem } from '../content/lessons/index.ts';
 import type { TrailId } from '../schemas/lesson.schema.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
@@ -14,18 +14,35 @@ export function TrailsPage() {
   const [viewMode, setViewMode] = useState<'sprints' | 'trilhas'>(
     trilhaParam ? 'trilhas' : 'sprints',
   );
-  const { snapshot } = usePersistence();
+  const { snapshot, loading } = usePersistence();
+  const prevTrilhaParamRef = useRef<TrailId | null>(trilhaParam);
+  const trailCardRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const [openSprints, setOpenSprints] = useState<Record<number, boolean>>({ 1: true });
+  const [userToggledSprints, setUserToggledSprints] = useState(false);
 
   useEffect(() => {
+    const prev = prevTrilhaParamRef.current;
+    prevTrilhaParamRef.current = trilhaParam;
     if (trilhaParam) {
       setViewMode('trilhas');
+    } else if (prev !== null) {
+      setViewMode('sprints');
     }
   }, [trilhaParam]);
+
+  useEffect(() => {
+    if (viewMode === 'trilhas' && trilhaParam) {
+      trailCardRefs.current[trilhaParam]?.scrollIntoView?.({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }
+  }, [viewMode, trilhaParam]);
 
   const progressMap = new Map(snapshot.lessonProgress.map((lp) => [lp.lessonId, lp]));
   const bossMap = new Map(snapshot.sprintBossResults.map((b) => [b.sprint, b]));
 
-  // Determina qual Sprint está ativo (primeiro com lição ou Chefão pendente)
+  // Determina qual Sprint está ativo (primeiro com lição ou Chefão pendente; null se todos concluídos)
   const activeSprintNum =
     SPRINTS.find((sp) => {
       const done = sp.licoesOrdenadas.filter(
@@ -33,7 +50,20 @@ export function TrailsPage() {
       ).length;
       const bossOk = bossMap.get(sp.sprint)?.seloConquistado;
       return done < sp.licoesOrdenadas.length || !bossOk;
-    })?.sprint ?? 1;
+    })?.sprint ?? null;
+
+  const allSprintsCompleted = activeSprintNum === null;
+
+  useEffect(() => {
+    if (loading || userToggledSprints) return;
+    const targetSprint = activeSprintNum ?? 4;
+    setOpenSprints({
+      1: targetSprint === 1,
+      2: targetSprint === 2,
+      3: targetSprint === 3,
+      4: targetSprint === 4,
+    });
+  }, [loading, activeSprintNum, userToggledSprints]);
 
   function renderLessonRow(lessonId: string) {
     const meta = getLessonCatalogItem(lessonId);
@@ -125,6 +155,27 @@ export function TrailsPage() {
 
       {viewMode === 'sprints' ? (
         <div className="space-y-4">
+          {allSprintsCompleted ? (
+            <Card variant="highlight" padding="md" className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 text-sm text-[var(--sem-green-text)]">
+                <CheckCircle2 className="h-5 w-5 shrink-0" />
+                <div>
+                  <strong className="font-semibold text-[var(--text-primary)]">
+                    Todos os 4 Sprints e Chefões foram concluídos!
+                  </strong>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Use a fila FSRS e os problemas de reforço do Beecrowd para manter a retenção.
+                  </p>
+                </div>
+              </div>
+              <Link to="/dominio">
+                <Button variant="secondary" size="sm">
+                  Ver Painel de Domínio
+                </Button>
+              </Link>
+            </Card>
+          ) : null}
+
           {SPRINTS.map((sp) => {
             const doneCount = sp.licoesOrdenadas.filter(
               (id) => progressMap.get(id)?.status === 'concluida',
@@ -134,18 +185,28 @@ export function TrailsPage() {
               return acc + (getLessonCatalogItem(id)?.tempoEstimadoMin ?? 20);
             }, 0);
             const bossResult = bossMap.get(sp.sprint);
-            const isActiveSprint = sp.sprint === activeSprintNum;
+            const isActiveSprint = activeSprintNum === sp.sprint;
+            const isSprintDone =
+              doneCount === sp.licoesOrdenadas.length && Boolean(bossResult?.seloConquistado);
 
             return (
               <Accordion
                 key={sp.sprint}
-                defaultOpen={isActiveSprint}
+                open={Boolean(openSprints[sp.sprint])}
+                onToggle={(nextOpen) => {
+                  setUserToggledSprints(true);
+                  setOpenSprints((prev) => ({ ...prev, [sp.sprint]: nextOpen }));
+                }}
                 title={
                   <span className="flex flex-wrap items-center gap-2">
                     <span>{sp.titulo}</span>
                     {isActiveSprint ? (
                       <span className="rounded-full border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sem-blue-text)]">
                         Sprint Ativo
+                      </span>
+                    ) : isSprintDone ? (
+                      <span className="rounded-full border border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sem-green-text)]">
+                        Concluído
                       </span>
                     ) : null}
                   </span>
@@ -215,11 +276,17 @@ export function TrailsPage() {
           {TRAILS.map((tr) => {
             const isHighlighted = trilhaParam === tr.id;
             return (
-              <Card
+              <div
                 key={tr.id}
-                variant={isHighlighted ? 'highlight' : 'default'}
-                padding="md"
+                ref={(el) => {
+                  trailCardRefs.current[tr.id] = el;
+                }}
+                className="scroll-mt-16"
               >
+                <Card
+                  variant={isHighlighted ? 'highlight' : 'default'}
+                  padding="md"
+                >
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h2 className="text-base font-semibold text-[var(--text-primary)]">
@@ -236,6 +303,7 @@ export function TrailsPage() {
                 </div>
                 <div className="space-y-2">{tr.licoesIds.map(renderLessonRow)}</div>
               </Card>
+              </div>
             );
           })}
         </div>

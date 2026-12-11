@@ -10,7 +10,6 @@ import {
   X,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { TRAILS } from '../../content/catalog.ts';
 import { getLessonCatalogItem } from '../../content/lessons/index.ts';
 import { usePersistence } from '../../storage/PersistenceContext.tsx';
 
@@ -37,9 +36,13 @@ export function TrailsDrawer({ open, onClose }: TrailsDrawerProps) {
 
   if (!open) return null;
 
-  const inProgressLesson = snapshot.lessonProgress.find(
-    (lp) => lp.status === 'em_andamento',
-  );
+  const inProgressLesson = [...snapshot.lessonProgress]
+    .filter((lp) => lp.status === 'em_andamento')
+    .sort((a, b) => {
+      const ta = Date.parse(a.atualizadaEm ?? a.iniciadaEm) || 0;
+      const tb = Date.parse(b.atualizadaEm ?? b.iniciadaEm) || 0;
+      return tb - ta;
+    })[0];
   const inProgressMeta = inProgressLesson
     ? getLessonCatalogItem(inProgressLesson.lessonId)
     : undefined;
@@ -146,26 +149,6 @@ export function TrailsDrawer({ open, onClose }: TrailsDrawerProps) {
           </div>
         ) : null}
 
-        <div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
-          <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
-            5 Trilhas do 1º Período
-          </div>
-          <div className="mt-2 space-y-1">
-            {TRAILS.map((t) => (
-              <Link
-                key={t.id}
-                to={`/trilhas?trilha=${t.id}`}
-                onClick={onClose}
-                className="flex items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
-              >
-                <span>
-                  {t.ordem}. {t.tituloCurto}
-                </span>
-                <span className="font-mono text-[var(--text-muted)]">{t.totalLicoes} lições</span>
-              </Link>
-            ))}
-          </div>
-        </div>
       </aside>
     </div>
   );

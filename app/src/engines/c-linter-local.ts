@@ -99,6 +99,61 @@ function stripStringLiterals(line: string): string {
   return line.replace(/"(?:\\.|[^"\\])*"/g, '""');
 }
 
+function stripCharLiterals(line: string): string {
+  return line.replace(/'(?:\\.|[^'\\])*'/g, "''");
+}
+
+function extractBalancedParensAfter(
+  line: string,
+  openParenIdx: number,
+): { content: string; endIdx: number } | null {
+  if (line[openParenIdx] !== '(') return null;
+  let depth = 0;
+  for (let i = openParenIdx; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '(') depth++;
+    else if (ch === ')') {
+      depth--;
+      if (depth === 0) {
+        return {
+          content: line.slice(openParenIdx + 1, i),
+          endIdx: i,
+        };
+      }
+    }
+  }
+  return null;
+}
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function hasSqrtNonNegativeGuard(cleanedCode: string, argExpr: string): boolean {
+  const arg = argExpr.trim();
+  if (!arg) return false;
+  if (/^\d+(?:\.\d+)?$/.test(arg)) return true;
+
+  const escaped = escapeRegExp(arg);
+  const directGuard = new RegExp(
+    `(?:${escaped}\\s*(?:>=|>|<|<=)\\s*0(?:\\.0)?|0(?:\\.0)?\\s*(?:<=|<|>|>=)\\s*${escaped})`,
+  );
+  if (directGuard.test(cleanedCode)) return true;
+
+  const ifRegex = /\bif\s*\(/g;
+  let m: RegExpExecArray | null;
+  while ((m = ifRegex.exec(cleanedCode)) !== null) {
+    const openIdx = m.index + m[0].length - 1;
+    const paren = extractBalancedParensAfter(cleanedCode, openIdx);
+    if (!paren) continue;
+    const cond = paren.content;
+    if (cond.includes(arg) && /(?:[<>]=?\s*0\b|\b0\s*[<>]=?)/.test(cond)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function splitTopLevelArgs(argsStr: string): string[] {
   const args: string[] = [];
   let cur = '';
@@ -174,18 +229,26 @@ function extractScanfSpecifiers(formatStr: string): string[] {
 export function analyzeCommonCBugs(code: string): CLintAlert[] {
   if (!code.trim()) return [];
   const cleaned = stripCommentsAndPreserveLines(code);
+  const cleanedNoLiterals = stripCharLiterals(stripStringLiterals(cleaned));
   const lines = cleaned.split(/\r?\n/);
   const alerts: CLintAlert[] = [];
 
-  let lastPrintfLine: { line: number; format: string } | null = null;
-  let activeSwitchCase: { startLine: number; hasStatement: boolean; hasBreakOrReturn: boolean } | null =
-    null;
-  let inSwitchDepth = 0;
+  let lastOutputLine: { line: number; hasNewline: boolean } | null = null;
+  const floatLines: number[] = [];
+
+  interface SwitchState {
+    switchBraceDepth: number;
+    opened: boolean;
+    activeCase: { startLine: number; hasStatement: boolean; hasBreakOrReturn: boolean } | null;
+  }
+  const switchStack: SwitchState[] = [];
+  let braceDepth = 0;
 
   for (let idx = 0; idx < lines.length; idx++) {
     const lineNum = idx + 1;
     const rawLine = lines[idx];
     const codeWithoutStrings = stripStringLiterals(rawLine);
+    const codeClean = stripCharLiterals(codeWithoutStrings);
 
     // 1. scanf-missing-ampersand & 2. scanf-char-buffer-newline
     const scanfRegex = /\bscanf\s*\(\s*"((?:\\.|[^"\\])*)"\s*(?:,\s*([^;]+?))?\s*\)/g;
@@ -230,11 +293,14 @@ export function analyzeCommonCBugs(code: string): CLintAlert[] {
       }
     }
 
-    // 3. assignment-in-condition: = simples dentro de if/while
-    const condMatch = /\b(?:if|while)\s*\((.+)\)/.exec(codeWithoutStrings);
-    if (condMatch) {
-      const condBody = condMatch[1];
-      if (/(?<![=!<>])=(?!=)/.test(condBody)) {
+    // 3. assignment-in-condition: = simples dentro de if/while (parser de parênteses balanceados)
+    const condKeywordRegex = /\b(?:if|while)\s*\(/g;
+    let condKwMatch: RegExpExecArray | null;
+    while ((condKwMatch = condKeywordRegex.exec(codeClean)) !== null) {
+      const openIdx = condKwMatch.index + condKwMatch[0].length - 1;
+      const paren = extractBalancedParensAfter(codeClean, openIdx);
+      if (!paren) continue;
+      if (/(?<![=!<>])=(?!=)/.test(paren.content)) {
         alerts.push({
           ruleId: 'assignment-in-condition',
           severity: 'high',
@@ -244,24 +310,17 @@ export function analyzeCommonCBugs(code: string): CLintAlert[] {
             'Em C, "=" atribui valor em vez de comparar! Isso altera a variável e avalia o valor atribuído.',
           suggestion: 'Use "==" para comparar igualdade (ex.: if (x == 0)).',
         });
+        break;
       }
     }
 
-    // 4. float-precision-risk
-    if (/\bfloat\b/.test(codeWithoutStrings)) {
-      alerts.push({
-        ruleId: 'float-precision-risk',
-        severity: 'medium',
-        line: lineNum,
-        title: 'Uso de float (baixa precisão no Beecrowd)',
-        explanation:
-          'float tem apenas ~6-7 dígitos de precisão e costuma gerar Wrong Answer em problemas como 1002 e 1036.',
-        suggestion: 'Prefira double com %lf no scanf e %.2lf/%.4lf no printf.',
-      });
+    // 4. float-precision-risk (agrupado por arquivo)
+    if (/\bfloat\b/.test(codeClean)) {
+      floatLines.push(lineNum);
     }
 
     // 5. cast-after-int-division
-    if (/\(\s*(?:double|float)\s*\)\s*\([^)]*\/[^)]*\)/.test(codeWithoutStrings)) {
+    if (/\(\s*(?:double|float)\s*\)\s*\([^)]*\/[^)]*\)/.test(codeClean)) {
       alerts.push({
         ruleId: 'cast-after-int-division',
         severity: 'high',
@@ -273,15 +332,20 @@ export function analyzeCommonCBugs(code: string): CLintAlert[] {
       });
     }
 
-    // 6. Rastreia último printf
-    const printfRegex = /\bprintf\s*\(\s*"((?:\\.|[^"\\])*)"/g;
-    let pMatch: RegExpExecArray | null;
-    while ((pMatch = printfRegex.exec(rawLine)) !== null) {
-      lastPrintfLine = { line: lineNum, format: pMatch[1] };
+    // 6. Rastreia último comando de saída (printf, puts, putchar) na ordem de ocorrência
+    const outRegex =
+      /\bprintf\s*\(\s*"((?:\\.|[^"\\])*)"|\bputs\s*\(|\bputchar\s*\(\s*('\\n'|10)\s*\)/g;
+    let oMatch: RegExpExecArray | null;
+    while ((oMatch = outRegex.exec(rawLine)) !== null) {
+      if (oMatch[1] !== undefined) {
+        lastOutputLine = { line: lineNum, hasNewline: oMatch[1].includes('\\n') };
+      } else {
+        lastOutputLine = { line: lineNum, hasNewline: true };
+      }
     }
 
     // 7. odd-check-negative-mod
-    if (/%\s*2\s*==\s*1\b/.test(codeWithoutStrings)) {
+    if (/%\s*2\s*==\s*1\b/.test(codeClean)) {
       alerts.push({
         ruleId: 'odd-check-negative-mod',
         severity: 'high',
@@ -306,45 +370,78 @@ export function analyzeCommonCBugs(code: string): CLintAlert[] {
       });
     }
 
-    // 9. switch-missing-break
-    if (/\bswitch\s*\(/.test(codeWithoutStrings)) {
-      inSwitchDepth++;
+    // 9. switch-missing-break com profundidade real de chaves e suporte a case inline
+    if (/\bswitch\s*\(/.test(codeClean)) {
+      switchStack.push({
+        switchBraceDepth: braceDepth + 1,
+        opened: false,
+        activeCase: null,
+      });
     }
-    if (inSwitchDepth > 0) {
-      const isCaseOrDefault = /^\s*(?:case\b[^:]*:|default\s*:)/.test(codeWithoutStrings);
-      if (isCaseOrDefault) {
+
+    const topSwitch = switchStack[switchStack.length - 1];
+    if (topSwitch && topSwitch.opened && braceDepth === topSwitch.switchBraceDepth) {
+      const casePrefixRegex = /^\s*(?:case\b[^:]*:|default\s*:)/;
+      if (casePrefixRegex.test(codeClean)) {
         if (
-          activeSwitchCase &&
-          activeSwitchCase.hasStatement &&
-          !activeSwitchCase.hasBreakOrReturn
+          topSwitch.activeCase &&
+          topSwitch.activeCase.hasStatement &&
+          !topSwitch.activeCase.hasBreakOrReturn
         ) {
           alerts.push({
             ruleId: 'switch-missing-break',
             severity: 'high',
-            line: activeSwitchCase.startLine,
+            line: topSwitch.activeCase.startLine,
             title: 'Bloco case no switch sem break (fall-through)',
             explanation:
               'Sem break; ou return; ao fim de um case com instruções, C continua executando o próximo case automaticamente.',
             suggestion: 'Adicione break; ao final do bloco case antes do próximo case/default.',
           });
         }
-        activeSwitchCase = { startLine: lineNum, hasStatement: false, hasBreakOrReturn: false };
-      } else if (activeSwitchCase) {
-        if (/\b(?:break|return)\b/.test(codeWithoutStrings)) {
-          activeSwitchCase.hasBreakOrReturn = true;
+        topSwitch.activeCase = { startLine: lineNum, hasStatement: false, hasBreakOrReturn: false };
+
+        let afterLabel = codeClean;
+        while (casePrefixRegex.test(afterLabel)) {
+          afterLabel = afterLabel.replace(casePrefixRegex, '');
         }
-        if (/;/.test(codeWithoutStrings) && !/^\s*break\s*;/.test(codeWithoutStrings)) {
-          activeSwitchCase.hasStatement = true;
+        if (/\b(?:break|return)\b/.test(afterLabel)) {
+          topSwitch.activeCase.hasBreakOrReturn = true;
+        }
+        if (/;/.test(afterLabel) && !/^\s*(?:break|return)\s*;/.test(afterLabel)) {
+          topSwitch.activeCase.hasStatement = true;
+        }
+      } else if (topSwitch.activeCase) {
+        if (/\b(?:break|return)\b/.test(codeClean)) {
+          topSwitch.activeCase.hasBreakOrReturn = true;
+        }
+        if (/;/.test(codeClean) && !/^\s*break\s*;/.test(codeClean)) {
+          topSwitch.activeCase.hasStatement = true;
         }
       }
-      if (/^\s*\}/.test(codeWithoutStrings) && activeSwitchCase) {
-        activeSwitchCase = null;
-        inSwitchDepth = Math.max(0, inSwitchDepth - 1);
+    }
+
+    for (const ch of codeClean) {
+      if (ch === '{') {
+        braceDepth++;
+        const curTop = switchStack[switchStack.length - 1];
+        if (curTop && !curTop.opened && braceDepth === curTop.switchBraceDepth) {
+          curTop.opened = true;
+        }
+      } else if (ch === '}') {
+        braceDepth = Math.max(0, braceDepth - 1);
+        while (switchStack.length > 0) {
+          const curTop = switchStack[switchStack.length - 1];
+          if (curTop.opened && braceDepth < curTop.switchBraceDepth) {
+            switchStack.pop();
+          } else {
+            break;
+          }
+        }
       }
     }
 
     // 10. bhaskara-precedence-or-sqrt
-    if (/\/\s*2(?:\.0)?\s*\*\s*[a-zA-Z_]/.test(codeWithoutStrings)) {
+    if (/\/\s*2(?:\.0)?\s*\*\s*[a-zA-Z_]/.test(codeClean)) {
       alerts.push({
         ruleId: 'bhaskara-precedence-or-sqrt',
         severity: 'high',
@@ -354,29 +451,50 @@ export function analyzeCommonCBugs(code: string): CLintAlert[] {
           'Sem parênteses, / 2 * a divide por 2 e depois multiplica o resultado inteiro por a.',
         suggestion: 'Envolva o denominador em parênteses: / (2 * a).',
       });
-    } else if (
-      /\bsqrt\s*\(/.test(codeWithoutStrings) &&
-      !/\bdelta\s*[<>]=?\s*0/.test(cleaned) &&
-      !/\bif\s*\([^)]*<\s*0/.test(cleaned)
-    ) {
-      alerts.push({
-        ruleId: 'bhaskara-precedence-or-sqrt',
-        severity: 'medium',
-        line: lineNum,
-        title: 'Chamada a sqrt() sem verificação aparente de valor negativo',
-        explanation:
-          'Calcular sqrt(delta) quando delta < 0 gera NaN (raiz imaginária). No Bhaskara (1036), valide a == 0 || delta < 0 antes.',
-        suggestion: 'Adicione if (a == 0 || delta < 0) antes de chamar sqrt(delta).',
-      });
+    } else {
+      const sqrtRegex = /\bsqrt\s*\(/g;
+      let sMatch: RegExpExecArray | null;
+      while ((sMatch = sqrtRegex.exec(codeClean)) !== null) {
+        const openIdx = sMatch.index + sMatch[0].length - 1;
+        const paren = extractBalancedParensAfter(codeClean, openIdx);
+        if (!paren) continue;
+        if (!hasSqrtNonNegativeGuard(cleanedNoLiterals, paren.content)) {
+          alerts.push({
+            ruleId: 'bhaskara-precedence-or-sqrt',
+            severity: 'medium',
+            line: lineNum,
+            title: 'Chamada a sqrt() sem verificação aparente de valor negativo',
+            explanation:
+              'Calcular sqrt(x) para valor negativo gera NaN (raiz imaginária). Valide >= 0 (ou trate < 0) antes de chamar sqrt().',
+            suggestion: `Valide se ${paren.content.trim() || 'o argumento'} >= 0 antes de chamar sqrt().`,
+          });
+          break;
+        }
+      }
     }
   }
 
-  // Regra 6: último printf sem \n
-  if (lastPrintfLine && !lastPrintfLine.format.includes('\\n')) {
+  if (floatLines.length > 0) {
+    alerts.push({
+      ruleId: 'float-precision-risk',
+      severity: 'medium',
+      line: floatLines[0],
+      title:
+        floatLines.length === 1
+          ? 'Uso de float (baixa precisão no Beecrowd)'
+          : `Uso de float em ${floatLines.length} linhas (linhas ${floatLines.join(', ')})`,
+      explanation:
+        'float tem apenas ~6-7 dígitos de precisão e costuma gerar Wrong Answer em problemas como 1002 e 1036.',
+      suggestion: 'Prefira double com %lf no scanf e %.2lf/%.4lf no printf.',
+    });
+  }
+
+  // Regra 6: último comando de saída sem \n
+  if (lastOutputLine && !lastOutputLine.hasNewline) {
     alerts.push({
       ruleId: 'printf-missing-newline',
       severity: 'medium',
-      line: lastPrintfLine.line,
+      line: lastOutputLine.line,
       title: 'Último printf sem quebra de linha (\\n)',
       explanation:
         'O Beecrowd exige \\n no final da saída na grande maioria dos problemas; sem ele ocorre Presentation Error.',
