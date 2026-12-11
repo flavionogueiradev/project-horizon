@@ -1,0 +1,155 @@
+{
+  "id": "LC5.6",
+  "trilha": "portugues",
+  "sprint": 4,
+  "titulo": "Coesão e Conectivos (mas, portanto, pois, onde)",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Escolher o conectivo pela relação de sentido (oposição, conclusão, causa) e usar \"onde\" só para lugar.",
+  "ganchoCuriosidade": "Trocar \"portanto\" por \"porém\" muda o sentido do texto inteiro — é o erro que derruba redações.",
+  "termosChave": [
+    {
+      "pt": "Coesão",
+      "en": "Cohesion",
+      "definicaoCurta": "Ligação entre as partes do texto por conectivos e retomadas."
+    },
+    {
+      "pt": "Coerência",
+      "en": "Coherence",
+      "definicaoCurta": "Sentido lógico do texto: as ideias não se contradizem."
+    },
+    {
+      "pt": "Conectivo",
+      "en": "Connective / Linking word",
+      "definicaoCurta": "Palavra que indica a relação entre ideias: mas, portanto, pois, além disso."
+    }
+  ],
+  "analogia": {
+    "titulo": "Conectivos são os operadores lógicos do texto",
+    "texto": "Em Lógica, trocar ∧ por → muda a tabela inteira. No texto, conectivos são operadores: \"mas\" é oposição, \"portanto\" é conclusão, \"pois\" é causa. Escolher o errado deixa a frase gramaticalmente certa, mas com sentido errado.",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Conectivos por relação de sentido",
+        "colunas": [
+          "Relação",
+          "Conectivos",
+          "Exemplo"
+        ],
+        "linhas": [
+          [
+            "Oposição",
+            "mas, porém, contudo, no entanto",
+            "Estudei, porém não passei."
+          ],
+          [
+            "Conclusão",
+            "portanto, logo, por isso",
+            "Treinei muito; portanto, passei."
+          ],
+          [
+            "Causa",
+            "porque, pois, já que, visto que",
+            "Passei, pois treinei muito."
+          ],
+          [
+            "Adição",
+            "além disso, também, e",
+            "Sei C; além disso, sei HTML."
+          ],
+          [
+            "Condição",
+            "se, caso, desde que",
+            "Caso chova, a aula será online."
+          ]
+        ]
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Não confunda \"onde\" com \"em que\"",
+        "esquerda": {
+          "rotulo": "Lugar físico",
+          "simbolo": "onde",
+          "definicao": "Só para lugar.",
+          "exemplo": "A sala onde estudo é silenciosa."
+        },
+        "direita": {
+          "rotulo": "Tempo, situação, reunião",
+          "simbolo": "em que / na qual",
+          "definicao": "Para o que não é lugar.",
+          "exemplo": "A reunião em que decidimos o tema..."
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "frase-lab",
+    "configId": "frase-lab-LC5.6",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D5.6-predict-conectivo",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Escolhendo o conectivo pela relação",
+      "linguagem": "pt",
+      "codigoOuExpressao": "Ideia 1: \"O código compilou.\"\nIdeia 2: \"a saída está errada.\"\nRelação: a 2ª contraria a expectativa da 1ª → oposição.\nFrase: \"O código compilou, porém a saída está errada.\"",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "Antes de escolher a palavra, nomeie a relação: oposição, conclusão, causa ou adição."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Qualquer conectivo de oposição serviria: mas, porém, contudo, no entanto."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D5.6-classify-conectivos"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D5.6-bug-redacao"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique a diferença de sentido entre \"Estudei, portanto passei\" e \"Estudei, porém não passei\".",
+    "pontosChaveMonitoria": [
+      "Primeiro nomeie a relação; depois escolha o conectivo.",
+      "Porém = oposição; portanto = conclusão; pois = causa.",
+      "\"Onde\" só para lugar; nos outros casos, \"em que\" / \"no qual\"."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-lc56-relacao",
+        "titulo": "Relações de sentido",
+        "criterio": "Classifico conectivos em oposição, conclusão, causa e adição."
+      },
+      {
+        "id": "chk-lc56-onde",
+        "titulo": "Uso de \"onde\"",
+        "criterio": "Uso \"onde\" só para lugar físico."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "LC5.6-base-1",
+        "frente": "Qual a diferença entre \"porém\" e \"portanto\"?",
+        "verso": "\"Porém\" indica oposição; \"portanto\" indica conclusão. Trocar um pelo outro inverte o sentido.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "LC5.6-base-2",
+        "frente": "\"A reunião onde decidimos o tema\" está certo?",
+        "verso": "Na norma padrão, não: reunião não é lugar. Use \"a reunião em que / na qual decidimos\".",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "LC5.6-base-3",
+        "frente": "O que é coesão?",
+        "verso": "A ligação entre as partes do texto, feita por conectivos e retomadas (pronomes, sinônimos).",
+        "tagTipo": "vocabulario"
+      }
+    ]
+  }
+}

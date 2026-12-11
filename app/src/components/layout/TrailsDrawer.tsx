@@ -10,7 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { getLessonCatalogItem } from '../../content/lessons/index.ts';
+import { LESSON_CATALOG, getLessonCatalogItem } from '../../content/lessons/index.ts';
 import { usePersistence } from '../../storage/PersistenceContext.tsx';
 
 interface TrailsDrawerProps {
@@ -89,7 +89,7 @@ export function TrailsDrawer({ open, onClose }: TrailsDrawerProps) {
             className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
           >
             <Layers className="h-4 w-4 text-[var(--sem-blue-text)]" />
-            <span>Jornada em 4 Sprints (29)</span>
+            <span>Jornada em 4 Sprints ({LESSON_CATALOG.length})</span>
           </Link>
           <Link
             to="/beecrowd"

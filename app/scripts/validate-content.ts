@@ -11,6 +11,12 @@ import {
 import { evaluateLogicCircuitMission } from '../src/engines/logic-circuit/engine.ts';
 import { buildTruthTable, compareExpressions } from '../src/engines/truth-table/evaluator.ts';
 import { parseLogicExpression } from '../src/engines/truth-table/parser.ts';
+import {
+  contarLacunas,
+  missaoJaResolvida,
+  tokenizarFrase,
+  normalizarPalavra,
+} from '../src/engines/frase-lab/engine.ts';
 import { computeClockStep } from '../src/engines/widgets/engine.ts';
 import {
   BeecrowdCatalogSchema,
@@ -44,6 +50,7 @@ const SIMULATOR_TRAIL_FILES: readonly { file: string; trilha: TrailId; suffix: s
   { file: 'trilha-2.json', trilha: 'algoritmos-1', suffix: '-A2.' },
   { file: 'trilha-3.json', trilha: 'web-1', suffix: '-W3.' },
   { file: 'trilha-4.json', trilha: 'projetos-comunicacao', suffix: '-P4.' },
+  { file: 'trilha-5.json', trilha: 'portugues', suffix: '-LC5.' },
 ];
 
 // RT-08: padrões sintáticos inequívocos de C (sem falso positivo em ";" de português)
@@ -262,8 +269,12 @@ function main(): void {
     }
   }
 
-  if (allLessonIdsInTrails.size !== 29) {
-    errors.push(`Esperadas 29 micro-lições no plano; encontradas ${allLessonIdsInTrails.size}.`);
+  const totalLicoesPlano = trailsParsed.data.trails.reduce((acc, t) => acc + t.totalLicoes, 0);
+  const totalTrilhas = trailsParsed.data.trails.length;
+  if (allLessonIdsInTrails.size !== totalLicoesPlano) {
+    errors.push(
+      `Esperadas ${totalLicoesPlano} micro-lições no plano; encontradas ${allLessonIdsInTrails.size}.`,
+    );
   }
 
   const allLessonIdsInSprints = new Set<string>();
@@ -280,17 +291,19 @@ function main(): void {
       sprintByLessonId.set(id, sp.sprint);
     }
   }
-  if (allLessonIdsInSprints.size !== 29) {
+  if (allLessonIdsInSprints.size !== totalLicoesPlano) {
     errors.push(
-      `Os 4 sprints devem cobrir todas as 29 lições; cobriram ${allLessonIdsInSprints.size}.`,
+      `Os 4 sprints devem cobrir todas as ${totalLicoesPlano} lições; cobriram ${allLessonIdsInSprints.size}.`,
     );
   }
 
   const catalogMetaById = new Map(
     trailsParsed.data.catalogMeta.map((m) => [m.id, m]),
   );
-  if (catalogMetaById.size !== 29) {
-    errors.push(`catalogMeta deve ter 29 IDs únicos; encontrados ${catalogMetaById.size}.`);
+  if (catalogMetaById.size !== totalLicoesPlano) {
+    errors.push(
+      `catalogMeta deve ter ${totalLicoesPlano} IDs únicos; encontrados ${catalogMetaById.size}.`,
+    );
   }
   for (const meta of trailsParsed.data.catalogMeta) {
     if (trailByLessonId.get(meta.id) !== meta.trilha) {
@@ -312,8 +325,10 @@ function main(): void {
       errors.push(`Modo --strict-full exige >= 60 termos no glossário; encontrados ${terms.length}.`);
     }
     const coveredTrails = new Set(terms.map((t) => t.trilha));
-    if (coveredTrails.size < 5) {
-      errors.push(`Modo --strict-full exige termos nas 5 trilhas; cobertas ${coveredTrails.size}.`);
+    if (coveredTrails.size < totalTrilhas) {
+      errors.push(
+        `Modo --strict-full exige termos nas ${totalTrilhas} trilhas; cobertas ${coveredTrails.size}.`,
+      );
     }
   }
 
@@ -578,6 +593,30 @@ function main(): void {
               errors.push(
                 `Simulador ${cfg.id} missão "${m.id}": flexbox já nasce pré-resolvido no estado inicial!`,
               );
+            }
+          }
+        }
+      }
+
+      if (cfg.motor === 'frase-lab') {
+        for (const m of cfg.missoes) {
+          const ctxLabel = `Simulador ${cfg.id} missão "${m.id}"`;
+          if (new Set(m.opcoes).size !== m.opcoes.length) {
+            errors.push(`${ctxLabel}: opcoes contém valores duplicados.`);
+          }
+          if (m.modo === 'escolher-forma' && contarLacunas(m.frase) !== 1) {
+            errors.push(`${ctxLabel}: frase deve ter exatamente 1 lacuna "___".`);
+          }
+          if (m.modo === 'achar-erro') {
+            const alvo = normalizarPalavra(m.trechoErrado ?? '');
+            const hits = tokenizarFrase(m.frase).filter((t) => t.palavra === alvo).length;
+            if (hits !== 1) {
+              errors.push(
+                `${ctxLabel}: trechoErrado "${m.trechoErrado}" deve aparecer exatamente 1 vez como palavra da frase (achou ${hits}).`,
+              );
+            }
+            if (missaoJaResolvida(m)) {
+              errors.push(`${ctxLabel}: missão já nasce pré-resolvida (trechoErrado == correta).`);
             }
           }
         }
@@ -868,14 +907,14 @@ function main(): void {
     }
   }
 
-  if (STRICT_FULL && loadedLessonIds.size !== 29) {
+  if (STRICT_FULL && loadedLessonIds.size !== totalLicoesPlano) {
     errors.push(
-      `Modo --strict-full exige 29 lições completas; encontradas ${loadedLessonIds.size}.`,
+      `Modo --strict-full exige ${totalLicoesPlano} lições completas; encontradas ${loadedLessonIds.size}.`,
     );
   }
 
   // 8. Verificar itens órfãos (simuladores, desafios e problemas Beecrowd não referenciados por nenhuma lição)
-  if (STRICT_FULL || loadedLessonIds.size === 29) {
+  if (STRICT_FULL || loadedLessonIds.size === totalLicoesPlano) {
     for (const simId of simConfigById.keys()) {
       if (!referencedSimConfigs.has(simId)) {
         errors.push(`Config de simulador órfã (não usada por nenhuma lição): "${simId}".`);
@@ -894,7 +933,7 @@ function main(): void {
   }
 
   console.log(
-    `[validate:content] Trilhas: 5 | Sprints: 4 | Lições completas: ${loadedLessonIds.size}/29 | Beecrowd: ${beeById.size}/44 | Desafios: ${challengeIds.size} | Bosses: ${bossCount}/4 | Configs Simulador: ${simConfigById.size}`,
+    `[validate:content] Trilhas: ${totalTrilhas} | Sprints: 4 | Lições completas: ${loadedLessonIds.size}/${totalLicoesPlano} | Beecrowd: ${beeById.size}/44 | Desafios: ${challengeIds.size} | Bosses: ${bossCount}/4 | Configs Simulador: ${simConfigById.size}`,
   );
 
   reportAndExit(errors, warnings);

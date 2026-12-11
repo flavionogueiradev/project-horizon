@@ -1,0 +1,990 @@
+{
+  "challenges": [
+    {
+      "id": "D5.1-predict-porques",
+      "microLicao": "LC5.1",
+      "trilha": "portugues",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Qual porquê completa a resposta?",
+      "enunciado": "Leia a pergunta e a resposta e escolha a forma correta para a lacuna.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Na resposta (explicação/causa) usamos \"porque\" junto e sem acento — dá para trocar por \"pois\".",
+      "cardRevisaoGerado": {
+        "frente": "Qual porquê usar numa resposta/explicação?",
+        "verso": "\"Porque\", junto e sem acento (= pois): \"Faltei porque estava doente.\"",
+        "tituloArmadilha": "Usar \"por que\" separado na resposta"
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "— Por que você não entregou a lista?\n— Não entreguei ___ o prazo mudou.",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "por que",
+          "porque",
+          "por quê",
+          "porquê"
+        ],
+        "respostaEsperada": "porque",
+        "explicacaoAcerto": "É a resposta, explicando a causa (dá para trocar por \"pois\") → \"porque\"."
+      }
+    },
+    {
+      "id": "D5.1-faded-porques",
+      "microLicao": "LC5.1",
+      "trilha": "portugues",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete os porquês",
+      "enunciado": "Digite a forma correta em cada lacuna (por que / porque / por quê / porquê).",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Revise: pergunta → por que; resposta → porque; fim de frase → por quê; com artigo → porquê.",
+      "cardRevisaoGerado": {
+        "frente": "Quando \"porquê\" leva acento e fica junto?",
+        "verso": "Quando é substantivo, com artigo: \"o porquê\", \"um porquê\" (= o motivo)."
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigoComLacunas": "O professor explicou o {{b1}} da regra, mas ainda não sei {{b2}} ela existe. Você sabe {{b3}}?",
+        "lacunas": [
+          {
+            "id": "b1",
+            "respostasAceitas": [
+              "porquê"
+            ],
+            "placeholder": "___",
+            "dicaCurta": "Tem artigo \"o\" antes → substantivo."
+          },
+          {
+            "id": "b2",
+            "respostasAceitas": [
+              "por que"
+            ],
+            "placeholder": "___",
+            "dicaCurta": "Pergunta indireta no meio da frase."
+          },
+          {
+            "id": "b3",
+            "respostasAceitas": [
+              "por quê"
+            ],
+            "placeholder": "___",
+            "dicaCurta": "Encosta no ponto de interrogação final."
+          }
+        ],
+        "explicacaoCompleta": "\"o porquê\" (substantivo), \"não sei por que\" (pergunta indireta) e \"sabe por quê?\" (fim de frase)."
+      }
+    },
+    {
+      "id": "D5.1-bug-email",
+      "microLicao": "LC5.1",
+      "trilha": "portugues",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Ache o erro no e-mail ao professor",
+      "enunciado": "Uma frase deste e-mail tem erro de porquê, mal/mau ou mas/mais. Clique nela e escolha a correção.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Releia cada frase aplicando os testes de troca: porém/menos, bem/bom, pois.",
+      "cardRevisaoGerado": {
+        "frente": "Qual o teste para \"mal\" (advérbio)?",
+        "verso": "Troque por \"bem\": \"O código rodou mal\" ↔ \"rodou bem\".",
+        "tituloArmadilha": "Escrever \"mau\" onde o oposto é \"bem\""
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "Bom dia, professor.\nGostaria de saber por que minha nota foi menor.\nAcho que interpretei mau o enunciado da questão 3.\nPosso refazer a atividade?",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "Acho que interpretei mal o enunciado da questão 3.",
+          "Acho que interpretei mais o enunciado da questão 3.",
+          "Acho que interpretei mau os enunciados da questão 3."
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "\"Interpretei bem\" é o oposto → \"interpretei mal\" (advérbio).",
+        "dicaPrimeiroErro": "Procure a frase em que dá para trocar uma palavra por \"bem\"."
+      }
+    },
+    {
+      "id": "D5.2-predict-crase",
+      "microLicao": "LC5.2",
+      "trilha": "portugues",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Tem crase ou não?",
+      "enunciado": "Aplique o truque do \"ao\" e escolha a forma correta.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Trocando \"secretaria\" por \"setor\" fica \"fui ao setor\" → no feminino, \"fui à secretaria\".",
+      "cardRevisaoGerado": {
+        "frente": "Como confirmar a crase em \"fui ___ secretaria\"?",
+        "verso": "Troque por masculino: \"fui ao setor\" → aparece \"ao\", então \"fui à secretaria\".",
+        "tituloArmadilha": "Esquecer a crase antes de destino feminino"
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "Depois da aula, fui ___ secretaria pegar meu atestado.",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "a",
+          "à",
+          "há"
+        ],
+        "respostaEsperada": "à",
+        "explicacaoAcerto": "\"Fui ao setor\" → \"fui à secretaria\". Preposição (ir a) + artigo (a secretaria)."
+      }
+    },
+    {
+      "id": "D5.2-classify-crase",
+      "microLicao": "LC5.2",
+      "trilha": "portugues",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Separe: com crase ou sem crase",
+      "enunciado": "Classifique cada frase pela forma correta da lacuna.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Lembre dos casos proibidos: masculino, verbo, \"você\" e palavras repetidas não levam crase.",
+      "cardRevisaoGerado": {
+        "frente": "Palavras repetidas (\"cara a cara\") levam crase?",
+        "verso": "Não. Entre palavras repetidas o \"a\" é só preposição: \"cara a cara\", \"dia a dia\"."
+      },
+      "payload": {
+        "categorias": [
+          "Com crase (à / às)",
+          "Sem crase (a)"
+        ],
+        "itens": [
+          {
+            "id": "i1",
+            "texto": "Cheguei ___ faculdade atrasado.",
+            "categoriaCorreta": "Com crase (à / às)",
+            "explicacao": "\"Cheguei ao campus\" → \"cheguei à faculdade\"."
+          },
+          {
+            "id": "i2",
+            "texto": "Vamos estudar ___ noite.",
+            "categoriaCorreta": "Com crase (à / às)",
+            "explicacao": "\"À noite\" é locução feminina: sempre com crase."
+          },
+          {
+            "id": "i3",
+            "texto": "Fui ___ pé até o ponto.",
+            "categoriaCorreta": "Sem crase (a)",
+            "explicacao": "\"Pé\" é masculino: não existe artigo feminino ali."
+          },
+          {
+            "id": "i4",
+            "texto": "Ela voltou ___ programar em C.",
+            "categoriaCorreta": "Sem crase (a)",
+            "explicacao": "Antes de verbo nunca há crase."
+          },
+          {
+            "id": "i5",
+            "texto": "O resultado sai ___ 18h.",
+            "categoriaCorreta": "Com crase (à / às)",
+            "explicacao": "Hora exata: \"às 18h\"."
+          },
+          {
+            "id": "i6",
+            "texto": "Revisamos o código linha ___ linha.",
+            "categoriaCorreta": "Sem crase (a)",
+            "explicacao": "Palavras repetidas: só preposição."
+          }
+        ]
+      }
+    },
+    {
+      "id": "D5.2-bug-aviso",
+      "microLicao": "LC5.2",
+      "trilha": "portugues",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Ache o erro no aviso da turma",
+      "enunciado": "Uma linha deste aviso tem crase errada. Clique nela e escolha a correção.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Teste cada \"a\" e \"à\" com o truque do \"ao\" e com a lista de casos proibidos.",
+      "cardRevisaoGerado": {
+        "frente": "\"Peço à todos\" está certo?",
+        "verso": "Não. \"Todos\" é masculino/pronome: \"peço a todos\".",
+        "tituloArmadilha": "Crase antes de palavra masculina"
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "Pessoal, a monitoria de Algoritmos mudou.\nAgora ela acontece às quartas, à noite.\nPeço à todos que tragam o notebook.\nQualquer dúvida, falem com a coordenação.",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "Peço a todos que tragam o notebook.",
+          "Peço às todos que tragam o notebook.",
+          "Peço à todas que tragam o notebook."
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "\"Todos\" não aceita artigo feminino → \"peço a todos\" (só preposição).",
+        "dicaPrimeiroErro": "Procure um \"à\" antes de uma palavra que não é feminina."
+      }
+    },
+    {
+      "id": "D5.3-predict-ha-a",
+      "microLicao": "LC5.3",
+      "trilha": "portugues",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Há ou a?",
+      "enunciado": "Escolha a forma correta para a lacuna.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Teste do \"faz\": se dá para trocar por \"faz\", é \"há\" (passado). Futuro e distância usam \"a\".",
+      "cardRevisaoGerado": {
+        "frente": "Qual o teste para \"há\" (tempo)?",
+        "verso": "Trocar por \"faz\": \"Estudo há um mês\" = \"Estudo faz um mês\".",
+        "tituloArmadilha": "Usar \"a\" para tempo passado"
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "Não vejo meu grupo de projeto ___ quase um mês.",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "há",
+          "a",
+          "à"
+        ],
+        "respostaEsperada": "há",
+        "explicacaoAcerto": "Tempo passado: \"faz quase um mês\" → \"há quase um mês\"."
+      }
+    },
+    {
+      "id": "D5.3-faded-impessoal",
+      "microLicao": "LC5.3",
+      "trilha": "portugues",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete com o verbo no número certo",
+      "enunciado": "Digite a forma correta do verbo entre parênteses.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Haver (= existir) e fazer (tempo) ficam no singular; existir concorda normalmente.",
+      "cardRevisaoGerado": {
+        "frente": "Por que \"houveram problemas\" está errado?",
+        "verso": "Haver = existir é impessoal: \"houve problemas\", sempre no singular."
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigoComLacunas": "Ontem {{b1}} (haver) dois problemas no servidor. {{b2}} (fazer) uma hora que estamos testando, e ainda {{b3}} (existir) falhas.",
+        "lacunas": [
+          {
+            "id": "b1",
+            "respostasAceitas": [
+              "houve"
+            ],
+            "placeholder": "___",
+            "dicaCurta": "Haver = existir, no passado: singular."
+          },
+          {
+            "id": "b2",
+            "respostasAceitas": [
+              "faz"
+            ],
+            "placeholder": "___",
+            "dicaCurta": "Fazer indicando tempo: singular."
+          },
+          {
+            "id": "b3",
+            "respostasAceitas": [
+              "existem"
+            ],
+            "placeholder": "___",
+            "dicaCurta": "Existir concorda com \"falhas\" (plural)."
+          }
+        ],
+        "explicacaoCompleta": "\"Houve dois problemas\" (haver impessoal), \"Faz uma hora\" (fazer impessoal) e \"existem falhas\" (existir concorda)."
+      }
+    },
+    {
+      "id": "D5.3-bug-relatorio",
+      "microLicao": "LC5.3",
+      "trilha": "portugues",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Ache o erro no relatório",
+      "enunciado": "Uma linha deste relatório usa haver/fazer de forma errada. Clique nela e corrija.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Procure \"haver\" com sentido de existir ou \"fazer\" indicando tempo no plural.",
+      "cardRevisaoGerado": {
+        "frente": "\"Deve haver\" ou \"devem haver\" soluções?",
+        "verso": "\"Deve haver soluções\" — o auxiliar acompanha o haver impessoal no singular.",
+        "tituloArmadilha": "Pôr no plural o auxiliar de \"haver\""
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "Relatório da sprint 2.\nFaz uma semana que começamos o módulo de login.\nDevem haver soluções mais simples para a validação.\nNa próxima reunião, decidiremos a abordagem.",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "Deve haver soluções mais simples para a validação.",
+          "Devem haverem soluções mais simples para a validação.",
+          "Deve haverem soluções mais simples para a validação."
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Com \"haver\" impessoal, o verbo auxiliar também fica no singular: \"deve haver\".",
+        "dicaPrimeiroErro": "Procure um verbo no plural ao lado de \"haver\"."
+      }
+    },
+    {
+      "id": "D5.4-predict-concordancia",
+      "microLicao": "LC5.4",
+      "trilha": "portugues",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Qual forma do verbo?",
+      "enunciado": "Escolha a forma que concorda com o sujeito.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Pergunte ao verbo \"o que chegou?\" → \"os resultados\" (plural) → \"chegaram\".",
+      "cardRevisaoGerado": {
+        "frente": "Como achar o sujeito em \"Chegou os resultados\"?",
+        "verso": "Pergunte \"o que chegou?\": os resultados → plural → \"Chegaram os resultados\".",
+        "tituloArmadilha": "Deixar o verbo no singular com sujeito posposto"
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "___ ontem os resultados da prova de Lógica.",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "Chegou",
+          "Chegaram"
+        ],
+        "respostaEsperada": "Chegaram",
+        "explicacaoAcerto": "Sujeito \"os resultados\" (plural) vem depois do verbo, mas continua mandando nele."
+      }
+    },
+    {
+      "id": "D5.4-faded-concordancia",
+      "microLicao": "LC5.4",
+      "trilha": "portugues",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete com a concordância certa",
+      "enunciado": "Digite a forma correta da palavra entre parênteses.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Ache o substantivo de referência de cada lacuna antes de decidir.",
+      "cardRevisaoGerado": {
+        "frente": "\"Meio\" varia quando significa \"metade\"?",
+        "verso": "Sim: \"meia hora\", \"meio litro\". Só não varia quando é \"um pouco\": \"meio cansada\"."
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigoComLacunas": "Estudei por {{b1}} (meio) hora. {{b2}} (seguir) anexos os códigos, e tive {{b3}} (menos) erros que ontem.",
+        "lacunas": [
+          {
+            "id": "b1",
+            "respostasAceitas": [
+              "meia"
+            ],
+            "placeholder": "___",
+            "dicaCurta": "\"Meio\" = metade concorda com \"hora\"."
+          },
+          {
+            "id": "b2",
+            "respostasAceitas": [
+              "seguem"
+            ],
+            "placeholder": "___",
+            "dicaCurta": "Quem segue? \"os códigos\" (plural)."
+          },
+          {
+            "id": "b3",
+            "respostasAceitas": [
+              "menos"
+            ],
+            "placeholder": "___",
+            "dicaCurta": "\"Menos\" nunca varia."
+          }
+        ],
+        "explicacaoCompleta": "\"Meia hora\" (metade, concorda), \"Seguem anexos os códigos\" (sujeito plural) e \"menos erros\" (invariável)."
+      }
+    },
+    {
+      "id": "D5.4-bug-ata",
+      "microLicao": "LC5.4",
+      "trilha": "portugues",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Ache o erro na ata da reunião",
+      "enunciado": "Uma linha desta ata tem erro de concordância. Clique nela e corrija.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Pergunte ao verbo de cada linha \"quem/o que?\" e confira o número.",
+      "cardRevisaoGerado": {
+        "frente": "\"Foi definido as tarefas\" está certo?",
+        "verso": "Não. As tarefas foram definidas: verbo e particípio concordam com \"as tarefas\".",
+        "tituloArmadilha": "Particípio sem concordar com sujeito posposto"
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "Ata da reunião do grupo.\nEstavam presentes os quatro integrantes.\nFoi definido as tarefas de cada um.\nA próxima reunião será na sexta.",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "Foram definidas as tarefas de cada um.",
+          "Foi definida as tarefas de cada um.",
+          "Foram definido as tarefas de cada um."
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "O que foi definido? \"as tarefas\" (feminino plural) → \"Foram definidas\".",
+        "dicaPrimeiroErro": "Procure um verbo no singular com sujeito plural depois dele."
+      }
+    },
+    {
+      "id": "D5.5-predict-virgula",
+      "microLicao": "LC5.5",
+      "trilha": "portugues",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Qual frase está pontuada certo?",
+      "enunciado": "Escolha a única frase com a pontuação correta.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "O aposto (\"criador do C\") vai entre vírgulas, e sujeito e verbo nunca se separam.",
+      "cardRevisaoGerado": {
+        "frente": "Como pontuar um aposto explicativo?",
+        "verso": "Entre vírgulas: \"Dennis Ritchie, criador do C, trabalhou na Bell Labs.\"",
+        "tituloArmadilha": "Abrir o aposto e esquecer de fechar a vírgula"
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "Qual das opções abaixo está correta?",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "Dennis Ritchie, criador do C, trabalhou na Bell Labs.",
+          "Dennis Ritchie, criador do C trabalhou na Bell Labs.",
+          "Dennis Ritchie criador do C, trabalhou na Bell Labs."
+        ],
+        "respostaEsperada": "Dennis Ritchie, criador do C, trabalhou na Bell Labs.",
+        "explicacaoAcerto": "O aposto \"criador do C\" fica isolado por duas vírgulas, uma de cada lado."
+      }
+    },
+    {
+      "id": "D5.5-classify-virgula",
+      "microLicao": "LC5.5",
+      "trilha": "portugues",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Vírgula certa ou errada?",
+      "enunciado": "Classifique cada frase pela pontuação.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Procure o verbo principal: se a vírgula está entre ele e o sujeito ou o complemento, está errada.",
+      "cardRevisaoGerado": {
+        "frente": "\"Entreguei, o trabalho\" está certo?",
+        "verso": "Não. Verbo e complemento não se separam: \"Entreguei o trabalho\"."
+      },
+      "payload": {
+        "categorias": [
+          "Pontuação correta",
+          "Pontuação errada"
+        ],
+        "itens": [
+          {
+            "id": "i1",
+            "texto": "Maria, você revisou o código?",
+            "categoriaCorreta": "Pontuação correta",
+            "explicacao": "Vocativo isolado por vírgula."
+          },
+          {
+            "id": "i2",
+            "texto": "A professora de Lógica, explicou De Morgan.",
+            "categoriaCorreta": "Pontuação errada",
+            "explicacao": "Vírgula entre sujeito e verbo."
+          },
+          {
+            "id": "i3",
+            "texto": "Comprei caderno, caneta e marca-texto.",
+            "categoriaCorreta": "Pontuação correta",
+            "explicacao": "Enumeração com vírgula e \"e\" no último item."
+          },
+          {
+            "id": "i4",
+            "texto": "Eu terminei, a lista de exercícios.",
+            "categoriaCorreta": "Pontuação errada",
+            "explicacao": "Vírgula entre verbo e complemento."
+          },
+          {
+            "id": "i5",
+            "texto": "Estudei bastante, mas errei a questão 2.",
+            "categoriaCorreta": "Pontuação correta",
+            "explicacao": "Vírgula antes de \"mas\"."
+          }
+        ]
+      }
+    },
+    {
+      "id": "D5.5-bug-paragrafo",
+      "microLicao": "LC5.5",
+      "trilha": "portugues",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Ache a vírgula proibida",
+      "enunciado": "Uma linha deste parágrafo tem vírgula entre sujeito e verbo. Clique nela e corrija.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Em cada linha, ache o verbo principal e veja se há vírgula logo antes dele separando o sujeito.",
+      "cardRevisaoGerado": {
+        "frente": "Sujeito longo permite vírgula antes do verbo?",
+        "verso": "Não. Tamanho do sujeito não muda a regra.",
+        "tituloArmadilha": "Vírgula de \"respiração\" antes do verbo"
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "No primeiro semestre, conheci a linguagem C.\nO professor de Algoritmos, sempre pede teste de mesa.\nNo começo achei difícil, mas melhorei com prática.\nHoje resolvo os exercícios sozinho.",
+        "linhaBug": 2,
+        "opcoesCorrecao": [
+          "O professor de Algoritmos sempre pede teste de mesa.",
+          "O professor, de Algoritmos sempre pede teste de mesa.",
+          "O professor de Algoritmos sempre, pede teste de mesa."
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Sujeito (\"O professor de Algoritmos\") e verbo (\"pede\") não se separam por vírgula.",
+        "dicaPrimeiroErro": "Procure uma vírgula logo antes de um verbo."
+      }
+    },
+    {
+      "id": "D5.6-predict-conectivo",
+      "microLicao": "LC5.6",
+      "trilha": "portugues",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Qual conectivo mantém o sentido?",
+      "enunciado": "Escolha o conectivo coerente com a relação entre as ideias.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "A 2ª ideia é consequência da 1ª: relação de conclusão (\"logo\", \"portanto\").",
+      "cardRevisaoGerado": {
+        "frente": "Que relação \"logo\" e \"portanto\" expressam?",
+        "verso": "Conclusão/consequência: \"Treinei muito; logo, passei.\"",
+        "tituloArmadilha": "Usar conectivo de oposição para conclusão"
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "O teste de mesa mostrou que o laço nunca termina; ___, o programa entra em loop infinito.",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "logo",
+          "mas",
+          "embora"
+        ],
+        "respostaEsperada": "logo",
+        "explicacaoAcerto": "O loop infinito é consequência do laço que nunca termina → conclusão: \"logo\"."
+      }
+    },
+    {
+      "id": "D5.6-classify-conectivos",
+      "microLicao": "LC5.6",
+      "trilha": "portugues",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Classifique os conectivos",
+      "enunciado": "Separe cada conectivo pela relação de sentido que ele expressa.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Teste trocando por um conectivo conhecido: oposição ≈ \"mas\"; conclusão ≈ \"portanto\"; causa ≈ \"pois\".",
+      "cardRevisaoGerado": {
+        "frente": "\"Contudo\" expressa qual relação?",
+        "verso": "Oposição, como \"mas\" e \"porém\"."
+      },
+      "payload": {
+        "categorias": [
+          "Oposição",
+          "Conclusão",
+          "Causa"
+        ],
+        "itens": [
+          {
+            "id": "i1",
+            "texto": "contudo",
+            "categoriaCorreta": "Oposição",
+            "explicacao": "Equivale a \"mas\"."
+          },
+          {
+            "id": "i2",
+            "texto": "logo",
+            "categoriaCorreta": "Conclusão",
+            "explicacao": "Equivale a \"portanto\"."
+          },
+          {
+            "id": "i3",
+            "texto": "visto que",
+            "categoriaCorreta": "Causa",
+            "explicacao": "Equivale a \"pois\"."
+          },
+          {
+            "id": "i4",
+            "texto": "no entanto",
+            "categoriaCorreta": "Oposição",
+            "explicacao": "Equivale a \"porém\"."
+          },
+          {
+            "id": "i5",
+            "texto": "por isso",
+            "categoriaCorreta": "Conclusão",
+            "explicacao": "Indica consequência."
+          },
+          {
+            "id": "i6",
+            "texto": "já que",
+            "categoriaCorreta": "Causa",
+            "explicacao": "Introduz o motivo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "D5.6-bug-redacao",
+      "microLicao": "LC5.6",
+      "trilha": "portugues",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Ache o conectivo que quebra o sentido",
+      "enunciado": "Uma linha usa um conectivo com a relação errada. Clique nela e corrija.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Leia o par de ideias de cada linha e nomeie a relação antes de julgar o conectivo.",
+      "cardRevisaoGerado": {
+        "frente": "Por que \"Estudei muito, portanto fui mal\" é incoerente?",
+        "verso": "\"Portanto\" indica conclusão, mas ir mal contraria o esperado: o certo é \"porém\".",
+        "tituloArmadilha": "Trocar porém por portanto"
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "A tecnologia mudou a forma de estudar.\nHoje há vídeos, simuladores e fóruns.\nOs recursos são muitos, portanto nem todos são confiáveis.\nPor isso, é preciso escolher bem as fontes.",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "Os recursos são muitos, porém nem todos são confiáveis.",
+          "Os recursos são muitos, logo nem todos são confiáveis.",
+          "Os recursos são muitos, pois nem todos são confiáveis."
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Há oposição entre \"são muitos\" e \"nem todos são confiáveis\": o conectivo certo é \"porém\".",
+        "dicaPrimeiroErro": "Procure a linha em que as duas ideias se opõem."
+      }
+    },
+    {
+      "id": "D5.7-predict-inferencia",
+      "microLicao": "LC5.7",
+      "trilha": "portugues",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "O que o texto permite concluir?",
+      "enunciado": "Leia o trecho e escolha a conclusão que NÃO extrapola o texto.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Fique só no que o texto sustenta: ele fala de \"a maioria\", não de todos, e não fala de notas.",
+      "cardRevisaoGerado": {
+        "frente": "Como evitar extrapolação numa questão de interpretação?",
+        "verso": "Para cada alternativa, pergunte: em que parte do texto isso está? Se não está, descarte.",
+        "tituloArmadilha": "Trocar \"a maioria\" por \"todos\""
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "Uma pesquisa com calouros de computação mostrou que a maioria\nprefere vídeos curtos a livros na hora de revisar o conteúdo.",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "Muitos calouros preferem vídeos curtos para revisar.",
+          "Todos os calouros abandonaram os livros.",
+          "Vídeos curtos aumentam as notas dos calouros."
+        ],
+        "respostaEsperada": "Muitos calouros preferem vídeos curtos para revisar.",
+        "explicacaoAcerto": "\"A maioria prefere\" sustenta \"muitos preferem\". As outras opções generalizam ou falam de notas, que o texto não menciona."
+      }
+    },
+    {
+      "id": "D5.7-classify-inferencia",
+      "microLicao": "LC5.7",
+      "trilha": "portugues",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Inferência ou extrapolação?",
+      "enunciado": "Texto base: \"Desde que o laboratório passou a abrir à noite, a frequência dos alunos aumentou.\" Classifique cada conclusão.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Inferência se apoia no texto; extrapolação acrescenta algo que o texto não diz.",
+      "cardRevisaoGerado": {
+        "frente": "Qual a diferença entre inferência e extrapolação?",
+        "verso": "Inferência é o que o texto permite concluir; extrapolação vai além dele."
+      },
+      "payload": {
+        "categorias": [
+          "Inferência válida",
+          "Extrapolação"
+        ],
+        "itens": [
+          {
+            "id": "i1",
+            "texto": "Abrir à noite atraiu mais alunos ao laboratório.",
+            "categoriaCorreta": "Inferência válida",
+            "explicacao": "Segue da relação entre abrir à noite e aumento da frequência."
+          },
+          {
+            "id": "i2",
+            "texto": "As notas da turma subiram por causa do laboratório.",
+            "categoriaCorreta": "Extrapolação",
+            "explicacao": "O texto não fala de notas."
+          },
+          {
+            "id": "i3",
+            "texto": "Antes, o laboratório não abria à noite.",
+            "categoriaCorreta": "Inferência válida",
+            "explicacao": "\"Passou a abrir\" indica que antes não abria."
+          },
+          {
+            "id": "i4",
+            "texto": "Todos os alunos agora estudam no laboratório.",
+            "categoriaCorreta": "Extrapolação",
+            "explicacao": "O texto diz que a frequência aumentou, não que todos vão."
+          }
+        ]
+      }
+    },
+    {
+      "id": "D5.7-explain-resumo",
+      "microLicao": "LC5.7",
+      "trilha": "portugues",
+      "tipo": "self-explain",
+      "tempoEstimadoMin": 3,
+      "titulo": "Explique: o que faz um resumo ser fiel?",
+      "enunciado": "Responda com suas palavras antes de ver o exemplo.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Lembre de três pontos: ideias do autor (não as suas), suas palavras (paráfrase) e ordem do texto original.",
+      "cardRevisaoGerado": {
+        "frente": "Quais as 3 marcas de um resumo fiel?",
+        "verso": "Só as ideias do autor, escritas com suas palavras, na ordem do texto — sem opinião.",
+        "tituloArmadilha": "Colocar opinião no resumo"
+      },
+      "payload": {
+        "pergunta": "O que diferencia um bom resumo de uma cópia ou de uma opinião sobre o texto?",
+        "pontosChave": [
+          "Mantém só as ideias principais do autor, sem opinião pessoal",
+          "Usa as próprias palavras (paráfrase) em vez de copiar trechos",
+          "Segue a ordem das ideias do texto original"
+        ],
+        "exemploResposta": "Um bom resumo traz apenas as ideias principais do autor, reescritas com minhas palavras e na mesma ordem do texto, sem acrescentar opinião — se eu avaliar a obra, já virou resenha."
+      }
+    },
+    {
+      "id": "D5.8-predict-proparoxitona",
+      "microLicao": "LC5.8",
+      "trilha": "portugues",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Por que todas essas palavras levam acento?",
+      "enunciado": "Leia as palavras e escolha a regra que explica o acento de todas elas.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Em todas a sílaba forte é a antepenúltima (nú-me-ro, có-di-go, má-qui-na). Proparoxítona é sempre acentuada.",
+      "cardRevisaoGerado": {
+        "frente": "Número, código e máquina levam acento por qual regra?",
+        "verso": "São proparoxítonas, e toda proparoxítona é acentuada."
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "numero → número\ncodigo → código\nmaquina → máquina",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "São proparoxítonas, e toda proparoxítona é acentuada.",
+          "Terminam em vogal, e toda palavra terminada em vogal é acentuada.",
+          "São oxítonas terminadas em a ou o."
+        ],
+        "respostaEsperada": "São proparoxítonas, e toda proparoxítona é acentuada.",
+        "explicacaoAcerto": "Isso! A sílaba forte é a antepenúltima em todas."
+      }
+    },
+    {
+      "id": "D5.8-classify-acento",
+      "microLicao": "LC5.8",
+      "trilha": "portugues",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Leva acento ou não?",
+      "enunciado": "As palavras estão sem acento de propósito. Use a pista do tipo e da terminação para classificar.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Paroxítonas terminadas em em ou a (item, nuvem, casa) não levam acento; terminadas em l ou us levam (fácil, vírus).",
+      "cardRevisaoGerado": {
+        "frente": "Por que fácil leva acento e item não, se as duas são paroxítonas?",
+        "verso": "Paroxítona terminada em l é acentuada; terminada em em não é."
+      },
+      "payload": {
+        "categorias": [
+          "Leva acento",
+          "Não leva acento"
+        ],
+        "itens": [
+          {
+            "id": "i1",
+            "texto": "facil (paroxítona terminada em L)",
+            "categoriaCorreta": "Leva acento",
+            "explicacao": "Fácil: paroxítona terminada em l."
+          },
+          {
+            "id": "i2",
+            "texto": "item (paroxítona terminada em EM)",
+            "categoriaCorreta": "Não leva acento",
+            "explicacao": "Paroxítona terminada em em não é acentuada."
+          },
+          {
+            "id": "i3",
+            "texto": "voce (oxítona terminada em E)",
+            "categoriaCorreta": "Leva acento",
+            "explicacao": "Você: oxítona terminada em e."
+          },
+          {
+            "id": "i4",
+            "texto": "nuvem (paroxítona terminada em EM)",
+            "categoriaCorreta": "Não leva acento",
+            "explicacao": "Mesma regra de item."
+          },
+          {
+            "id": "i5",
+            "texto": "virus (paroxítona terminada em US)",
+            "categoriaCorreta": "Leva acento",
+            "explicacao": "Vírus: paroxítona terminada em us."
+          }
+        ]
+      }
+    },
+    {
+      "id": "D5.8-explain-tem-teem",
+      "microLicao": "LC5.8",
+      "trilha": "portugues",
+      "tipo": "self-explain",
+      "tempoEstimadoMin": 3,
+      "titulo": "Explique: quando usar tem e quando usar têm?",
+      "enunciado": "Responda com suas palavras e crie um exemplo seu antes de ver a resposta modelo.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "A pergunta-chave é: o sujeito está no singular ou no plural? Plural pede circunflexo.",
+      "cardRevisaoGerado": {
+        "frente": "Qual pergunta decide entre tem e têm?",
+        "verso": "O sujeito está no plural? Se sim, têm. Vale o mesmo para vem/vêm."
+      },
+      "payload": {
+        "pergunta": "Como você decide entre tem e têm (e entre vem e vêm)? Dê um exemplo de cada.",
+        "pontosChave": [
+          "Tem e vem são do singular (ele, ela, você)",
+          "Têm e vêm, com circunflexo, são do plural (eles, elas, vocês)",
+          "É preciso achar o sujeito do verbo para decidir"
+        ],
+        "exemploResposta": "Eu olho para o sujeito. Se for um só, uso tem ou vem: \"O professor tem horário de monitoria\". Se for plural, uso o circunflexo: \"Os professores têm horário de monitoria\" e \"Os calouros vêm cedo\"."
+      }
+    },
+    {
+      "id": "D5.9-predict-topico",
+      "microLicao": "LC5.9",
+      "trilha": "portugues",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Qual é o tópico frasal?",
+      "enunciado": "Leia o parágrafo e escolha a frase que apresenta a ideia central.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "O tópico frasal é a ideia que as outras frases sustentam. As frases do meio são argumento e exemplo; a última fecha.",
+      "cardRevisaoGerado": {
+        "frente": "Como reconhecer o tópico frasal de um parágrafo?",
+        "verso": "É a frase com a ideia central, que as outras explicam ou provam. Costuma ser a primeira."
+      },
+      "payload": {
+        "linguagem": "pt",
+        "codigo": "Aprender Git cedo traz vantagem no curso.\nNos trabalhos em grupo, ele evita que versões do código se percam.\nAlém disso, o GitHub funciona como portfólio para estágios.\nPor isso, vale praticar desde o primeiro semestre.",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "Aprender Git cedo traz vantagem no curso.",
+          "Nos trabalhos em grupo, ele evita que versões do código se percam.",
+          "Por isso, vale praticar desde o primeiro semestre."
+        ],
+        "respostaEsperada": "Aprender Git cedo traz vantagem no curso.",
+        "linhaDestaque": 1,
+        "explicacaoAcerto": "Isso! As frases seguintes explicam por que Git traz vantagem, e a última retoma a ideia."
+      }
+    },
+    {
+      "id": "D5.9-classify-partes",
+      "microLicao": "LC5.9",
+      "trilha": "portugues",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "Qual parte do parágrafo é esta frase?",
+      "enunciado": "As 4 frases formam um parágrafo. Classifique cada uma.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Tópico apresenta a ideia, argumento explica o porquê, exemplo mostra um caso concreto (\"por exemplo\") e fechamento conclui (\"assim\").",
+      "cardRevisaoGerado": {
+        "frente": "Que palavras costumam abrir exemplos e fechamentos?",
+        "verso": "Exemplo: \"por exemplo\", \"é o caso de\". Fechamento: \"portanto\", \"assim\", \"por isso\"."
+      },
+      "payload": {
+        "categorias": [
+          "Tópico frasal",
+          "Argumento",
+          "Exemplo",
+          "Fechamento"
+        ],
+        "itens": [
+          {
+            "id": "i1",
+            "texto": "Resolver exercícios é a forma mais eficiente de aprender a programar.",
+            "categoriaCorreta": "Tópico frasal",
+            "explicacao": "Apresenta a ideia central defendida."
+          },
+          {
+            "id": "i2",
+            "texto": "Ao errar um exercício, o aluno descobre exatamente o que ainda não entendeu.",
+            "categoriaCorreta": "Argumento",
+            "explicacao": "Explica por que exercícios funcionam."
+          },
+          {
+            "id": "i3",
+            "texto": "No Beecrowd, por exemplo, cada resposta errada indica que algum caso de teste falhou.",
+            "categoriaCorreta": "Exemplo",
+            "explicacao": "Caso concreto que prova o argumento."
+          },
+          {
+            "id": "i4",
+            "texto": "Assim, praticar vale mais do que apenas reler a teoria.",
+            "categoriaCorreta": "Fechamento",
+            "explicacao": "Retoma e conclui a ideia central."
+          }
+        ]
+      }
+    },
+    {
+      "id": "D5.9-p5-parsons-paragrafo",
+      "microLicao": "LC5.9",
+      "trilha": "portugues",
+      "tipo": "parsons",
+      "tempoEstimadoMin": 3,
+      "titulo": "Monte o parágrafo na ordem certa",
+      "enunciado": "Organize as frases em tópico, argumento, exemplo e fechamento. Uma delas não pertence ao parágrafo.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Comece pela ideia central, depois o porquê, o exemplo e feche com \"Portanto\". A frase do refeitório foge do tema.",
+      "cardRevisaoGerado": {
+        "frente": "O que fazer com uma frase que não sustenta a ideia central do parágrafo?",
+        "verso": "Tirar do parágrafo: cada parágrafo trata de uma única ideia."
+      },
+      "payload": {
+        "linguagem": "pt",
+        "blocos": [
+          {
+            "id": "b1",
+            "codigo": "Dormir bem melhora o desempenho nos estudos.",
+            "indentacao": 0
+          },
+          {
+            "id": "b2",
+            "codigo": "Durante o sono, o cérebro organiza o que foi aprendido no dia.",
+            "indentacao": 0
+          },
+          {
+            "id": "b3",
+            "codigo": "Por exemplo, quem revisa à noite e dorme bem lembra mais da matéria na prova.",
+            "indentacao": 0
+          },
+          {
+            "id": "b4",
+            "codigo": "Portanto, virar a noite antes da prova costuma atrapalhar mais do que ajudar.",
+            "indentacao": 0
+          },
+          {
+            "id": "b5",
+            "codigo": "Além disso, o refeitório da faculdade serve um café muito bom.",
+            "indentacao": 0,
+            "distrator": true
+          }
+        ],
+        "ordemCorretaIds": [
+          "b1",
+          "b2",
+          "b3",
+          "b4"
+        ],
+        "dicaOrdem": "Ideia central → por quê → por exemplo → portanto. Descarte a frase que muda de assunto."
+      }
+    }
+  ]
+}

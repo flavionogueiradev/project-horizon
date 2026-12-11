@@ -1,0 +1,156 @@
+{
+  "id": "LC5.9",
+  "trilha": "portugues",
+  "sprint": 4,
+  "titulo": "Parágrafo Argumentativo (tópico frasal, argumento e fechamento)",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Escrever parágrafos com ideia central, argumento, exemplo e conclusão, em linguagem adequada a trabalhos e provas.",
+  "ganchoCuriosidade": "Um parágrafo bom tem a mesma estrutura de um hambúrguer: pão em cima, recheio no meio e pão embaixo. Sem um dos pães, tudo desmonta.",
+  "termosChave": [
+    {
+      "pt": "Tópico Frasal",
+      "en": "Topic Sentence",
+      "definicaoCurta": "A primeira frase, que apresenta a ideia central do parágrafo."
+    },
+    {
+      "pt": "Argumento",
+      "en": "Argument",
+      "definicaoCurta": "A explicação do porquê: o que sustenta a ideia central."
+    },
+    {
+      "pt": "Exemplo ou Evidência",
+      "en": "Evidence",
+      "definicaoCurta": "Um caso concreto ou dado que prova o argumento."
+    },
+    {
+      "pt": "Fechamento",
+      "en": "Concluding Sentence",
+      "definicaoCurta": "A frase final que retoma a ideia central, geralmente com portanto, assim ou por isso."
+    }
+  ],
+  "analogia": {
+    "titulo": "O parágrafo hambúrguer",
+    "texto": "O pão de cima é o tópico frasal: diz do que se trata. O recheio é o argumento e o exemplo: dá sustância. O pão de baixo é o fechamento: amarra tudo. Uma ideia por parágrafo; outra ideia, outro hambúrguer.",
+    "blocosExplicativos": [
+      {
+        "tipo": "degraus",
+        "titulo": "Montando um parágrafo em 4 frases",
+        "passos": [
+          {
+            "esquerda": "Estudar antes da faculdade reduz a dificuldade do primeiro semestre.",
+            "direitaTag": "1. Tópico frasal"
+          },
+          {
+            "esquerda": "Quem já conhece os conceitos básicos usa a aula para tirar dúvidas, e não para decorar termos.",
+            "direitaTag": "2. Argumento"
+          },
+          {
+            "esquerda": "Em Algoritmos, por exemplo, quem já fez teste de mesa resolve os primeiros exercícios com mais segurança.",
+            "direitaTag": "3. Exemplo"
+          },
+          {
+            "esquerda": "Portanto, uma preparação curta já faz diferença no começo do curso.",
+            "direitaTag": "4. Fechamento"
+          }
+        ],
+        "conclusao": "Tópico → porquê → exemplo → conclusão. Se surgir outra ideia no meio, ela vai para outro parágrafo."
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Achismo x argumento",
+        "esquerda": {
+          "rotulo": "Achismo",
+          "simbolo": "Eu acho que...",
+          "definicao": "Afirma uma opinião sem explicar nem provar.",
+          "exemplo": "Eu acho que estudar antes é melhor."
+        },
+        "direita": {
+          "rotulo": "Argumento",
+          "simbolo": "... porque ... Por exemplo, ...",
+          "definicao": "Afirma, explica o porquê e mostra um caso concreto.",
+          "exemplo": "Estudar antes ajuda porque libera a aula para dúvidas. Por exemplo, ..."
+        }
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "Em trabalho acadêmico, troque marcas da fala por formas escritas: \"tipo\" vira \"por exemplo\" ou \"bem\"; \"aí\" vira \"então\"; \"né\" sai. Prefira frases curtas e a 3ª pessoa (\"é possível perceber\") a \"eu acho\"."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "frase-lab",
+    "configId": "frase-lab-LC5.9",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D5.9-predict-topico",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "De um rascunho informal para um parágrafo de trabalho",
+      "linguagem": "pt",
+      "codigoOuExpressao": "Rascunho: Eu acho que Git é tipo muito importante, né, aí todo mundo devia usar.\n1. Tópico: Aprender Git cedo traz vantagem no curso.\n2. Argumento: Nos trabalhos em grupo, ele evita que versões do código se percam.\n3. Exemplo: Se um colega apaga um arquivo, basta voltar ao commit anterior.\n4. Fechamento: Por isso, vale praticar Git desde o primeiro semestre.",
+      "anotacoesLinha": [
+        {
+          "linha": 1,
+          "explicacao": "O rascunho tem achismo (\"eu acho\") e marcas da fala (\"tipo\", \"né\", \"aí\"), sem nenhum porquê."
+        },
+        {
+          "linha": 2,
+          "explicacao": "A ideia central vira uma afirmação clara, sem \"eu acho\"."
+        },
+        {
+          "linha": 4,
+          "explicacao": "O exemplo concreto prova o argumento da linha 3."
+        },
+        {
+          "linha": 5,
+          "explicacao": "\"Por isso\" amarra o fechamento à ideia central."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D5.9-classify-partes"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D5.9-p5-parsons-paragrafo"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Escreva um parágrafo de 4 frases defendendo uma ideia sobre estudar programação. Depois marque qual frase é o tópico, o argumento, o exemplo e o fechamento.",
+    "pontosChaveMonitoria": [
+      "Um parágrafo trata de uma única ideia central, apresentada no tópico frasal.",
+      "Argumento responde \"por quê?\"; exemplo mostra um caso concreto.",
+      "O fechamento retoma a ideia com portanto, assim ou por isso.",
+      "Troque \"eu acho\" e marcas da fala por afirmações sustentadas."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-lc59-estrutura",
+        "titulo": "Estrutura em 4 partes",
+        "criterio": "Escrevo parágrafos com tópico, argumento, exemplo e fechamento."
+      },
+      {
+        "id": "chk-lc59-registro",
+        "titulo": "Linguagem de trabalho",
+        "criterio": "Reviso meus textos tirando \"tipo\", \"aí\", \"né\" e \"eu acho\"."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "LC5.9-base-1",
+        "frente": "Quais são as 4 partes de um parágrafo argumentativo?",
+        "verso": "Tópico frasal, argumento, exemplo (evidência) e fechamento.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "LC5.9-base-2",
+        "frente": "Qual a diferença entre achismo e argumento?",
+        "verso": "Achismo só afirma (\"eu acho que...\"). Argumento afirma e explica o porquê, de preferência com exemplo.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

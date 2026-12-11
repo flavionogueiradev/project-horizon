@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
 import { Accordion, ButtonLink, Card, Tabs } from '../components/ui/index.ts';
 import { SPRINTS, TRAILS } from '../content/catalog-index.ts';
-import { getLessonCatalogItem } from '../content/lessons/index.ts';
+import { LESSON_CATALOG, getLessonCatalogItem } from '../content/lessons/index.ts';
 import type { TrailId } from '../schemas/lesson.schema.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
 
@@ -130,7 +130,7 @@ export function TrailsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-[var(--text-primary)]">
-            Mapa Curricular do 1º Período (29 Micro-Lições)
+            Mapa Curricular do 1º Período ({LESSON_CATALOG.length} Micro-Lições)
           </h1>
           <p className="text-sm text-[var(--text-secondary)]">
             Alterne entre os 4 Sprints intercalados ou as 5 matérias da grade UNIPAM 2023.

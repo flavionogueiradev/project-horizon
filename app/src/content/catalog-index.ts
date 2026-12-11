@@ -862,6 +862,216 @@ export const CHALLENGE_INDEX: readonly ChallengeIndexItem[] = [
     "id": "D4.4-p5-explain-sintese-periodo",
     "trilha": "projetos-comunicacao",
     "microLicao": "P4.4"
+  },
+  {
+    "id": "D5.1-predict-porques",
+    "trilha": "portugues",
+    "microLicao": "LC5.1"
+  },
+  {
+    "id": "D5.1-faded-porques",
+    "trilha": "portugues",
+    "microLicao": "LC5.1"
+  },
+  {
+    "id": "D5.1-bug-email",
+    "trilha": "portugues",
+    "microLicao": "LC5.1"
+  },
+  {
+    "id": "D5.2-predict-crase",
+    "trilha": "portugues",
+    "microLicao": "LC5.2"
+  },
+  {
+    "id": "D5.2-classify-crase",
+    "trilha": "portugues",
+    "microLicao": "LC5.2"
+  },
+  {
+    "id": "D5.2-bug-aviso",
+    "trilha": "portugues",
+    "microLicao": "LC5.2"
+  },
+  {
+    "id": "D5.3-predict-ha-a",
+    "trilha": "portugues",
+    "microLicao": "LC5.3"
+  },
+  {
+    "id": "D5.3-faded-impessoal",
+    "trilha": "portugues",
+    "microLicao": "LC5.3"
+  },
+  {
+    "id": "D5.3-bug-relatorio",
+    "trilha": "portugues",
+    "microLicao": "LC5.3"
+  },
+  {
+    "id": "D5.4-predict-concordancia",
+    "trilha": "portugues",
+    "microLicao": "LC5.4"
+  },
+  {
+    "id": "D5.4-faded-concordancia",
+    "trilha": "portugues",
+    "microLicao": "LC5.4"
+  },
+  {
+    "id": "D5.4-bug-ata",
+    "trilha": "portugues",
+    "microLicao": "LC5.4"
+  },
+  {
+    "id": "D5.5-predict-virgula",
+    "trilha": "portugues",
+    "microLicao": "LC5.5"
+  },
+  {
+    "id": "D5.5-classify-virgula",
+    "trilha": "portugues",
+    "microLicao": "LC5.5"
+  },
+  {
+    "id": "D5.5-bug-paragrafo",
+    "trilha": "portugues",
+    "microLicao": "LC5.5"
+  },
+  {
+    "id": "D5.6-predict-conectivo",
+    "trilha": "portugues",
+    "microLicao": "LC5.6"
+  },
+  {
+    "id": "D5.6-classify-conectivos",
+    "trilha": "portugues",
+    "microLicao": "LC5.6"
+  },
+  {
+    "id": "D5.6-bug-redacao",
+    "trilha": "portugues",
+    "microLicao": "LC5.6"
+  },
+  {
+    "id": "D5.7-predict-inferencia",
+    "trilha": "portugues",
+    "microLicao": "LC5.7"
+  },
+  {
+    "id": "D5.7-classify-inferencia",
+    "trilha": "portugues",
+    "microLicao": "LC5.7"
+  },
+  {
+    "id": "D5.7-explain-resumo",
+    "trilha": "portugues",
+    "microLicao": "LC5.7"
+  },
+  {
+    "id": "D2.9-predict-return-conta",
+    "trilha": "algoritmos-1",
+    "microLicao": "A2.9"
+  },
+  {
+    "id": "D2.9-faded-media",
+    "trilha": "algoritmos-1",
+    "microLicao": "A2.9"
+  },
+  {
+    "id": "D2.9-p5-bug-sem-return",
+    "trilha": "algoritmos-1",
+    "microLicao": "A2.9"
+  },
+  {
+    "id": "D2.10-predict-strlen-sizeof",
+    "trilha": "algoritmos-1",
+    "microLicao": "A2.10"
+  },
+  {
+    "id": "D2.10-faded-fgets",
+    "trilha": "algoritmos-1",
+    "microLicao": "A2.10"
+  },
+  {
+    "id": "D2.10-p5-bug-igual-string",
+    "trilha": "algoritmos-1",
+    "microLicao": "A2.10"
+  },
+  {
+    "id": "D2.11-predict-indice",
+    "trilha": "algoritmos-1",
+    "microLicao": "A2.11"
+  },
+  {
+    "id": "D2.11-faded-leitura",
+    "trilha": "algoritmos-1",
+    "microLicao": "A2.11"
+  },
+  {
+    "id": "D2.11-p5-bug-limite-coluna",
+    "trilha": "algoritmos-1",
+    "microLicao": "A2.11"
+  },
+  {
+    "id": "D3.7-predict-filter",
+    "trilha": "web-1",
+    "microLicao": "W3.7"
+  },
+  {
+    "id": "D3.7-faded-media",
+    "trilha": "web-1",
+    "microLicao": "W3.7"
+  },
+  {
+    "id": "D3.7-p5-bug-sem-return",
+    "trilha": "web-1",
+    "microLicao": "W3.7"
+  },
+  {
+    "id": "D3.8-predict-render",
+    "trilha": "web-1",
+    "microLicao": "W3.8"
+  },
+  {
+    "id": "D3.8-faded-lista",
+    "trilha": "web-1",
+    "microLicao": "W3.8"
+  },
+  {
+    "id": "D3.8-p5-classify-text-html",
+    "trilha": "web-1",
+    "microLicao": "W3.8"
+  },
+  {
+    "id": "D5.8-predict-proparoxitona",
+    "trilha": "portugues",
+    "microLicao": "LC5.8"
+  },
+  {
+    "id": "D5.8-classify-acento",
+    "trilha": "portugues",
+    "microLicao": "LC5.8"
+  },
+  {
+    "id": "D5.8-explain-tem-teem",
+    "trilha": "portugues",
+    "microLicao": "LC5.8"
+  },
+  {
+    "id": "D5.9-predict-topico",
+    "trilha": "portugues",
+    "microLicao": "LC5.9"
+  },
+  {
+    "id": "D5.9-classify-partes",
+    "trilha": "portugues",
+    "microLicao": "LC5.9"
+  },
+  {
+    "id": "D5.9-p5-parsons-paragrafo",
+    "trilha": "portugues",
+    "microLicao": "LC5.9"
   }
 ];
 

@@ -203,6 +203,7 @@ function interleaveByTrail(cards: FsrsCardRecord[]): FsrsCardRecord[] {
     'base-matematica',
     'web-1',
     'projetos-comunicacao',
+    'portugues',
   ];
 
   for (const t of orderedKeys) {

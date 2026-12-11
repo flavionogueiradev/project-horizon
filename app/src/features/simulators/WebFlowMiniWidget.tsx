@@ -3,6 +3,7 @@ import {
   ArrowLeftRight,
   BookOpenCheck,
   CheckCircle2,
+  Code2,
   Globe,
   MousePointerClick,
   Tag,
@@ -31,6 +32,11 @@ const DISTRACTORS_BY_VARIANT: Record<WebFlowMiniConfig['variante'], string[]> = 
     "btn.addEventListener('click', fn)",
     'localStorage.setItem(chave, json)',
     'Usar === para igualdade estrita sem coerção',
+  ],
+  'js-logica': [
+    'function dobro(n) { n * 2; }',
+    'notas.map(n => n >= 6)',
+    'for (let i = 0; i <= v.length; i++)',
   ],
   'semantic-form': [
     '<header> + <nav> + <main> + <footer>',
@@ -114,6 +120,8 @@ function WebFlowMissionView({
             <Globe className="h-4 w-4" />
           ) : variante === 'dom-events' ? (
             <MousePointerClick className="h-4 w-4" />
+          ) : variante === 'js-logica' ? (
+            <Code2 className="h-4 w-4" />
           ) : variante === 'vocab-monitoria' ? (
             <BookOpenCheck className="h-4 w-4" />
           ) : (
@@ -124,9 +132,11 @@ function WebFlowMissionView({
               ? 'Navegador (Cliente)'
               : variante === 'dom-events'
                 ? 'Evento do Usuário'
-                : variante === 'vocab-monitoria'
-                  ? 'Diagnóstico de Monitoria'
-                  : 'Estrutura HTML5'}
+                : variante === 'js-logica'
+                  ? 'Código JavaScript'
+                  : variante === 'vocab-monitoria'
+                    ? 'Diagnóstico de Monitoria'
+                    : 'Estrutura HTML5'}
           </span>
         </div>
 

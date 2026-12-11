@@ -1,0 +1,173 @@
+{
+  "id": "A2.10",
+  "trilha": "algoritmos-1",
+  "sprint": 4,
+  "titulo": "Strings em C (char[], \\0, fgets, strlen e strcmp)",
+  "tempoEstimadoMin": 30,
+  "objetivoPratico": "Ler, medir e comparar textos em C usando vetor de char, o terminador \\0 e as funções de string.h.",
+  "ganchoCuriosidade": "Em C não existe tipo string: texto é um vetor de char que termina num caractere invisível, o \\0. E == não compara textos!",
+  "termosChave": [
+    {
+      "pt": "String em C",
+      "en": "C String",
+      "definicaoCurta": "Vetor de char terminado pelo caractere nulo \\0. \"oi\" ocupa 3 posições: o, i e \\0."
+    },
+    {
+      "pt": "Terminador Nulo",
+      "en": "Null Terminator",
+      "definicaoCurta": "O caractere \\0 que marca o fim do texto; é assim que strlen e printf sabem onde parar."
+    },
+    {
+      "pt": "Comparar Strings",
+      "en": "String Comparison",
+      "definicaoCurta": "strcmp(a, b) devolve 0 quando os textos são iguais. O operador == compara endereços, não o conteúdo."
+    },
+    {
+      "pt": "Ler Linha Inteira",
+      "en": "Line Input",
+      "definicaoCurta": "fgets(s, tamanho, stdin) lê a linha com espaços; scanf(\"%s\") para no primeiro espaço."
+    }
+  ],
+  "analogia": {
+    "titulo": "Trem com um vagão final vazio",
+    "texto": "Uma string em C é um trem de vagões (char), um por letra. O último vagão é vazio e se chama \\0: é ele que avisa \"o texto acabou aqui\". Por isso char nome[10] guarda no máximo 9 letras.",
+    "blocosExplicativos": [
+      {
+        "tipo": "codigo-comparativo",
+        "titulo": "Texto em Python → vetor de char em C",
+        "origemLinguagem": "python",
+        "codigoOrigem": "nome = input()\nprint(len(nome))\nif nome == \"ana\":\n    print(\"oi\")",
+        "codigoC": "#include <string.h>\n\nchar nome[50];\nscanf(\"%49s\", nome);\nint n = strlen(nome);\nprintf(\"%d\\n\", n);\nif (strcmp(nome, \"ana\") == 0) {\n    printf(\"oi\\n\");\n}",
+        "observacao": "Três diferenças: no scanf de string não vai & (o nome do vetor já é o endereço), o tamanho vem de strlen, e a comparação é strcmp(...) == 0, nunca ==."
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "scanf(\"%s\") x fgets: quem lê espaços?",
+        "esquerda": {
+          "rotulo": "scanf com %s",
+          "simbolo": "scanf(\"%49s\", s);",
+          "definicao": "Lê só até o primeiro espaço ou Enter.",
+          "exemplo": "Digitando \"Ana Maria\", guarda apenas \"Ana\"."
+        },
+        "direita": {
+          "rotulo": "fgets",
+          "simbolo": "fgets(s, 50, stdin);",
+          "definicao": "Lê a linha inteira, com espaços, e guarda também o \\n do Enter no final.",
+          "exemplo": "Tire o \\n com s[strcspn(s, \"\\n\")] = '\\0';"
+        }
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Funções de string.h que mais caem",
+        "colunas": [
+          "Função",
+          "O que faz",
+          "Exemplo"
+        ],
+        "linhas": [
+          [
+            "strlen(s)",
+            "Conta as letras (sem o \\0)",
+            "strlen(\"casa\") → 4"
+          ],
+          [
+            "strcmp(a, b)",
+            "Compara: 0 se iguais",
+            "strcmp(\"oi\", \"oi\") → 0"
+          ],
+          [
+            "strcpy(dest, orig)",
+            "Copia orig para dest",
+            "strcpy(nome, \"Bia\");"
+          ],
+          [
+            "strcat(dest, orig)",
+            "Gruda orig no fim de dest",
+            "strcat(s, \"!\");"
+          ]
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-A2.10",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D2.10-predict-strlen-sizeof",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Contando vogais de uma frase lida com fgets",
+      "linguagem": "c",
+      "codigoOuExpressao": "char frase[100];\nint vogais = 0;\nfgets(frase, 100, stdin);\nfor (int i = 0; frase[i] != '\\0'; i++) {\n    char c = frase[i];\n    if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {\n        vogais++;\n    }\n}\nprintf(\"%d vogais\\n\", vogais);",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "fgets lê a linha inteira, inclusive espaços, até 99 caracteres + \\0."
+        },
+        {
+          "linha": 4,
+          "explicacao": "O laço anda letra por letra até encontrar o terminador \\0."
+        },
+        {
+          "linha": 6,
+          "explicacao": "Caractere único usa aspas simples ('a'); texto usa aspas duplas (\"a\")."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D2.10-faded-fgets"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D2.10-p5-bug-igual-string"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Por que char nome[5] não consegue guardar \"Bruno\", e por que if (senha == \"1234\") nunca funciona em C?",
+    "pontosChaveMonitoria": [
+      "String em C é vetor de char terminado em \\0; reserve sempre 1 posição a mais para ele.",
+      "No scanf de string não se usa &: o nome do vetor já é o endereço.",
+      "Compare textos com strcmp(a, b) == 0; o operador == compara endereços.",
+      "Aspas simples são um caractere ('a'); aspas duplas são uma string (\"a\", que tem a e \\0)."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-a210-zero",
+        "titulo": "Terminador \\0",
+        "criterio": "Sei dizer quantas posições uma palavra ocupa no vetor, contando o \\0."
+      },
+      {
+        "id": "chk-a210-cmp",
+        "titulo": "strcmp no lugar de ==",
+        "criterio": "Comparo senhas e nomes com strcmp e sei o que significa o retorno 0."
+      },
+      {
+        "id": "chk-a210-fgets",
+        "titulo": "Linha com espaços",
+        "criterio": "Leio nomes completos com fgets e removo o \\n do final."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "A2.10-base-1",
+        "frente": "Quantas posições de char a palavra \"casa\" ocupa num vetor em C?",
+        "verso": "5: as 4 letras mais o terminador \\0. Já strlen(\"casa\") devolve 4.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "A2.10-base-2",
+        "frente": "Como verificar em C se a string senha é igual a \"1234\"?",
+        "verso": "if (strcmp(senha, \"1234\") == 0). Usar == compara endereços de memória, não o texto.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "A2.10-base-3",
+        "frente": "Qual a diferença entre 'a' e \"a\" em C?",
+        "verso": "'a' é um único char. \"a\" é uma string: vetor com a letra a e o \\0.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

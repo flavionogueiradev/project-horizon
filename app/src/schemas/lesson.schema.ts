@@ -6,6 +6,7 @@ export const TrailIdSchema = z.enum([
   'algoritmos-1',
   'web-1',
   'projetos-comunicacao',
+  'portugues',
 ]);
 export type TrailId = z.infer<typeof TrailIdSchema>;
 
@@ -14,7 +15,7 @@ export type SemanticColor = z.infer<typeof SemanticColorSchema>;
 
 export const TrailSchema = z.object({
   id: TrailIdSchema,
-  ordem: z.number().int().min(0).max(4),
+  ordem: z.number().int().min(0).max(5),
   titulo: z.string().min(1),
   tituloCurto: z.string().min(1),
   disciplinaOficial: z.string().min(1),
@@ -54,9 +55,9 @@ export const LessonCatalogMetaSchema = z.object({
 export type LessonCatalogMeta = z.infer<typeof LessonCatalogMetaSchema>;
 
 export const TrailsDataSchema = z.object({
-  trails: z.array(TrailSchema).length(5),
+  trails: z.array(TrailSchema).min(1),
   sprints: z.array(SprintPlanSchema).length(4),
-  catalogMeta: z.array(LessonCatalogMetaSchema).length(29),
+  catalogMeta: z.array(LessonCatalogMetaSchema).min(1),
 });
 export type TrailsData = z.infer<typeof TrailsDataSchema>;
 
@@ -155,6 +156,7 @@ export const SimulatorMotorSchema = z.enum([
   'venn-diagram',
   'modulo-clock',
   'web-flow-mini',
+  'frase-lab',
 ]);
 export type SimulatorMotor = z.infer<typeof SimulatorMotorSchema>;
 
@@ -182,7 +184,7 @@ export const MicroLessonSchema = z
     praticaGuiada: z.object({
       workedExample: z.object({
         titulo: z.string().min(1),
-        linguagem: z.enum(['c', 'html', 'css', 'js', 'logica', 'git']),
+        linguagem: z.enum(['c', 'html', 'css', 'js', 'logica', 'git', 'pt']),
         codigoOuExpressao: z.string().min(1),
         anotacoesLinha: z.array(
           z.object({

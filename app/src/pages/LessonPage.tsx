@@ -313,7 +313,9 @@ export function LessonPage() {
                 ? 'Consolide o raciocínio matemático resolvendo o desafio integrador inédito abaixo:'
                 : lesson.trilha === 'logica-aplicada'
                   ? 'Aplique o conceito lógico em cenários novos no desafio integrador abaixo:'
-                  : 'Valide a prática desta etapa com os desafios integradores abaixo:'}
+                  : lesson.trilha === 'portugues'
+                    ? 'Revise frases novas e explique a regra com suas palavras nos desafios abaixo:'
+                    : 'Valide a prática desta etapa com os desafios integradores abaixo:'}
             </p>
           ) : null}
 

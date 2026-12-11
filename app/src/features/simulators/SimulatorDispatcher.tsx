@@ -26,6 +26,9 @@ const TruthTableSimulator = lazy(() =>
 const VennDiagramWidget = lazy(() =>
   import('./VennDiagramWidget.tsx').then((m) => ({ default: m.VennDiagramWidget })),
 );
+const FraseLabWidget = lazy(() =>
+  import('./FraseLabWidget.tsx').then((m) => ({ default: m.FraseLabWidget })),
+);
 const WebFlowMiniWidget = lazy(() =>
   import('./WebFlowMiniWidget.tsx').then((m) => ({ default: m.WebFlowMiniWidget })),
 );
@@ -101,6 +104,14 @@ function renderSimulator(
     case 'modulo-clock':
       return (
         <ModuloClockWidget
+          config={config}
+          completedMissionIds={completedMissionIds}
+          onCompleteMission={onCompleteMission}
+        />
+      );
+    case 'frase-lab':
+      return (
+        <FraseLabWidget
           config={config}
           completedMissionIds={completedMissionIds}
           onCompleteMission={onCompleteMission}

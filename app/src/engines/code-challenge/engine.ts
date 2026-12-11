@@ -166,13 +166,19 @@ export function evaluateBugHunt(
     selectedCorrectionIndex === payload.correcaoCorretaIndex;
 
   if (correto) {
-    const diagPrefix = payload.linguagem === 'c' ? 'Tradução do gcc:' : 'Diagnóstico:';
+    const diagPrefix =
+      payload.linguagem === 'c'
+        ? 'Tradução do gcc:'
+        : payload.linguagem === 'pt'
+          ? 'Regra:'
+          : 'Diagnóstico:';
+    const okPrefix = payload.linguagem === 'pt' ? 'Erro corrigido!' : 'Bug corrigido!';
     return {
       correto: true,
       gerarCardFSRS: false,
       altaPrioridade: false,
       registrarArmadilha: false,
-      feedback: `Bug corrigido! ${diagPrefix} ${payload.avisoGccTraduzido}`,
+      feedback: `${okPrefix} ${diagPrefix} ${payload.avisoGccTraduzido}`,
     };
   }
 
@@ -231,6 +237,10 @@ function normalizeBlankAnswer(raw: string, language: FadedCodePayload['linguagem
   const collapsed = raw.trim().replace(/\s+/g, ' ');
   if (language === 'git') {
     return collapsed;
+  }
+  if (language === 'pt') {
+    // Português: ignora maiúsculas e pontuação final, mas acento continua valendo (a ≠ à)
+    return collapsed.toLocaleLowerCase('pt-BR').replace(/[.,;:!?]+$/, '');
   }
 
   const cased =

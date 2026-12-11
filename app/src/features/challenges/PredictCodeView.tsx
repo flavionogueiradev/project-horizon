@@ -91,7 +91,7 @@ export function PredictCodeView({
                     setSelectedAnswer(alt);
                     setResult(null);
                   }}
-                  className={`min-h-[36px] rounded-[var(--radius-sm)] border px-3.5 py-1.5 font-mono text-xs font-medium transition-colors ${
+                  className={`min-h-[36px] rounded-[var(--radius-sm)] border px-3.5 py-1.5 ${challenge.payload.linguagem === 'pt' ? 'text-sm' : 'font-mono text-xs'} font-medium transition-colors ${
                     active
                       ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-primary)] hover:border-[var(--border-strong)]'

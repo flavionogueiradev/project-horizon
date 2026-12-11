@@ -61,10 +61,13 @@ export function BugHuntView({
   const hasConfidence = !challenge.pedirNivelCerteza || confidence !== null;
   const canValidate = hasLine && hasFix && hasConfidence;
 
+  const isTexto = challenge.payload.linguagem === 'pt';
   const disabledHint = !hasLine
-    ? 'Clique na linha com bug no código acima.'
+    ? isTexto
+      ? 'Clique na frase com erro no texto acima.'
+      : 'Clique na linha com bug no código acima.'
     : !hasFix
-      ? 'Escolha uma opção de correção abaixo do código.'
+      ? `Escolha uma opção de correção abaixo do ${isTexto ? 'texto' : 'código'}.`
       : !hasConfidence
         ? 'Selecione seu nível de certeza (Chute / Acho / Certeza) para verificar.'
         : null;
@@ -72,7 +75,10 @@ export function BugHuntView({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-        <span>1. Clique (ou use Tab + Enter) na linha com bug no código abaixo:</span>
+        <span>
+          1. Clique (ou use Tab + Enter) na{' '}
+          {isTexto ? 'frase com erro no texto abaixo:' : 'linha com bug no código abaixo:'}
+        </span>
         {selectedLine !== null ? (
           <span className="rounded-full border border-[var(--sem-coral-border)] bg-[var(--sem-coral-bg)] px-2.5 py-0.5 font-mono text-2xs font-semibold text-[var(--sem-coral-text)]">
             Linha selecionada: {selectedLine}
@@ -101,7 +107,7 @@ export function BugHuntView({
               setSelectedFix(idx);
               setResult(null);
             }}
-            className={`w-full min-h-[36px] rounded-[var(--radius-sm)] border px-3 py-2 text-left font-mono text-xs ${
+            className={`w-full min-h-[36px] rounded-[var(--radius-sm)] border px-3 py-2 text-left ${isTexto ? 'text-sm' : 'font-mono text-xs'} ${
               selectedFix === idx
                 ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
                 : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-primary)]'

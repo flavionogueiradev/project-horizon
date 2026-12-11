@@ -1,0 +1,566 @@
+{
+  "configs": [
+    {
+      "id": "frase-lab-LC5.1",
+      "motor": "frase-lab",
+      "missoes": [
+        {
+          "id": "m-lc51-a",
+          "titulo": "Pergunta indireta",
+          "enunciado": "Complete com a forma correta do porquê.",
+          "modo": "escolher-forma",
+          "frase": "Ninguém entendeu ___ a prova foi adiada.",
+          "opcoes": [
+            "por que",
+            "porque",
+            "por quê",
+            "porquê"
+          ],
+          "correta": "por que",
+          "explicacao": "\"Ninguém entendeu por que...\" é uma pergunta indireta (qual o motivo). Separado e sem acento."
+        },
+        {
+          "id": "m-lc51-b",
+          "titulo": "Fim de frase",
+          "enunciado": "Complete com a forma correta do porquê.",
+          "modo": "escolher-forma",
+          "frase": "Você trocou de grupo ___?",
+          "opcoes": [
+            "por que",
+            "porque",
+            "por quê",
+            "porquê"
+          ],
+          "correta": "por quê",
+          "explicacao": "Encostou no ponto de interrogação final → \"por quê\", separado e com acento."
+        },
+        {
+          "id": "m-lc51-c",
+          "titulo": "Mal ou mau?",
+          "enunciado": "Uma palavra da frase está errada. Ache e corrija.",
+          "modo": "achar-erro",
+          "frase": "O sistema funcionou mau durante a apresentação.",
+          "trechoErrado": "mau",
+          "opcoes": [
+            "mal",
+            "mau"
+          ],
+          "correta": "mal",
+          "explicacao": "\"Funcionou bem\" é o oposto → então é \"mal\" (advérbio, oposto de bem)."
+        },
+        {
+          "id": "m-lc51-d",
+          "titulo": "Mas ou mais?",
+          "enunciado": "Uma palavra da frase está errada. Ache e corrija.",
+          "modo": "achar-erro",
+          "frase": "Estudei a semana toda, mais não consegui terminar a lista.",
+          "trechoErrado": "mais",
+          "opcoes": [
+            "mas",
+            "mais"
+          ],
+          "correta": "mas",
+          "explicacao": "Ideia de oposição (= porém) → \"mas\". \"Mais\" é só quantidade."
+        }
+      ]
+    },
+    {
+      "id": "frase-lab-LC5.2",
+      "motor": "frase-lab",
+      "missoes": [
+        {
+          "id": "m-lc52-a",
+          "titulo": "Destino feminino",
+          "enunciado": "Use o truque do \"ao\" e complete.",
+          "modo": "escolher-forma",
+          "frase": "Amanhã vou ___ biblioteca estudar C.",
+          "opcoes": [
+            "a",
+            "à",
+            "há"
+          ],
+          "correta": "à",
+          "explicacao": "\"Vou ao laboratório\" → no feminino, \"vou à biblioteca\"."
+        },
+        {
+          "id": "m-lc52-b",
+          "titulo": "Antes de verbo",
+          "enunciado": "Complete a frase.",
+          "modo": "escolher-forma",
+          "frase": "A turma começou ___ entender ponteiros.",
+          "opcoes": [
+            "a",
+            "à"
+          ],
+          "correta": "a",
+          "explicacao": "Antes de verbo (entender) nunca há crase."
+        },
+        {
+          "id": "m-lc52-c",
+          "titulo": "Horário",
+          "enunciado": "Complete a frase.",
+          "modo": "escolher-forma",
+          "frase": "A prova começa ___ 19h30.",
+          "opcoes": [
+            "a",
+            "às",
+            "as"
+          ],
+          "correta": "às",
+          "explicacao": "Horas exatas levam crase: \"às 19h30\"."
+        },
+        {
+          "id": "m-lc52-d",
+          "titulo": "Crase indevida",
+          "enunciado": "Uma palavra está errada. Ache e corrija.",
+          "modo": "achar-erro",
+          "frase": "Enviei o trabalho à você ontem.",
+          "trechoErrado": "à",
+          "opcoes": [
+            "a",
+            "à"
+          ],
+          "correta": "a",
+          "explicacao": "\"Você\" não aceita artigo → não há crase: \"enviei a você\"."
+        }
+      ]
+    },
+    {
+      "id": "frase-lab-LC5.3",
+      "motor": "frase-lab",
+      "missoes": [
+        {
+          "id": "m-lc53-a",
+          "titulo": "Passado",
+          "enunciado": "Complete com há ou a.",
+          "modo": "escolher-forma",
+          "frase": "Programo em C ___ três meses.",
+          "opcoes": [
+            "há",
+            "a",
+            "à"
+          ],
+          "correta": "há",
+          "explicacao": "Tempo passado (= faz três meses) → \"há\"."
+        },
+        {
+          "id": "m-lc53-b",
+          "titulo": "Futuro",
+          "enunciado": "Complete com há ou a.",
+          "modo": "escolher-forma",
+          "frase": "A apresentação será daqui ___ duas semanas.",
+          "opcoes": [
+            "há",
+            "a",
+            "à"
+          ],
+          "correta": "a",
+          "explicacao": "Tempo futuro (\"daqui a\") → \"a\"."
+        },
+        {
+          "id": "m-lc53-c",
+          "titulo": "Haver = existir",
+          "enunciado": "Uma palavra está errada. Ache e corrija.",
+          "modo": "achar-erro",
+          "frase": "Haviam muitos erros de digitação no relatório.",
+          "trechoErrado": "Haviam",
+          "opcoes": [
+            "Havia",
+            "Haviam"
+          ],
+          "correta": "Havia",
+          "explicacao": "Haver no sentido de existir é impessoal: \"Havia muitos erros\"."
+        },
+        {
+          "id": "m-lc53-d",
+          "titulo": "Fazer com tempo",
+          "enunciado": "Uma palavra está errada. Ache e corrija.",
+          "modo": "achar-erro",
+          "frase": "Fazem dois anos que terminei o ensino médio.",
+          "trechoErrado": "Fazem",
+          "opcoes": [
+            "Faz",
+            "Fazem"
+          ],
+          "correta": "Faz",
+          "explicacao": "Fazer indicando tempo decorrido é impessoal: \"Faz dois anos\"."
+        }
+      ]
+    },
+    {
+      "id": "frase-lab-LC5.4",
+      "motor": "frase-lab",
+      "missoes": [
+        {
+          "id": "m-lc54-a",
+          "titulo": "Sujeito depois do verbo",
+          "enunciado": "Uma palavra está errada. Ache e corrija.",
+          "modo": "achar-erro",
+          "frase": "Ainda falta três exercícios da lista.",
+          "trechoErrado": "falta",
+          "opcoes": [
+            "faltam",
+            "falta"
+          ],
+          "correta": "faltam",
+          "explicacao": "O que falta? \"Três exercícios\" (plural) → \"faltam\"."
+        },
+        {
+          "id": "m-lc54-b",
+          "titulo": "Anexo",
+          "enunciado": "Complete a frase do e-mail.",
+          "modo": "escolher-forma",
+          "frase": "Seguem ___ as planilhas com as notas.",
+          "opcoes": [
+            "anexo",
+            "anexas",
+            "anexa"
+          ],
+          "correta": "anexas",
+          "explicacao": "\"Anexo\" concorda com \"planilhas\" (feminino plural): \"anexas\"."
+        },
+        {
+          "id": "m-lc54-c",
+          "titulo": "Meio",
+          "enunciado": "Uma palavra está errada. Ache e corrija.",
+          "modo": "achar-erro",
+          "frase": "A professora ficou meia preocupada com a turma.",
+          "trechoErrado": "meia",
+          "opcoes": [
+            "meio",
+            "meia"
+          ],
+          "correta": "meio",
+          "explicacao": "\"Meio\" no sentido de \"um pouco\" é advérbio: não varia."
+        },
+        {
+          "id": "m-lc54-d",
+          "titulo": "Menos",
+          "enunciado": "Uma palavra está errada. Ache e corrija.",
+          "modo": "achar-erro",
+          "frase": "Hoje tive menas dúvidas na aula de Lógica.",
+          "trechoErrado": "menas",
+          "opcoes": [
+            "menos",
+            "menas"
+          ],
+          "correta": "menos",
+          "explicacao": "\"Menos\" é invariável — \"menas\" não existe na norma padrão."
+        }
+      ]
+    },
+    {
+      "id": "frase-lab-LC5.5",
+      "motor": "frase-lab",
+      "missoes": [
+        {
+          "id": "m-lc55-a",
+          "titulo": "Vocativo",
+          "enunciado": "Escolha a frase pontuada corretamente.",
+          "modo": "escolher-forma",
+          "frase": "___ posso entregar a lista amanhã?",
+          "opcoes": [
+            "Professor,",
+            "Professor"
+          ],
+          "correta": "Professor,",
+          "explicacao": "É um chamado (vocativo): sempre separado por vírgula."
+        },
+        {
+          "id": "m-lc55-b",
+          "titulo": "Sujeito e verbo",
+          "enunciado": "Qual versão está pontuada corretamente?",
+          "modo": "escolher-forma",
+          "frase": "___",
+          "opcoes": [
+            "Os alunos do primeiro período estudam à noite.",
+            "Os alunos do primeiro período, estudam à noite.",
+            "Os alunos, do primeiro período estudam à noite."
+          ],
+          "correta": "Os alunos do primeiro período estudam à noite.",
+          "explicacao": "Sujeito (\"Os alunos do primeiro período\") e verbo (\"estudam\") não se separam por vírgula."
+        },
+        {
+          "id": "m-lc55-c",
+          "titulo": "Antes de mas",
+          "enunciado": "Escolha a forma correta.",
+          "modo": "escolher-forma",
+          "frase": "Estudei a semana toda ___ não terminei a lista.",
+          "opcoes": [
+            ", mas",
+            "mas,",
+            "mas"
+          ],
+          "correta": ", mas",
+          "explicacao": "Conjunção adversativa (\"mas\") pede vírgula antes."
+        },
+        {
+          "id": "m-lc55-d",
+          "titulo": "Verbo e complemento",
+          "enunciado": "Qual versão está pontuada corretamente?",
+          "modo": "escolher-forma",
+          "frase": "___",
+          "opcoes": [
+            "O grupo entregou, o relatório ontem.",
+            "O grupo entregou o relatório ontem.",
+            "O grupo, entregou o relatório ontem."
+          ],
+          "correta": "O grupo entregou o relatório ontem.",
+          "explicacao": "Sem vírgula entre sujeito e verbo, nem entre verbo (\"entregou\") e complemento (\"o relatório\")."
+        }
+      ]
+    },
+    {
+      "id": "frase-lab-LC5.6",
+      "motor": "frase-lab",
+      "missoes": [
+        {
+          "id": "m-lc56-a",
+          "titulo": "Oposição",
+          "enunciado": "Escolha o conectivo que mantém o sentido.",
+          "modo": "escolher-forma",
+          "frase": "O programa compilou sem erros; ___, a saída estava errada.",
+          "opcoes": [
+            "portanto",
+            "porém",
+            "além disso"
+          ],
+          "correta": "porém",
+          "explicacao": "A 2ª ideia contraria a expectativa da 1ª → oposição: \"porém\"."
+        },
+        {
+          "id": "m-lc56-b",
+          "titulo": "Conclusão",
+          "enunciado": "Escolha o conectivo que mantém o sentido.",
+          "modo": "escolher-forma",
+          "frase": "Fiz todas as listas de exercícios; ___, estou preparado para a prova.",
+          "opcoes": [
+            "portanto",
+            "porém",
+            "pois"
+          ],
+          "correta": "portanto",
+          "explicacao": "A 2ª ideia é consequência da 1ª → conclusão: \"portanto\"."
+        },
+        {
+          "id": "m-lc56-c",
+          "titulo": "Causa",
+          "enunciado": "Escolha o conectivo que mantém o sentido.",
+          "modo": "escolher-forma",
+          "frase": "Cheguei atrasado ___ o ônibus quebrou.",
+          "opcoes": [
+            "pois",
+            "portanto",
+            "contudo"
+          ],
+          "correta": "pois",
+          "explicacao": "A 2ª ideia explica a causa da 1ª → \"pois\"."
+        },
+        {
+          "id": "m-lc56-d",
+          "titulo": "Onde",
+          "enunciado": "Uma palavra está mal usada. Ache e corrija.",
+          "modo": "achar-erro",
+          "frase": "Foi uma aula onde aprendi muito sobre vetores.",
+          "trechoErrado": "onde",
+          "opcoes": [
+            "em que",
+            "onde"
+          ],
+          "correta": "em que",
+          "explicacao": "Aula não é lugar físico: \"uma aula em que aprendi\"."
+        }
+      ]
+    },
+    {
+      "id": "frase-lab-LC5.7",
+      "motor": "frase-lab",
+      "missoes": [
+        {
+          "id": "m-lc57-a",
+          "titulo": "Inferência",
+          "enunciado": "Texto: \"Desde que adotou revisões semanais, a turma reduziu as reprovações.\" Complete a conclusão que o texto permite.",
+          "modo": "escolher-forma",
+          "frase": "O texto sugere que as revisões semanais ___ o desempenho da turma.",
+          "opcoes": [
+            "melhoraram",
+            "pioraram",
+            "não mudaram"
+          ],
+          "correta": "melhoraram",
+          "explicacao": "Menos reprovações após as revisões → o texto permite inferir melhora."
+        },
+        {
+          "id": "m-lc57-b",
+          "titulo": "Extrapolação",
+          "enunciado": "Texto: \"Muitos alunos usam o celular para estudar.\" Qual palavra deixa a conclusão FIEL ao texto?",
+          "modo": "escolher-forma",
+          "frase": "___ alunos usam o celular para estudar.",
+          "opcoes": [
+            "Muitos",
+            "Todos",
+            "Nenhum"
+          ],
+          "correta": "Muitos",
+          "explicacao": "\"Todos\" extrapola: o texto diz \"muitos\", não \"todos\"."
+        },
+        {
+          "id": "m-lc57-c",
+          "titulo": "Resumo vs. resenha",
+          "enunciado": "Complete a definição.",
+          "modo": "escolher-forma",
+          "frase": "Um texto que resume a obra e acrescenta avaliação crítica é uma ___.",
+          "opcoes": [
+            "resenha",
+            "paráfrase",
+            "citação"
+          ],
+          "correta": "resenha",
+          "explicacao": "Resenha = resumo + avaliação crítica."
+        },
+        {
+          "id": "m-lc57-d",
+          "titulo": "Resumo fiel",
+          "enunciado": "Uma palavra deixa este resumo com opinião pessoal. Ache e troque por uma forma neutra.",
+          "modo": "achar-erro",
+          "frase": "O autor apresenta uma tese genial: testar cedo economiza tempo.",
+          "trechoErrado": "genial:",
+          "opcoes": [
+            "central:",
+            "genial:",
+            "incrível:"
+          ],
+          "correta": "central:",
+          "explicacao": "Resumo não traz juízo de valor (\"genial\", \"incrível\"). \"Tese central\" só descreve o texto."
+        }
+      ]
+    },
+    {
+      "id": "frase-lab-LC5.8",
+      "motor": "frase-lab",
+      "missoes": [
+        {
+          "id": "m-lc58-a",
+          "titulo": "tem ou têm?",
+          "enunciado": "O sujeito está no singular ou no plural? Escolha a forma certa.",
+          "modo": "escolher-forma",
+          "frase": "Os alunos ___ prova de lógica amanhã.",
+          "opcoes": [
+            "têm",
+            "tem",
+            "tém"
+          ],
+          "correta": "têm",
+          "explicacao": "Sujeito no plural (os alunos) pede têm, com circunflexo."
+        },
+        {
+          "id": "m-lc58-b",
+          "titulo": "a gente ou agente?",
+          "enunciado": "A frase fala de \"nós\". Qual forma usar?",
+          "modo": "escolher-forma",
+          "frase": "Amanhã ___ revisa a matéria juntos.",
+          "opcoes": [
+            "a gente",
+            "agente"
+          ],
+          "correta": "a gente",
+          "explicacao": "A gente (= nós) é separado. Agente é quem age, como agente de saúde."
+        },
+        {
+          "id": "m-lc58-c",
+          "titulo": "Grafia junta demais",
+          "enunciado": "Uma palavra está escrita junta quando deveria ser separada. Ache e corrija.",
+          "modo": "achar-erro",
+          "frase": "Derrepente o código compilou sem nenhum erro.",
+          "trechoErrado": "Derrepente",
+          "opcoes": [
+            "De repente",
+            "Derrepente",
+            "Di repente"
+          ],
+          "correta": "De repente",
+          "explicacao": "De repente é sempre separado. \"Derrepente\" não existe."
+        },
+        {
+          "id": "m-lc58-d",
+          "titulo": "Proparoxítona sem acento",
+          "enunciado": "Uma palavra perdeu o acento. Ache e corrija.",
+          "modo": "achar-erro",
+          "frase": "O professor explicou a logica da questão.",
+          "trechoErrado": "logica",
+          "opcoes": [
+            "lógica",
+            "logica",
+            "lôgica"
+          ],
+          "correta": "lógica",
+          "explicacao": "Ló-gi-ca é proparoxítona: sempre acentuada."
+        },
+        {
+          "id": "m-lc58-e",
+          "titulo": "Com certeza",
+          "enunciado": "Ache a expressão escrita errada e corrija.",
+          "modo": "achar-erro",
+          "frase": "Concerteza vou revisar antes da prova.",
+          "trechoErrado": "Concerteza",
+          "opcoes": [
+            "Com certeza",
+            "Concerteza",
+            "Comcerteza"
+          ],
+          "correta": "Com certeza",
+          "explicacao": "Com certeza é separado, com m antes do c."
+        }
+      ]
+    },
+    {
+      "id": "frase-lab-LC5.9",
+      "motor": "frase-lab",
+      "missoes": [
+        {
+          "id": "m-lc59-a",
+          "titulo": "Conectivo de oposição",
+          "enunciado": "A segunda parte contrasta com a primeira. Escolha o conectivo.",
+          "modo": "escolher-forma",
+          "frase": "Estudar um pouco todo dia ajuda a fixar o conteúdo; ___, revisar só na véspera costuma falhar.",
+          "opcoes": [
+            "por outro lado",
+            "portanto",
+            "porque"
+          ],
+          "correta": "por outro lado",
+          "explicacao": "Por outro lado introduz um contraste entre as duas ideias."
+        },
+        {
+          "id": "m-lc59-b",
+          "titulo": "Conectivo de conclusão",
+          "enunciado": "A segunda parte é uma conclusão da primeira. Escolha o conectivo.",
+          "modo": "escolher-forma",
+          "frase": "O laboratório passou a ficar cheio à noite; ___, abrir nesse horário foi uma boa decisão.",
+          "opcoes": [
+            "portanto",
+            "entretanto",
+            "embora"
+          ],
+          "correta": "portanto",
+          "explicacao": "Portanto introduz a conclusão tirada do fato anterior."
+        },
+        {
+          "id": "m-lc59-c",
+          "titulo": "Marca da fala",
+          "enunciado": "Uma palavra é típica da fala e não cabe num trabalho. Ache e troque.",
+          "modo": "achar-erro",
+          "frase": "O resultado foi tipo melhor do que o esperado.",
+          "trechoErrado": "tipo",
+          "opcoes": [
+            "bem",
+            "tipo",
+            "né"
+          ],
+          "correta": "bem",
+          "explicacao": "\"Tipo\" é marca da fala. No texto escrito, \"bem melhor\" diz o mesmo de forma adequada."
+        }
+      ]
+    }
+  ]
+}

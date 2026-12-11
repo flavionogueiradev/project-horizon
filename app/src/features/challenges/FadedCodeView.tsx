@@ -67,7 +67,7 @@ export function FadedCodeView({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 font-mono text-xs sm:text-sm leading-relaxed text-[var(--text-primary)] whitespace-pre-wrap overflow-x-auto">
+      <div className={`rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 ${challenge.payload.linguagem === 'pt' ? 'font-sans text-sm sm:text-base' : 'font-mono text-xs sm:text-sm'} leading-relaxed text-[var(--text-primary)] whitespace-pre-wrap overflow-x-auto`}>
         {parts.map((part, idx) => {
           const m = /^\{\{([^{}]+)\}\}$/.exec(part);
           if (!m) return <span key={idx}>{part}</span>;

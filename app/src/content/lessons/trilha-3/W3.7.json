@@ -1,0 +1,191 @@
+{
+  "id": "W3.7",
+  "trilha": "web-1",
+  "sprint": 4,
+  "titulo": "JS de Verdade: funções, arrays e laços (push, for...of, map e filter)",
+  "tempoEstimadoMin": 30,
+  "objetivoPratico": "Escrever funções em JS, guardar dados em arrays e percorrê-los com for, for...of, map e filter.",
+  "ganchoCuriosidade": "Se você já viu C, metade do JS já é seu: if, for e while têm a mesma cara. A diferença é que o array cresce sozinho.",
+  "termosChave": [
+    {
+      "pt": "Função",
+      "en": "Function",
+      "definicaoCurta": "function dobro(n) { return n * 2; } ou a forma curta const dobro = (n) => n * 2;"
+    },
+    {
+      "pt": "Array",
+      "en": "Array",
+      "definicaoCurta": "Lista ordenada que começa no índice 0 e cresce com push. O tamanho fica em .length."
+    },
+    {
+      "pt": "map e filter",
+      "en": "map and filter",
+      "definicaoCurta": "map transforma cada item e devolve um array do mesmo tamanho; filter mantém só os itens que passam no teste."
+    },
+    {
+      "pt": "Template String",
+      "en": "Template Literal",
+      "definicaoCurta": "Texto entre crases com valores embutidos: `Média: ${media}`."
+    }
+  ],
+  "analogia": {
+    "titulo": "Lista de compras que estica sozinha",
+    "texto": "Em C o vetor é uma caixa de tamanho fixo. Em JS o array é uma lista de compras: você vai anotando no fim (push) e ele estica. Funções são receitas que você chama pelo nome sempre que precisar.",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "O mesmo conceito em C e em JavaScript",
+        "colunas": [
+          "Conceito",
+          "C",
+          "JavaScript"
+        ],
+        "linhas": [
+          [
+            "Variável",
+            "int x = 5;",
+            "let x = 5;"
+          ],
+          [
+            "Constante",
+            "#define MAX 10",
+            "const MAX = 10;"
+          ],
+          [
+            "Vetor/array",
+            "int v[3] = {1, 2, 3};",
+            "const v = [1, 2, 3];"
+          ],
+          [
+            "Tamanho",
+            "você guarda em n",
+            "v.length"
+          ],
+          [
+            "Adicionar no fim",
+            "não dá (tamanho fixo)",
+            "v.push(4);"
+          ],
+          [
+            "Função",
+            "int dobro(int x)",
+            "function dobro(x)"
+          ],
+          [
+            "Imprimir",
+            "printf(\"%d\", x);",
+            "console.log(x);"
+          ]
+        ]
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "map x filter",
+        "esquerda": {
+          "rotulo": "map (transformar)",
+          "simbolo": "v.map(n => n * 2)",
+          "definicao": "Aplica a função em cada item. O array novo tem o MESMO tamanho.",
+          "exemplo": "[1, 2, 3].map(n => n * 2) → [2, 4, 6]"
+        },
+        "direita": {
+          "rotulo": "filter (selecionar)",
+          "simbolo": "v.filter(n => n > 1)",
+          "definicao": "Mantém só os itens em que o teste dá true. Pode sobrar menos itens.",
+          "exemplo": "[1, 2, 3].filter(n => n > 1) → [2, 3]"
+        }
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "Três jeitos de percorrer um array: o for clássico (for (let i = 0; i < v.length; i++)), igual ao C; o for...of (for (const item of v)), quando você só precisa do valor; e map/filter, quando quer gerar um array novo.",
+          "Use const por padrão e let só quando a variável vai mudar. Um array const ainda aceita push: o que não pode é trocar a lista inteira por outra."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "web-flow-mini",
+    "configId": "web-flow-W3.7",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D3.7-predict-filter",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Média e lista de aprovados com funções e arrays",
+      "linguagem": "js",
+      "codigoOuExpressao": "function media(notas) {\n  let soma = 0;\n  for (const n of notas) {\n    soma += n;\n  }\n  return soma / notas.length;\n}\n\nconst turma = [7, 4.5, 9, 6];\nconst aprovados = turma.filter((n) => n >= 6);\nconsole.log(`Média: ${media(turma).toFixed(1)}`);\nconsole.log(`Aprovados: ${aprovados.length}`);",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "for...of entrega cada valor do array direto em n, sem precisar de índice."
+        },
+        {
+          "linha": 6,
+          "explicacao": "notas.length dá o tamanho; em C você teria que guardar isso numa variável."
+        },
+        {
+          "linha": 10,
+          "explicacao": "filter cria um array novo só com as notas >= 6: [7, 9, 6]."
+        },
+        {
+          "linha": 11,
+          "explicacao": "Template string com crases: ${...} encaixa o valor no texto. Saída: Média: 6.6."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D3.7-faded-media"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D3.7-p5-bug-sem-return"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Qual a diferença entre o resultado de notas.map(n => n >= 6) e notas.filter(n => n >= 6)? Explique com o array [4, 7, 9].",
+    "pontosChaveMonitoria": [
+      "Arrays em JS começam no índice 0, como em C, mas crescem com push e sabem o próprio tamanho (.length).",
+      "Função sem return devolve undefined.",
+      "map devolve um array do mesmo tamanho; filter devolve só os itens aprovados no teste.",
+      "Prefira const; use let só para valores que mudam, como acumuladores."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-w37-func",
+        "titulo": "Funções com return",
+        "criterio": "Escrevo funções em JS (normal e arrow) que devolvem valores."
+      },
+      {
+        "id": "chk-w37-arr",
+        "titulo": "Arrays e laços",
+        "criterio": "Adiciono itens com push e percorro com for clássico e for...of."
+      },
+      {
+        "id": "chk-w37-map",
+        "titulo": "map e filter",
+        "criterio": "Sei escolher entre map e filter e prever o tamanho do array resultante."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "W3.7-base-1",
+        "frente": "Quanto dá [4, 7, 9].filter(n => n >= 6)? E [4, 7, 9].map(n => n >= 6)?",
+        "verso": "filter → [7, 9]. map → [false, true, true] (mesmo tamanho, com o resultado do teste).",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "W3.7-base-2",
+        "frente": "O que uma função JS devolve se você esquecer o return?",
+        "verso": "undefined.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "W3.7-base-3",
+        "frente": "Como adicionar um item no fim de um array JS e descobrir o tamanho dele?",
+        "verso": "lista.push(item) e lista.length.",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

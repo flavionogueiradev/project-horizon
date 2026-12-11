@@ -1,0 +1,157 @@
+{
+  "id": "A2.11",
+  "trilha": "algoritmos-1",
+  "sprint": 4,
+  "titulo": "Matrizes 2D em C (linha × coluna e for aninhado)",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Declarar, preencher e percorrer matrizes m[linhas][colunas] com dois laços for, incluindo somas e diagonais.",
+  "ganchoCuriosidade": "Uma matriz é só um vetor de vetores: m[1][2] quer dizer linha 1, coluna 2. Trocar a ordem dos índices é o erro nº 1 da prova.",
+  "termosChave": [
+    {
+      "pt": "Matriz",
+      "en": "2D Array",
+      "definicaoCurta": "Tabela de valores do mesmo tipo acessada por dois índices: m[linha][coluna], ambos começando em 0."
+    },
+    {
+      "pt": "Laço Aninhado",
+      "en": "Nested Loop",
+      "definicaoCurta": "Um for dentro de outro: o de fora anda nas linhas (i) e o de dentro nas colunas (j)."
+    },
+    {
+      "pt": "Diagonal Principal",
+      "en": "Main Diagonal",
+      "definicaoCurta": "Posições onde i == j, como m[0][0], m[1][1] e m[2][2]."
+    }
+  ],
+  "analogia": {
+    "titulo": "Poltronas do cinema: fileira e assento",
+    "texto": "No cinema o ingresso diz fileira e assento. Na matriz é igual: o primeiro índice é a linha (fileira) e o segundo é a coluna (assento). Para visitar todas as poltronas, você anda fileira por fileira e, em cada uma, assento por assento.",
+    "blocosExplicativos": [
+      {
+        "tipo": "codigo-comparativo",
+        "titulo": "Lista de listas em Python → matriz em C",
+        "origemLinguagem": "python",
+        "codigoOrigem": "m = [[1, 2, 3],\n     [4, 5, 6]]\nfor i in range(2):\n    for j in range(3):\n        print(m[i][j], end=\" \")\n    print()",
+        "codigoC": "int m[2][3] = {{1, 2, 3},\n               {4, 5, 6}};\nfor (int i = 0; i < 2; i++) {\n    for (int j = 0; j < 3; j++) {\n        printf(\"%d \", m[i][j]);\n    }\n    printf(\"\\n\");\n}",
+        "observacao": "int m[2][3] tem 2 linhas e 3 colunas. i vai de 0 a 1 e j vai de 0 a 2. O printf(\"\\n\") fica fora do for de dentro para quebrar a linha só no fim de cada linha."
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Diagonal principal x diagonal secundária (matriz n × n)",
+        "esquerda": {
+          "rotulo": "Diagonal principal",
+          "simbolo": "i == j",
+          "definicao": "Vai do canto superior esquerdo ao inferior direito.",
+          "exemplo": "Em 3×3: m[0][0], m[1][1], m[2][2]"
+        },
+        "direita": {
+          "rotulo": "Diagonal secundária",
+          "simbolo": "i + j == n - 1",
+          "definicao": "Vai do canto superior direito ao inferior esquerdo.",
+          "exemplo": "Em 3×3: m[0][2], m[1][1], m[2][0]"
+        }
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Regiões da matriz quadrada (caem muito em exercício)",
+        "colunas": [
+          "Região",
+          "Condição no if"
+        ],
+        "linhas": [
+          [
+            "Diagonal principal",
+            "i == j"
+          ],
+          [
+            "Acima da principal",
+            "j > i"
+          ],
+          [
+            "Abaixo da principal",
+            "i > j"
+          ],
+          [
+            "Diagonal secundária",
+            "i + j == n - 1"
+          ]
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-A2.11",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D2.11-predict-indice",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Lendo uma matriz 3×3 e somando cada linha",
+      "linguagem": "c",
+      "codigoOuExpressao": "int m[3][3];\nfor (int i = 0; i < 3; i++)\n    for (int j = 0; j < 3; j++)\n        scanf(\"%d\", &m[i][j]);\nfor (int i = 0; i < 3; i++) {\n    int somaLinha = 0;\n    for (int j = 0; j < 3; j++) {\n        somaLinha += m[i][j];\n    }\n    printf(\"Linha %d: %d\\n\", i, somaLinha);\n}",
+      "anotacoesLinha": [
+        {
+          "linha": 4,
+          "explicacao": "Cada posição recebe & na leitura, igual a uma variável comum: &m[i][j]."
+        },
+        {
+          "linha": 6,
+          "explicacao": "somaLinha volta a 0 no começo de cada linha; se ficasse fora do for, acumularia tudo."
+        },
+        {
+          "linha": 10,
+          "explicacao": "O printf fica no for de fora: imprime uma vez por linha, depois de somar as colunas."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D2.11-faded-leitura"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D2.11-p5-bug-limite-coluna"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Em int m[3][4], quantas linhas e colunas existem, qual é o último elemento válido e por que somaLinha precisa zerar dentro do primeiro for?",
+    "pontosChaveMonitoria": [
+      "m[L][C]: primeiro índice é linha, segundo é coluna; ambos começam em 0.",
+      "Percorra com i < linhas no for de fora e j < colunas no de dentro, usando as dimensões declaradas.",
+      "Diagonal principal: i == j. Secundária: i + j == n - 1.",
+      "Acumuladores por linha zeram dentro do for de fora; acumuladores gerais ficam antes dos laços."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-a211-idx",
+        "titulo": "Linha e coluna",
+        "criterio": "Leio m[i][j] como linha i, coluna j sem trocar a ordem."
+      },
+      {
+        "id": "chk-a211-for",
+        "titulo": "For aninhado",
+        "criterio": "Preencho e imprimo uma matriz qualquer com dois for usando os limites certos."
+      },
+      {
+        "id": "chk-a211-diag",
+        "titulo": "Diagonais",
+        "criterio": "Somo a diagonal principal e a secundária de uma matriz n × n."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "A2.11-base-1",
+        "frente": "Em int m[2][3], qual é o último elemento válido?",
+        "verso": "m[1][2]: 2 linhas (0 e 1) e 3 colunas (0, 1 e 2).",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "A2.11-base-2",
+        "frente": "Qual condição identifica a diagonal secundária de uma matriz n × n?",
+        "verso": "i + j == n - 1. Em 3×3: m[0][2], m[1][1] e m[2][0].",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

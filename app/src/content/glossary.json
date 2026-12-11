@@ -519,6 +519,118 @@
       "pt": "Técnica Feynman (Autoexplicação)",
       "en": "Feynman Self-Explanation",
       "definicaoCurta": "Explicar um conceito de forma simples em 1 frase própria para eliminar a Ilusão de Fluência."
+    },
+    {
+      "id": "pt-porques",
+      "trilha": "portugues",
+      "microLicao": "LC5.1",
+      "pt": "Os 4 porquês",
+      "en": "Why / because / the reason",
+      "definicaoCurta": "por que (pergunta), porque (causa), por quê (fim de frase), porquê (substantivo)."
+    },
+    {
+      "id": "pt-crase",
+      "trilha": "portugues",
+      "microLicao": "LC5.2",
+      "pt": "Crase",
+      "en": "Crasis (a + a fusion)",
+      "definicaoCurta": "Fusão da preposição \"a\" com o artigo \"a\": troque por masculino; se virar \"ao\", tem crase."
+    },
+    {
+      "id": "pt-impessoal",
+      "trilha": "portugues",
+      "microLicao": "LC5.3",
+      "pt": "Verbo impessoal (haver/fazer)",
+      "en": "Impersonal verb",
+      "definicaoCurta": "Haver = existir e fazer (tempo) ficam no singular: \"havia erros\", \"faz dois anos\"."
+    },
+    {
+      "id": "pt-concordancia",
+      "trilha": "portugues",
+      "microLicao": "LC5.4",
+      "pt": "Concordância verbal",
+      "en": "Subject-verb agreement",
+      "definicaoCurta": "O verbo acompanha o sujeito, mesmo quando ele vem depois: \"faltam dois dias\"."
+    },
+    {
+      "id": "pt-vocativo",
+      "trilha": "portugues",
+      "microLicao": "LC5.5",
+      "pt": "Vocativo",
+      "en": "Vocative",
+      "definicaoCurta": "Chamado a alguém, sempre isolado por vírgula: \"Professor, posso entrar?\""
+    },
+    {
+      "id": "pt-coesao",
+      "trilha": "portugues",
+      "microLicao": "LC5.6",
+      "pt": "Coesão",
+      "en": "Cohesion",
+      "definicaoCurta": "Ligação entre partes do texto feita por conectivos e retomadas."
+    },
+    {
+      "id": "pt-inferencia",
+      "trilha": "portugues",
+      "microLicao": "LC5.7",
+      "pt": "Inferência x Extrapolação",
+      "en": "Inference vs. Overreach",
+      "definicaoCurta": "Inferência sai do texto; extrapolação vai além do que o texto diz."
+    },
+    {
+      "id": "c-funcao-retorno",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.9",
+      "pt": "Valor de Retorno",
+      "en": "Return Value",
+      "definicaoCurta": "O que a função devolve com return para quem a chamou."
+    },
+    {
+      "id": "c-terminador-nulo",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.10",
+      "pt": "Terminador Nulo",
+      "en": "Null Terminator",
+      "definicaoCurta": "O caractere \\0 que marca o fim de uma string em C."
+    },
+    {
+      "id": "c-matriz",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.11",
+      "pt": "Matriz",
+      "en": "2D Array",
+      "definicaoCurta": "Tabela acessada por m[linha][coluna], com índices começando em 0."
+    },
+    {
+      "id": "web-array-js",
+      "trilha": "web-1",
+      "microLicao": "W3.7",
+      "pt": "map x filter",
+      "en": "map vs. filter",
+      "definicaoCurta": "map transforma cada item (mesmo tamanho); filter mantém só os que passam no teste."
+    },
+    {
+      "id": "web-create-element",
+      "trilha": "web-1",
+      "microLicao": "W3.8",
+      "pt": "Criar Elemento",
+      "en": "createElement",
+      "definicaoCurta": "Cria um elemento HTML pelo JS; ele só aparece na tela depois do appendChild."
+    },
+    {
+      "id": "pt-silaba-tonica",
+      "trilha": "portugues",
+      "microLicao": "LC5.8",
+      "pt": "Sílaba Tônica",
+      "en": "Stressed Syllable",
+      "definicaoCurta": "A sílaba falada mais forte; define se a palavra é oxítona, paroxítona ou proparoxítona."
+    },
+    {
+      "id": "pt-topico-frasal",
+      "trilha": "portugues",
+      "microLicao": "LC5.9",
+      "pt": "Tópico Frasal",
+      "en": "Topic Sentence",
+      "definicaoCurta": "Frase que apresenta a ideia central de um parágrafo."
     }
   ]
 }

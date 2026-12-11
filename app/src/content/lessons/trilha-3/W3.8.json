@@ -1,0 +1,163 @@
+{
+  "id": "W3.8",
+  "trilha": "web-1",
+  "sprint": 4,
+  "titulo": "Mini-projeto: Lista de Tarefas no DOM (createElement, textContent e appendChild)",
+  "tempoEstimadoMin": 35,
+  "objetivoPratico": "Montar uma lista de tarefas que adiciona e remove itens na tela usando formulário, eventos e criação de elementos.",
+  "ganchoCuriosidade": "Quase todo trabalho de Web I é o mesmo ciclo: selecionar, escutar, criar e mostrar. Dominando a lista de tarefas, você domina o resto.",
+  "termosChave": [
+    {
+      "pt": "Criar Elemento",
+      "en": "createElement",
+      "definicaoCurta": "document.createElement('li') cria um elemento novo na memória, ainda fora da tela."
+    },
+    {
+      "pt": "Inserir na Página",
+      "en": "appendChild",
+      "definicaoCurta": "pai.appendChild(filho) coloca o elemento criado dentro de outro, e ele aparece na tela."
+    },
+    {
+      "pt": "textContent x innerHTML",
+      "en": "textContent vs. innerHTML",
+      "definicaoCurta": "textContent mostra texto puro (seguro); innerHTML interpreta tags HTML (perigoso com texto do usuário)."
+    },
+    {
+      "pt": "Remover Elemento",
+      "en": "remove()",
+      "definicaoCurta": "elemento.remove() tira o elemento da página."
+    }
+  ],
+  "analogia": {
+    "titulo": "Quadro de recados",
+    "texto": "Você escreve o recado num papel (createElement), preenche o texto (textContent) e cola no quadro (appendChild). Para tirar, arranca o papel (remove). O formulário é a caneta: cada envio gera um recado novo.",
+    "blocosExplicativos": [
+      {
+        "tipo": "degraus",
+        "titulo": "O ciclo da lista de tarefas, passo a passo",
+        "passos": [
+          {
+            "esquerda": "const form = document.querySelector('#form');",
+            "direitaTag": "1. Selecionar"
+          },
+          {
+            "esquerda": "form.addEventListener('submit', (e) => { ... });",
+            "direitaTag": "2. Escutar"
+          },
+          {
+            "esquerda": "e.preventDefault();",
+            "direitaTag": "3. Não recarregar"
+          },
+          {
+            "esquerda": "const li = document.createElement('li');",
+            "direitaTag": "4. Criar"
+          },
+          {
+            "esquerda": "li.textContent = input.value;",
+            "direitaTag": "5. Preencher"
+          },
+          {
+            "esquerda": "lista.appendChild(li);",
+            "direitaTag": "6. Mostrar"
+          }
+        ],
+        "conclusao": "Selecionar → escutar → criar → mostrar. Esse ciclo aparece em formulário, carrinho, comentários e quase todo exercício de DOM."
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "textContent x innerHTML",
+        "esquerda": {
+          "rotulo": "textContent",
+          "simbolo": "li.textContent = texto;",
+          "definicao": "Mostra exatamente o que foi digitado, sem interpretar tags.",
+          "exemplo": "Digitar <b>oi</b> aparece assim mesmo, com os sinais < e >."
+        },
+        "direita": {
+          "rotulo": "innerHTML",
+          "simbolo": "li.innerHTML = texto;",
+          "definicao": "Interpreta o texto como HTML. Com texto do usuário, abre brecha para código malicioso (XSS).",
+          "exemplo": "Use só com HTML escrito por você, nunca com o que veio do input."
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "web-flow-mini",
+    "configId": "web-flow-W3.8",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D3.8-predict-render",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Lista de tarefas completa: adicionar e remover com clique",
+      "linguagem": "js",
+      "codigoOuExpressao": "const form = document.querySelector('#form-tarefa');\nconst input = document.querySelector('#nova-tarefa');\nconst lista = document.querySelector('#lista');\n\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  const texto = input.value.trim();\n  if (texto === '') return;\n  const li = document.createElement('li');\n  li.textContent = texto;\n  li.addEventListener('click', () => li.remove());\n  lista.appendChild(li);\n  input.value = '';\n});",
+      "anotacoesLinha": [
+        {
+          "linha": 6,
+          "explicacao": "Impede o formulário de recarregar a página e apagar a lista."
+        },
+        {
+          "linha": 8,
+          "explicacao": "trim() tira espaços; se sobrou texto vazio, a função para aqui e nada é adicionado."
+        },
+        {
+          "linha": 11,
+          "explicacao": "Cada li ganha seu próprio ouvinte: clicar nele remove só aquele item."
+        },
+        {
+          "linha": 13,
+          "explicacao": "Limpa o campo para a próxima tarefa."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D3.8-faded-lista"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D3.8-p5-classify-text-html"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Descreva, na ordem, o que acontece entre o usuário apertar Enter no formulário e a nova tarefa aparecer na tela.",
+    "pontosChaveMonitoria": [
+      "createElement cria o elemento na memória; ele só aparece depois do appendChild.",
+      "Use textContent para texto vindo do usuário; innerHTML só com HTML seu.",
+      "Sem e.preventDefault() o submit recarrega a página e a lista some.",
+      "Valide a entrada (trim e texto vazio) antes de criar o item."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-w38-ciclo",
+        "titulo": "Ciclo completo",
+        "criterio": "Monto do zero uma lista que adiciona itens com formulário."
+      },
+      {
+        "id": "chk-w38-remove",
+        "titulo": "Remover itens",
+        "criterio": "Faço cada item sumir ao ser clicado usando addEventListener e remove()."
+      },
+      {
+        "id": "chk-w38-seguro",
+        "titulo": "textContent seguro",
+        "criterio": "Sei explicar por que usar textContent com texto digitado pelo usuário."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "W3.8-base-1",
+        "frente": "Depois de document.createElement('li'), o item já aparece na tela?",
+        "verso": "Não. Ele só existe na memória até ser inserido com appendChild (ou append) em um elemento da página.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "W3.8-base-2",
+        "frente": "Por que usar textContent e não innerHTML para mostrar o que o usuário digitou?",
+        "verso": "textContent mostra texto puro. innerHTML interpreta tags e permite injetar código (XSS).",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

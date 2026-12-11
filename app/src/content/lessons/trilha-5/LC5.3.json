@@ -1,0 +1,157 @@
+{
+  "id": "LC5.3",
+  "trilha": "portugues",
+  "sprint": 2,
+  "titulo": "Há x A e os Verbos Impessoais (haver e fazer)",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Usar \"há\" para tempo passado e \"a\" para futuro/distância, e manter haver/fazer no singular.",
+  "ganchoCuriosidade": "\"Haviam muitos erros\" e \"fazem dois anos\" aparecem em quase todo trabalho — e custam ponto fácil.",
+  "termosChave": [
+    {
+      "pt": "Verbo impessoal",
+      "en": "Impersonal verb",
+      "definicaoCurta": "Verbo sem sujeito; fica sempre na 3ª pessoa do singular (há, houve, faz)."
+    },
+    {
+      "pt": "Haver = existir",
+      "en": "There is / there are",
+      "definicaoCurta": "\"Havia erros\" — haver no sentido de existir não vai para o plural."
+    },
+    {
+      "pt": "Tempo decorrido",
+      "en": "Elapsed time",
+      "definicaoCurta": "\"Há dois meses\" / \"faz dois meses\": tempo que já passou."
+    }
+  ],
+  "analogia": {
+    "titulo": "Relógio olhando para trás ou para frente",
+    "texto": "Imagine um relógio: se o ponteiro aponta para o PASSADO, use \"há\" (= faz): \"estudo C há dois meses\". Se aponta para o FUTURO ou mede DISTÂNCIA, use \"a\": \"a prova é daqui a duas semanas\", \"o prédio fica a 200 metros\".",
+    "blocosExplicativos": [
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Não confunda Há com A",
+        "esquerda": {
+          "rotulo": "Passado (= faz)",
+          "simbolo": "há",
+          "definicao": "Troque por \"faz\": se funcionar, é \"há\".",
+          "exemplo": "Programo há um ano (faz um ano)."
+        },
+        "direita": {
+          "rotulo": "Futuro ou distância",
+          "simbolo": "a",
+          "definicao": "Tempo que ainda vai chegar ou medida de distância.",
+          "exemplo": "A entrega é daqui a três dias."
+        }
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Haver e fazer impessoais",
+        "colunas": [
+          "Errado",
+          "Certo",
+          "Por quê"
+        ],
+        "linhas": [
+          [
+            "Haviam muitos erros",
+            "Havia muitos erros",
+            "Haver = existir: sem plural"
+          ],
+          [
+            "Houveram problemas",
+            "Houve problemas",
+            "Mesmo caso, no passado"
+          ],
+          [
+            "Fazem dois anos",
+            "Faz dois anos",
+            "Fazer indicando tempo: sem plural"
+          ],
+          [
+            "Devem haver soluções",
+            "Deve haver soluções",
+            "O auxiliar copia o impessoal"
+          ]
+        ]
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "Cuidado: \"existir\" NÃO é impessoal. \"Existem muitos erros\" está certo. Só \"haver\" (= existir) e \"fazer\" (tempo) ficam no singular.",
+          "\"Há dois anos atrás\" é redundante: use \"há dois anos\" ou \"dois anos atrás\"."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "frase-lab",
+    "configId": "frase-lab-LC5.3",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D5.3-predict-ha-a",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Corrigindo uma frase com haver",
+      "linguagem": "pt",
+      "codigoOuExpressao": "Frase: \"Haviam três bugs no sistema.\"\nTroque por \"existir\": \"Existiam três bugs.\" → haver = existir.\nHaver = existir é impessoal: fica no singular.\nCorreção: \"Havia três bugs no sistema.\"",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "O teste com \"existir\" só serve para descobrir o sentido; \"existir\" concorda, \"haver\" não."
+        },
+        {
+          "linha": 4,
+          "explicacao": "\"Três bugs\" não é sujeito de \"haver\" — por isso o verbo não vai para o plural."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D5.3-faded-impessoal"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D5.3-bug-relatorio"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique por que \"Existem erros\" está certo, mas \"Haviam erros\" está errado.",
+    "pontosChaveMonitoria": [
+      "Há = passado (troque por \"faz\"); a = futuro ou distância.",
+      "Haver (existir) e fazer (tempo) ficam no singular.",
+      "\"Existir\" é normal e concorda: \"existem erros\"."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-lc53-ha",
+        "titulo": "Há x A",
+        "criterio": "Decido pelo teste do \"faz\" sem hesitar."
+      },
+      {
+        "id": "chk-lc53-impessoal",
+        "titulo": "Haver e fazer",
+        "criterio": "Nunca escrevo \"haviam\", \"houveram\" ou \"fazem\" indicando tempo."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "LC5.3-base-1",
+        "frente": "\"Estudo C ___ dois meses\": há ou a?",
+        "verso": "\"Há\" — é tempo passado (dá para trocar por \"faz dois meses\").",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "LC5.3-base-2",
+        "frente": "\"Haviam muitos alunos na sala\" está certo?",
+        "verso": "Não. Haver = existir é impessoal: \"Havia muitos alunos\".",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "LC5.3-base-3",
+        "frente": "\"Existem\" ou \"Existe\" muitos erros?",
+        "verso": "\"Existem muitos erros\" — existir NÃO é impessoal e concorda com o sujeito.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

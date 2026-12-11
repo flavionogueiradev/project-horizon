@@ -468,6 +468,232 @@
         "correcaoCorretaIndex": 0,
         "avisoGccTraduzido": "Comportamento padrão HTML: submit recarrega a URL atual caso e.preventDefault() não seja chamado."
       }
+    },
+    {
+      "id": "D3.7-predict-filter",
+      "microLicao": "W3.7",
+      "trilha": "web-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja: quantas notas passam no filter?",
+      "enunciado": "O filter mantém só as notas maiores ou iguais a 6. O que aparece no console?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "filter devolve só os itens aprovados no teste: [8, 6]. O length desse array novo é 2.",
+      "cardRevisaoGerado": {
+        "frente": "Quanto vale [5, 8, 6].filter(n => n >= 6).length?",
+        "verso": "2: o filter mantém 8 e 6."
+      },
+      "payload": {
+        "linguagem": "js",
+        "codigo": "const notas = [5, 8, 6];\nconst aprovadas = notas.filter((n) => n >= 6);\nconsole.log(aprovadas.length);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "2",
+          "3",
+          "1",
+          "[8, 6]"
+        ],
+        "respostaEsperada": "2",
+        "linhaDestaque": 2,
+        "explicacaoAcerto": "Isso! aprovadas é [8, 6], com tamanho 2."
+      }
+    },
+    {
+      "id": "D3.7-faded-media",
+      "microLicao": "W3.7",
+      "trilha": "web-1",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete a função de média com array",
+      "enunciado": "Preencha a propriedade de tamanho, o método que adiciona no fim e o nome da função chamada.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "O tamanho do array é .length, push adiciona no fim e a chamada usa o nome da função: media(lista).",
+      "cardRevisaoGerado": {
+        "frente": "Qual propriedade dá o tamanho de um array JS e qual método adiciona um item no fim?",
+        "verso": ".length e .push(item)."
+      },
+      "payload": {
+        "linguagem": "js",
+        "codigoComLacunas": "function media(notas) {\n  let soma = 0;\n  for (const n of notas) {\n    soma += n;\n  }\n  return soma / notas.{{len}};\n}\n\nconst lista = [];\nlista.{{add}}(7);\nlista.push(9);\nconsole.log({{fn}}(lista)); // 8",
+        "lacunas": [
+          {
+            "id": "len",
+            "respostasAceitas": [
+              "length"
+            ],
+            "placeholder": "propriedade",
+            "dicaCurta": "Quantidade de itens do array."
+          },
+          {
+            "id": "add",
+            "respostasAceitas": [
+              "push"
+            ],
+            "placeholder": "método",
+            "dicaCurta": "Adiciona no fim do array."
+          },
+          {
+            "id": "fn",
+            "respostasAceitas": [
+              "media"
+            ],
+            "placeholder": "função",
+            "dicaCurta": "O nome da função definida acima."
+          }
+        ],
+        "explicacaoCompleta": "lista fica [7, 9]; media soma 16 e divide por lista.length (2): 8."
+      }
+    },
+    {
+      "id": "D3.7-p5-bug-sem-return",
+      "microLicao": "W3.7",
+      "trilha": "web-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 2,
+      "titulo": "Caça ao bug: a função devolve undefined",
+      "enunciado": "O console mostra undefined em vez de 8. Clique na linha com o problema e escolha a correção.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "A conta n * 2 é feita, mas o resultado não é devolvido. Sem return, a função devolve undefined.",
+      "cardRevisaoGerado": {
+        "frente": "Por que console.log(dobro(4)) mostra undefined quando a função só tem n * 2; no corpo?",
+        "verso": "Porque falta o return: a conta é feita e descartada. O certo é return n * 2;.",
+        "tituloArmadilha": "Esquecer o return em funções JS"
+      },
+      "payload": {
+        "linguagem": "js",
+        "codigo": "function dobro(n) {\n  n * 2;\n}\nconsole.log(dobro(4));",
+        "linhaBug": 2,
+        "opcoesCorrecao": [
+          "return n * 2;",
+          "console.log(n * 2);",
+          "let n = n * 2;"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Nenhum erro aparece no console: o código roda, mas uma função sem return devolve undefined."
+      }
+    },
+    {
+      "id": "D3.8-predict-render",
+      "microLicao": "W3.8",
+      "trilha": "web-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Preveja: quantos itens ficam na lista?",
+      "enunciado": "O código limpa a ul e cria um li para cada tarefa do array. Quantos filhos a lista tem no final?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "O array tem 3 tarefas depois do push. innerHTML = '' apaga o que havia antes, e o for cria 1 li por tarefa: 3.",
+      "cardRevisaoGerado": {
+        "frente": "Para que serve lista.innerHTML = '' antes de recriar os itens a partir de um array?",
+        "verso": "Apaga os itens antigos para não duplicar a lista quando ela é desenhada de novo."
+      },
+      "payload": {
+        "linguagem": "js",
+        "codigo": "const tarefas = ['Lógica', 'C'];\ntarefas.push('HTML');\nlista.innerHTML = '';\nfor (const t of tarefas) {\n  const li = document.createElement('li');\n  li.textContent = t;\n  lista.appendChild(li);\n}\nconsole.log(lista.children.length);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "3",
+          "2",
+          "6",
+          "0"
+        ],
+        "respostaEsperada": "3",
+        "linhaDestaque": 9,
+        "explicacaoAcerto": "Exato! A lista é limpa e redesenhada com 1 li por tarefa."
+      }
+    },
+    {
+      "id": "D3.8-faded-lista",
+      "microLicao": "W3.8",
+      "trilha": "web-1",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete o submit da lista de tarefas",
+      "enunciado": "Preencha os 3 métodos/propriedades que criam o item, colocam o texto e mostram na tela.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "createElement cria, textContent preenche e appendChild coloca dentro da lista.",
+      "cardRevisaoGerado": {
+        "frente": "Quais 3 passos fazem um novo li aparecer numa lista via JS?",
+        "verso": "document.createElement('li'), li.textContent = texto e lista.appendChild(li)."
+      },
+      "payload": {
+        "linguagem": "js",
+        "codigoComLacunas": "form.addEventListener('submit', (e) => {\n  e.preventDefault();\n  const li = document.{{criar}}('li');\n  li.{{texto}} = input.value;\n  lista.{{add}}(li);\n  input.value = '';\n});",
+        "lacunas": [
+          {
+            "id": "criar",
+            "respostasAceitas": [
+              "createElement"
+            ],
+            "placeholder": "método",
+            "dicaCurta": "Cria um elemento HTML novo."
+          },
+          {
+            "id": "texto",
+            "respostasAceitas": [
+              "textContent"
+            ],
+            "placeholder": "propriedade",
+            "dicaCurta": "Texto puro, sem interpretar tags."
+          },
+          {
+            "id": "add",
+            "respostasAceitas": [
+              "appendChild",
+              "append"
+            ],
+            "placeholder": "método",
+            "dicaCurta": "Coloca o filho dentro do pai."
+          }
+        ],
+        "explicacaoCompleta": "createElement('li') + textContent + appendChild(li) fecham o ciclo criar → preencher → mostrar."
+      }
+    },
+    {
+      "id": "D3.8-p5-classify-text-html",
+      "microLicao": "W3.8",
+      "trilha": "web-1",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 3,
+      "titulo": "textContent ou innerHTML?",
+      "enunciado": "Para cada situação, escolha a propriedade mais adequada e segura.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Se o texto veio do usuário, use textContent. innerHTML só para HTML fixo escrito por você.",
+      "cardRevisaoGerado": {
+        "frente": "Quando é aceitável usar innerHTML?",
+        "verso": "Quando o HTML é fixo e escrito por você. Texto vindo do usuário vai sempre com textContent."
+      },
+      "payload": {
+        "categorias": [
+          "textContent",
+          "innerHTML"
+        ],
+        "itens": [
+          {
+            "id": "i1",
+            "texto": "Mostrar o nome que o usuário digitou no input",
+            "categoriaCorreta": "textContent",
+            "explicacao": "Texto do usuário: textContent evita injeção de código."
+          },
+          {
+            "id": "i2",
+            "texto": "Inserir um selo fixo seu, como '<strong>Novo!</strong>'",
+            "categoriaCorreta": "innerHTML",
+            "explicacao": "HTML fixo escrito por você precisa ser interpretado."
+          },
+          {
+            "id": "i3",
+            "texto": "Exibir um comentário enviado por um formulário",
+            "categoriaCorreta": "textContent",
+            "explicacao": "Conteúdo de terceiros nunca deve ser interpretado como HTML."
+          },
+          {
+            "id": "i4",
+            "texto": "Atualizar um contador como \"Tarefas: 3\"",
+            "categoriaCorreta": "textContent",
+            "explicacao": "É só texto; não há tag para interpretar."
+          }
+        ]
+      }
     }
   ]
 }

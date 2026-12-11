@@ -684,6 +684,317 @@
         "correcaoCorretaIndex": 0,
         "avisoGccTraduzido": "Undefined behavior / array subscript -1 is below array bounds [-Warray-bounds] quando i == 0."
       }
+    },
+    {
+      "id": "D2.9-predict-return-conta",
+      "microLicao": "A2.9",
+      "trilha": "algoritmos-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja: valor devolvido usado numa conta",
+      "enunciado": "A função soma devolve um valor que é usado numa conta no main. O que aparece na tela?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "soma(2, 3) devolve 5 e esse 5 entra na conta: 5 * 2 = 10. O valor do return pode ser usado como qualquer número.",
+      "cardRevisaoGerado": {
+        "frente": "O que acontece com o valor de return quando a chamada está dentro de uma conta, como soma(2, 3) * 2?",
+        "verso": "A chamada é substituída pelo valor devolvido (5), e a conta segue normalmente: 5 * 2 = 10."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int soma(int a, int b) {\n    return a + b;\n}\nint main(void) {\n    int t = soma(2, 3) * 2;\n    printf(\"%d\\n\", t);\n    return 0;\n}",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "10",
+          "5",
+          "7",
+          "Erro de compilação"
+        ],
+        "respostaEsperada": "10",
+        "linhaDestaque": 5,
+        "explicacaoAcerto": "Isso! soma(2, 3) vira 5 e depois é multiplicado por 2."
+      }
+    },
+    {
+      "id": "D2.9-faded-media",
+      "microLicao": "A2.9",
+      "trilha": "algoritmos-1",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete a função media",
+      "enunciado": "Preencha o tipo de retorno, a palavra que devolve o resultado e o nome usado na chamada.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Se a média pode ter casas decimais, o retorno é double. O resultado volta com return, e a chamada usa o mesmo nome da função.",
+      "cardRevisaoGerado": {
+        "frente": "Qual tipo de retorno usar numa função que calcula a média de duas notas como 7.0 e 8.5?",
+        "verso": "double: o resultado (7.75) tem parte decimal; com int ele seria truncado para 7."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "{{tipo}} media(double a, double b) {\n    {{ret}} (a + b) / 2;\n}\n\nint main(void) {\n    double m = {{chamada}}(7.0, 8.5);\n    printf(\"%.2lf\\n\", m);\n    return 0;\n}",
+        "lacunas": [
+          {
+            "id": "tipo",
+            "respostasAceitas": [
+              "double"
+            ],
+            "placeholder": "tipo",
+            "dicaCurta": "Tipo real de 64 bits."
+          },
+          {
+            "id": "ret",
+            "respostasAceitas": [
+              "return"
+            ],
+            "placeholder": "palavra-chave",
+            "dicaCurta": "Devolve o valor para quem chamou."
+          },
+          {
+            "id": "chamada",
+            "respostasAceitas": [
+              "media"
+            ],
+            "placeholder": "nome",
+            "dicaCurta": "O nome da função definida acima."
+          }
+        ],
+        "explicacaoCompleta": "double media(...) { return (a + b) / 2; } e a chamada media(7.0, 8.5) devolve 7.75, impresso como 7.75."
+      }
+    },
+    {
+      "id": "D2.9-p5-bug-sem-return",
+      "microLicao": "A2.9",
+      "trilha": "algoritmos-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: fatorial que imprime lixo",
+      "enunciado": "O programa deveria imprimir 120, mas mostra um número estranho. Clique na linha que precisa mudar e escolha a correção.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "A função calcula f, mas termina sem return. Uma função int precisa devolver o resultado com return f;.",
+      "cardRevisaoGerado": {
+        "frente": "O que o aviso \"control reaches end of non-void function\" quer dizer?",
+        "verso": "A função promete devolver um valor (não é void), mas chega ao fim sem return. Quem chamou recebe lixo.",
+        "tituloArmadilha": "Calcular o resultado e esquecer o return"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int fatorial(int n) {\n    int f = 1;\n    for (int i = 2; i <= n; i++) f = f * i;\n}\nint main(void) {\n    printf(\"%d\\n\", fatorial(5));\n    return 0;\n}",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "for (int i = 2; i <= n; i++) f = f * i; return f;",
+          "for (int i = 2; i < n; i++) f = f * i;",
+          "for (int i = 2; i <= n; i++) printf(\"%d\", f);"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "warning: control reaches end of non-void function → aviso: a função termina sem return, mesmo prometendo devolver int. O valor que chega no main é lixo.",
+        "dicaPrimeiroErro": "A conta está certa. Falta a função entregar o resultado."
+      }
+    },
+    {
+      "id": "D2.10-predict-strlen-sizeof",
+      "microLicao": "A2.10",
+      "trilha": "algoritmos-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja: strlen x tamanho do vetor",
+      "enunciado": "O vetor tem 20 posições, mas guarda a palavra \"casa\". O que o programa imprime?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "strlen conta só as letras até o \\0 (4). sizeof mede o vetor inteiro reservado (20 bytes).",
+      "cardRevisaoGerado": {
+        "frente": "Para char p[20] = \"casa\"; quanto valem strlen(p) e sizeof(p)?",
+        "verso": "strlen(p) = 4 (letras até o \\0). sizeof(p) = 20 (espaço reservado)."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "char p[20] = \"casa\";\nprintf(\"%d %d\\n\", (int)strlen(p), (int)sizeof(p));",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "4 20",
+          "5 20",
+          "4 4",
+          "20 20"
+        ],
+        "respostaEsperada": "4 20",
+        "linhaDestaque": 2,
+        "explicacaoAcerto": "Exato! strlen não conta o \\0, e sizeof mede o espaço reservado."
+      }
+    },
+    {
+      "id": "D2.10-faded-fgets",
+      "microLicao": "A2.10",
+      "trilha": "algoritmos-1",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete: ler nome completo, medir e comparar",
+      "enunciado": "Preencha as funções que leem a linha inteira, medem o texto e comparam com \"Maria\".",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "fgets lê com espaços, strlen mede e strcmp compara (devolve 0 quando os textos são iguais).",
+      "cardRevisaoGerado": {
+        "frente": "Quais funções leem uma linha com espaços, medem e comparam strings em C?",
+        "verso": "fgets(s, tam, stdin), strlen(s) e strcmp(a, b) == 0."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "char nome[50];\n{{ler}}(nome, 50, stdin);\nnome[strcspn(nome, \"\\n\")] = '\\0';\nprintf(\"%d letras\\n\", (int){{medir}}(nome));\nif ({{comparar}}(nome, \"Maria\") == 0) {\n    printf(\"Bem-vinda!\\n\");\n}",
+        "lacunas": [
+          {
+            "id": "ler",
+            "respostasAceitas": [
+              "fgets"
+            ],
+            "placeholder": "função",
+            "dicaCurta": "Lê a linha inteira, com espaços."
+          },
+          {
+            "id": "medir",
+            "respostasAceitas": [
+              "strlen"
+            ],
+            "placeholder": "função",
+            "dicaCurta": "Conta as letras até o \\0."
+          },
+          {
+            "id": "comparar",
+            "respostasAceitas": [
+              "strcmp"
+            ],
+            "placeholder": "função",
+            "dicaCurta": "Devolve 0 quando os textos são iguais."
+          }
+        ],
+        "explicacaoCompleta": "fgets lê \"Maria\\n\", a linha 3 troca o \\n por \\0, strlen dá 5 e strcmp(nome, \"Maria\") devolve 0."
+      }
+    },
+    {
+      "id": "D2.10-p5-bug-igual-string",
+      "microLicao": "A2.10",
+      "trilha": "algoritmos-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: a senha certa nunca entra",
+      "enunciado": "Mesmo digitando 1234, o acesso nunca é liberado. Clique na linha com o erro e escolha a correção.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Com == você compara o endereço do vetor senha com o endereço do texto \"1234\", que nunca são iguais. Use strcmp.",
+      "cardRevisaoGerado": {
+        "frente": "Por que if (senha == \"1234\") não funciona em C?",
+        "verso": "Porque == compara endereços de memória, não o conteúdo. O certo é strcmp(senha, \"1234\") == 0.",
+        "tituloArmadilha": "Comparar strings com =="
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "char senha[20];\nscanf(\"%19s\", senha);\nif (senha == \"1234\") {\n    printf(\"Acesso liberado\\n\");\n}",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "if (strcmp(senha, \"1234\") == 0) {",
+          "if (senha = \"1234\") {",
+          "if (senha == '1234') {"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "warning: comparison with string literal results in unspecified behavior → aviso: comparar com um texto entre aspas usando == compara endereços, e o resultado não é confiável."
+      }
+    },
+    {
+      "id": "D2.11-predict-indice",
+      "microLicao": "A2.11",
+      "trilha": "algoritmos-1",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 2,
+      "titulo": "Preveja: qual elemento é m[2][1]?",
+      "enunciado": "A matriz tem 3 linhas e 2 colunas. Qual valor é impresso?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "m[2][1] é linha 2 (a terceira, {5, 6}) e coluna 1 (a segunda): 6.",
+      "cardRevisaoGerado": {
+        "frente": "Em int m[3][2] = {{1, 2}, {3, 4}, {5, 6}}, quanto vale m[2][1]?",
+        "verso": "6: linha 2 é {5, 6} e coluna 1 é o segundo elemento dela."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int m[3][2] = {{1, 2}, {3, 4}, {5, 6}};\nprintf(\"%d\\n\", m[2][1]);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "6",
+          "4",
+          "5",
+          "Erro: fora da matriz"
+        ],
+        "respostaEsperada": "6",
+        "linhaDestaque": 2,
+        "explicacaoAcerto": "Isso! Linha 2 (terceira linha) e coluna 1 (segunda coluna)."
+      }
+    },
+    {
+      "id": "D2.11-faded-leitura",
+      "microLicao": "A2.11",
+      "trilha": "algoritmos-1",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete a leitura de uma matriz 3×4",
+      "enunciado": "Preencha os limites dos dois laços e o endereço usado no scanf.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "O for de fora vai até o número de linhas (3), o de dentro até o número de colunas (4), e o scanf recebe &m[i][j].",
+      "cardRevisaoGerado": {
+        "frente": "Para ler int m[3][4] com dois for, quais são os limites de i e j?",
+        "verso": "i < 3 (linhas) no for de fora e j < 4 (colunas) no de dentro, lendo com &m[i][j]."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "int m[3][4];\nfor (int i = 0; i < {{lin}}; i++) {\n    for (int j = 0; j < {{col}}; j++) {\n        scanf(\"%d\", {{end}});\n    }\n}",
+        "lacunas": [
+          {
+            "id": "lin",
+            "respostasAceitas": [
+              "3"
+            ],
+            "placeholder": "nº",
+            "dicaCurta": "Quantidade de linhas declarada."
+          },
+          {
+            "id": "col",
+            "respostasAceitas": [
+              "4"
+            ],
+            "placeholder": "nº",
+            "dicaCurta": "Quantidade de colunas declarada."
+          },
+          {
+            "id": "end",
+            "respostasAceitas": [
+              "&m[i][j]",
+              "&(m[i][j])"
+            ],
+            "placeholder": "endereço",
+            "dicaCurta": "Endereço da posição linha i, coluna j."
+          }
+        ],
+        "explicacaoCompleta": "for (i < 3) { for (j < 4) { scanf(\"%d\", &m[i][j]); } } visita as 12 posições."
+      }
+    },
+    {
+      "id": "D2.11-p5-bug-limite-coluna",
+      "microLicao": "A2.11",
+      "trilha": "algoritmos-1",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: uma coluna ficou com lixo",
+      "enunciado": "O código deveria zerar a matriz inteira, mas a última coluna continua com lixo. Ache a linha e corrija.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "A matriz tem 3 colunas (índices 0, 1 e 2), então o for de dentro precisa de j < 3.",
+      "cardRevisaoGerado": {
+        "frente": "Em int m[2][3], qual limite o for das colunas deve usar?",
+        "verso": "j < 3, o número de colunas declarado. Usar j < 2 pula a coluna 2; j <= 3 sai da matriz.",
+        "tituloArmadilha": "Trocar o limite de linhas pelo de colunas"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int m[2][3];\nfor (int i = 0; i < 2; i++) {\n    for (int j = 0; j < 2; j++) {\n        m[i][j] = 0;\n    }\n}",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "for (int j = 0; j < 3; j++) {",
+          "for (int j = 1; j <= 3; j++) {",
+          "for (int j = 0; j <= 3; j++) {"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Sem aviso do GCC: o código compila, mas é erro de lógica. Confira cada limite com as dimensões declaradas em m[2][3]."
+      }
     }
   ]
 }

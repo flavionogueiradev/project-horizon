@@ -3,7 +3,7 @@ import { TrailIdSchema } from './lesson.schema.ts';
 
 export const PredictCodePayloadSchema = z
   .object({
-    linguagem: z.enum(['c', 'logica', 'html', 'css', 'js']),
+    linguagem: z.enum(['c', 'logica', 'html', 'css', 'js', 'pt']),
     codigo: z.string().min(1),
     modoResposta: z.enum(['alternativas', 'texto']),
     alternativas: z.array(z.string().min(1)).min(2).optional(),
@@ -30,7 +30,7 @@ export type PredictCodePayload = z.infer<typeof PredictCodePayloadSchema>;
 
 export const BugHuntPayloadSchema = z
   .object({
-    linguagem: z.enum(['c', 'html', 'css', 'js']),
+    linguagem: z.enum(['c', 'html', 'css', 'js', 'pt']),
     codigo: z.string().min(1),
     linhaBug: z.number().int().positive(),
     opcoesCorrecao: z.array(z.string().min(1)).min(2),
@@ -58,7 +58,7 @@ export type ParsonsBlock = z.infer<typeof ParsonsBlockSchema>;
 
 export const ParsonsPayloadSchema = z
   .object({
-    linguagem: z.enum(['c', 'logica', 'html', 'css', 'js']),
+    linguagem: z.enum(['c', 'logica', 'html', 'css', 'js', 'pt']),
     blocos: z.array(ParsonsBlockSchema).min(2),
     ordemCorretaIds: z.array(z.string().min(1)).min(2),
     dicaOrdem: z.string().min(1),
@@ -125,7 +125,7 @@ export type FadedBlank = z.infer<typeof FadedBlankSchema>;
 
 export const FadedCodePayloadSchema = z
   .object({
-    linguagem: z.enum(['c', 'logica', 'html', 'css', 'js', 'git']),
+    linguagem: z.enum(['c', 'logica', 'html', 'css', 'js', 'git', 'pt']),
     codigoComLacunas: z.string().min(1),
     lacunas: z.array(FadedBlankSchema).min(1).max(3),
     explicacaoCompleta: z.string().min(1),
@@ -236,7 +236,7 @@ export const TruthTableConfigSchema = z.object({
 export type TruthTableConfig = z.infer<typeof TruthTableConfigSchema>;
 
 export const DryRunVariableSchema = z.object({
-  tipo: z.enum(['int', 'double', 'char', 'int[]']),
+  tipo: z.enum(['int', 'double', 'char', 'int[]', 'char[]', 'int[][]']),
   valor: z.string(),
   alterada: z.boolean().optional(),
 });
@@ -471,7 +471,7 @@ export type ModuloClockConfig = z.infer<typeof ModuloClockConfigSchema>;
 export const WebFlowMiniConfigSchema = z.object({
   id: z.string().min(1),
   motor: z.literal('web-flow-mini'),
-  variante: z.enum(['http-cycle', 'dom-events', 'semantic-form', 'vocab-monitoria']),
+  variante: z.enum(['http-cycle', 'dom-events', 'js-logica', 'semantic-form', 'vocab-monitoria']),
   missoes: z
     .array(
       z.object({
@@ -486,6 +486,42 @@ export const WebFlowMiniConfigSchema = z.object({
 });
 export type WebFlowMiniConfig = z.infer<typeof WebFlowMiniConfigSchema>;
 
+export const FraseLabMissionSchema = z
+  .object({
+    id: z.string().min(1),
+    titulo: z.string().min(1),
+    enunciado: z.string().min(1),
+    /** escolher-forma: a frase tem uma lacuna "___"; achar-erro: a frase tem 1 palavra errada. */
+    modo: z.enum(['escolher-forma', 'achar-erro']),
+    frase: z.string().min(1),
+    trechoErrado: z.string().min(1).optional(),
+    opcoes: z.array(z.string().min(1)).min(2),
+    correta: z.string().min(1),
+    explicacao: z.string().min(1),
+  })
+  .superRefine((val, ctx) => {
+    if (!val.opcoes.includes(val.correta)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: `Missão "${val.id}": correta "${val.correta}" deve constar em opcoes.`,
+      });
+    }
+    if (val.modo === 'achar-erro' && !val.trechoErrado) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: `Missão "${val.id}" (achar-erro) exige trechoErrado.`,
+      });
+    }
+  });
+export type FraseLabMission = z.infer<typeof FraseLabMissionSchema>;
+
+export const FraseLabConfigSchema = z.object({
+  id: z.string().min(1),
+  motor: z.literal('frase-lab'),
+  missoes: z.array(FraseLabMissionSchema).min(1),
+});
+export type FraseLabConfig = z.infer<typeof FraseLabConfigSchema>;
+
 export const SimulatorConfigSchema = z.discriminatedUnion('motor', [
   TruthTableConfigSchema,
   CDryRunConfigSchema,
@@ -496,6 +532,7 @@ export const SimulatorConfigSchema = z.discriminatedUnion('motor', [
   VennDiagramConfigSchema,
   ModuloClockConfigSchema,
   WebFlowMiniConfigSchema,
+  FraseLabConfigSchema,
 ]);
 export type SimulatorConfig = z.infer<typeof SimulatorConfigSchema>;
 

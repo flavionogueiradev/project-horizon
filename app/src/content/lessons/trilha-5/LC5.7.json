@@ -1,0 +1,152 @@
+{
+  "id": "LC5.7",
+  "trilha": "portugues",
+  "sprint": 4,
+  "titulo": "Interpretação de Texto e Resumo",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Separar ideia principal de detalhe, diferenciar inferência de extrapolação e escrever um resumo fiel.",
+  "ganchoCuriosidade": "Questão de interpretação derruba quem responde com a própria opinião em vez do que o texto diz.",
+  "termosChave": [
+    {
+      "pt": "Ideia principal",
+      "en": "Main idea",
+      "definicaoCurta": "O que o texto defende ou informa como um todo; os detalhes a sustentam."
+    },
+    {
+      "pt": "Inferência",
+      "en": "Inference",
+      "definicaoCurta": "Conclusão que o texto permite tirar, mesmo sem dizer com todas as letras."
+    },
+    {
+      "pt": "Paráfrase",
+      "en": "Paraphrase",
+      "definicaoCurta": "Dizer a mesma ideia com suas palavras, sem mudar o sentido."
+    }
+  ],
+  "analogia": {
+    "titulo": "Interpretar é fazer teste de mesa no texto",
+    "texto": "No teste de mesa você só usa o que está no código, nunca o que \"deveria\" estar. Interpretar é igual: a resposta precisa sair do texto. Se você precisou da sua opinião ou de algo que o texto não diz, saiu do texto — extrapolou.",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Os 3 erros clássicos de interpretação",
+        "colunas": [
+          "Erro",
+          "O que é",
+          "Como evitar"
+        ],
+        "linhas": [
+          [
+            "Extrapolação",
+            "Ir além do que o texto diz",
+            "Pergunte: em que linha está isso?"
+          ],
+          [
+            "Redução",
+            "Tomar um detalhe pelo todo",
+            "A resposta cobre o texto inteiro?"
+          ],
+          [
+            "Contradição",
+            "Afirmar o oposto do texto",
+            "Releia os conectivos de oposição."
+          ]
+        ]
+      },
+      {
+        "tipo": "degraus",
+        "titulo": "Resumo em 4 passos",
+        "passos": [
+          {
+            "esquerda": "Leia tudo uma vez sem marcar nada",
+            "direitaTag": "visão geral"
+          },
+          {
+            "esquerda": "Marque a ideia principal de cada parágrafo",
+            "direitaTag": "1 por parágrafo"
+          },
+          {
+            "esquerda": "Reescreva com suas palavras, na ordem do texto",
+            "direitaTag": "paráfrase"
+          },
+          {
+            "esquerda": "Corte opiniões e exemplos secundários",
+            "direitaTag": "fidelidade"
+          }
+        ],
+        "conclusao": "Resumo não tem opinião; resenha = resumo + avaliação."
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "frase-lab",
+    "configId": "frase-lab-LC5.7",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D5.7-predict-inferencia",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Achando a ideia principal de um parágrafo",
+      "linguagem": "pt",
+      "codigoOuExpressao": "Texto: \"Testar o código cedo economiza tempo. Um erro achado na hora custa minutos; achado na entrega, custa horas.\"\nPergunta: o que o parágrafo defende?\nDetalhe: \"minutos x horas\" é o exemplo, não a tese.\nIdeia principal: testar cedo economiza tempo.",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "Exemplos e números sustentam a ideia; raramente são a ideia principal."
+        },
+        {
+          "linha": 4,
+          "explicacao": "A ideia principal costuma estar na 1ª frase (frase-tópico) do parágrafo."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D5.7-classify-inferencia"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D5.7-explain-resumo"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique a diferença entre uma inferência e uma extrapolação usando um exemplo seu.",
+    "pontosChaveMonitoria": [
+      "A resposta tem que estar no texto (ou ser consequência direta dele).",
+      "Ideia principal ≠ detalhe; exemplos sustentam a tese.",
+      "Resumo: suas palavras, ordem do texto, sem opinião."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-lc57-interp",
+        "titulo": "Interpretação",
+        "criterio": "Separo inferência de extrapolação apontando a linha do texto."
+      },
+      {
+        "id": "chk-lc57-resumo",
+        "titulo": "Resumo",
+        "criterio": "Escrevo um resumo fiel, sem opinião, em até 5 linhas."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "LC5.7-base-1",
+        "frente": "O que é extrapolação em interpretação de texto?",
+        "verso": "Ir além do que o texto diz, usando opinião ou informação externa. É o erro mais cobrado.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "LC5.7-base-2",
+        "frente": "Resumo pode ter opinião?",
+        "verso": "Não. Resumo reproduz as ideias do autor; a avaliação crítica é da resenha.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "LC5.7-base-3",
+        "frente": "O que é paráfrase?",
+        "verso": "Reescrever a ideia com suas palavras mantendo o mesmo sentido.",
+        "tagTipo": "vocabulario"
+      }
+    ]
+  }
+}

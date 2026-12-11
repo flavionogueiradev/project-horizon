@@ -1,0 +1,151 @@
+{
+  "id": "A2.9",
+  "trilha": "algoritmos-1",
+  "sprint": 4,
+  "titulo": "Funções em C (parâmetros, return e protótipo)",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Criar funções com tipo de retorno e parâmetros, usar return corretamente e declarar protótipos antes do main.",
+  "ganchoCuriosidade": "printf dentro da função só mostra na tela; quem chamou não recebe nada. Quem entrega o valor de volta é o return.",
+  "termosChave": [
+    {
+      "pt": "Função",
+      "en": "Function",
+      "definicaoCurta": "Bloco de código com nome que recebe dados, faz um trabalho e pode devolver um resultado."
+    },
+    {
+      "pt": "Parâmetro x Argumento",
+      "en": "Parameter vs. Argument",
+      "definicaoCurta": "Parâmetro é a variável na definição (int x); argumento é o valor enviado na chamada (dobro(5))."
+    },
+    {
+      "pt": "Valor de Retorno",
+      "en": "Return Value",
+      "definicaoCurta": "O que a função devolve com return; o tipo antes do nome (int, double, void) diz o que ela entrega."
+    },
+    {
+      "pt": "Protótipo",
+      "en": "Function Prototype",
+      "definicaoCurta": "Declaração antecipada (int dobro(int x);) que avisa o compilador que a função existe antes do main."
+    }
+  ],
+  "analogia": {
+    "titulo": "Máquina de suco: entra fruta, sai suco",
+    "texto": "Uma função é uma máquina com nome. Você coloca ingredientes (argumentos), ela trabalha lá dentro e devolve um produto (return). Quem chamou pode guardar esse produto numa variável, somar ou imprimir.",
+    "blocosExplicativos": [
+      {
+        "tipo": "codigo-comparativo",
+        "titulo": "Python def → função em C com tipos",
+        "origemLinguagem": "python",
+        "codigoOrigem": "def dobro(x):\n    return x * 2\n\nprint(dobro(5))",
+        "codigoC": "int dobro(int x) {\n    return x * 2;\n}\n\nint main(void) {\n    printf(\"%d\\n\", dobro(5));\n    return 0;\n}",
+        "observacao": "Em C você declara o tipo do retorno (int) e o tipo de cada parâmetro (int x). A função precisa aparecer antes do main ou ter um protótipo lá em cima."
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Mostrar na tela x devolver o valor",
+        "esquerda": {
+          "rotulo": "Imprimir (printf)",
+          "simbolo": "printf(\"%d\", r);",
+          "definicao": "Só mostra o número na tela. Quem chamou a função não recebe nada para usar em contas.",
+          "exemplo": "void mostraDobro(int x) só exibe; não dá para fazer mostraDobro(3) + 1."
+        },
+        "direita": {
+          "rotulo": "Devolver (return)",
+          "simbolo": "return r;",
+          "definicao": "Entrega o valor para quem chamou, que pode guardar, somar, comparar ou imprimir.",
+          "exemplo": "int total = dobro(3) + 1; // total vale 7"
+        }
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "Passagem por valor: o parâmetro recebe uma CÓPIA do argumento. Se a função muda x lá dentro, a variável de quem chamou continua igual. Mudar a variável original exige ponteiros, assunto de Algoritmos II.",
+          "void significa \"não devolve nada\". Use void para funções que só imprimem ou só desenham algo, e um tipo (int, double, char) quando o resultado precisa voltar."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-A2.9",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D2.9-predict-return-conta",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Função com protótipo calculando a média de duas notas",
+      "linguagem": "c",
+      "codigoOuExpressao": "#include <stdio.h>\n\ndouble media(double a, double b);\n\nint main(void) {\n    double n1, n2;\n    scanf(\"%lf %lf\", &n1, &n2);\n    printf(\"Media: %.1lf\\n\", media(n1, n2));\n    return 0;\n}\n\ndouble media(double a, double b) {\n    return (a + b) / 2;\n}",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "Protótipo: avisa ao compilador o nome, o retorno (double) e os parâmetros antes do main usar a função."
+        },
+        {
+          "linha": 8,
+          "explicacao": "Chamada: n1 e n2 são copiados para a e b; o valor devolvido vai direto para o printf."
+        },
+        {
+          "linha": 13,
+          "explicacao": "Definição completa. O return entrega o resultado da conta para quem chamou."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D2.9-faded-media"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [
+      1153
+    ],
+    "desafiosProprios": [
+      "D2.9-p5-bug-sem-return"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Por que uma função que só faz printf não serve para calcular dobro(3) + 1, e o que muda quando você troca o printf por return?",
+    "pontosChaveMonitoria": [
+      "O tipo antes do nome (int, double, void) diz o que a função devolve; void não devolve nada.",
+      "Parâmetro recebe uma cópia do argumento: mudar o parâmetro não muda a variável de quem chamou.",
+      "Se a função está depois do main, escreva o protótipo (tipo nome(parâmetros);) antes do main.",
+      "Função não-void sem return devolve lixo, e o GCC avisa: \"control reaches end of non-void function\"."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-a29-ret",
+        "titulo": "return x printf",
+        "criterio": "Sei explicar a diferença entre mostrar um valor e devolver um valor com return."
+      },
+      {
+        "id": "chk-a29-proto",
+        "titulo": "Protótipo antes do main",
+        "criterio": "Escrevo funções depois do main usando protótipo sem erro de compilação."
+      },
+      {
+        "id": "chk-a29-fat",
+        "titulo": "Fatorial em função",
+        "criterio": "Reescrevi o Beecrowd 1153 (Fatorial Simples) com uma função int fatorial(int n)."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "A2.9-base-1",
+        "frente": "Qual a diferença entre parâmetro e argumento?",
+        "verso": "Parâmetro é a variável na definição da função (int x). Argumento é o valor passado na chamada (dobro(5)).",
+        "tagTipo": "vocabulario"
+      },
+      {
+        "id": "A2.9-base-2",
+        "frente": "Se zera(int x) faz x = 0, a variável nota usada em zera(nota) muda?",
+        "verso": "Não. Em C o parâmetro recebe uma cópia (passagem por valor); nota continua igual.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "A2.9-base-3",
+        "frente": "Para que serve o protótipo de uma função?",
+        "verso": "Avisar o compilador, antes do main, que a função existe, com seu retorno e parâmetros. Assim ela pode ser definida depois do main.",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

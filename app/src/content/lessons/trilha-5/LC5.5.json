@@ -1,0 +1,155 @@
+{
+  "id": "LC5.5",
+  "trilha": "portugues",
+  "sprint": 3,
+  "titulo": "Vírgula Essencial (o que nunca separar)",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Nunca separar sujeito e verbo com vírgula e usar vírgula no vocativo, no aposto, em listas e antes de \"mas\".",
+  "ganchoCuriosidade": "A vírgula entre sujeito e verbo é o erro de pontuação mais comum em trabalhos de faculdade.",
+  "termosChave": [
+    {
+      "pt": "Vocativo",
+      "en": "Vocative",
+      "definicaoCurta": "Chamado a alguém; sempre isolado por vírgula: \"Professor, posso entrar?\""
+    },
+    {
+      "pt": "Aposto explicativo",
+      "en": "Appositive",
+      "definicaoCurta": "Explicação sobre um termo, entre vírgulas: \"Ritchie, criador do C, ...\""
+    },
+    {
+      "pt": "Conjunção adversativa",
+      "en": "Adversative conjunction",
+      "definicaoCurta": "Mas, porém, contudo: indicam oposição e pedem vírgula antes."
+    }
+  ],
+  "analogia": {
+    "titulo": "Sujeito e verbo são uma função e seus parênteses",
+    "texto": "Em C, você não separa o nome da função dos parênteses: \"printf (\" até funciona, mas \"printf ;(\" quebra tudo. Sujeito e verbo são assim — uma vírgula entre eles corta a ligação principal da frase, mesmo que o sujeito seja longo.",
+    "blocosExplicativos": [
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Não confunda pausa na fala com vírgula",
+        "esquerda": {
+          "rotulo": "Errado",
+          "simbolo": "S , V",
+          "definicao": "Separar o sujeito (mesmo longo) do verbo.",
+          "exemplo": "Os alunos do 1º período, estudam à noite."
+        },
+        "direita": {
+          "rotulo": "Certo",
+          "simbolo": "S V",
+          "definicao": "Sujeito e verbo juntos, sem vírgula.",
+          "exemplo": "Os alunos do 1º período estudam à noite."
+        }
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Onde a vírgula é obrigatória",
+        "colunas": [
+          "Caso",
+          "Exemplo"
+        ],
+        "linhas": [
+          [
+            "Vocativo",
+            "Pedro, você terminou o código?"
+          ],
+          [
+            "Aposto explicativo",
+            "O C, linguagem criada em 1972, ainda é usado."
+          ],
+          [
+            "Enumeração",
+            "Estudo C, HTML e CSS."
+          ],
+          [
+            "Antes de mas/porém",
+            "Estudei, mas não fui bem."
+          ],
+          [
+            "Expressão longa deslocada",
+            "No final do semestre, teremos a prova."
+          ]
+        ]
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "Verbo e complemento também não se separam: \"Entreguei o trabalho\" — nunca \"Entreguei, o trabalho\"."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "frase-lab",
+    "configId": "frase-lab-LC5.5",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D5.5-predict-virgula",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Testando a vírgula proibida",
+      "linguagem": "pt",
+      "codigoOuExpressao": "Frase: \"O grupo que apresentou primeiro, tirou a maior nota.\"\nAche o verbo principal: \"tirou\".\nQuem tirou? \"O grupo que apresentou primeiro\" (sujeito).\nCorreção: \"O grupo que apresentou primeiro tirou a maior nota.\"",
+      "anotacoesLinha": [
+        {
+          "linha": 1,
+          "explicacao": "Sujeito longo dá vontade de pausar na fala — mas a escrita não segue a respiração."
+        },
+        {
+          "linha": 3,
+          "explicacao": "Tudo isso é sujeito; por isso não pode haver vírgula antes de \"tirou\"."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D5.5-classify-virgula"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D5.5-bug-paragrafo"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique por que \"Os alunos da turma B, chegaram cedo\" está errado, mesmo parecendo uma pausa natural.",
+    "pontosChaveMonitoria": [
+      "Nunca vírgula entre sujeito e verbo, nem entre verbo e complemento.",
+      "Vocativo e aposto sempre isolados por vírgula.",
+      "Vírgula antes de mas/porém e em enumerações."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-lc55-proibida",
+        "titulo": "Vírgula proibida",
+        "criterio": "Encontro o verbo e nunca separo sujeito de verbo."
+      },
+      {
+        "id": "chk-lc55-obrigatoria",
+        "titulo": "Vírgula obrigatória",
+        "criterio": "Uso vírgula em vocativo, aposto, listas e antes de \"mas\"."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "LC5.5-base-1",
+        "frente": "Pode haver vírgula entre sujeito e verbo?",
+        "verso": "Não, mesmo com sujeito longo: \"Os alunos do 1º período estudam à noite.\"",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "LC5.5-base-2",
+        "frente": "O que é vocativo e como pontuar?",
+        "verso": "É o chamado a alguém; sempre com vírgula: \"Professor, posso entregar amanhã?\"",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "LC5.5-base-3",
+        "frente": "Vai vírgula antes de \"mas\"?",
+        "verso": "Sim: \"Estudei bastante, mas a prova estava difícil.\"",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

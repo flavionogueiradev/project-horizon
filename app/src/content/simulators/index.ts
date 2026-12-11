@@ -12,6 +12,7 @@ const simulatorLoaders: Record<TrailId, () => Promise<SimulatorFileModule>> = {
   'algoritmos-1': () => import('./trilha-2.json') as Promise<SimulatorFileModule>,
   'web-1': () => import('./trilha-3.json') as Promise<SimulatorFileModule>,
   'projetos-comunicacao': () => import('./trilha-4.json') as Promise<SimulatorFileModule>,
+  portugues: () => import('./trilha-5.json') as Promise<SimulatorFileModule>,
 };
 
 const simulatorCache = new Map<TrailId, SimulatorConfig[]>();
@@ -22,6 +23,7 @@ function inferTrailFromConfigId(configId: string): TrailId | undefined {
   if (configId.includes('-A2.')) return 'algoritmos-1';
   if (configId.includes('-W3.')) return 'web-1';
   if (configId.includes('-P4.')) return 'projetos-comunicacao';
+  if (configId.includes('-LC5.')) return 'portugues';
   return undefined;
 }
 

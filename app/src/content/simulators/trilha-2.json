@@ -1261,6 +1261,509 @@
           ]
         }
       ]
+    },
+    {
+      "id": "c-dry-run-A2.9",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a29-quadrado",
+          "titulo": "Missão 1 — O argumento vira parâmetro e o return volta",
+          "enunciado": "Acompanhe o valor que entra na função quadrado e o que ela devolve para o main.",
+          "codigo": "int quadrado(int n) {\n    return n * n;\n}\nint main(void) {\n    int a = 3;\n    int r = quadrado(a + 1);\n    printf(\"%d\\n\", r);\n    return 0;\n}",
+          "passos": [
+            {
+              "linha": 5,
+              "explicacao": "O programa começa pelo main: a recebe 3.",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 1,
+              "explicacao": "A chamada quadrado(a + 1) calcula o argumento (4) e copia esse valor para o parâmetro n.",
+              "variaveis": {
+                "n": {
+                  "tipo": "int",
+                  "valor": "4",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "n * n = 16. O return devolve 16 para a linha que chamou.",
+              "variaveis": {
+                "n": {
+                  "tipo": "int",
+                  "valor": "4"
+                }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacaoPreCheckpoint": "De volta ao main, o valor devolvido pela função é guardado em r. Quanto vale r?",
+              "explicacao": "r recebe 16, o valor que a função devolveu.",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "3"
+                },
+                "r": {
+                  "tipo": "int",
+                  "valor": "16",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "r",
+                "pergunta": "Qual valor fica em r depois que quadrado(a + 1) retorna?",
+                "valorEsperado": "16",
+                "dicaErro": "O argumento é a + 1 = 4, e a função devolve 4 * 4."
+              }
+            },
+            {
+              "linha": 7,
+              "explicacao": "Imprime r.",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "3"
+                },
+                "r": {
+                  "tipo": "int",
+                  "valor": "16"
+                }
+              },
+              "stdoutAdicional": "16"
+            }
+          ]
+        },
+        {
+          "id": "m-a29-copia",
+          "titulo": "Missão 2 — Passagem por valor: a função recebe uma cópia",
+          "enunciado": "Veja por que a função zera não consegue mudar a variável nota do main.",
+          "codigo": "void zera(int x) {\n    x = 0;\n}\nint main(void) {\n    int nota = 8;\n    zera(nota);\n    printf(\"%d\\n\", nota);\n    return 0;\n}",
+          "passos": [
+            {
+              "linha": 5,
+              "explicacao": "nota recebe 8 no main.",
+              "variaveis": {
+                "nota": {
+                  "tipo": "int",
+                  "valor": "8",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 1,
+              "explicacao": "zera(nota) copia o 8 para o parâmetro x. São duas variáveis diferentes.",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "8",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "x vira 0, mas só a cópia muda. Quando a função acaba, x deixa de existir.",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 7,
+              "explicacaoPreCheckpoint": "De volta ao main. A função mexeu em x, que era uma cópia. Quanto vale nota agora?",
+              "explicacao": "nota continua 8: a função só alterou a cópia.",
+              "variaveis": {
+                "nota": {
+                  "tipo": "int",
+                  "valor": "8"
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "nota",
+                "pergunta": "Qual valor de nota é impresso?",
+                "valorEsperado": "8",
+                "dicaErro": "Em C o parâmetro recebe uma cópia; mudar x não muda nota."
+              },
+              "stdoutAdicional": "8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.10",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a210-tamanho",
+          "titulo": "Missão 1 — Andando na string até o \\0",
+          "enunciado": "Conte as letras na mão, do jeito que strlen faz por dentro.",
+          "codigo": "char s[] = \"oi!\";\nint n = 0;\nwhile (s[n] != '\\0') {\n    n++;\n}\nprintf(\"%d\\n\", n);",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "O vetor guarda 4 chars: o, i, ! e o terminador \\0.",
+              "variaveis": {
+                "s": {
+                  "tipo": "char[]",
+                  "valor": "['o', 'i', '!', '\\0']",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "n começa em 0, apontando para a primeira letra.",
+              "variaveis": {
+                "s": {
+                  "tipo": "char[]",
+                  "valor": "['o', 'i', '!', '\\0']"
+                },
+                "n": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "s[0] é 'o', diferente de \\0: n vira 1. O mesmo acontece com 'i' e '!'.",
+              "variaveis": {
+                "s": {
+                  "tipo": "char[]",
+                  "valor": "['o', 'i', '!', '\\0']"
+                },
+                "n": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacaoPreCheckpoint": "Depois de contar o, i e !, o while testa s[n] e encontra o \\0. Quanto vale n quando o laço para?",
+              "explicacao": "n vale 3: s[3] é o \\0 e o laço termina.",
+              "variaveis": {
+                "s": {
+                  "tipo": "char[]",
+                  "valor": "['o', 'i', '!', '\\0']"
+                },
+                "n": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "n",
+                "pergunta": "Quanto vale n quando o while encontra o \\0?",
+                "valorEsperado": "3",
+                "dicaErro": "Foram contadas 3 letras: o, i e !. O \\0 não entra na contagem."
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "Imprime 3, o mesmo resultado de strlen(s).",
+              "variaveis": {
+                "n": {
+                  "tipo": "int",
+                  "valor": "3"
+                }
+              },
+              "stdoutAdicional": "3"
+            }
+          ]
+        },
+        {
+          "id": "m-a210-strcmp",
+          "titulo": "Missão 2 — strcmp devolve 0 quando os textos são iguais",
+          "enunciado": "Veja o que strcmp devolve e por que o if testa == 0.",
+          "codigo": "char a[] = \"sim\";\nchar b[] = \"sim\";\nint r = strcmp(a, b);\nif (r == 0) printf(\"iguais\\n\");\nelse printf(\"diferentes\\n\");",
+          "passos": [
+            {
+              "linha": 2,
+              "explicacao": "Dois vetores diferentes na memória, com o mesmo texto.",
+              "variaveis": {
+                "a": {
+                  "tipo": "char[]",
+                  "valor": "\"sim\"",
+                  "alterada": true
+                },
+                "b": {
+                  "tipo": "char[]",
+                  "valor": "\"sim\"",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacaoPreCheckpoint": "strcmp compara letra por letra e não acha diferença. Que número ela devolve?",
+              "explicacao": "strcmp devolve 0: nenhuma letra diferente.",
+              "variaveis": {
+                "a": {
+                  "tipo": "char[]",
+                  "valor": "\"sim\""
+                },
+                "b": {
+                  "tipo": "char[]",
+                  "valor": "\"sim\""
+                },
+                "r": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "r",
+                "pergunta": "Qual valor strcmp(a, b) devolve para textos iguais?",
+                "valorEsperado": "0",
+                "dicaErro": "strcmp devolve 0 quando não há diferença (e não 1, como muita gente chuta)."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "r == 0 é verdadeiro: imprime \"iguais\". Com a == b o resultado seria falso, porque os endereços são diferentes.",
+              "variaveis": {
+                "r": {
+                  "tipo": "int",
+                  "valor": "0"
+                }
+              },
+              "stdoutAdicional": "iguais"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-A2.11",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-a211-soma",
+          "titulo": "Missão 1 — Somando todos os elementos com for aninhado",
+          "enunciado": "Acompanhe i, j e soma enquanto os dois laços percorrem a matriz 2×2.",
+          "codigo": "int m[2][2] = {{1, 2}, {3, 4}};\nint soma = 0;\nfor (int i = 0; i < 2; i++) {\n    for (int j = 0; j < 2; j++) {\n        soma += m[i][j];\n    }\n}\nprintf(\"%d\\n\", soma);",
+          "passos": [
+            {
+              "linha": 2,
+              "explicacao": "Matriz criada e soma começa em 0.",
+              "variaveis": {
+                "m": {
+                  "tipo": "int[][]",
+                  "valor": "[[1, 2], [3, 4]]",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "Linha 0 inteira: soma 1 (m[0][0]) e 2 (m[0][1]). soma = 3.",
+              "variaveis": {
+                "m": {
+                  "tipo": "int[][]",
+                  "valor": "[[1, 2], [3, 4]]"
+                },
+                "i": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                },
+                "j": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacaoPreCheckpoint": "O for de fora passa para i = 1 e o de dentro recomeça em j = 0. Soma-se m[1][0]. Quanto fica soma?",
+              "explicacao": "m[1][0] é 3, então soma = 3 + 3 = 6.",
+              "variaveis": {
+                "m": {
+                  "tipo": "int[][]",
+                  "valor": "[[1, 2], [3, 4]]"
+                },
+                "i": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "j": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "6",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "soma",
+                "pergunta": "Quanto vale soma depois de somar m[1][0]?",
+                "valorEsperado": "6",
+                "dicaErro": "A linha 0 deu 3; m[1][0] vale 3."
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "j = 1: soma m[1][1] (4). soma = 10.",
+              "variaveis": {
+                "m": {
+                  "tipo": "int[][]",
+                  "valor": "[[1, 2], [3, 4]]"
+                },
+                "i": {
+                  "tipo": "int",
+                  "valor": "1"
+                },
+                "j": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "10",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 8,
+              "explicacao": "Os dois laços terminaram. Imprime a soma total.",
+              "variaveis": {
+                "soma": {
+                  "tipo": "int",
+                  "valor": "10"
+                }
+              },
+              "stdoutAdicional": "10"
+            }
+          ]
+        },
+        {
+          "id": "m-a211-diagonal",
+          "titulo": "Missão 2 — Diagonal principal com um único for",
+          "enunciado": "Na diagonal principal i == j, então basta um laço usando m[i][i].",
+          "codigo": "int m[3][3] = {{5, 0, 0}, {0, 7, 0}, {0, 0, 2}};\nint d = 0;\nfor (int i = 0; i < 3; i++) {\n    d += m[i][i];\n}\nprintf(\"%d\\n\", d);",
+          "passos": [
+            {
+              "linha": 2,
+              "explicacao": "d começa em 0.",
+              "variaveis": {
+                "m": {
+                  "tipo": "int[][]",
+                  "valor": "[[5, 0, 0], [0, 7, 0], [0, 0, 2]]",
+                  "alterada": true
+                },
+                "d": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "i = 0: soma m[0][0] = 5.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                },
+                "d": {
+                  "tipo": "int",
+                  "valor": "5",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacaoPreCheckpoint": "i = 1: soma-se m[1][1]. Quanto fica d?",
+              "explicacao": "m[1][1] é 7: d = 5 + 7 = 12.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "d": {
+                  "tipo": "int",
+                  "valor": "12",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "d",
+                "pergunta": "Quanto vale d depois de somar m[1][1]?",
+                "valorEsperado": "12",
+                "dicaErro": "Olhe a linha 1, coluna 1 da matriz: {0, 7, 0}."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "i = 2: soma m[2][2] = 2. d = 14.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                },
+                "d": {
+                  "tipo": "int",
+                  "valor": "14",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "Imprime a soma da diagonal principal.",
+              "variaveis": {
+                "d": {
+                  "tipo": "int",
+                  "valor": "14"
+                }
+              },
+              "stdoutAdicional": "14"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

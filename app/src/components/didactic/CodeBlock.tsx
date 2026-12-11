@@ -14,7 +14,16 @@ const ACCESSIBLE_DARK_THEME: PrismTheme = {
   ],
 };
 
-type SupportedInputLang = 'c' | 'python' | 'lua' | 'html' | 'css' | 'js' | 'logica' | 'git';
+type SupportedInputLang =
+  | 'c'
+  | 'python'
+  | 'lua'
+  | 'html'
+  | 'css'
+  | 'js'
+  | 'logica'
+  | 'git'
+  | 'pt';
 
 function mapPrismLanguage(lang: SupportedInputLang): string | null {
   switch (lang) {
@@ -31,6 +40,7 @@ function mapPrismLanguage(lang: SupportedInputLang): string | null {
     case 'lua':
     case 'logica':
     case 'git':
+    case 'pt':
       return null; // Renderização monoespaçada limpa sem tokenização C-like
   }
 }
@@ -57,12 +67,18 @@ export function CodeBlock({
   const prismLang = mapPrismLanguage(language);
   const annotationMap = new Map(annotations?.map((a) => [a.linha, a.explicacao]));
   const rawLines = code.trimEnd().split(/\r?\n/);
+  // Texto em português: fonte de leitura e quebra de linha natural (não é código)
+  const isProse = language === 'pt';
 
   const renderLines = (
     renderContent: (lineIndex: number) => React.ReactNode,
     getRowProps?: (lineIndex: number) => Record<string, unknown>,
   ) => (
-    <pre className="m-0 overflow-x-auto py-3 text-sm leading-[1.55] tabular-nums">
+    <pre
+      className={`m-0 overflow-x-auto py-3 text-sm leading-[1.55] tabular-nums ${
+        isProse ? 'font-sans' : ''
+      }`}
+    >
       {rawLines.map((_, i) => {
         const lineNum = i + 1;
         const isHighlighted = highlightedLine === lineNum;
@@ -92,7 +108,8 @@ export function CodeBlock({
               }
               className={[
                 typeof extraProps.className === 'string' ? extraProps.className : '',
-                'flex min-w-full w-max items-start border-l-2 border-transparent px-3 transition-colors duration-150',
+                isProse ? 'flex w-full items-start' : 'flex min-w-full w-max items-start',
+                'border-l-2 border-transparent px-3 transition-colors duration-150',
                 canSelect && !isSelected
                   ? 'cursor-pointer hover:border-[var(--sem-blue)] hover:bg-[var(--sem-blue-bg)] focus-visible:outline-2 focus-visible:outline-[var(--sem-blue)]'
                   : canSelect
@@ -117,7 +134,9 @@ export function CodeBlock({
               >
                 {lineNum}
               </span>
-              <span className="flex-1 whitespace-pre">{renderContent(i)}</span>
+              <span className={`flex-1 ${isProse ? 'whitespace-pre-wrap py-0.5' : 'whitespace-pre'}`}>
+                {renderContent(i)}
+              </span>
             </div>
             {note ? (
               <div className="ml-11 mr-3 mb-1.5 mt-0.5 whitespace-normal font-sans leading-relaxed rounded-[var(--radius-sm)] border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-2.5 py-1 text-xs text-[var(--sem-blue-text)]">

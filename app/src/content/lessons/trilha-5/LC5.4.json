@@ -1,0 +1,168 @@
+{
+  "id": "LC5.4",
+  "trilha": "portugues",
+  "sprint": 3,
+  "titulo": "Concordância Verbal e Nominal Essencial",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Fazer o verbo concordar com o sujeito mesmo quando ele vem depois, e acertar meio, anexo, menos e proibido.",
+  "ganchoCuriosidade": "\"Falta dois dias\" e \"segue anexo as notas\" soam naturais, mas estão errados — e o professor percebe.",
+  "termosChave": [
+    {
+      "pt": "Concordância verbal",
+      "en": "Subject-verb agreement",
+      "definicaoCurta": "O verbo acompanha o número e a pessoa do sujeito."
+    },
+    {
+      "pt": "Sujeito posposto",
+      "en": "Postponed subject",
+      "definicaoCurta": "Sujeito que aparece depois do verbo: \"Faltam dois dias\"."
+    },
+    {
+      "pt": "Concordância nominal",
+      "en": "Noun-adjective agreement",
+      "definicaoCurta": "Adjetivos e particípios acompanham o substantivo: \"seguem anexas as planilhas\"."
+    }
+  ],
+  "analogia": {
+    "titulo": "Tipagem forte, como em C",
+    "texto": "Em C, um int não recebe uma string. Na frase, o verbo tem \"tipo\" (singular/plural) e precisa bater com o sujeito. O truque é achar o sujeito perguntando \"o que/quem?\" ao verbo — e colocá-lo antes do verbo para conferir.",
+    "blocosExplicativos": [
+      {
+        "tipo": "degraus",
+        "titulo": "Conferindo o sujeito posposto",
+        "passos": [
+          {
+            "esquerda": "Frase: \"Falta dois dias para a prova.\"",
+            "direitaTag": "suspeita"
+          },
+          {
+            "esquerda": "Pergunte ao verbo: o que falta?",
+            "direitaTag": "dois dias"
+          },
+          {
+            "esquerda": "Coloque o sujeito antes: \"Dois dias falta...\"",
+            "direitaTag": "soa errado"
+          },
+          {
+            "esquerda": "Corrija: \"Dois dias faltam\" → \"Faltam dois dias\"",
+            "direitaTag": "plural"
+          }
+        ],
+        "conclusao": "Sujeito depois do verbo continua mandando no verbo."
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Casos que mais caem",
+        "colunas": [
+          "Palavra",
+          "Regra",
+          "Exemplo certo"
+        ],
+        "linhas": [
+          [
+            "anexo",
+            "Concorda com o substantivo",
+            "Seguem anexas as planilhas."
+          ],
+          [
+            "meio (= um pouco)",
+            "Não varia",
+            "Ela ficou meio confusa."
+          ],
+          [
+            "meio (= metade)",
+            "Concorda",
+            "Estudei por meia hora."
+          ],
+          [
+            "menos",
+            "Nunca varia",
+            "Tive menos dúvidas (nunca \"menas\")."
+          ],
+          [
+            "é proibido",
+            "Com artigo, concorda",
+            "É proibido entrada / É proibida a entrada."
+          ]
+        ]
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "\"A maioria dos alunos fez\" e \"A maioria dos alunos fizeram\" são ambas aceitas: com expressões partitivas, o verbo pode concordar com \"maioria\" ou com \"alunos\"."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "frase-lab",
+    "configId": "frase-lab-LC5.4",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D5.4-predict-concordancia",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Corrigindo concordância no e-mail",
+      "linguagem": "pt",
+      "codigoOuExpressao": "Frase: \"Segue anexo as notas da atividade.\"\nQuem segue? \"as notas\" (feminino plural).\nVerbo e adjetivo acompanham: seguem / anexas.\nCorreção: \"Seguem anexas as notas da atividade.\"",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "Pergunte ao verbo \"o que segue?\" para achar o sujeito."
+        },
+        {
+          "linha": 3,
+          "explicacao": "Dois ajustes: o verbo vai para o plural e \"anexo\" concorda com \"notas\"."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D5.4-faded-concordancia"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D5.4-bug-ata"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique como você descobre o sujeito quando ele vem depois do verbo, usando um exemplo seu.",
+    "pontosChaveMonitoria": [
+      "Ache o sujeito perguntando \"o que/quem?\" ao verbo.",
+      "Sujeito depois do verbo continua comandando a concordância.",
+      "Anexo concorda; meio (= um pouco) e menos não variam."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-lc54-posposto",
+        "titulo": "Sujeito posposto",
+        "criterio": "Acerto frases como \"Faltam dois dias\" e \"Chegaram os resultados\"."
+      },
+      {
+        "id": "chk-lc54-nominal",
+        "titulo": "Nominal",
+        "criterio": "Uso anexo, meio e menos corretamente em e-mails."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "LC5.4-base-1",
+        "frente": "\"Falta\" ou \"Faltam\" dois dias para a prova?",
+        "verso": "\"Faltam dois dias\" — o sujeito \"dois dias\" está no plural, mesmo vindo depois.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "LC5.4-base-2",
+        "frente": "\"Segue anexo\" ou \"Seguem anexas\" as planilhas?",
+        "verso": "\"Seguem anexas as planilhas\" — verbo e \"anexo\" concordam com \"planilhas\".",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "LC5.4-base-3",
+        "frente": "\"Ela ficou meia cansada\" está certo?",
+        "verso": "Não. \"Meio\" (= um pouco) é advérbio e não varia: \"meio cansada\".",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

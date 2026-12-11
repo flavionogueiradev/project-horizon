@@ -212,6 +212,62 @@
           "explicacao": "=== compara valor e tipo juntos, prevenindo bugs silenciosos."
         }
       ]
+    },
+    {
+      "id": "web-flow-W3.7",
+      "motor": "web-flow-mini",
+      "variante": "js-logica",
+      "missoes": [
+        {
+          "id": "m-w37-func",
+          "titulo": "Função que devolve o dobro",
+          "enunciado": "Qual linha declara uma função que DEVOLVE o dobro do número recebido?",
+          "acaoEsperada": "const dobro = (n) => n * 2;",
+          "explicacao": "A arrow function com expressão direta já devolve o resultado, sem precisar escrever return."
+        },
+        {
+          "id": "m-w37-push",
+          "titulo": "Adicionando no fim do array",
+          "enunciado": "Como colocar 'Lógica' no fim do array materias?",
+          "acaoEsperada": "materias.push('Lógica')",
+          "explicacao": "push adiciona no fim e o array cresce sozinho."
+        },
+        {
+          "id": "m-w37-filter",
+          "titulo": "Só as notas de aprovação",
+          "enunciado": "De notas = [4, 7, 9, 5], como obter um array só com as notas maiores ou iguais a 6?",
+          "acaoEsperada": "notas.filter(n => n >= 6)",
+          "explicacao": "filter mantém só os itens em que o teste dá true: [7, 9]."
+        }
+      ]
+    },
+    {
+      "id": "web-flow-W3.8",
+      "motor": "web-flow-mini",
+      "variante": "dom-events",
+      "missoes": [
+        {
+          "id": "m-w38-criar",
+          "titulo": "Criando o item da lista",
+          "enunciado": "Qual chamada cria um novo <li> pelo JavaScript?",
+          "acaoEsperada": "document.createElement('li')",
+          "explicacao": "createElement cria o elemento na memória, pronto para receber texto."
+        },
+        {
+          "id": "m-w38-texto",
+          "titulo": "Colocando o texto com segurança",
+          "enunciado": "Qual linha coloca o texto digitado no <li> sem interpretar tags HTML?",
+          "acaoEsperada": "li.textContent = texto",
+          "explicacao": "textContent trata tudo como texto puro, sem risco de injeção."
+        },
+        {
+          "id": "m-w38-add",
+          "titulo": "Mostrando na tela",
+          "enunciado": "Como fazer o <li> aparecer dentro da <ul id='lista'>?",
+          "acaoEsperada": "lista.appendChild(li)",
+          "explicacao": "appendChild insere o filho no pai, e só então ele aparece na página."
+        }
+      ]
     }
   ]
 }

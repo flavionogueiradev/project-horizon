@@ -1,0 +1,156 @@
+{
+  "id": "LC5.1",
+  "trilha": "portugues",
+  "sprint": 1,
+  "titulo": "Os 4 Porquês, Mal x Mau e Mas x Mais",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Escolher entre por que, porque, por quê e porquê, e acertar mal/mau e mas/mais sem hesitar.",
+  "ganchoCuriosidade": "São os erros mais vistos em e-mails e trabalhos — e os que o professor de Linguagem corrige de longe.",
+  "termosChave": [
+    {
+      "pt": "Por que (pergunta)",
+      "en": "Why (question)",
+      "definicaoCurta": "Separado e sem acento: pergunta direta ou indireta, ou \"pelo qual\"."
+    },
+    {
+      "pt": "Porque (explicação)",
+      "en": "Because",
+      "definicaoCurta": "Junto e sem acento: dá a causa; dá para trocar por \"pois\"."
+    },
+    {
+      "pt": "Porquê (substantivo)",
+      "en": "The reason (noun)",
+      "definicaoCurta": "Junto e com acento: vem com artigo — \"o porquê\"."
+    }
+  ],
+  "analogia": {
+    "titulo": "Pergunta, resposta e etiqueta",
+    "texto": "Pense numa conversa: quem PERGUNTA usa \"por que\"; quem RESPONDE usa \"porque\"; se a pergunta termina a frase, o \"quê\" ganha acento; e se você coloca um artigo na frente (\"o porquê\"), ele vira um objeto, uma etiqueta: \"o motivo\".",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Os 4 porquês em 1 tabela",
+        "colunas": [
+          "Forma",
+          "Quando usar",
+          "Exemplo"
+        ],
+        "linhas": [
+          [
+            "por que",
+            "Pergunta (direta ou indireta) ou \"pelo qual\"",
+            "Por que você faltou? / Não sei por que ele saiu."
+          ],
+          [
+            "porque",
+            "Resposta/causa (= pois)",
+            "Faltei porque estava doente."
+          ],
+          [
+            "por quê",
+            "Fim de frase ou antes de pausa forte",
+            "Você faltou por quê?"
+          ],
+          [
+            "porquê",
+            "Substantivo, com artigo (= o motivo)",
+            "Não entendi o porquê da nota."
+          ]
+        ]
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Não confunda Mal com Mau",
+        "esquerda": {
+          "rotulo": "Oposto de BEM",
+          "simbolo": "mal",
+          "definicao": "Troque por \"bem\": se a frase fizer sentido ao contrário, é \"mal\".",
+          "exemplo": "Dormi mal (↔ dormi bem)."
+        },
+        "direita": {
+          "rotulo": "Oposto de BOM",
+          "simbolo": "mau",
+          "definicao": "Troque por \"bom\": se fizer sentido ao contrário, é \"mau\".",
+          "exemplo": "Foi um mau resultado (↔ bom resultado)."
+        }
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "Mas x Mais: \"mas\" é oposição (= porém); \"mais\" é quantidade (oposto de \"menos\"). Teste rápido: se dá para trocar por \"porém\", é \"mas\"."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "frase-lab",
+    "configId": "frase-lab-LC5.1",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D5.1-predict-porques",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Decidindo o porquê em 3 perguntas",
+      "linguagem": "pt",
+      "codigoOuExpressao": "Frase: \"Não sei ___ o código não compila.\"\n1. É pergunta (mesmo indireta)? Sim → \"por que\".\n2. Está no fim da frase? Não → sem acento.\nResposta: \"Não sei por que o código não compila.\"",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "\"Não sei por que...\" é pergunta indireta: dá para pensar \"não sei qual o motivo\"."
+        },
+        {
+          "linha": 3,
+          "explicacao": "Só ganha acento (por quê) se encostar no ponto final ou numa pausa forte."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D5.1-faded-porques"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D5.1-bug-email"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique com suas palavras como você decide entre \"por que\" e \"porque\" numa frase que você mesmo vai escrever.",
+    "pontosChaveMonitoria": [
+      "Pergunta → por que; resposta → porque (= pois).",
+      "Acento só no fim da frase (por quê) ou com artigo (o porquê).",
+      "Mal ↔ bem; mau ↔ bom. Mas ↔ porém; mais ↔ menos."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-lc51-porques",
+        "titulo": "Os 4 porquês",
+        "criterio": "Acerto os 4 porquês sem consultar a tabela."
+      },
+      {
+        "id": "chk-lc51-pares",
+        "titulo": "Mal/mau e mas/mais",
+        "criterio": "Uso o teste de troca (bem/bom, porém/menos) automaticamente."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "LC5.1-base-1",
+        "frente": "Quando usar \"por quê\" (separado e com acento)?",
+        "verso": "Quando ele encosta no fim da frase ou numa pausa forte: \"Você faltou por quê?\"",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "LC5.1-base-2",
+        "frente": "Teste rápido para \"mal\" x \"mau\"?",
+        "verso": "Troque por bem/bom: \"mal\" ↔ bem; \"mau\" ↔ bom. \"Ele é um mau aluno\" (bom aluno).",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "LC5.1-base-3",
+        "frente": "Como saber se é \"mas\" ou \"mais\"?",
+        "verso": "Se dá para trocar por \"porém\", é \"mas\". Se indica quantidade (oposto de menos), é \"mais\".",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

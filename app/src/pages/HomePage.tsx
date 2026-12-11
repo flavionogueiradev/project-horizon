@@ -190,7 +190,7 @@ export function HomePage() {
               to="/trilhas"
               className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 transition-colors"
             >
-              Ver mapa das 29 lições
+              Ver mapa das {LESSON_CATALOG.length} lições
             </Link>
           </div>
         </Card>
@@ -386,11 +386,11 @@ export function HomePage() {
         </div>
       </Card>
 
-      {/* Grade Compacta das 5 Trilhas */}
+      {/* Grade Compacta das Trilhas */}
       <section>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="eyebrow text-[var(--text-muted)]">
-            Suas 5 Trilhas do 1º Período (UNIPAM)
+            Suas {TRAILS.length} Trilhas do 1º Período (UNIPAM)
           </h2>
           <div className="flex items-center gap-3 text-xs">
             <Link to="/trilhas" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">

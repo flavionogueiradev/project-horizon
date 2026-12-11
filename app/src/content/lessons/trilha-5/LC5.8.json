@@ -1,0 +1,166 @@
+{
+  "id": "LC5.8",
+  "trilha": "portugues",
+  "sprint": 4,
+  "titulo": "Acentuação Essencial e Grafias que Mais Caem (tem/têm, a gente, de repente)",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Acentuar pela posição da sílaba tônica, usar tem/têm e vem/vêm e escrever certo as expressões que mais aparecem errado.",
+  "ganchoCuriosidade": "Toda proparoxítona leva acento: lógica, código, número, máquina. Saber só essa regra já corrige metade dos erros de um trabalho.",
+  "termosChave": [
+    {
+      "pt": "Sílaba Tônica",
+      "en": "Stressed Syllable",
+      "definicaoCurta": "A sílaba falada mais forte. Em có-di-go é có; em ca-fé é fé."
+    },
+    {
+      "pt": "Oxítona, Paroxítona, Proparoxítona",
+      "en": "Final, Penultimate, Antepenultimate Stress",
+      "definicaoCurta": "Tônica na última, na penúltima ou na antepenúltima sílaba. A regra de acento depende disso."
+    },
+    {
+      "pt": "Acento Diferencial de Plural",
+      "en": "Plural Diacritic",
+      "definicaoCurta": "Ele tem / eles têm; ele vem / eles vêm. O circunflexo marca o plural."
+    }
+  ],
+  "analogia": {
+    "titulo": "GPS da palavra: primeiro ache a sílaba forte",
+    "texto": "Antes de pensar no acento, fale a palavra em voz alta e ache a sílaba mais forte. Ela diz o tipo da palavra, e o tipo diz a regra. É como um if: primeiro você descobre o caso, depois aplica a regra dele.",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "As 3 regras que resolvem quase tudo",
+        "colunas": [
+          "Tipo",
+          "Sílaba tônica",
+          "Leva acento quando...",
+          "Exemplos"
+        ],
+        "linhas": [
+          [
+            "Proparoxítona",
+            "antepenúltima",
+            "sempre",
+            "lógica, código, número, máquina"
+          ],
+          [
+            "Paroxítona",
+            "penúltima",
+            "termina em l, n, r, x, ps, ão, i(s), us, um ou ditongo",
+            "fácil, hífen, caráter, tórax, órgão, júri, vírus, álbum, história"
+          ],
+          [
+            "Oxítona",
+            "última",
+            "termina em a(s), e(s), o(s), em ou ens",
+            "você, café, também, parabéns"
+          ]
+        ]
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "tem x têm (e vem x vêm)",
+        "esquerda": {
+          "rotulo": "Singular (ele, ela, você)",
+          "simbolo": "tem / vem",
+          "definicao": "Um sujeito só: sem acento.",
+          "exemplo": "O aluno tem prova amanhã. Ela vem de ônibus."
+        },
+        "direita": {
+          "rotulo": "Plural (eles, elas, vocês)",
+          "simbolo": "têm / vêm",
+          "definicao": "Sujeito no plural: circunflexo.",
+          "exemplo": "Os alunos têm prova amanhã. Elas vêm de ônibus."
+        }
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "Expressões que se escrevem separadas: com certeza, de repente, por isso, a partir de, a gente (= nós). \"Concerteza\", \"derrepente\" e \"porisso\" não existem.",
+          "Agente junto é outra palavra: é quem age, como em \"agente de saúde\". Para falar de nós, é sempre a gente, separado."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "frase-lab",
+    "configId": "frase-lab-LC5.8",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D5.8-predict-proparoxitona",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Corrigindo um parágrafo de relatório, erro por erro",
+      "linguagem": "pt",
+      "codigoOuExpressao": "Os alunos tem dificuldade com a logica no começo.\nDerrepente, tudo faz sentido quando a gente pratica.\nConcerteza o codigo fica mais facil com o tempo.\n→ Os alunos têm dificuldade com a lógica no começo.\n→ De repente, tudo faz sentido quando a gente pratica.\n→ Com certeza o código fica mais fácil com o tempo.",
+      "anotacoesLinha": [
+        {
+          "linha": 4,
+          "explicacao": "Sujeito no plural (os alunos) pede têm. Lógica é proparoxítona: sempre acentua."
+        },
+        {
+          "linha": 5,
+          "explicacao": "De repente é separado. A gente (= nós) também."
+        },
+        {
+          "linha": 6,
+          "explicacao": "Com certeza é separado. Código é proparoxítona; fácil é paroxítona terminada em l."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D5.8-classify-acento"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D5.8-explain-tem-teem"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Como você decide se uma palavra leva acento? Explique o passo a passo usando \"código\" e \"item\" como exemplo.",
+    "pontosChaveMonitoria": [
+      "Primeiro ache a sílaba tônica; depois aplique a regra do tipo da palavra.",
+      "Toda proparoxítona é acentuada.",
+      "Plural de ter e vir leva circunflexo: eles têm, eles vêm.",
+      "Com certeza, de repente, por isso e a gente se escrevem separados."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-lc58-tonica",
+        "titulo": "Sílaba tônica",
+        "criterio": "Classifico palavras em oxítona, paroxítona e proparoxítona pela sílaba forte."
+      },
+      {
+        "id": "chk-lc58-tem",
+        "titulo": "tem/têm e vem/vêm",
+        "criterio": "Uso o circunflexo sempre que o sujeito está no plural."
+      },
+      {
+        "id": "chk-lc58-grafias",
+        "titulo": "Grafias separadas",
+        "criterio": "Escrevo com certeza, de repente, por isso e a gente sem juntar."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "LC5.8-base-1",
+        "frente": "Qual a regra de acento das proparoxítonas?",
+        "verso": "Todas são acentuadas: lógica, código, número, máquina.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "LC5.8-base-2",
+        "frente": "Ele ___ prova / Eles ___ prova (ter). Como fica?",
+        "verso": "Ele tem / eles têm. O circunflexo marca o plural.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "LC5.8-base-3",
+        "frente": "Concerteza, derrepente ou a gente: qual está certa?",
+        "verso": "Só a gente. O certo é com certeza e de repente, separados.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "LC5.2",
+  "trilha": "portugues",
+  "sprint": 2,
+  "titulo": "Crase sem Medo (o truque do \"ao\")",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Decidir se há crase trocando a palavra feminina por uma masculina e reconhecer os casos proibidos.",
+  "ganchoCuriosidade": "Crase cai em toda prova de Português — e o truque do \"ao\" resolve a maioria em 3 segundos.",
+  "termosChave": [
+    {
+      "pt": "Crase",
+      "en": "Crasis (a + a fusion)",
+      "definicaoCurta": "Fusão da preposição \"a\" com o artigo feminino \"a\", marcada pelo acento grave: à."
+    },
+    {
+      "pt": "Preposição",
+      "en": "Preposition",
+      "definicaoCurta": "Palavra que liga termos e é exigida por verbos como ir, chegar, referir-se."
+    },
+    {
+      "pt": "Artigo definido",
+      "en": "Definite article",
+      "definicaoCurta": "\"o, a, os, as\" antes do substantivo; a crase só existe com o artigo feminino."
+    }
+  ],
+  "analogia": {
+    "titulo": "Duas peças de LEGO que se encaixam",
+    "texto": "Crase é um encaixe: o verbo pede uma peça \"a\" (preposição) e a palavra feminina traz outra peça \"a\" (artigo). Quando as duas existem, elas se fundem em \"à\". Se faltar uma das peças (palavra masculina, verbo, \"você\"), não há encaixe e não há crase.",
+    "blocosExplicativos": [
+      {
+        "tipo": "degraus",
+        "titulo": "O truque do \"ao\" em 3 passos",
+        "passos": [
+          {
+            "esquerda": "Troque a palavra feminina por uma masculina",
+            "direitaTag": "escola → colégio"
+          },
+          {
+            "esquerda": "Apareceu \"ao\"? Então tem crase",
+            "direitaTag": "vou ao colégio → vou à escola"
+          },
+          {
+            "esquerda": "Apareceu só \"o\" ou só \"a\"? Sem crase",
+            "direitaTag": "conheço o colégio → conheço a escola"
+          }
+        ],
+        "conclusao": "\"ao\" no masculino = \"à\" no feminino."
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Onde NUNCA tem crase",
+        "colunas": [
+          "Caso",
+          "Exemplo correto"
+        ],
+        "linhas": [
+          [
+            "Antes de palavra masculina",
+            "Fui a pé."
+          ],
+          [
+            "Antes de verbo",
+            "Começou a estudar."
+          ],
+          [
+            "Antes de você, ela, esta (maioria dos pronomes)",
+            "Entreguei a você."
+          ],
+          [
+            "Palavras repetidas",
+            "Ficamos cara a cara."
+          ],
+          [
+            "\"a\" singular antes de plural",
+            "Mandei avisos a pessoas da turma."
+          ]
+        ]
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "Sempre tem crase: horas exatas (\"às 19h\") e locuções femininas como \"às vezes\", \"à noite\", \"à tarde\", \"à medida que\"."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "frase-lab",
+    "configId": "frase-lab-LC5.2",
+    "missoesObrigatorias": 3
+  },
+  "predictDesafioId": "D5.2-predict-crase",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Aplicando o truque do \"ao\"",
+      "linguagem": "pt",
+      "codigoOuExpressao": "Frase: \"Entreguei o relatório ___ coordenadora.\"\nTroca: \"Entreguei o relatório ___ coordenador.\"\nNo masculino fica \"ao coordenador\".\nResposta: \"Entreguei o relatório à coordenadora.\"",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "Troque só a palavra feminina; o resto da frase fica igual."
+        },
+        {
+          "linha": 3,
+          "explicacao": "\"ao\" = preposição + artigo. No feminino isso vira \"à\"."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D5.2-classify-crase"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D5.2-bug-aviso"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique para um colega, sem usar a palavra \"regra\", como o truque do \"ao\" decide a crase.",
+    "pontosChaveMonitoria": [
+      "Crase = preposição \"a\" + artigo \"a\". Precisa das duas peças.",
+      "Trocou por masculino e virou \"ao\"? Tem crase.",
+      "Nunca antes de masculino, verbo ou \"você\"."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-lc52-truque",
+        "titulo": "Truque do \"ao\"",
+        "criterio": "Uso a troca para masculino sem pensar duas vezes."
+      },
+      {
+        "id": "chk-lc52-proibidos",
+        "titulo": "Casos proibidos",
+        "criterio": "Reconheço na hora: masculino, verbo, você e palavras repetidas."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "LC5.2-base-1",
+        "frente": "Qual o truque mais rápido para decidir a crase?",
+        "verso": "Trocar a palavra feminina por masculina: se aparecer \"ao\", no feminino é \"à\".",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "LC5.2-base-2",
+        "frente": "\"Começou à estudar\" está certo?",
+        "verso": "Não. Antes de verbo nunca há crase: \"começou a estudar\".",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "LC5.2-base-3",
+        "frente": "Crase com horas: \"a 19h\" ou \"às 19h\"?",
+        "verso": "\"Às 19h\" — horas exatas levam crase (compare: \"ao meio-dia\").",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}
