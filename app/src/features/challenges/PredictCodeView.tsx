@@ -8,6 +8,7 @@ import {
   type ConfidenceLevel,
 } from '../../engines/code-challenge/engine.ts';
 import type { OwnChallenge } from '../../schemas/challenge.schema.ts';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface PredictCodeViewProps {
   challenge: Extract<OwnChallenge, { tipo: 'predict-code' }>;
@@ -132,7 +133,7 @@ export function PredictCodeView({
           type="button"
           disabled={!canVerify}
           onClick={() => void handleVerify()}
-          className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40"
+          className={buttonClasses({ variant: 'primary' })}
         >
           Verificar Resposta →
         </button>
@@ -169,7 +170,7 @@ export function PredictCodeView({
             {result.feedback}
           </p>
           {!result.correto && !suppressAutoPersist ? (
-            <p className="mt-1.5 text-[11px] text-[var(--sem-amber-text)]">
+            <p className="mt-1.5 text-2xs text-[var(--sem-amber-text)]">
               Card salvo automaticamente na sua fila FSRS e no Cofre de Armadilhas.
             </p>
           ) : null}

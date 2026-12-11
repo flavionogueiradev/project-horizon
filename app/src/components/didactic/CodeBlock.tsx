@@ -62,7 +62,7 @@ export function CodeBlock({
     renderContent: (lineIndex: number) => React.ReactNode,
     getRowProps?: (lineIndex: number) => Record<string, unknown>,
   ) => (
-    <pre className="m-0 overflow-x-auto py-3 text-[0.875rem] leading-[1.55] tabular-nums">
+    <pre className="m-0 overflow-x-auto py-3 text-sm leading-[1.55] tabular-nums">
       {rawLines.map((_, i) => {
         const lineNum = i + 1;
         const isHighlighted = highlightedLine === lineNum;

@@ -89,12 +89,12 @@ export function CodeChallengeRunner({
   return (
     <section className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--sem-blue-text)]">
+        <div className="eyebrow text-[var(--sem-blue-text)]">
           Desafio Próprio • {challenge.tipo}
         </div>
         <div className="flex items-center gap-2">
           {alreadySolved && !suppressAutoPersist ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--sem-green-text)]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] px-2 py-0.5 text-2xs font-medium text-[var(--sem-green-text)]">
               <CheckCircle2 className="h-3 w-3" />
               Concluído
             </span>

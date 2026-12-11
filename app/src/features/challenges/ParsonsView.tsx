@@ -7,6 +7,7 @@ import {
   type ConfidenceLevel,
 } from '../../engines/code-challenge/engine.ts';
 import type { OwnChallenge } from '../../schemas/challenge.schema.ts';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface ParsonsViewProps {
   challenge: Extract<OwnChallenge, { tipo: 'parsons' }>;
@@ -81,7 +82,7 @@ export function ParsonsView({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div>
-        <div className="mb-2 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+        <div className="eyebrow mb-2 text-[var(--text-muted)]">
           Banco de blocos disponíveis (clique para montar)
         </div>
         <div className="space-y-2">
@@ -95,7 +96,7 @@ export function ParsonsView({
                 key={b.id}
                 type="button"
                 onClick={() => addBlock(b.id)}
-                className="w-full min-h-[38px] flex items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3 py-2 text-left font-mono text-xs text-[var(--text-primary)] hover:border-[var(--sem-blue)]"
+                className="w-full min-h-[38px] flex items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3 py-2 text-left font-mono text-xs text-[var(--text-primary)] hover:border-[var(--sem-blue)] transition-colors"
               >
                 <span className="whitespace-pre-wrap">{b.codigo}</span>
                 <Plus className="h-3.5 w-3.5 shrink-0 text-[var(--sem-blue-text)]" />
@@ -106,7 +107,7 @@ export function ParsonsView({
       </div>
 
       <div>
-        <div className="mb-2 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--sem-green-text)]">
+        <div className="eyebrow mb-2 text-[var(--sem-green-text)]">
           Sua sequência montada (selecione e use ↑ / ↓ para ordenar)
         </div>
         <div className="min-h-[140px] space-y-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3">
@@ -153,7 +154,7 @@ export function ParsonsView({
                       aria-label="Mover para cima"
                       disabled={idx === 0}
                       onClick={() => moveBlock(idx, -1)}
-                      className="flex h-8 w-8 items-center justify-center rounded border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30"
+                      className="flex h-8 w-8 items-center justify-center rounded border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30 transition-colors"
                     >
                       <ArrowUp className="h-3.5 w-3.5" />
                     </button>
@@ -162,7 +163,7 @@ export function ParsonsView({
                       aria-label="Mover para baixo"
                       disabled={idx === selectedIds.length - 1}
                       onClick={() => moveBlock(idx, 1)}
-                      className="flex h-8 w-8 items-center justify-center rounded border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30"
+                      className="flex h-8 w-8 items-center justify-center rounded border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30 transition-colors"
                     >
                       <ArrowDown className="h-3.5 w-3.5" />
                     </button>
@@ -170,7 +171,7 @@ export function ParsonsView({
                       type="button"
                       aria-label="Remover bloco"
                       onClick={() => removeBlock(id)}
-                      className="flex h-8 w-8 items-center justify-center rounded border border-[var(--border-subtle)] text-[var(--sem-coral-text)] hover:bg-[var(--sem-coral-bg)]"
+                      className="flex h-8 w-8 items-center justify-center rounded border border-[var(--border-subtle)] text-[var(--sem-coral-text)] hover:bg-[var(--sem-coral-bg)] transition-colors"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -186,7 +187,7 @@ export function ParsonsView({
             type="button"
             disabled={selectedIds.length === 0}
             onClick={() => void handleValidate()}
-            className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40"
+            className={buttonClasses({ variant: 'primary' })}
           >
             Validar Sequência
           </button>

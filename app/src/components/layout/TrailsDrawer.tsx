@@ -68,7 +68,7 @@ export function TrailsDrawer({ open, onClose }: TrailsDrawerProps) {
             type="button"
             onClick={onClose}
             aria-label="Fechar menu"
-            className="rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            className="rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -78,7 +78,7 @@ export function TrailsDrawer({ open, onClose }: TrailsDrawerProps) {
           <Link
             to="/"
             onClick={onClose}
-            className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+            className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
           >
             <Home className="h-4 w-4 text-[var(--sem-blue-text)]" />
             <span>Home / Próximo Passo</span>
@@ -86,7 +86,7 @@ export function TrailsDrawer({ open, onClose }: TrailsDrawerProps) {
           <Link
             to="/trilhas"
             onClick={onClose}
-            className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+            className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
           >
             <Layers className="h-4 w-4 text-[var(--sem-blue-text)]" />
             <span>Jornada em 4 Sprints (29)</span>
@@ -94,7 +94,7 @@ export function TrailsDrawer({ open, onClose }: TrailsDrawerProps) {
           <Link
             to="/beecrowd"
             onClick={onClose}
-            className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+            className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
           >
             <Code2 className="h-4 w-4 text-[var(--sem-amber-text)]" />
             <span>Companheiro Beecrowd</span>
@@ -102,7 +102,7 @@ export function TrailsDrawer({ open, onClose }: TrailsDrawerProps) {
           <Link
             to="/revisao"
             onClick={onClose}
-            className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+            className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
           >
             <RotateCw className="h-4 w-4 text-[var(--sem-green-text)]" />
             <span>Sessão de Revisão FSRS</span>
@@ -110,7 +110,7 @@ export function TrailsDrawer({ open, onClose }: TrailsDrawerProps) {
           <Link
             to="/dominio"
             onClick={onClose}
-            className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+            className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
           >
             <BarChart3 className="h-4 w-4 text-[var(--sem-green-text)]" />
             <span>Painel de Domínio Real</span>
@@ -118,7 +118,7 @@ export function TrailsDrawer({ open, onClose }: TrailsDrawerProps) {
           <Link
             to="/config"
             onClick={onClose}
-            className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+            className="flex items-center gap-2.5 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
           >
             <Settings className="h-4 w-4 text-[var(--text-secondary)]" />
             <span>Configurações & Backup</span>
@@ -127,13 +127,13 @@ export function TrailsDrawer({ open, onClose }: TrailsDrawerProps) {
 
         {inProgressLesson && inProgressMeta ? (
           <div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
-            <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+            <div className="eyebrow text-[var(--text-muted)]">
               Lição em Andamento
             </div>
             <Link
               to={`/licao/${inProgressMeta.id}`}
               onClick={onClose}
-              className="mt-2 flex items-start gap-2 rounded-[var(--radius-sm)] border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-2.5 py-2 text-xs text-[var(--text-primary)] hover:opacity-90"
+              className="mt-2 flex items-start gap-2 rounded-[var(--radius-sm)] border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-2.5 py-2 text-xs text-[var(--text-primary)] hover:opacity-90 transition-colors"
             >
               <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--sem-blue-text)]" />
               <div>
@@ -141,7 +141,7 @@ export function TrailsDrawer({ open, onClose }: TrailsDrawerProps) {
                   {inProgressMeta.id}
                 </span>{' '}
                 — {inProgressMeta.titulo}
-                <div className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+                <div className="mt-0.5 text-2xs text-[var(--text-secondary)]">
                   Passo {inProgressLesson.passoAtual}/6
                 </div>
               </div>

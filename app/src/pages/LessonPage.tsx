@@ -15,7 +15,7 @@ import { ContentBlockRenderer } from '../components/didactic/ContentBlockRendere
 import { LessonHeader } from '../components/didactic/LessonHeader.tsx';
 import { MasteryChecklist } from '../components/didactic/MasteryChecklist.tsx';
 import { StepRoadmap, type LessonStepNumber } from '../components/didactic/StepRoadmap.tsx';
-import { Button, Card } from '../components/ui/index.ts';
+import { Button, ButtonLink, Card } from '../components/ui/index.ts';
 import {
   getBeecrowdIndexById,
   getSprintByNumber,
@@ -25,6 +25,7 @@ import { getLessonCatalogItem } from '../content/lessons/index.ts';
 import { CodeChallengeRunner } from '../features/challenges/CodeChallengeRunner.tsx';
 import { SimulatorDispatcher } from '../features/simulators/SimulatorDispatcher.tsx';
 import { useLessonProgress } from './useLessonProgress.ts';
+import { LoadingState } from '../components/ui/LoadingState.tsx';
 
 export function LessonPage() {
   const { id = '' } = useParams();
@@ -60,9 +61,7 @@ export function LessonPage() {
 
   if (loadingLesson) {
     return (
-      <div className="py-12 text-center text-sm text-[var(--text-secondary)]">
-        Carregando micro-lição {id}...
-      </div>
+      <LoadingState label={`Carregando micro-lição ${id}...`} />
     );
   }
 
@@ -88,13 +87,13 @@ export function LessonPage() {
         </p>
         <div className="flex flex-wrap gap-2.5 pt-2">
           {fallbackLesson ? (
-            <Link to={`/licao/${fallbackLesson.id}`}>
-              <Button variant="primary">Ir para lição disponível ({fallbackLesson.id})</Button>
-            </Link>
+            <ButtonLink to={`/licao/${fallbackLesson.id}`} variant="primary">
+              Ir para lição disponível ({fallbackLesson.id})
+            </ButtonLink>
           ) : null}
-          <Link to="/trilhas">
-            <Button variant="secondary">Voltar ao Mapa de Sprints</Button>
-          </Link>
+          <ButtonLink to="/trilhas" variant="secondary">
+            Voltar ao Mapa de Sprints
+          </ButtonLink>
         </div>
       </Card>
     );
@@ -218,7 +217,7 @@ export function LessonPage() {
       {step === 4 ? (
         <div className="space-y-5">
           <Card padding="md">
-            <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--sem-green-text)]">
+            <div className="eyebrow text-[var(--sem-green-text)]">
               Worked Example
             </div>
             <h2 className="mt-1 mb-3 text-base font-semibold text-[var(--text-primary)]">
@@ -277,16 +276,14 @@ export function LessonPage() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
-                        <Link to={`/beecrowd/${prob.id}`}>
-                          <Button variant="primary" size="sm">
-                            Abrir Dicas 3 Camadas
-                          </Button>
-                        </Link>
+                        <ButtonLink to={`/beecrowd/${prob.id}`} variant="primary" size="sm">
+                          Abrir Dicas 3 Camadas
+                        </ButtonLink>
                         <a
                           href={prob.urlOficial}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                          className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                         >
                           Beecrowd <ExternalLink className="h-3 w-3" />
                         </a>
@@ -300,7 +297,7 @@ export function LessonPage() {
 
           {lesson.trilha === 'web-1' || lesson.trilha === 'projetos-comunicacao' ? (
             <Card variant="highlight" padding="md" className="space-y-2">
-              <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--sem-blue-text)]">
+              <div className="eyebrow text-[var(--sem-blue-text)]">
                 Projeto Contínuo no 1º Monitor — Painel Pessoal de Estudos SI
               </div>
               <p className="text-sm text-[var(--text-secondary)] prose-66ch">
@@ -331,7 +328,7 @@ export function LessonPage() {
       {step === 6 ? (
         <div className="space-y-5">
           <Card padding="md" className="space-y-3">
-            <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--sem-blue-text)]">
+            <div className="eyebrow text-[var(--sem-blue-text)]">
               Autoexplicação em 1 frase (Modo Monitoria)
             </div>
             <p className="text-sm text-[var(--text-primary)] prose-66ch">
@@ -422,7 +419,7 @@ export function LessonPage() {
                 {nextLessonMeta ? (
                   <div className="border-t border-[var(--border-subtle)] pt-3 flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--sem-blue-text)]">
+                      <div className="eyebrow text-[var(--sem-blue-text)]">
                         Próximo Episódio no Sprint {lesson.sprint}
                       </div>
                       <div className="text-sm font-semibold text-[var(--text-primary)]">
@@ -432,27 +429,33 @@ export function LessonPage() {
                         {nextLessonMeta.ganchoCuriosidade}
                       </p>
                     </div>
-                    <Link to={`/licao/${nextLessonMeta.id}`}>
-                      <Button variant="primary" size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
-                        Avançar para {nextLessonMeta.id}
-                      </Button>
-                    </Link>
+                    <ButtonLink
+                      to={`/licao/${nextLessonMeta.id}`}
+                      variant="primary"
+                      size="sm"
+                      rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
+                    >
+                      Avançar para {nextLessonMeta.id}
+                    </ButtonLink>
                   </div>
                 ) : sprintPlan ? (
                   <div className="border-t border-[var(--border-subtle)] pt-3 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--sem-amber-text)]">
+                      <div className="eyebrow text-[var(--sem-amber-text)]">
                         Você chegou ao fim do Sprint {sprintPlan.sprint}!
                       </div>
                       <div className="text-sm font-semibold text-[var(--text-primary)]">
                         Chefão: {sprintPlan.marcoSprint.titulo}
                       </div>
                     </div>
-                    <Link to={`/sprint/${sprintPlan.sprint}/boss`}>
-                      <Button variant="primary" size="sm" leftIcon={<Shield className="h-3.5 w-3.5" />}>
-                        Ir para Chefão do Sprint {sprintPlan.sprint}
-                      </Button>
-                    </Link>
+                    <ButtonLink
+                      to={`/sprint/${sprintPlan.sprint}/boss`}
+                      variant="primary"
+                      size="sm"
+                      leftIcon={<Shield className="h-3.5 w-3.5" />}
+                    >
+                      Ir para Chefão do Sprint {sprintPlan.sprint}
+                    </ButtonLink>
                   </div>
                 ) : null}
               </Card>
@@ -483,11 +486,9 @@ export function LessonPage() {
             Avançar para Passo {step + 1}
           </Button>
         ) : (
-          <Link to="/dominio">
-            <Button variant="secondary" size="sm">
-              Ver Painel de Domínio →
-            </Button>
-          </Link>
+          <ButtonLink to="/dominio" variant="secondary" size="sm">
+            Ver Painel de Domínio →
+          </ButtonLink>
         )}
       </div>
     </div>

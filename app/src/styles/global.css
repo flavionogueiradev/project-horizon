@@ -1,6 +1,22 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+/* Escala tipográfica do app: 2xs (rótulos/metadados) e reading (texto didático) */
+@theme {
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-reading: 0.95rem;
+}
+
+/* Rótulo curto em caixa alta acima de títulos/blocos ("ANALOGIA CONCRETA") */
+@utility eyebrow {
+  font-size: var(--text-2xs);
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
 @layer base {
   html,
   body {
@@ -20,6 +36,65 @@
   kbd,
   samp {
     font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: rgba(59, 130, 246, 0.35);
+    color: var(--text-primary);
+  }
+
+  html {
+    accent-color: var(--sem-blue-solid);
+    scrollbar-color: var(--border-strong) transparent;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-muted);
+  }
+
+  /* <select> com seta própria e mesmo comportamento em todo o app */
+  select {
+    appearance: none;
+    padding-right: 2rem !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    background-size: 12px;
+    cursor: pointer;
+    transition: border-color 150ms ease;
+  }
+
+  select:hover:not(:disabled) {
+    border-color: var(--text-muted);
+  }
+
+  option {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+
+  input[type='text'],
+  input[type='number'],
+  input[type='search'],
+  textarea {
+    transition: border-color 150ms ease;
   }
 
   :focus-visible {

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { OwnChallenge } from '../../schemas/challenge.schema.ts';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface SelfExplainViewProps {
   challenge: Extract<OwnChallenge, { tipo: 'self-explain' }>;
@@ -61,7 +62,7 @@ export function SelfExplainView({
             type="button"
             disabled={!hasMinText}
             onClick={() => setRevealed(true)}
-            className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white disabled:opacity-40"
+            className={buttonClasses({ variant: 'primary' })}
           >
             Comparar com Pontos-Chave
           </button>
@@ -94,7 +95,7 @@ export function SelfExplainView({
               type="button"
               disabled={evaluationDone !== null || submitting}
               onClick={() => void handleCovered()}
-              className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-green)] px-3.5 py-1.5 text-xs font-semibold text-black hover:opacity-90 disabled:opacity-50"
+              className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-green)] px-3.5 py-1.5 text-xs font-semibold text-black hover:opacity-90 disabled:opacity-50 transition-colors"
             >
               Cobri os pontos-chave
             </button>
@@ -102,7 +103,7 @@ export function SelfExplainView({
               type="button"
               disabled={evaluationDone !== null || submitting}
               onClick={() => void handleMissed()}
-              className="min-h-[36px] rounded-[var(--radius-sm)] border border-[var(--sem-amber-border)] bg-[var(--sem-amber-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--sem-amber-text)] hover:opacity-90 disabled:opacity-50"
+              className="min-h-[36px] rounded-[var(--radius-sm)] border border-[var(--sem-amber-border)] bg-[var(--sem-amber-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--sem-amber-text)] hover:opacity-90 disabled:opacity-50 transition-colors"
             >
               Faltou ponto-chave (enviar para revisão FSRS)
             </button>

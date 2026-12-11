@@ -10,7 +10,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { Button, Card, EmptyState, ProgressBar } from '../components/ui/index.ts';
+import { Button, ButtonLink, Card, EmptyState, ProgressBar } from '../components/ui/index.ts';
 import { getSprintByNumber, getTrailById } from '../content/catalog-index.ts';
 import { loadSprintBossBySprint } from '../content/catalog.ts';
 import {
@@ -22,6 +22,7 @@ import { CodeChallengeRunner } from '../features/challenges/CodeChallengeRunner.
 import type { TrailId } from '../schemas/lesson.schema.ts';
 import type { SprintBoss } from '../schemas/sprint-boss.schema.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
+import { LoadingState } from '../components/ui/LoadingState.tsx';
 
 export function SprintBossPage() {
   const { sprintId = '1' } = useParams();
@@ -76,9 +77,9 @@ export function SprintBossPage() {
         title="Chefão de Sprint não encontrado"
         description="Selecione um dos 4 Sprints do 1º período no mapa curricular."
         action={
-          <Link to="/trilhas">
-            <Button variant="primary">Voltar ao Mapa de Sprints</Button>
-          </Link>
+          <ButtonLink to="/trilhas" variant="primary">
+            Voltar ao Mapa de Sprints
+          </ButtonLink>
         }
       />
     );
@@ -92,9 +93,7 @@ export function SprintBossPage() {
 
   if (loadingBoss) {
     return (
-      <div className="py-12 text-center text-sm text-[var(--text-secondary)]">
-        Carregando Chefão do Sprint {sprintPlan.sprint}...
-      </div>
+      <LoadingState label={`Carregando Chefão do Sprint ${sprintPlan.sprint}...`} />
     );
   }
 
@@ -103,14 +102,14 @@ export function SprintBossPage() {
       <div className="space-y-5">
         <Link
           to="/trilhas"
-          className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Voltar ao Mapa de Sprints
         </Link>
 
         <Card variant="highlight" padding="lg" className="space-y-4">
-          <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--sem-blue-text)]">
+          <div className="eyebrow text-[var(--sem-blue-text)]">
             Chefão do Sprint {sprintPlan.sprint} • Marco de Conclusão
           </div>
           <h1 className="text-xl font-bold text-[var(--text-primary)]">
@@ -120,9 +119,9 @@ export function SprintBossPage() {
             Entregável esperado: {sprintPlan.marcoSprint.entregavelPratico}. Este Chefão não foi
             encontrado no catálogo atual.
           </p>
-          <Link to="/trilhas">
-            <Button variant="primary">Voltar ao Mapa de Sprints</Button>
-          </Link>
+          <ButtonLink to="/trilhas" variant="primary">
+            Voltar ao Mapa de Sprints
+          </ButtonLink>
         </Card>
       </div>
     );
@@ -175,7 +174,7 @@ export function SprintBossPage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           to="/trilhas"
-          className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Voltar ao Mapa de Sprints
@@ -188,7 +187,7 @@ export function SprintBossPage() {
       <Card padding="md" className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--sem-amber-text)]">
+            <div className="eyebrow text-[var(--sem-amber-text)]">
               Chefão do Sprint {boss.sprint}
             </div>
             <h1 className="text-lg font-bold text-[var(--text-primary)]">{boss.titulo}</h1>
@@ -222,7 +221,7 @@ export function SprintBossPage() {
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--sem-blue-text)]">
+              <div className="eyebrow text-[var(--sem-blue-text)]">
                 Resultado do Chefão
               </div>
               <h2 className="mt-1 text-2xl font-bold text-[var(--text-primary)] tabular-nums">
@@ -243,7 +242,7 @@ export function SprintBossPage() {
           </div>
 
           <div className="space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+            <div className="eyebrow text-[var(--text-muted)]">
               Diagnóstico por Trilha
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -276,17 +275,13 @@ export function SprintBossPage() {
               Tentar Novamente
             </Button>
             {summary.mistakesToPersist.length > 0 ? (
-              <Link to="/revisao">
-                <Button variant="primary" size="sm">
-                  Revisar {summary.mistakesToPersist.length} Erro(s) no FSRS
-                </Button>
-              </Link>
+              <ButtonLink to="/revisao" variant="primary" size="sm">
+                Revisar {summary.mistakesToPersist.length} Erro(s) no FSRS
+              </ButtonLink>
             ) : (
-              <Link to="/dominio">
-                <Button variant="primary" size="sm">
-                  Ver Selo no Painel de Domínio
-                </Button>
-              </Link>
+              <ButtonLink to="/dominio" variant="primary" size="sm">
+                Ver Selo no Painel de Domínio
+              </ButtonLink>
             )}
           </div>
         </Card>
@@ -358,7 +353,7 @@ export function SprintBossPage() {
                         ? 'Resultado oficial travado na 1ª tentativa: Acerto registrado.'
                         : 'Resultado oficial travado na 1ª tentativa: Erro registrado (entrará no FSRS).'}
                     </span>
-                    <span className="font-mono text-[11px] opacity-85">Questão travada</span>
+                    <span className="font-mono text-2xs opacity-85">Questão travada</span>
                   </div>
                 ) : null}
 

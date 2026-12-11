@@ -10,6 +10,7 @@ import {
 import { evaluateWebFlowMission, type WebFlowMission } from '../../engines/widgets/engine.ts';
 import type { WebFlowMiniConfig } from '../../schemas/challenge.schema.ts';
 import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface WebFlowMiniWidgetProps {
   config: WebFlowMiniConfig;
@@ -161,7 +162,7 @@ function WebFlowMissionView({
           type="button"
           disabled={!selected}
           onClick={handleValidate}
-          className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40"
+          className={buttonClasses({ variant: 'primary' })}
         >
           Confirmar Fluxo
         </button>

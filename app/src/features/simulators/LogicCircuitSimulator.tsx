@@ -13,6 +13,7 @@ import type {
   LogicGateType,
 } from '../../schemas/challenge.schema.ts';
 import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface LogicCircuitSimulatorProps {
   config: LogicCircuitConfig;
@@ -164,7 +165,7 @@ function LogicCircuitMissionView({
                   </span>
                 </button>
               ) : (
-                <div className="rounded-[var(--radius-sm)] border border-dashed border-[var(--border-subtle)] px-3 py-1.5 text-[11px] text-[var(--text-muted)]">
+                <div className="rounded-[var(--radius-sm)] border border-dashed border-[var(--border-subtle)] px-3 py-1.5 text-2xs text-[var(--text-muted)]">
                   Porta unária (sem B)
                 </div>
               )}
@@ -257,7 +258,7 @@ function LogicCircuitMissionView({
 
         {/* Tabela-verdade compacta destacando linha ativa */}
         <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 overflow-x-auto">
-          <div className="mb-2 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+          <div className="eyebrow mb-2 text-[var(--text-muted)]">
             Tabela de Estado — {effectiveGate}
           </div>
           <table className="w-full text-center font-mono text-xs tabular-nums border-collapse">
@@ -301,7 +302,7 @@ function LogicCircuitMissionView({
         <button
           type="button"
           onClick={handleValidate}
-          className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+          className={buttonClasses({ variant: 'primary' })}
         >
           Verificar Missão
         </button>

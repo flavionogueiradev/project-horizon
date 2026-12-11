@@ -3,6 +3,8 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell.tsx';
 import { SessionProvider } from './components/session/SessionContext.tsx';
 import { PersistenceProvider } from './storage/PersistenceContext.tsx';
+import { buttonClasses } from './components/ui/Button.tsx';
+import { LoadingState } from './components/ui/LoadingState.tsx';
 
 const BeecrowdDetailPage = lazy(() =>
   import('./pages/BeecrowdDetailPage.tsx').then((m) => ({ default: m.BeecrowdDetailPage })),
@@ -65,7 +67,7 @@ class AppErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-3.5 py-2 text-xs font-semibold text-white"
+              className={buttonClasses({ variant: 'primary' })}
             >
               Recarregar Aplicação
             </button>
@@ -86,9 +88,7 @@ export function App() {
             <AppShell>
               <Suspense
                 fallback={
-                  <div className="py-12 text-center text-sm text-[var(--text-secondary)]">
-                    Carregando página...
-                  </div>
+                  <LoadingState label="Carregando página..." />
                 }
               >
                 <Routes>

@@ -4,6 +4,7 @@ import {
   type ConfidenceLevel,
 } from '../../engines/code-challenge/engine.ts';
 import type { OwnChallenge } from '../../schemas/challenge.schema.ts';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface ClassifyMatchViewProps {
   challenge: Extract<OwnChallenge, { tipo: 'classify-match' }>;
@@ -87,7 +88,7 @@ export function ClassifyMatchView({
           type="button"
           disabled={!allAnswered}
           onClick={() => void handleValidate()}
-          className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40"
+          className={buttonClasses({ variant: 'primary' })}
         >
           Conferir Classificação
         </button>

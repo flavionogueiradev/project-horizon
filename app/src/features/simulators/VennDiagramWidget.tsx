@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { evaluateVennMission, type VennMission } from '../../engines/widgets/engine.ts';
 import type { VennDiagramConfig, VennRegion } from '../../schemas/challenge.schema.ts';
 import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface VennDiagramWidgetProps {
   config: VennDiagramConfig;
@@ -379,7 +380,7 @@ function VennMissionView({
         <button
           type="button"
           onClick={handleValidate}
-          className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+          className={buttonClasses({ variant: 'primary' })}
         >
           Validar Diagrama
         </button>

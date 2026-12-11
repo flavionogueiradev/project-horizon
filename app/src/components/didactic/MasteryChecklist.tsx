@@ -24,7 +24,7 @@ export function MasteryChecklist({
     <section className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+          <div className="eyebrow text-[var(--text-muted)]">
             Seu progresso nesta lição
           </div>
           <div className="mt-0.5 text-sm font-semibold text-[var(--text-primary)] tabular-nums">
@@ -34,7 +34,7 @@ export function MasteryChecklist({
         <button
           type="button"
           onClick={onReset}
-          className="text-xs text-[var(--text-muted)] underline hover:text-[var(--text-secondary)]"
+          className="text-xs text-[var(--text-muted)] underline hover:text-[var(--text-secondary)] transition-colors"
         >
           Reiniciar acompanhamento
         </button>
@@ -52,7 +52,7 @@ export function MasteryChecklist({
           const isChecked = Boolean(checked[idx]);
           return (
             <li key={item.id}>
-              <label className="flex items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 cursor-pointer hover:border-[var(--border-strong)]">
+              <label className="flex items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 cursor-pointer hover:border-[var(--border-strong)] transition-colors">
                 <input
                   type="checkbox"
                   checked={isChecked}

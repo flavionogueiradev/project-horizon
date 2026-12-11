@@ -3,12 +3,13 @@ import { ArrowRight, Check, Play, Shield, Sparkles, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
 import { useSessionActions } from '../components/session/SessionContext.tsx';
-import { Button, Card, ProgressBar } from '../components/ui/index.ts';
+import { ButtonLink, Card, ProgressBar } from '../components/ui/index.ts';
 import { BEECROWD_INDEX, CHALLENGE_INDEX, SPRINTS, TRAILS } from '../content/catalog-index.ts';
 import { LESSON_CATALOG, getLessonCatalogItem } from '../content/lessons/index.ts';
 import { buildDailyQueue } from '../engines/fsrs/engine.ts';
 import { computeDomainMetrics } from '../engines/metrics/engine.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
+import { LoadingState } from '../components/ui/LoadingState.tsx';
 
 const DAY_LABELS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
 
@@ -116,9 +117,7 @@ export function HomePage() {
 
   if (loading) {
     return (
-      <div className="py-12 text-center text-sm text-[var(--text-secondary)]">
-        Carregando seu painel de estudos...
-      </div>
+      <LoadingState label="Carregando seu painel de estudos..." />
     );
   }
 
@@ -167,7 +166,7 @@ export function HomePage() {
           </ol>
 
           <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4 py-3 text-xs">
-            <span className="font-semibold uppercase tracking-[0.06em] text-[var(--sem-green-text)] mr-2">
+            <span className="eyebrow text-[var(--sem-green-text)] mr-2">
               Marco do Sprint 1:
             </span>
             <span className="text-[var(--text-primary)]">{sprint1.marcoSprint.titulo}</span>
@@ -178,14 +177,18 @@ export function HomePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Link to={`/licao/${starterLesson.id}`} onClick={handleStartFocusIfIdle}>
-              <Button variant="primary" size="md" leftIcon={<Play className="h-4 w-4" />}>
-                Começar Sprint {starterLesson.sprint} agora — {starterLesson.id} ({starterLesson.tempoEstimadoMin} min)
-              </Button>
-            </Link>
+            <ButtonLink
+              to={`/licao/${starterLesson.id}`}
+              onClick={handleStartFocusIfIdle}
+              variant="primary"
+              size="md"
+              leftIcon={<Play className="h-4 w-4" />}
+            >
+              Começar Sprint {starterLesson.sprint} agora — {starterLesson.id} ({starterLesson.tempoEstimadoMin} min)
+            </ButtonLink>
             <Link
               to="/trilhas"
-              className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4"
+              className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 transition-colors"
             >
               Ver mapa das 29 lições
             </Link>
@@ -204,7 +207,7 @@ export function HomePage() {
       {primaryPlan ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs">
           <div className="min-w-0 truncate">
-            <span className="font-semibold uppercase tracking-[0.06em] text-[var(--sem-blue-text)] mr-2">
+            <span className="eyebrow text-[var(--sem-blue-text)] mr-2">
               Se → Então:
             </span>
             <span className="text-[var(--text-secondary)]">
@@ -217,7 +220,7 @@ export function HomePage() {
           </div>
           <Link
             to="/config"
-            className="shrink-0 text-[var(--text-muted)] hover:text-[var(--text-primary)] underline"
+            className="shrink-0 text-[var(--text-muted)] hover:text-[var(--text-primary)] underline transition-colors"
           >
             Editar
           </Link>
@@ -226,7 +229,7 @@ export function HomePage() {
 
       {/* Hero Card Único ("Próximo Passo Recomendado") */}
       <Card variant="highlight" padding="lg" className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.08em]">
+        <div className="eyebrow flex flex-wrap items-center justify-between gap-2">
           <span className={allSprintsCompleted ? 'text-[var(--sem-green-text)]' : 'text-[var(--sem-blue-text)]'}>
             {allSprintsCompleted
               ? 'TODOS OS 4 SPRINTS CONCLUÍDOS • REVISÃO & BEECROWD'
@@ -287,46 +290,56 @@ export function HomePage() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           {allSprintsCompleted ? (
-            <Link to="/beecrowd">
-              <Button variant="primary" size="md" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                Praticar no Beecrowd
-              </Button>
-            </Link>
+            <ButtonLink
+              to="/beecrowd"
+              variant="primary"
+              size="md"
+              rightIcon={<ArrowRight className="h-4 w-4" />}
+            >
+              Praticar no Beecrowd
+            </ButtonLink>
           ) : recommendBoss ? (
-            <Link to={`/sprint/${activeSprint.sprint}/boss`}>
-              <Button variant="primary" size="md" leftIcon={<Shield className="h-4 w-4" />}>
-                Enfrentar Chefão do Sprint {activeSprint.sprint}
-              </Button>
-            </Link>
+            <ButtonLink
+              to={`/sprint/${activeSprint.sprint}/boss`}
+              variant="primary"
+              size="md"
+              leftIcon={<Shield className="h-4 w-4" />}
+            >
+              Enfrentar Chefão do Sprint {activeSprint.sprint}
+            </ButtonLink>
           ) : recommendedLesson ? (
-            <Link to={`/licao/${recommendedLesson.id}`} onClick={handleStartFocusIfIdle}>
-              <Button variant="primary" size="md" leftIcon={<Play className="h-4 w-4" />}>
-                {inProgressLesson ? 'Continuar Lição' : 'Iniciar Próxima Lição'}
-              </Button>
-            </Link>
+            <ButtonLink
+              to={`/licao/${recommendedLesson.id}`}
+              onClick={handleStartFocusIfIdle}
+              variant="primary"
+              size="md"
+              leftIcon={<Play className="h-4 w-4" />}
+            >
+              {inProgressLesson ? 'Continuar Lição' : 'Iniciar Próxima Lição'}
+            </ButtonLink>
           ) : null}
 
           {dailyQueue.queue.length > 0 ? (
-            <Link
+            <ButtonLink
               to="/revisao"
               onClick={() => {
                 if (!running) void startMode('arranque_5');
               }}
+              variant="secondary"
+              size="md"
+              leftIcon={<Zap className="h-4 w-4 text-[var(--sem-amber-text)]" />}
             >
-              <Button
-                variant="secondary"
-                size="md"
-                leftIcon={<Zap className="h-4 w-4 text-[var(--sem-amber-text)]" />}
-              >
-                Arranque 5 min ({dailyQueue.queue.length} FSRS)
-              </Button>
-            </Link>
+              Arranque 5 min ({dailyQueue.queue.length} FSRS)
+            </ButtonLink>
           ) : (
-            <Link to="/trilhas">
-              <Button variant="secondary" size="md" rightIcon={<ArrowRight className="h-4 w-4" />}>
-                Mapa do Sprint
-              </Button>
-            </Link>
+            <ButtonLink
+              to="/trilhas"
+              variant="secondary"
+              size="md"
+              rightIcon={<ArrowRight className="h-4 w-4" />}
+            >
+              Mapa do Sprint
+            </ButtonLink>
           )}
         </div>
       </Card>
@@ -344,7 +357,7 @@ export function HomePage() {
                 <span
                   key={idx}
                   title={`Dia ${idx + 1}`}
-                  className={`inline-flex h-6 w-6 items-center justify-center rounded border text-[10px] font-semibold ${
+                  className={`inline-flex h-6 w-6 items-center justify-center rounded border text-2xs font-semibold ${
                     ativo
                       ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
@@ -376,14 +389,14 @@ export function HomePage() {
       {/* Grade Compacta das 5 Trilhas */}
       <section>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+          <h2 className="eyebrow text-[var(--text-muted)]">
             Suas 5 Trilhas do 1º Período (UNIPAM)
           </h2>
           <div className="flex items-center gap-3 text-xs">
-            <Link to="/trilhas" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+            <Link to="/trilhas" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
               Ver 4 Sprints →
             </Link>
-            <Link to="/dominio" className="text-[var(--sem-blue-text)] hover:underline">
+            <Link to="/dominio" className="text-[var(--sem-blue-text)] hover:underline transition-colors">
               Domínio Real →
             </Link>
           </div>

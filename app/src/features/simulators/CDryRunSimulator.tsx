@@ -15,6 +15,7 @@ import {
 import { shouldIgnorePageShortcut } from '../../lib/keyboard.ts';
 import type { CDryRunConfig, CDryRunMission } from '../../schemas/challenge.schema.ts';
 import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface CDryRunSimulatorProps {
   config: CDryRunConfig;
@@ -135,7 +136,7 @@ function CDryRunMissionView({
             }`}
           >
             <div
-              className={`text-[0.72rem] font-semibold uppercase tracking-[0.08em] flex items-center gap-1.5 ${
+              className={`eyebrow flex items-center gap-1.5 ${
                 checkpointPending ? 'text-[var(--sem-amber-text)]' : 'text-[var(--sem-blue-text)]'
               }`}
             >
@@ -174,7 +175,7 @@ function CDryRunMissionView({
                 <button
                   type="submit"
                   disabled={!checkpointPending}
-                  className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-amber)] px-3 py-1.5 text-xs font-semibold text-black hover:opacity-90 disabled:opacity-40"
+                  className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-amber)] px-3 py-1.5 text-xs font-semibold text-black hover:opacity-90 disabled:opacity-40 transition-colors"
                 >
                   {checkpointPending ? 'Validar' : 'Liberado'}
                 </button>
@@ -203,7 +204,7 @@ function CDryRunMissionView({
                 setCheckpointFeedback(null);
                 setCheckpointInput('');
               }}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] disabled:opacity-40"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] disabled:opacity-40 transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Anterior
@@ -217,7 +218,7 @@ function CDryRunMissionView({
                 setCheckpointFeedback(null);
                 setCheckpointInput('');
               }}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40"
+              className={buttonClasses({ variant: 'primary' })}
             >
               <span>Próximo Passo</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -230,7 +231,7 @@ function CDryRunMissionView({
                 setCheckpointFeedback(null);
                 setCheckpointInput('');
               }}
-              className="inline-flex min-h-[36px] items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reiniciar
@@ -241,7 +242,7 @@ function CDryRunMissionView({
         {/* Direita: Caixinhas de Memória + stdin + stdout */}
         <div className="space-y-3">
           <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-            <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+            <div className="eyebrow text-[var(--text-muted)]">
               Caixinhas de Memória (RAM)
             </div>
             <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -261,7 +262,7 @@ function CDryRunMissionView({
                           : 'border-[var(--border-subtle)] bg-[var(--bg-inset)]'
                     }`}
                   >
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-2xs">
                       <span className="font-mono font-semibold text-[var(--text-primary)]">
                         {name}
                       </span>
@@ -282,7 +283,7 @@ function CDryRunMissionView({
 
           {mission.stdinExemplo ? (
             <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
-              <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--sem-blue-text)]">
+              <div className="eyebrow text-[var(--sem-blue-text)]">
                 Entrada (stdin)
               </div>
               <pre className="mt-1.5 font-mono text-xs text-[var(--text-secondary)] whitespace-pre-wrap">
@@ -292,7 +293,7 @@ function CDryRunMissionView({
           ) : null}
 
           <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5">
-            <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--sem-green-text)]">
+            <div className="eyebrow text-[var(--sem-green-text)]">
               Console de Saída (stdout)
             </div>
             <pre className="mt-1.5 min-h-[48px] font-mono text-sm text-[var(--text-primary)] whitespace-pre-wrap">

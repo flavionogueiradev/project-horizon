@@ -25,7 +25,7 @@ export function LessonHeader({
 
   return (
     <header className="mb-2.5 border-b border-[var(--border-subtle)] pb-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-2xs font-medium">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="rounded border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-1.5 py-0.5 font-mono font-bold text-[var(--sem-blue-text)]">
             {lessonId}
@@ -44,7 +44,7 @@ export function LessonHeader({
           type="button"
           onClick={() => setVocabOpen((v) => !v)}
           aria-expanded={vocabOpen}
-          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] transition-colors ${
+          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-2xs transition-colors ${
             vocabOpen
               ? 'border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
               : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'

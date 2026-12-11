@@ -3,13 +3,14 @@ import { ArrowLeft, Check, ClipboardCopy, Cpu, ExternalLink, Sparkles } from 'lu
 import { Link, useParams } from 'react-router-dom';
 import { SpoilerHintLayers } from '../components/didactic/SpoilerHintLayers.tsx';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
-import { Button, Card, Modal, Toast } from '../components/ui/index.ts';
+import { Button, ButtonLink, Card, Modal, Toast } from '../components/ui/index.ts';
 import { loadBeecrowdById } from '../content/catalog.ts';
 import type { BeecrowdProblem } from '../schemas/beecrowd.schema.ts';
 import { analyzeCommonCBugs } from '../engines/c-linter-local.ts';
 import { buildSurgicalPrompt } from '../engines/surgical-prompt.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
 import type { BeecrowdProgressRecord } from '../storage/persistence-port.ts';
+import { LoadingState } from '../components/ui/LoadingState.tsx';
 
 const SYMPTOM_OPTIONS = [
   'Wrong Answer (WA)',
@@ -131,9 +132,7 @@ export function BeecrowdDetailPage() {
 
   if (loadingProblem) {
     return (
-      <div className="py-12 text-center text-sm text-[var(--text-secondary)]">
-        Carregando problema Beecrowd {id}...
-      </div>
+      <LoadingState label={`Carregando problema Beecrowd ${id}...`} />
     );
   }
 
@@ -146,11 +145,14 @@ export function BeecrowdDetailPage() {
         <p className="text-sm text-[var(--text-secondary)]">
           Consulte a lista completa de exercícios curados no Companheiro Beecrowd.
         </p>
-        <Link to="/beecrowd">
-          <Button variant="primary" size="sm" leftIcon={<ArrowLeft className="h-3.5 w-3.5" />}>
-            Voltar para lista Beecrowd
-          </Button>
-        </Link>
+        <ButtonLink
+          to="/beecrowd"
+          variant="primary"
+          size="sm"
+          leftIcon={<ArrowLeft className="h-3.5 w-3.5" />}
+        >
+          Voltar para lista Beecrowd
+        </ButtonLink>
       </Card>
     );
   }
@@ -262,7 +264,7 @@ export function BeecrowdDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           to="/beecrowd"
-          className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Voltar à lista Beecrowd
@@ -270,7 +272,7 @@ export function BeecrowdDetailPage() {
 
         <Link
           to={`/licao/${problem.microLicaoRef}`}
-          className="text-xs text-[var(--sem-blue-text)] hover:underline"
+          className="text-xs text-[var(--sem-blue-text)] hover:underline transition-colors"
         >
           Ver Micro-lição {problem.microLicaoRef} →
         </Link>
@@ -306,7 +308,7 @@ export function BeecrowdDetailPage() {
         </div>
 
         <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5">
-          <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+          <div className="eyebrow text-[var(--text-muted)]">
             Resumo objetivo (sem sair do 2º monitor)
           </div>
           <p className="mt-1 text-sm leading-relaxed text-[var(--text-primary)] prose-66ch">
@@ -386,7 +388,7 @@ export function BeecrowdDetailPage() {
 
       {/* Checklist antes de submeter */}
       <Card padding="md">
-        <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+        <div className="eyebrow text-[var(--text-muted)]">
           Checklist de bordas antes de submeter
         </div>
         <ul className="mt-2.5 space-y-2">
@@ -498,7 +500,7 @@ export function BeecrowdDetailPage() {
                 <span className="font-semibold text-[var(--sem-blue-text)]">
                   Diagnóstico Local Instantâneo (0 tokens)
                 </span>
-                <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                <span className="font-mono text-2xs text-[var(--text-muted)]">
                   {localLintAlerts.length} alerta(s)
                 </span>
               </div>
@@ -522,7 +524,7 @@ export function BeecrowdDetailPage() {
                         Linha {al.line}: {al.title}
                       </div>
                       <p className="mt-0.5 text-[var(--text-secondary)]">{al.explanation}</p>
-                      <p className="mt-1 font-mono text-[11px] text-[var(--sem-green-text)]">
+                      <p className="mt-1 font-mono text-2xs text-[var(--sem-green-text)]">
                         Sugestão: {al.suggestion}
                       </p>
                     </li>

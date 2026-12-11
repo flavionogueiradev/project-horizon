@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Award, CheckCircle2, Clock, Lock, Shield } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
-import { Accordion, Button, Card, Tabs } from '../components/ui/index.ts';
+import { Accordion, ButtonLink, Card, Tabs } from '../components/ui/index.ts';
 import { SPRINTS, TRAILS } from '../content/catalog-index.ts';
 import { getLessonCatalogItem } from '../content/lessons/index.ts';
 import type { TrailId } from '../schemas/lesson.schema.ts';
@@ -95,7 +95,7 @@ export function TrailsPage() {
             <p className="mt-0.5 text-xs text-[var(--text-secondary)] truncate max-w-[66ch]">
               {meta.objetivoPratico}
             </p>
-            <div className="mt-1 flex items-center gap-3 text-[11px] text-[var(--text-muted)]">
+            <div className="mt-1 flex items-center gap-3 text-2xs text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1">
                 <Clock className="h-3 w-3" />
                 {meta.tempoEstimadoMin} min
@@ -168,11 +168,9 @@ export function TrailsPage() {
                   </p>
                 </div>
               </div>
-              <Link to="/dominio">
-                <Button variant="secondary" size="sm">
-                  Ver Painel de Domínio
-                </Button>
-              </Link>
+              <ButtonLink to="/dominio" variant="secondary" size="sm">
+                Ver Painel de Domínio
+              </ButtonLink>
             </Card>
           ) : null}
 
@@ -201,11 +199,11 @@ export function TrailsPage() {
                   <span className="flex flex-wrap items-center gap-2">
                     <span>{sp.titulo}</span>
                     {isActiveSprint ? (
-                      <span className="rounded-full border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sem-blue-text)]">
+                      <span className="rounded-full border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-2 py-0.5 text-2xs font-semibold text-[var(--sem-blue-text)]">
                         Sprint Ativo
                       </span>
                     ) : isSprintDone ? (
-                      <span className="rounded-full border border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--sem-green-text)]">
+                      <span className="rounded-full border border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] px-2 py-0.5 text-2xs font-semibold text-[var(--sem-green-text)]">
                         Concluído
                       </span>
                     ) : null}
@@ -259,11 +257,9 @@ export function TrailsPage() {
                           Selo Obtido
                         </span>
                       ) : null}
-                      <Link to={`/sprint/${sp.sprint}/boss`}>
-                        <Button variant="secondary" size="sm">
-                          {bossResult ? 'Refazer Chefão' : 'Abrir Chefão'}
-                        </Button>
-                      </Link>
+                      <ButtonLink to={`/sprint/${sp.sprint}/boss`} variant="secondary" size="sm">
+                        {bossResult ? 'Refazer Chefão' : 'Abrir Chefão'}
+                      </ButtonLink>
                     </div>
                   </div>
                 </div>

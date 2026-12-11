@@ -6,6 +6,7 @@ import {
   type ConfidenceLevel,
 } from '../../engines/code-challenge/engine.ts';
 import type { OwnChallenge } from '../../schemas/challenge.schema.ts';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface FadedCodeViewProps {
   challenge: Extract<OwnChallenge, { tipo: 'faded-code' }>;
@@ -119,7 +120,7 @@ export function FadedCodeView({
           type="button"
           disabled={!canVerify}
           onClick={() => void handleVerify()}
-          className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40"
+          className={buttonClasses({ variant: 'primary' })}
         >
           Verificar Lacunas →
         </button>

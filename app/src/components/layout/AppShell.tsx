@@ -16,6 +16,7 @@ import { usePersistence } from '../../storage/PersistenceContext.tsx';
 import { PauseZeigarnikModal } from '../session/PauseZeigarnikModal.tsx';
 import { useSessionActions } from '../session/SessionContext.tsx';
 import { SessionTimerPill } from '../session/SessionTimerPill.tsx';
+import { buttonClasses } from '../ui/Button.tsx';
 import { TrailsDrawer } from './TrailsDrawer.tsx';
 
 const CommandPalette = lazy(() =>
@@ -102,6 +103,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const breadcrumb = resolveRouteLabel(location.pathname);
 
+  // Título da aba acompanha a tela atual (útil com várias abas no 2º monitor)
+  useEffect(() => {
+    document.title =
+      breadcrumb === 'Home' ? 'Project Horizon — Guia do 2º Monitor' : `${breadcrumb} · Project Horizon`;
+  }, [breadcrumb]);
+
+  // Cada nova tela começa do topo (mudanças só de ?query mantêm a rolagem)
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [location.pathname]);
+
   const hasCompletedActivity =
     snapshot.lessonProgress.some((lp) => lp.status === 'concluida') ||
     snapshot.beecrowdProgress.some((bp) => bp.status === 'resolvido');
@@ -131,7 +143,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Abrir trilhas e menu"
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 sm:px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 sm:px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
             >
               <Menu className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Trilhas</span>
@@ -162,11 +174,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setPaletteOpen(true)}
               aria-label="Buscar conteúdo (Ctrl+K)"
-              className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 sm:px-2.5 text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 sm:px-2.5 text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
             >
               <Search className="h-3.5 w-3.5" />
               <span className="hidden md:inline">Buscar</span>
-              <kbd className="hidden sm:inline rounded bg-[var(--bg-surface)] px-1 text-[10px] text-[var(--text-muted)]">
+              <kbd className="hidden sm:inline rounded bg-[var(--bg-surface)] px-1 text-2xs text-[var(--text-muted)]">
                 Ctrl+K
               </kbd>
             </button>
@@ -174,7 +186,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Link
               to="/revisao"
               aria-label={`Abrir fila de revisão FSRS (${dailyQueue.queue.length} pendentes)`}
-              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 sm:px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] tabular-nums"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 sm:px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] tabular-nums transition-colors"
               title="Abrir fila de revisão FSRS"
             >
               <span
@@ -202,21 +214,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={openPauseModal}
-                className="rounded bg-[var(--sem-green)] px-2.5 py-1 font-semibold text-black hover:opacity-90"
+                className={buttonClasses({ variant: 'success', size: 'xs' })}
               >
                 Salvar gancho e iniciar pausa
               </button>
               <button
                 type="button"
                 onClick={addTenMinutes}
-                className="rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 text-[var(--text-primary)]"
+                className={buttonClasses({ variant: 'secondary', size: 'xs' })}
               >
                 +10 min
               </button>
               <button
                 type="button"
                 onClick={dismissFinishedBanner}
-                className="px-1.5 py-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="px-1.5 py-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
                 Dispensar
               </button>
@@ -239,14 +251,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 to="/revisao?modo=recuperacao"
                 onClick={() => void startMode('arranque_5')}
-                className="rounded bg-[var(--sem-blue-solid)] px-2.5 py-1 font-semibold text-white hover:opacity-90"
+                className={buttonClasses({ variant: 'primary', size: 'xs' })}
               >
                 Aquecimento 5 min
               </Link>
               <button
                 type="button"
                 onClick={() => setCheckInDismissed(true)}
-                className="px-1.5 py-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="px-1.5 py-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
                 Agora não
               </button>
@@ -267,7 +279,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 onClick={() => {
                   void exportAndDownloadBackup(port).then(() => refresh());
                 }}
-                className="inline-flex items-center gap-1 rounded border border-[var(--border-strong)] bg-[var(--bg-inset)] px-2.5 py-1 font-medium text-[var(--text-primary)] hover:border-[var(--sem-blue)]"
+                className={buttonClasses({ variant: 'secondary', size: 'xs' })}
               >
                 <Download className="h-3.5 w-3.5" />
                 Exportar JSON
@@ -275,7 +287,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setBackupBannerDismissed(true)}
-                className="px-1.5 py-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                className="px-1.5 py-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
               >
                 Dispensar
               </button>

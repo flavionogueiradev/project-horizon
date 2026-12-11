@@ -14,10 +14,10 @@ interface DoNotConfuseCardProps {
 export function DoNotConfuseCard({ titulo, esquerda, direita }: DoNotConfuseCardProps) {
   return (
     <section className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-      <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--sem-amber-text)]">
+      <div className="eyebrow text-[var(--sem-amber-text)]">
         Não confunda
       </div>
-      <h3 className="mt-1 text-[0.95rem] font-semibold text-[var(--text-primary)]">
+      <h3 className="mt-1 text-reading font-semibold text-[var(--text-primary)]">
         {titulo}
       </h3>
 

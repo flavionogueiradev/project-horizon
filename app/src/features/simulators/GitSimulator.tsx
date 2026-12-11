@@ -7,6 +7,7 @@ import {
 } from '../../engines/git-simulator/engine.ts';
 import type { GitMission, GitSimulatorConfig } from '../../schemas/challenge.schema.ts';
 import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface GitSimulatorProps {
   config: GitSimulatorConfig;
@@ -105,7 +106,7 @@ function GitMissionView({
             setTerminalMsg(null);
             setMissionFeedback(null);
           }}
-          className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Reiniciar Repo
@@ -115,7 +116,7 @@ function GitMissionView({
       {/* 4 Zonas Visuais */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
         <div className="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3">
-          <div className="font-semibold text-[var(--text-muted)] uppercase tracking-[0.06em] text-[11px]">
+          <div className="eyebrow text-[var(--text-muted)]">
             1. Working Tree
           </div>
           <ul className="mt-2 space-y-1.5 font-mono">
@@ -133,7 +134,7 @@ function GitMissionView({
                   >
                     {name}
                   </span>
-                  <span className="text-[10px] text-[var(--text-muted)]">{st}</span>
+                  <span className="text-2xs text-[var(--text-muted)]">{st}</span>
                 </li>
               ))
             )}
@@ -141,7 +142,7 @@ function GitMissionView({
         </div>
 
         <div className="rounded-[var(--radius-sm)] border border-[var(--sem-blue-border)] bg-[var(--bg-inset)] p-3">
-          <div className="font-semibold text-[var(--sem-blue-text)] uppercase tracking-[0.06em] text-[11px]">
+          <div className="eyebrow text-[var(--sem-blue-text)]">
             2. Staging Area
           </div>
           <ul className="mt-2 space-y-1.5 font-mono">
@@ -154,7 +155,7 @@ function GitMissionView({
                   <button
                     type="button"
                     onClick={() => runCommand(`git restore --staged ${name}`)}
-                    className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-2xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                     title={`Remover ${name} da Staging Area`}
                   >
                     unstage
@@ -166,10 +167,10 @@ function GitMissionView({
         </div>
 
         <div className="rounded-[var(--radius-sm)] border border-[var(--sem-green-border)] bg-[var(--bg-inset)] p-3">
-          <div className="font-semibold text-[var(--sem-green-text)] uppercase tracking-[0.06em] text-[11px]">
+          <div className="eyebrow text-[var(--sem-green-text)]">
             3. Local Repo ({gitState.currentBranch})
           </div>
-          <ul className="mt-2 space-y-1 font-mono text-[11px]">
+          <ul className="mt-2 space-y-1 font-mono text-2xs">
             {localCommits.map((c) => (
               <li key={c.id + c.branch} className="truncate text-[var(--text-primary)]">
                 [{c.id}] {c.message}
@@ -179,10 +180,10 @@ function GitMissionView({
         </div>
 
         <div className="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3">
-          <div className="font-semibold text-[var(--text-secondary)] uppercase tracking-[0.06em] text-[11px]">
+          <div className="eyebrow text-[var(--text-secondary)]">
             4. GitHub (origin)
           </div>
-          <ul className="mt-2 space-y-1 font-mono text-[11px]">
+          <ul className="mt-2 space-y-1 font-mono text-2xs">
             {remoteCommits.length === 0 ? (
               <li className="text-[var(--text-muted)]">(sem push ainda)</li>
             ) : (
@@ -202,14 +203,14 @@ function GitMissionView({
           <button
             type="button"
             onClick={() => runCommand('git status')}
-            className="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)] hover:border-[var(--sem-blue)]"
+            className="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)] hover:border-[var(--sem-blue)] transition-colors"
           >
             git status
           </button>
           <button
             type="button"
             onClick={() => runCommand('git add .')}
-            className="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)] hover:border-[var(--sem-blue)]"
+            className="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)] hover:border-[var(--sem-blue)] transition-colors"
           >
             git add .
           </button>
@@ -217,7 +218,7 @@ function GitMissionView({
             <button
               type="button"
               onClick={() => runCommand('git restore --staged .')}
-              className="rounded-[var(--radius-sm)] border border-[var(--sem-amber-border)] bg-[var(--sem-amber-bg)] px-2.5 py-1 font-mono text-xs text-[var(--sem-amber-text)] hover:opacity-90"
+              className="rounded-[var(--radius-sm)] border border-[var(--sem-amber-border)] bg-[var(--sem-amber-bg)] px-2.5 py-1 font-mono text-xs text-[var(--sem-amber-text)] hover:opacity-90 transition-colors"
             >
               git restore --staged .
             </button>
@@ -226,7 +227,7 @@ function GitMissionView({
             <button
               type="button"
               onClick={() => runCommand('git reset HEAD~1')}
-              className="rounded-[var(--radius-sm)] border border-[var(--sem-coral-border)] bg-[var(--sem-coral-bg)] px-2.5 py-1 font-mono text-xs text-[var(--sem-coral-text)] hover:opacity-90"
+              className="rounded-[var(--radius-sm)] border border-[var(--sem-coral-border)] bg-[var(--sem-coral-bg)] px-2.5 py-1 font-mono text-xs text-[var(--sem-coral-text)] hover:opacity-90 transition-colors"
             >
               git reset HEAD~1
             </button>
@@ -234,14 +235,14 @@ function GitMissionView({
           <button
             type="button"
             onClick={() => runCommand(`git commit -m "${commitMessage}"`)}
-            className="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)] hover:border-[var(--sem-green)]"
+            className="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)] hover:border-[var(--sem-green)] transition-colors"
           >
             git commit
           </button>
           <button
             type="button"
             onClick={() => runCommand('git push')}
-            className="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)] hover:border-[var(--sem-green)]"
+            className="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)] hover:border-[var(--sem-green)] transition-colors"
           >
             git push
           </button>
@@ -273,7 +274,7 @@ function GitMissionView({
           />
           <button
             type="submit"
-            className="min-h-[32px] rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--sem-blue)]"
+            className="min-h-[32px] rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--sem-blue)] transition-colors"
           >
             Executar
           </button>
@@ -296,7 +297,7 @@ function GitMissionView({
         <button
           type="button"
           onClick={handleValidateMission}
-          className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+          className={buttonClasses({ variant: 'primary' })}
         >
           Conferir Objetivo Git
         </button>

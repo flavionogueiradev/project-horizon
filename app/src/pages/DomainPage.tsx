@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Award, RotateCw, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
-import { Button, Card, ProgressBar } from '../components/ui/index.ts';
+import { ButtonLink, Card, ProgressBar } from '../components/ui/index.ts';
 import { BEECROWD_INDEX, CHALLENGE_INDEX, SPRINTS, TRAILS } from '../content/catalog-index.ts';
 import { computeDomainMetrics } from '../engines/metrics/engine.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
@@ -52,7 +52,7 @@ export function DomainPage() {
       {/* Indicadores 1 e 2 */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Card padding="lg">
-          <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+          <div className="eyebrow text-[var(--text-muted)]">
             1. Placar Beecrowd
           </div>
           <div className="mt-2 flex items-baseline justify-between">
@@ -88,7 +88,7 @@ export function DomainPage() {
         </Card>
 
         <Card padding="lg">
-          <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+          <div className="eyebrow text-[var(--text-muted)]">
             2. Termômetro "Pronto para Monitoria"
           </div>
           <div className="mt-2 flex items-baseline justify-between">
@@ -109,7 +109,7 @@ export function DomainPage() {
 
       {/* Indicadores 3 e 4 (com ações reais por trilha) */}
       <Card padding="lg">
-        <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+        <div className="eyebrow text-[var(--text-muted)]">
           3. Mapa de Domínio & 4. Saúde da Memória por Trilha (R médio)
         </div>
         <div className="mt-4 space-y-3.5">
@@ -152,17 +152,13 @@ export function DomainPage() {
                   }
                 />
                 {t.memoriaStatus === 'esfriando' || t.memoriaStatus === 'pedindo_revisao' ? (
-                  <Link to={`/revisao?trilha=${t.trilha}`}>
-                    <Button variant="secondary" size="sm">
-                      Revisar trilha
-                    </Button>
-                  </Link>
+                  <ButtonLink to={`/revisao?trilha=${t.trilha}`} variant="secondary" size="sm">
+                    Revisar trilha
+                  </ButtonLink>
                 ) : t.dominioPct === 0 ? (
-                  <Link to={`/trilhas?trilha=${t.trilha}`}>
-                    <Button variant="ghost" size="sm">
-                      Iniciar
-                    </Button>
-                  </Link>
+                  <ButtonLink to={`/trilhas?trilha=${t.trilha}`} variant="ghost" size="sm">
+                    Iniciar
+                  </ButtonLink>
                 ) : null}
               </div>
             </div>
@@ -172,7 +168,7 @@ export function DomainPage() {
 
       {/* Selos dos 4 Marcos de Sprint */}
       <Card padding="lg">
-        <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+        <div className="eyebrow text-[var(--text-muted)]">
           Selos de Marco de Sprint (Chefões ≥ 75%)
         </div>
         <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -206,7 +202,7 @@ export function DomainPage() {
                 <div className="mt-1 text-xs font-medium text-[var(--text-primary)]">
                   {sp.marcoSprint.titulo}
                 </div>
-                <div className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
+                <div className="mt-1 font-mono text-2xs text-[var(--text-muted)]">
                   {res ? `Melhor nota: ${res.melhorNotaPct}%` : 'Não realizado'}
                 </div>
               </Link>
@@ -219,7 +215,7 @@ export function DomainPage() {
       <Card padding="lg">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+            <div className="eyebrow text-[var(--text-muted)]">
               5. Cofre de Armadilhas Superadas
             </div>
             <div className="mt-0.5 text-sm font-semibold text-[var(--text-primary)] tabular-nums">
@@ -232,15 +228,14 @@ export function DomainPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             {metrics.armadilhasEmTreino > 0 ? (
-              <Link to="/revisao">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  leftIcon={<RotateCw className="h-3.5 w-3.5 text-[var(--sem-amber-text)]" />}
-                >
-                  Treinar armadilhas no FSRS
-                </Button>
-              </Link>
+              <ButtonLink
+                to="/revisao"
+                variant="secondary"
+                size="sm"
+                leftIcon={<RotateCw className="h-3.5 w-3.5 text-[var(--sem-amber-text)]" />}
+              >
+                Treinar armadilhas no FSRS
+              </ButtonLink>
             ) : null}
 
             <div className="flex gap-1.5 text-xs">

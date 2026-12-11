@@ -9,6 +9,7 @@ import {
 } from '../../engines/truth-table/index.ts';
 import type { TruthTableConfig, TruthTableMission } from '../../schemas/challenge.schema.ts';
 import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface TruthTableSimulatorProps {
   config: TruthTableConfig;
@@ -134,7 +135,7 @@ function BuilderMissionView({
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Limpar
@@ -247,7 +248,7 @@ function BuilderMissionView({
         <button
           type="button"
           onClick={handleValidate}
-          className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+          className={buttonClasses({ variant: 'primary' })}
         >
           Validar Tabela
         </button>
@@ -455,7 +456,7 @@ function CompareMissionView({
           type="button"
           disabled={!userVerdict || !allRowsMarked}
           onClick={handleConfirm}
-          className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40"
+          className={buttonClasses({ variant: 'primary' })}
         >
           Confirmar Comparação
         </button>

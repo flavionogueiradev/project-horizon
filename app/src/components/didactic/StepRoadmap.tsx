@@ -43,7 +43,7 @@ export function StepRoadmap({
                 }`}
               >
                 <span
-                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
+                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-2xs font-bold ${
                     isCurrent
                       ? 'bg-[var(--sem-blue-solid)] text-white'
                       : isDone

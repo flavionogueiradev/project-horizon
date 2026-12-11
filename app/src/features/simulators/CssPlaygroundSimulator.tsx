@@ -14,6 +14,7 @@ import type {
   CssPlaygroundConfig,
 } from '../../schemas/challenge.schema.ts';
 import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface CssPlaygroundSimulatorProps {
   config: CssPlaygroundConfig;
@@ -142,7 +143,7 @@ function BoxModelMissionView({
         {/* Preview Visual + Métricas */}
         <div className="space-y-3">
           <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 overflow-x-auto">
-            <div className="mb-2 flex items-center justify-between text-[11px] font-mono">
+            <div className="mb-2 flex items-center justify-between text-2xs font-mono">
               <span className="text-[var(--text-muted)]">
                 Container: {mission.containerWidthPx}px
               </span>
@@ -183,7 +184,7 @@ function BoxModelMissionView({
                       margin: `${state.margin}px`,
                       flexShrink: 0,
                     }}
-                    className="bg-[var(--sem-blue-bg)] text-center font-mono text-[11px] text-[var(--text-primary)]"
+                    className="bg-[var(--sem-blue-bg)] text-center font-mono text-2xs text-[var(--text-primary)]"
                   >
                     Card {idx + 1} ({metrics.renderedWidth}px)
                   </div>
@@ -202,7 +203,7 @@ function BoxModelMissionView({
         <button
           type="button"
           onClick={handleValidate}
-          className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+          className={buttonClasses({ variant: 'primary' })}
         >
           Validar Box Model
         </button>
@@ -385,7 +386,7 @@ function FlexboxMissionView({
         <button
           type="button"
           onClick={handleValidate}
-          className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+          className={buttonClasses({ variant: 'primary' })}
         >
           Validar Flexbox
         </button>

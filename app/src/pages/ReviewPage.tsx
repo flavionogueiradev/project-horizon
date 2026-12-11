@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Info, RotateCw } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
-import { Button, Card, EmptyState, ProgressBar } from '../components/ui/index.ts';
+import { Button, ButtonLink, Card, EmptyState, ProgressBar } from '../components/ui/index.ts';
 import { getTrailById } from '../content/catalog-index.ts';
 import { getLessonCatalogItem } from '../content/lessons/index.ts';
 import {
@@ -14,6 +14,7 @@ import { shouldIgnorePageShortcut } from '../lib/keyboard.ts';
 import type { TrailId } from '../schemas/lesson.schema.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
 import type { FsrsCardRecord } from '../storage/persistence-port.ts';
+import { LoadingState } from '../components/ui/LoadingState.tsx';
 
 const ORIGIN_LABEL: Record<string, string> = {
   base: 'Card-Base da Lição',
@@ -143,9 +144,7 @@ export function ReviewPage() {
 
   if (loading || initializedKey !== filterKey) {
     return (
-      <div className="py-12 text-center text-sm text-[var(--text-secondary)]">
-        Carregando fila de revisão FSRS...
-      </div>
+      <LoadingState label="Carregando fila de revisão FSRS..." />
     );
   }
 
@@ -158,12 +157,12 @@ export function ReviewPage() {
         description="Para evitar revisões sem contexto, os cards são destravados ao concluir uma micro-lição ou ao registrar erros nos desafios."
         action={
           <>
-            <Link to={`/licao/${firstLesson}`}>
-              <Button variant="primary">Ir para Micro-lição {firstLesson}</Button>
-            </Link>
-            <Link to="/trilhas">
-              <Button variant="secondary">Ver Mapa de Sprints</Button>
-            </Link>
+            <ButtonLink to={`/licao/${firstLesson}`} variant="primary">
+              Ir para Micro-lição {firstLesson}
+            </ButtonLink>
+            <ButtonLink to="/trilhas" variant="secondary">
+              Ver Mapa de Sprints
+            </ButtonLink>
           </>
         }
       />
@@ -201,17 +200,17 @@ export function ReviewPage() {
         </p>
         <div className="flex flex-wrap gap-2.5">
           {filterTrilha ? (
-            <Link to="/revisao">
-              <Button variant="primary">Ver toda a fila</Button>
-            </Link>
+            <ButtonLink to="/revisao" variant="primary">
+              Ver toda a fila
+            </ButtonLink>
           ) : (
-            <Link to="/">
-              <Button variant="primary">Voltar para a Home</Button>
-            </Link>
+            <ButtonLink to="/" variant="primary">
+              Voltar para a Home
+            </ButtonLink>
           )}
-          <Link to="/dominio">
-            <Button variant="secondary">Ver Painel de Domínio</Button>
-          </Link>
+          <ButtonLink to="/dominio" variant="secondary">
+            Ver Painel de Domínio
+          </ButtonLink>
         </div>
       </Card>
     );
@@ -292,7 +291,7 @@ export function ReviewPage() {
         ) : (
           <div className="mt-5 border-t border-[var(--border-subtle)] pt-4 space-y-4">
             <div>
-              <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--sem-green-text)]">
+              <div className="eyebrow text-[var(--sem-green-text)]">
                 Resposta
               </div>
               <p className="mt-1.5 text-sm sm:text-base leading-relaxed text-[var(--text-primary)] prose-66ch">
@@ -331,7 +330,7 @@ export function ReviewPage() {
                       <div className="text-xs font-semibold">
                         [{p.rating}] {p.label}
                       </div>
-                      <div className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+                      <div className="mt-0.5 font-mono text-2xs text-[var(--text-muted)]">
                         {p.rating === 1 ? 'volta nesta sessão' : p.intervalLabel}
                       </div>
                     </button>

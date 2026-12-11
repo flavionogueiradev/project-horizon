@@ -7,6 +7,7 @@ import {
   type ConfidenceLevel,
 } from '../../engines/code-challenge/engine.ts';
 import type { OwnChallenge } from '../../schemas/challenge.schema.ts';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface BugHuntViewProps {
   challenge: Extract<OwnChallenge, { tipo: 'bug-hunt' }>;
@@ -73,7 +74,7 @@ export function BugHuntView({
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
         <span>1. Clique (ou use Tab + Enter) na linha com bug no código abaixo:</span>
         {selectedLine !== null ? (
-          <span className="rounded-full border border-[var(--sem-coral-border)] bg-[var(--sem-coral-bg)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--sem-coral-text)]">
+          <span className="rounded-full border border-[var(--sem-coral-border)] bg-[var(--sem-coral-bg)] px-2.5 py-0.5 font-mono text-2xs font-semibold text-[var(--sem-coral-text)]">
             Linha selecionada: {selectedLine}
           </span>
         ) : null}
@@ -126,7 +127,7 @@ export function BugHuntView({
           type="button"
           disabled={!canValidate}
           onClick={() => void handleValidate()}
-          className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white disabled:opacity-40"
+          className={buttonClasses({ variant: 'primary' })}
         >
           Verificar Correção
         </button>
@@ -135,7 +136,7 @@ export function BugHuntView({
           <button
             type="button"
             onClick={() => setShowLineHint(true)}
-            className="min-h-[36px] rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="min-h-[36px] rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             Ver dica da linha
           </button>

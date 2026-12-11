@@ -29,14 +29,14 @@ export function Tabs({ tabs, activeId, onChange, ariaLabel = 'Abas de navegaçã
             onClick={() => onChange(tab.id)}
             className={`inline-flex min-h-[34px] items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium transition-colors ${
               active
-                ? 'bg-[var(--sem-blue)] text-white'
+                ? 'bg-[var(--sem-blue-solid)] text-white'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             <span>{tab.label}</span>
             {tab.badge !== undefined ? (
               <span
-                className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
+                className={`rounded-full px-1.5 py-0.5 font-mono text-2xs tabular-nums ${
                   active
                     ? 'bg-white/20 text-white'
                     : 'bg-[var(--bg-inset)] text-[var(--text-muted)]'

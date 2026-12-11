@@ -169,7 +169,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             type="button"
             onClick={onClose}
             aria-label="Fechar busca"
-            className="rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            className="rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -220,7 +220,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           )}
         </ul>
 
-        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4 py-2 text-[11px] text-[var(--text-muted)]">
+        <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4 py-2 text-2xs text-[var(--text-muted)]">
           <span>↑↓ navegar • Enter abrir • Esc fechar</span>
           <span>Ctrl + K</span>
         </div>

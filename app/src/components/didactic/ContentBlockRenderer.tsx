@@ -9,7 +9,7 @@ export function ContentBlockRenderer({ block }: { block: ContentBlock }) {
   switch (block.tipo) {
     case 'texto':
       return (
-        <div className="space-y-2 text-[0.95rem] leading-[1.65] text-[var(--text-secondary)] prose-66ch">
+        <div className="space-y-2 text-reading leading-[1.65] text-[var(--text-secondary)] prose-66ch">
           {block.paragrafos.map((p, i) => (
             <p key={i}>{p}</p>
           ))}

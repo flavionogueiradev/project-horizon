@@ -31,7 +31,7 @@ export function Toast({ type, message, onDismiss }: ToastProps) {
           type="button"
           onClick={onDismiss}
           aria-label="Fechar aviso"
-          className="rounded p-0.5 opacity-80 hover:opacity-100"
+          className="rounded p-0.5 opacity-80 hover:opacity-100 transition-colors"
         >
           <X className="h-3.5 w-3.5" />
         </button>

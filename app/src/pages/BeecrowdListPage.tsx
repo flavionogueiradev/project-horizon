@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Code2, ExternalLink } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
-import { Button, Card, EmptyState, Tabs } from '../components/ui/index.ts';
+import { Button, ButtonLink, Card, EmptyState, Tabs } from '../components/ui/index.ts';
 import { BEECROWD_INDEX } from '../content/catalog-index.ts';
 import type { BeecrowdBlock } from '../schemas/beecrowd.schema.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
@@ -77,7 +76,7 @@ export function BeecrowdListPage() {
             aria-label="Filtrar por bloco"
             value={blockFilter}
             onChange={(e) => setBlockFilter(e.target.value as 'todos' | BeecrowdBlock)}
-            className="min-h-[34px] rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-2.5 py-1.5 font-mono text-xs text-[var(--text-primary)]"
+            className="min-h-[34px] rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
           >
             {BLOCK_FILTERS.map((blk) => (
               <option key={blk} value={blk}>
@@ -117,7 +116,7 @@ export function BeecrowdListPage() {
               <Card
                 key={prob.id}
                 padding="md"
-                className="flex flex-wrap items-center justify-between gap-3 hover:border-[var(--border-strong)]"
+                className="flex flex-wrap items-center justify-between gap-3 hover:border-[var(--border-strong)] transition-colors"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -146,11 +145,9 @@ export function BeecrowdListPage() {
                     <StatusBadge variant="em_andamento" customLabel="Tentando" />
                   ) : null}
 
-                  <Link to={`/beecrowd/${prob.id}`}>
-                    <Button variant="primary" size="sm">
-                      Abrir Apoio
-                    </Button>
-                  </Link>
+                  <ButtonLink to={`/beecrowd/${prob.id}`} variant="primary" size="sm">
+                    Abrir Apoio
+                  </ButtonLink>
                   <a
                     href={prob.urlOficial}
                     target="_blank"

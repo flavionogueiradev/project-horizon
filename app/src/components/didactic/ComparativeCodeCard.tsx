@@ -17,10 +17,10 @@ export function ComparativeCodeCard({
 }: ComparativeCodeCardProps) {
   return (
     <section className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-      <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+      <div className="eyebrow text-[var(--text-muted)]">
         Ponte {origemLinguagem === 'python' ? 'Python' : 'Lua'} → C
       </div>
-      <h3 className="mt-1 text-[0.95rem] font-semibold text-[var(--text-primary)]">
+      <h3 className="mt-1 text-reading font-semibold text-[var(--text-primary)]">
         {titulo}
       </h3>
 

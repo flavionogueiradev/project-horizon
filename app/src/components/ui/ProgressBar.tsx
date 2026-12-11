@@ -31,7 +31,7 @@ export function ProgressBar({
       aria-valuemax={100}
       aria-valuenow={clamped}
       aria-label={label ?? `Progresso: ${clamped}%`}
-      className={`w-full overflow-hidden rounded-full bg-[var(--bg-inset)] ${heightClass} ${className}`}
+      className={`w-full overflow-hidden rounded-full bg-[var(--border-subtle)] ${heightClass} ${className}`}
     >
       <div
         className={`h-full transition-all duration-150 ${TONE_CLASSES[tone]}`}

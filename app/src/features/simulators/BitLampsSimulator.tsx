@@ -13,6 +13,7 @@ import {
 } from '../../engines/bit-lamps/engine.ts';
 import type { BitLampsConfig, BitLampsMission } from '../../schemas/challenge.schema.ts';
 import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface BitLampsSimulatorProps {
   config: BitLampsConfig;
@@ -107,14 +108,14 @@ function BitLampsMissionView({
             : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:border-[var(--border-strong)]'
         }`}
       >
-        <span className="text-[10px] font-mono uppercase">{bitLabel}</span>
+        <span className="text-2xs font-mono uppercase">{bitLabel}</span>
         <Lightbulb
           className={`my-1.5 h-5 w-5 ${
             isOn ? 'text-[var(--sem-amber-text)]' : 'text-[var(--sem-off)]'
           }`}
         />
         <span className="font-mono text-base font-bold tabular-nums">{bit}</span>
-        <span className="mt-0.5 font-mono text-[11px] tabular-nums">+{weight}</span>
+        <span className="mt-0.5 font-mono text-2xs tabular-nums">+{weight}</span>
       </button>
     );
   }
@@ -136,7 +137,7 @@ function BitLampsMissionView({
             setBits(createEmptyBits());
             setFeedback(null);
           }}
-          className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Zerar 8 bits
@@ -146,7 +147,7 @@ function BitLampsMissionView({
       {/* 8 Lâmpadas Clicáveis agrupadas em 2 nibbles (Bits 7-4 | Bits 3-0) */}
       <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-stretch gap-3">
         <div className="space-y-1.5">
-          <div className="text-[10px] font-mono uppercase tracking-[0.06em] text-[var(--text-muted)]">
+          <div className="text-2xs font-mono uppercase tracking-[0.06em] text-[var(--text-muted)]">
             Nibble Alto (Bits 7–4)
           </div>
           <div className="grid grid-cols-4 gap-2">
@@ -162,7 +163,7 @@ function BitLampsMissionView({
         </div>
 
         <div className="space-y-1.5">
-          <div className="text-[10px] font-mono uppercase tracking-[0.06em] text-[var(--text-muted)]">
+          <div className="text-2xs font-mono uppercase tracking-[0.06em] text-[var(--text-muted)]">
             Nibble Baixo (Bits 3–0)
           </div>
           <div className="grid grid-cols-4 gap-2">
@@ -202,7 +203,7 @@ function BitLampsMissionView({
           <button
             type="button"
             onClick={handleValidate}
-            className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+            className={buttonClasses({ variant: 'primary' })}
           >
             Validar Byte
           </button>
@@ -210,7 +211,7 @@ function BitLampsMissionView({
             <button
               type="button"
               onClick={() => setShowHint(true)}
-              className="min-h-[36px] rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              className="min-h-[36px] rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
             >
               Ver dica
             </button>

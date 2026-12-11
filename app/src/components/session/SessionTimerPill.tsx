@@ -75,7 +75,7 @@ export function SessionTimerPill() {
           className="absolute right-0 mt-2 w-64 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-3 z-50"
           style={{ boxShadow: '0 12px 32px rgba(0,0,0,0.45)' }}
         >
-          <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+          <div className="eyebrow text-[var(--text-muted)]">
             {isBreak ? 'Intervalo de Pausa Ativo' : 'Modo de Sessão (Alt+T)'}
           </div>
 
@@ -103,7 +103,7 @@ export function SessionTimerPill() {
             <button
               type="button"
               onClick={togglePauseResume}
-              className="flex-1 inline-flex items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-inset)]"
+              className="flex-1 inline-flex items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-inset)] transition-colors"
             >
               {running ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
               <span>{running ? 'Pausar' : 'Retomar'}</span>
@@ -115,7 +115,7 @@ export function SessionTimerPill() {
                   endBreak();
                   setOpen(false);
                 }}
-                className="rounded-[var(--radius-sm)] border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--sem-blue-text)] hover:opacity-90"
+                className="rounded-[var(--radius-sm)] border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--sem-blue-text)] hover:opacity-90 transition-colors"
               >
                 Encerrar pausa
               </button>
@@ -126,7 +126,7 @@ export function SessionTimerPill() {
                   setOpen(false);
                   openPauseModal();
                 }}
-                className="rounded-[var(--radius-sm)] border border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--sem-green-text)] hover:opacity-90"
+                className="rounded-[var(--radius-sm)] border border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--sem-green-text)] hover:opacity-90 transition-colors"
               >
                 Salvar Gancho
               </button>

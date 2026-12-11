@@ -7,6 +7,7 @@ import {
 } from '../../engines/widgets/engine.ts';
 import type { ModuloClockConfig } from '../../schemas/challenge.schema.ts';
 import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 interface ModuloClockWidgetProps {
   config: ModuloClockConfig;
@@ -214,7 +215,7 @@ function ModuloClockMissionView({
           <div className="flex items-center justify-between gap-2 pt-1">
             <button
               type="submit"
-              className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+              className={buttonClasses({ variant: 'primary' })}
             >
               Validar / e %
             </button>

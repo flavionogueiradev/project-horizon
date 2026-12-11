@@ -140,7 +140,7 @@ export function Modal({
             type="button"
             onClick={() => onCloseRef.current()}
             aria-label="Fechar janela"
-            className="rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            className="rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>

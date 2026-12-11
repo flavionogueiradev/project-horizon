@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { buttonClasses } from '../../components/ui/Button.tsx';
 
 export interface SimulatorMissionSummary {
   id: string;
@@ -61,7 +62,7 @@ export function SimulatorMissionShell<T extends SimulatorMissionSummary>({
             <span className="text-[var(--text-primary)]">{mission.titulo}</span>
           </span>
           <span
-            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${
+            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-2xs font-semibold tabular-nums ${
               allCompleted
                 ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
                 : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)]'
@@ -124,7 +125,7 @@ export function SimulatorMissionShell<T extends SimulatorMissionSummary>({
           <button
             type="button"
             onClick={onNextMission}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+            className={buttonClasses({ variant: 'primary' })}
           >
             <span>Próxima missão</span>
             <ArrowRight className="h-3.5 w-3.5" />

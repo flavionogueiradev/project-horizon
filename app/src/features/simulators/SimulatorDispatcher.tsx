@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react';
 import type { SimulatorConfig } from '../../schemas/challenge.schema.ts';
+import { LoadingState } from '../../components/ui/LoadingState.tsx';
 
 const BitLampsSimulator = lazy(() =>
   import('./BitLampsSimulator.tsx').then((m) => ({ default: m.BitLampsSimulator })),
@@ -124,9 +125,7 @@ export function SimulatorDispatcher({
   return (
     <Suspense
       fallback={
-        <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center text-xs text-[var(--text-secondary)]">
-          Carregando simulador...
-        </div>
+        <LoadingState label="Carregando simulador..." variant="inline" />
       }
     >
       {renderSimulator(config, completedMissionIds, onCompleteMission)}

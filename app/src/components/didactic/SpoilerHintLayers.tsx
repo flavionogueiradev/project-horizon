@@ -34,7 +34,7 @@ export function SpoilerHintLayers({
   return (
     <section className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
-        <div className="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+        <div className="eyebrow text-[var(--text-muted)]">
           Dicas em 3 camadas (abra só se travar)
         </div>
         <div className="text-xs text-[var(--text-secondary)]">
@@ -48,7 +48,7 @@ export function SpoilerHintLayers({
         <button
           type="button"
           onClick={() => toggleLayer(1)}
-          className="w-full min-h-[42px] flex items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+          className="w-full min-h-[42px] flex items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
         >
           <span className="flex items-center gap-2">
             {openLayers[1] ? (
@@ -75,7 +75,7 @@ export function SpoilerHintLayers({
         <button
           type="button"
           onClick={() => toggleLayer(2)}
-          className="w-full min-h-[42px] flex items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+          className="w-full min-h-[42px] flex items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
         >
           <span className="flex items-center gap-2">
             {openLayers[2] ? (
@@ -102,7 +102,7 @@ export function SpoilerHintLayers({
         <button
           type="button"
           onClick={() => toggleLayer(3)}
-          className="w-full min-h-[42px] flex items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+          className="w-full min-h-[42px] flex items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
         >
           <span className="flex items-center gap-2">
             {openLayers[3] ? (

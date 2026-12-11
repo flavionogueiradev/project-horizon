@@ -310,7 +310,7 @@ export function SettingsPage() {
             Exportar Backup JSON
           </Button>
 
-          <label className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--sem-blue)]">
+          <label className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--sem-blue)] transition-colors">
             <Upload className="h-3.5 w-3.5" />
             <span>Importar Backup JSON</span>
             <input
@@ -327,7 +327,7 @@ export function SettingsPage() {
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="inline-flex items-center gap-1.5 text-xs text-[var(--sem-coral-text)] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs text-[var(--sem-coral-text)] hover:underline transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reiniciar progresso local
