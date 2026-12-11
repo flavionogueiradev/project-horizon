@@ -1,0 +1,197 @@
+{
+  "problems": [
+    {
+      "id": 1000,
+      "titulo": "Hello World!",
+      "prioridade": "essencial",
+      "bloco": "A",
+      "microLicaoRef": "A2.1",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1000",
+      "conceitoPrincipal": "Estrutura mínima de um programa C com stdio.h, main e quebra de linha",
+      "armadilhaClassica": "Esquecer o \\n ao final da mensagem ou trocar letras maiúsculas/exclamação (Presentation Error)",
+      "resumoEnunciado": "Você deve imprimir a mensagem exata 'Hello World!' seguida por uma quebra de linha, sem ler nenhuma entrada.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: nenhuma. Saída: imprimir literalmente 'Hello World!' seguido de quebra de linha \\n.",
+        "camada2Armadilha": "Sem o \\n final, ou sem o ponto de exclamação, o Beecrowd devolve Presentation Error / Wrong Answer.",
+        "camada3RoteiroLogico": [
+          "Inclua a biblioteca padrão de entrada e saída no topo do arquivo.",
+          "Crie a função principal retornando inteiro zero ao fim.",
+          "Dentro dela, imprima o texto exato com quebra de linha ao final."
+        ]
+      },
+      "checklistBordas": [
+        "A letra H e a letra W estão maiúsculas com exclamação no fim?",
+        "Existe um \\n imediatamente após a exclamação?"
+      ]
+    },
+    {
+      "id": 1001,
+      "titulo": "Extremamente Básico",
+      "prioridade": "essencial",
+      "bloco": "A",
+      "microLicaoRef": "A2.1",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1001",
+      "conceitoPrincipal": "Leitura de dois inteiros, soma simples e saída formatada com espaços exatos",
+      "armadilhaClassica": "Esquecer o & na leitura, omitir espaços ao redor de '=' ou esquecer \\n no fim",
+      "resumoEnunciado": "Leia 2 valores inteiros A e B, efetue a soma e armazene em X. Imprima no formato 'X = valor' com quebra de linha.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: dois inteiros (%d) A e B. Saída: 'X = %d\\n' com espaço antes e depois do sinal de igual.",
+        "camada2Armadilha": "Escrever 'X=%d' sem espaços gera Presentation Error imediato. Lembre também de colocar & nas duas variáveis de leitura.",
+        "camada3RoteiroLogico": [
+          "Declare três variáveis inteiras para os dois valores lidos e a soma.",
+          "Leia os dois inteiros usando o endereço (&) de cada variável.",
+          "Atribua a soma à terceira variável e imprima no padrão 'X = valor' com quebra de linha."
+        ]
+      },
+      "checklistBordas": [
+        "Testou com 10 e 9 (esperado 'X = 19')?",
+        "Testou com -10 e 4 (esperado 'X = -6')?"
+      ]
+    },
+    {
+      "id": 1002,
+      "titulo": "Área do Círculo",
+      "prioridade": "essencial",
+      "bloco": "A",
+      "microLicaoRef": "A2.2",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1002",
+      "conceitoPrincipal": "Variáveis reais double de 64 bits, constante pi = 3.14159 e 4 casas decimais",
+      "armadilhaClassica": "Usar float em vez de double (perde precisão) ou ler double usando %f em vez de %lf",
+      "resumoEnunciado": "Leia o raio de um círculo em ponto flutuante e calcule a área pela fórmula area = pi * raio², usando pi = 3.14159, imprimindo 'A=valor' com 4 casas.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: um número real double (%lf). Saída: 'A=%.4lf\\n' (sem espaços ao redor do sinal '='!).",
+        "camada2Armadilha": "Aqui NÃO vai espaço antes nem depois do '=' (diferente do 1001!). Além disso, usar float dá Wrong Answer nas entradas maiores.",
+        "camada3RoteiroLogico": [
+          "Declare raio, area e a constante pi (3.14159) todas em dupla precisão (double).",
+          "Leia o raio usando o especificador para double e o operador de endereço.",
+          "Calcule pi vezes raio vezes raio e imprima com A= colado e quatro casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Usou double e %lf na leitura?",
+        "A saída está colada sem espaços ('A=12.5664') e com 4 casas?"
+      ]
+    },
+    {
+      "id": 1010,
+      "titulo": "Cálculo Simples",
+      "prioridade": "essencial",
+      "bloco": "A",
+      "microLicaoRef": "A2.2",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1010",
+      "conceitoPrincipal": "Leitura de campos mistos (int, int, double) na mesma linha e totalização",
+      "armadilhaClassica": "Trocar a ordem dos especificadores na leitura ou esquecer 'R$ ' e 2 casas na impressão",
+      "resumoEnunciado": "Leia para duas peças o código (int), quantidade (int) e valor unitário (double). Calcule e imprima o valor total a pagar.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: duas linhas, cada uma com dois inteiros e um double (%d %d %lf). Saída: 'VALOR A PAGAR: R$ %.2lf\\n'.",
+        "camada2Armadilha": "Atenção ao texto exato em maiúsculas e ao espaço obrigatório após 'R$ '. Leia os códigos mesmo que não participem da conta!",
+        "camada3RoteiroLogico": [
+          "Declare variáveis inteiras para códigos e quantidades, e reais (double) para os preços unitários e o total.",
+          "Leia os três campos da primeira peça e depois os três campos da segunda peça.",
+          "Some (quantidade 1 * preço 1) com (quantidade 2 * preço 2) e exiba com duas casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Leu todos os 6 valores das duas linhas de entrada?",
+        "Imprimiu 'VALOR A PAGAR: R$ X.XX' com quebra de linha?"
+      ]
+    },
+    {
+      "id": 1005,
+      "titulo": "Média 1",
+      "prioridade": "reforco",
+      "bloco": "A",
+      "microLicaoRef": "A2.2",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1005",
+      "conceitoPrincipal": "Média ponderada com double (pesos 3.5 e 7.5) e 5 casas decimais",
+      "armadilhaClassica": "Dividir por 2 ou por 10 em vez da soma real dos pesos (11.0)",
+      "resumoEnunciado": "Leia duas notas A e B com uma casa decimal. A tem peso 3.5 e B tem peso 7.5 (soma 11). Imprima 'MEDIA = %.5lf'.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: dois double (%lf). Saída: 'MEDIA = %.5lf\\n' (tudo maiúsculo, sem acento e com espaços ao redor do '=').",
+        "camada2Armadilha": "A soma dos pesos 3.5 + 7.5 é 11.0, não 10! E lembre de envolver o numerador inteiro entre parênteses antes de dividir por 11.0.",
+        "camada3RoteiroLogico": [
+          "Leia as duas notas em dupla precisão.",
+          "Multiplique cada nota pelo seu peso e some os produtos entre parênteses.",
+          "Divida essa soma por 11.0 e imprima com cinco casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Dividiu por 11.0 (e não por 2)?",
+        "Escreveu 'MEDIA' sem acento agudo e com 5 casas decimais?"
+      ]
+    },
+    {
+      "id": 1008,
+      "titulo": "Salário",
+      "prioridade": "reforco",
+      "bloco": "A",
+      "microLicaoRef": "A2.2",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1008",
+      "conceitoPrincipal": "Multiplicação entre int e double com saída em duas linhas distintas",
+      "armadilhaClassica": "Esquecer quebra de linha entre NUMBER e SALARY ou trocar 'U$' por 'R$'",
+      "resumoEnunciado": "Leia o número do funcionário (int), horas trabalhadas (int) e valor por hora (double). Imprima o número e o salário.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 2 inteiros e 1 double. Saída em 2 linhas: 'NUMBER = %d\\n' e 'SALARY = U$ %.2lf\\n'.",
+        "camada2Armadilha": "A moeda pedida neste problema é 'U$ ' (dólar), não 'R$ ', e são duas linhas separadas.",
+        "camada3RoteiroLogico": [
+          "Leia o número de matrícula inteiro, a quantidade inteira de horas e o valor decimal por hora.",
+          "Multiplique horas pelo valor por hora e guarde em double.",
+          "Imprima primeiro a linha NUMBER e na linha de baixo a linha SALARY com duas casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Usou 'U$' (com U) em vez de 'R$'?",
+        "Quebrou linha ao fim de NUMBER e ao fim de SALARY?"
+      ]
+    },
+    {
+      "id": 1014,
+      "titulo": "Consumo",
+      "prioridade": "reforco",
+      "bloco": "A",
+      "microLicaoRef": "A2.2",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1014",
+      "conceitoPrincipal": "Divisão de inteiro por double com sufixo literal 'km/l'",
+      "armadilhaClassica": "Esquecer o espaço antes de 'km/l' ou usar 2 casas em vez de 3 casas decimais",
+      "resumoEnunciado": "Calcule o consumo médio de um automóvel recebendo distância total percorrida (int em km) e combustível gasto (double em litros).",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 1 int (%d) e 1 double (%lf). Saída: '%.3lf km/l\\n' (3 casas decimais).",
+        "camada2Armadilha": "Se ambos fossem int haveria truncamento; aqui o divisor já é double. Atenção às 3 casas decimais e ao texto exato ' km/l'.",
+        "camada3RoteiroLogico": [
+          "Leia a distância inteira e o volume gasto de combustível em double.",
+          "Divida a distância pelo combustível.",
+          "Imprima o resultado com exatamente 3 casas decimais seguido de espaço e 'km/l'."
+        ]
+      },
+      "checklistBordas": [
+        "Configurou exatamente 3 casas decimais?",
+        "Manteve 'km/l' em minúsculas com espaço antes?"
+      ]
+    },
+    {
+      "id": 1015,
+      "titulo": "Distância Entre Dois Pontos",
+      "prioridade": "reforco",
+      "bloco": "A",
+      "microLicaoRef": "A2.2",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1015",
+      "conceitoPrincipal": "Uso de raiz quadrada (math.h) e diferenças ao quadrado com 4 casas decimais",
+      "armadilhaClassica": "Esquecer math.h ou errar parênteses nas subtrações (x2 - x1) e (y2 - y1)",
+      "resumoEnunciado": "Leia as coordenadas (x1, y1) e (x2, y2) em ponto flutuante e calcule a distância euclidiana entre os pontos com 4 casas.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 4 valores double em duas linhas. Saída: '%.4lf\\n'. Lembre de incluir math.h.",
+        "camada2Armadilha": "Multiplicar dx * dx e dy * dy após calcular as diferenças costuma ser mais rápido e preciso do que chamar potência.",
+        "camada3RoteiroLogico": [
+          "Inclua a biblioteca matemática além da biblioteca padrão.",
+          "Leia os quatro valores reais x1, y1, x2 e y2.",
+          "Calcule as diferenças dx = x2 - x1 e dy = y2 - y1, some os quadrados de ambas e extraia a raiz quadrada.",
+          "Imprima o resultado com quatro casas decimais."
+        ]
+      },
+      "checklistBordas": [
+        "Incluiu a biblioteca matemática para usar raiz quadrada?",
+        "Testou com (1.0, 7.0) e (5.0, 9.0) gerando 4.4721?"
+      ]
+    }
+  ]
+}

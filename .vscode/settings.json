@@ -26,11 +26,6 @@
     "editor.tabSize": 4,
     "editor.insertSpaces": true
   },
-  "[java]": {
-    "editor.defaultFormatter": "redhat.java",
-    "editor.tabSize": 4,
-    "editor.insertSpaces": true
-  },
   "[markdown]": {
     "editor.wordWrap": "on",
     "editor.rulers": [],
@@ -68,9 +63,6 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.tabSize": 2
   },
-  "[sql]": {
-    "editor.tabSize": 2
-  },
   "[powershell]": {
     "editor.tabSize": 4
   },
@@ -90,7 +82,6 @@
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.patterns": {
     "index.html": "style.css, styles.css, script.js, main.js, app.js",
-    "schema.sql": "seed.sql, queries.sql, *.db",
     "package.json": ".eslint*, eslint.config.*, .prettierrc*, prettier*, tsconfig*, vite*, package-lock.json"
   },
 

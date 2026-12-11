@@ -6,7 +6,7 @@ import {
   createFsrsCardRecord,
   getCardRetrievability,
   reviewFsrsCard,
-  upsertHypercorrectionCard,
+  upsertSingleHypercorrectionCard,
 } from './engine.ts';
 
 function makeOverdueCards(count: number, past: Date) {
@@ -147,10 +147,16 @@ describe('Motor FSRS e Cofre de Armadilhas', () => {
     expect(trap.acertosConsecutivosFSRS).toBe(2);
     expect(trap.superadaEm).not.toBeNull();
 
-    // Se errar depois, volta para ativa
+    // Se errar depois, volta para ativa e limpa ultimaRevisaoContadaEm
     trap = applyTrapVaultReview(trap, 1, new Date('2026-03-10T10:00:00'));
     expect(trap.status).toBe('ativa');
     expect(trap.acertosConsecutivosFSRS).toBe(0);
+    expect(trap.ultimaRevisaoContadaEm).toBeNull();
+
+    // Novo acerto no mesmo dia após o erro volta a contar porque ultimaRevisaoContadaEm foi limpo
+    trap = applyTrapVaultReview(trap, 3, new Date('2026-03-10T18:00:00'));
+    expect(trap.acertosConsecutivosFSRS).toBe(1);
+    expect(trap.ultimaRevisaoContadaEm).not.toBeNull();
   });
 
   it('não duplica card de hipercorreção e antecipa due ao re-errar', () => {
@@ -166,16 +172,94 @@ describe('Motor FSRS e Cofre de Armadilhas', () => {
       altaPrioridade: false,
     };
 
-    let list = upsertHypercorrectionCard([], payload, t0);
-    list = upsertHypercorrectionCard(
-      list,
+    const created = upsertSingleHypercorrectionCard(undefined, payload, t0);
+    const updated = upsertSingleHypercorrectionCard(
+      created,
       { ...payload, frente: 'Frente atualizada', altaPrioridade: true },
       tFuture,
     );
 
-    expect(list).toHaveLength(1);
-    expect(list[0].altaPrioridade).toBe(true);
-    expect(list[0].frente).toBe('Frente atualizada');
-    expect(list[0].dueAt).toBe(tFuture.toISOString());
+    expect(updated.id).toBe('trap-d21');
+    expect(updated.altaPrioridade).toBe(true);
+    expect(updated.frente).toBe('Frente atualizada');
+    expect(updated.dueAt).toBe(tFuture.toISOString());
+  });
+
+  it('aplica teto diário na Recuperação Gentil, separa orçamento de novos e filtra reviewLogs por trilha', () => {
+    const now = new Date('2026-03-10T14:00:00');
+    const past = new Date('2026-03-01T10:00:00');
+    const overdue = makeOverdueCards(19, past);
+
+    // 5 cards distintos revisados hoje reduzem a fila da Recuperação Gentil de 8 para 3
+    const logsToday: ReviewLogRecord[] = ['c-0', 'c-1', 'c-2', 'c-3', 'c-4'].map((cardId) => ({
+      cardId,
+      rating: 3,
+      recuperabilidadeAntes: 0.6,
+      reviewedAt: '2026-03-10T09:00:00',
+    }));
+    const gentleWithLogs = buildDailyQueue(overdue, { tetoRevisoesDia: 12, tetoNovosDia: 5 }, now, {
+      reviewLogs: logsToday,
+    });
+    expect(gentleWithLogs.gentleRecoveryActive).toBe(true);
+    expect(gentleWithLogs.queue).toHaveLength(3);
+
+    // Quando filterTrilha está ativo, logs de outra trilha não consomem orçamento da trilha filtrada
+    const logicaOnlyLogs: ReviewLogRecord[] = Array.from({ length: 12 }, (_, idx) => ({
+      cardId: `c-${idx * 2}`, // c-0, c-2, ... são logica-aplicada
+      rating: 3 as const,
+      recuperabilidadeAntes: 0.6,
+      reviewedAt: '2026-03-10T09:00:00',
+    }));
+    const algFiltered = buildDailyQueue(overdue, { tetoRevisoesDia: 12, tetoNovosDia: 5 }, now, {
+      filterTrilha: 'algoritmos-1',
+      reviewLogs: logicaOnlyLogs,
+    });
+    expect(algFiltered.queue.every((c) => c.trilha === 'algoritmos-1')).toBe(true);
+    expect(algFiltered.queue.length).toBeGreaterThan(0);
+
+    // Orçamento de novos (tetoNovosDia) permanece independente mesmo com revisões vencidas preenchendo tetoRevisoesDia
+    const sixDue = makeOverdueCards(6, past);
+    const threeNew = [0, 1, 2].map((i) =>
+      createFsrsCardRecord(
+        {
+          id: `new-${i}`,
+          trilha: 'web-1',
+          origem: 'base',
+          microLicaoRef: 'W3.1',
+          frente: `N ${i}`,
+          verso: `V ${i}`,
+        },
+        now,
+      ),
+    );
+    const separateBudgets = buildDailyQueue(
+      [...sixDue, ...threeNew],
+      { tetoRevisoesDia: 5, tetoNovosDia: 2 },
+      now,
+    );
+    expect(separateBudgets.gentleRecoveryActive).toBe(false);
+    expect(separateBudgets.queue).toHaveLength(7); // 5 vencidos + 2 novos
+  });
+
+  it('não descarta cards em interleaveByTrail quando trilha estiver fora da lista padrão', () => {
+    const now = new Date('2026-03-10T10:00:00Z');
+    const extraCard = {
+      ...createFsrsCardRecord(
+        {
+          id: 'extra-1',
+          trilha: 'web-1',
+          origem: 'base',
+          microLicaoRef: 'W3.1',
+          frente: 'F',
+          verso: 'V',
+        },
+        now,
+      ),
+      trilha: 'trilha-custom' as never,
+    };
+
+    const res = buildDailyQueue([extraCard], { tetoRevisoesDia: 12, tetoNovosDia: 5 }, now);
+    expect(res.queue).toHaveLength(1);
+    expect(res.queue[0].id).toBe('extra-1');
   });
 });

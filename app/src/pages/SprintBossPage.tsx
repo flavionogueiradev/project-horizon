@@ -1,42 +1,73 @@
 import { useEffect, useState } from 'react';
-import { AlertTriangle, ArrowLeft, ArrowRight, Award, RotateCcw, Shield } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  RotateCcw,
+  Shield,
+  XCircle,
+} from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Button, Card, EmptyState, ProgressBar } from '../components/ui/index.ts';
-import {
-  getSprintBossBySprint,
-  getSprintByNumber,
-  getTrailById,
-} from '../content/catalog.ts';
+import { getSprintByNumber, getTrailById } from '../content/catalog-index.ts';
+import { loadSprintBossBySprint } from '../content/catalog.ts';
 import {
   evaluateSprintBossSubmission,
   type BossEvaluationSummary,
   type BossQuestionOutcome,
 } from '../engines/sprint-boss/engine.ts';
-import { CodeChallengeRunner } from '../features/simulators/CodeChallengeRunner.tsx';
+import { CodeChallengeRunner } from '../features/challenges/CodeChallengeRunner.tsx';
 import type { TrailId } from '../schemas/lesson.schema.ts';
+import type { SprintBoss } from '../schemas/sprint-boss.schema.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
 
 export function SprintBossPage() {
   const { sprintId = '1' } = useParams();
   const sprintNum = Number(sprintId) as 1 | 2 | 3 | 4;
-  const sprintPlan = [1, 2, 3, 4].includes(sprintNum)
-    ? getSprintByNumber(sprintNum)
-    : undefined;
-  const boss = [1, 2, 3, 4].includes(sprintNum)
-    ? getSprintBossBySprint(sprintNum)
-    : undefined;
+  const isValidSprint = [1, 2, 3, 4].includes(sprintNum);
+  const sprintPlan = isValidSprint ? getSprintByNumber(sprintNum) : undefined;
   const { snapshot, port, refresh } = usePersistence();
 
+  const [boss, setBoss] = useState<SprintBoss | undefined>(undefined);
+  const [loadingBoss, setLoadingBoss] = useState(isValidSprint);
   const [questionIdx, setQuestionIdx] = useState(0);
   const [outcomes, setOutcomes] = useState<Record<string, BossQuestionOutcome>>({});
   const [summary, setSummary] = useState<BossEvaluationSummary | null>(null);
   const [saving, setSaving] = useState(false);
+  const [attemptSeed, setAttemptSeed] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
     setQuestionIdx(0);
     setOutcomes({});
     setSummary(null);
-  }, [sprintId]);
+    setAttemptSeed((s) => s + 1);
+
+    if (!isValidSprint) {
+      setBoss(undefined);
+      setLoadingBoss(false);
+      return;
+    }
+
+    setLoadingBoss(true);
+    void loadSprintBossBySprint(sprintNum)
+      .then((loaded) => {
+        if (cancelled) return;
+        setBoss(loaded);
+        setLoadingBoss(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setBoss(undefined);
+        setLoadingBoss(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [sprintId, isValidSprint, sprintNum]);
 
   if (!sprintPlan) {
     return (
@@ -58,6 +89,14 @@ export function SprintBossPage() {
   ).length;
   const incomplete = completedInSprint < sprintPlan.licoesOrdenadas.length;
   const existingResult = snapshot.sprintBossResults.find((b) => b.sprint === sprintPlan.sprint);
+
+  if (loadingBoss) {
+    return (
+      <div className="py-12 text-center text-sm text-[var(--text-secondary)]">
+        Carregando Chefão do Sprint {sprintPlan.sprint}...
+      </div>
+    );
+  }
 
   if (!boss) {
     return (
@@ -89,7 +128,6 @@ export function SprintBossPage() {
     );
   }
 
-  const currentQuestion = boss.questoes[questionIdx];
   const answeredCount = Object.keys(outcomes).length;
   const allAnswered = answeredCount === boss.questoes.length;
 
@@ -98,16 +136,18 @@ export function SprintBossPage() {
     setSaving(true);
     try {
       const evalSummary = evaluateSprintBossSubmission(boss, outcomes);
-      const prevBest = existingResult?.melhorNotaPct ?? 0;
+      const isNewBest = !existingResult || evalSummary.notaPct >= existingResult.melhorNotaPct;
       const prevSelo = existingResult?.seloConquistado ?? false;
 
       await port.saveSprintBossResult({
         sprint: boss.sprint,
         tentativas: (existingResult?.tentativas ?? 0) + 1,
-        melhorNotaPct: Math.max(prevBest, evalSummary.notaPct),
-        acertos: evalSummary.acertos,
-        totalQuestoes: evalSummary.totalQuestoes,
-        diagnosticoPorTrilha: evalSummary.diagnosticoPorTrilha,
+        melhorNotaPct: isNewBest ? evalSummary.notaPct : existingResult.melhorNotaPct,
+        acertos: isNewBest ? evalSummary.acertos : existingResult.acertos,
+        totalQuestoes: isNewBest ? evalSummary.totalQuestoes : existingResult.totalQuestoes,
+        diagnosticoPorTrilha: isNewBest
+          ? evalSummary.diagnosticoPorTrilha
+          : existingResult.diagnosticoPorTrilha,
         seloConquistado: prevSelo || evalSummary.seloConquistado,
         concluidoEm: new Date().toISOString(),
       });
@@ -127,6 +167,7 @@ export function SprintBossPage() {
     setQuestionIdx(0);
     setOutcomes({});
     setSummary(null);
+    setAttemptSeed((s) => s + 1);
   }
 
   return (
@@ -266,26 +307,90 @@ export function SprintBossPage() {
             </div>
           </div>
 
-          {currentQuestion ? (
-            <CodeChallengeRunner
-              key={currentQuestion.id}
-              challenge={currentQuestion}
-              suppressAutoPersist
-              onAttemptComplete={(info) => {
-                setOutcomes((prev) => {
-                  if (prev[currentQuestion.id]) return prev;
-                  return {
-                    ...prev,
-                    [currentQuestion.id]: {
-                      questionId: currentQuestion.id,
-                      correct: info.correct,
-                      confidence: info.confidence,
-                    },
-                  };
-                });
-              }}
-            />
-          ) : null}
+          <div className="flex flex-wrap items-center gap-1.5" role="navigation" aria-label="Questões do Chefão">
+            {boss.questoes.map((q, idx) => {
+              const out = outcomes[q.id];
+              const isCurrent = idx === questionIdx;
+              const pillClass = out
+                ? out.correct
+                  ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
+                  : 'border-[var(--sem-coral-border)] bg-[var(--sem-coral-bg)] text-[var(--sem-coral-text)]'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]';
+
+              return (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => setQuestionIdx(idx)}
+                  aria-current={isCurrent ? 'step' : undefined}
+                  aria-label={`Questão ${idx + 1}${
+                    out ? (out.correct ? ' (Acerto registrado)' : ' (Erro registrado)') : ' (Pendente)'
+                  }`}
+                  className={`inline-flex h-8 min-w-[2rem] items-center justify-center rounded-[var(--radius-sm)] border px-2 font-mono text-xs font-semibold transition-colors ${pillClass} ${
+                    isCurrent ? 'ring-2 ring-[var(--sem-blue)] ring-offset-1 ring-offset-[var(--bg-canvas)]' : ''
+                  }`}
+                >
+                  {idx + 1}
+                </button>
+              );
+            })}
+          </div>
+
+          {boss.questoes.map((q, idx) => {
+            const lockedOutcome = outcomes[q.id];
+            return (
+              <div key={`${sprintId}-${attemptSeed}-${q.id}`} className={idx === questionIdx ? 'space-y-3' : 'hidden'}>
+                {lockedOutcome ? (
+                  <div
+                    className={`flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-sm)] border px-3.5 py-2 text-xs font-medium ${
+                      lockedOutcome.correct
+                        ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
+                        : 'border-[var(--sem-coral-border)] bg-[var(--sem-coral-bg)] text-[var(--sem-coral-text)]'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      {lockedOutcome.correct ? (
+                        <CheckCircle2 className="h-4 w-4 shrink-0" />
+                      ) : (
+                        <XCircle className="h-4 w-4 shrink-0" />
+                      )}
+                      {lockedOutcome.correct
+                        ? 'Resultado oficial travado na 1ª tentativa: Acerto registrado.'
+                        : 'Resultado oficial travado na 1ª tentativa: Erro registrado (entrará no FSRS).'}
+                    </span>
+                    <span className="font-mono text-[11px] opacity-85">Questão travada</span>
+                  </div>
+                ) : null}
+
+                <fieldset
+                  disabled={Boolean(lockedOutcome)}
+                  className={`min-w-0 m-0 border-0 p-0 ${
+                    lockedOutcome
+                      ? '[&_button]:pointer-events-none [&_[role="button"]]:pointer-events-none'
+                      : ''
+                  }`}
+                >
+                  <CodeChallengeRunner
+                    challenge={q}
+                    suppressAutoPersist
+                    onAttemptComplete={(info) => {
+                      setOutcomes((prev) => {
+                        if (prev[q.id]) return prev;
+                        return {
+                          ...prev,
+                          [q.id]: {
+                            questionId: q.id,
+                            correct: info.correct,
+                            confidence: info.confidence,
+                          },
+                        };
+                      });
+                    }}
+                  />
+                </fieldset>
+              </div>
+            );
+          })}
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
             <Button

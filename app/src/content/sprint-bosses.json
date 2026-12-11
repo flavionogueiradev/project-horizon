@@ -17,7 +17,7 @@
           "titulo": "Pertinência vs. Subconjunto",
           "enunciado": "Sejam A = {2, 4, 6} e B = {4, 6, 8}. Qual alternativa abaixo descreve corretamente A − B e uma relação verdadeira?",
           "pedirNivelCerteza": true,
-          "feedbackErroComum": "A − B mantém só o que é exclusivo de A ({2}), e um conjunto de 1 elemento ligado a A usa ⊆ ({2} ⊆ A).",
+          "feedbackErroComum": "A − B mantém só o que é exclusivo de A ({2}), e um subconjunto ligado a A usa ⊆ ({2, 4} ⊆ A), jamais ∈ ou elemento solto com ⊆.",
           "cardRevisaoGerado": {
             "frente": "Dados A = {2, 4, 6} e B = {4, 6, 8}, qual é o conjunto A − B?",
             "verso": "{2}, pois 4 e 6 também estão em B.",
@@ -291,7 +291,7 @@
             "linguagem": "c",
             "codigoComLacunas": "int centavos = (int)(valor * 100 + {{aj}});\ndouble media = ({{cast}})soma / qtd;",
             "lacunas": [
-              { "id": "aj", "respostasAceitas": ["0.5"], "placeholder": "0.?", "dicaCurta": "Ajuste clássico de arredondamento antes de truncar para int." },
+              { "id": "aj", "respostasAceitas": ["0.5", "0.50", ".5"], "placeholder": "0.?", "dicaCurta": "Ajuste clássico de arredondamento antes de truncar para int." },
               { "id": "cast", "respostasAceitas": ["double"], "placeholder": "tipo", "dicaCurta": "Cast explícito para evitar divisão inteira." }
             ],
             "explicacaoCompleta": "Arredondamento +0.5 protege centavos exatos e (double) antes do operando garante divisão real."
@@ -477,7 +477,7 @@
           "tipo": "faded-code",
           "tempoEstimadoMin": 3,
           "titulo": "Validação de nota com while no 1117",
-          "enunciado": "Preencha o operador lógico que rejeita notas inválidas e a variável acumuladora incrementada no else.",
+          "enunciado": "Preencha o operador lógico que rejeita notas inválidas e a variável contadora incrementada no else.",
           "pedirNivelCerteza": false,
           "feedbackErroComum": "Fora de [0,10] usa || (menor que 0 OU maior que 10) e só soma em 'validas' quando aceita.",
           "cardRevisaoGerado": {
@@ -487,7 +487,7 @@
           },
           "payload": {
             "linguagem": "c",
-            "codigoComLacunas": "if (nota < 0.0 {{op}} nota > 10.0)\n    printf(\"nota invalida\\n\");\nelse {\n    soma += nota;\n    {{cnt}}++;\n}",
+            "codigoComLacunas": "int validas = 0;\ndouble nota, soma = 0.0;\nif (nota < 0.0 {{op}} nota > 10.0)\n    printf(\"nota invalida\\n\");\nelse {\n    soma += nota;\n    {{cnt}}++;\n}",
             "lacunas": [
               { "id": "op", "respostasAceitas": ["||"], "placeholder": "op", "dicaCurta": "OU lógico em C." },
               { "id": "cnt", "respostasAceitas": ["validas"], "placeholder": "var", "dicaCurta": "Contador de notas válidas (até 2)." }
@@ -554,7 +554,7 @@
           "tipo": "parsons",
           "tempoEstimadoMin": 3,
           "titulo": "Sequência segura de branch + merge",
-          "enunciado": "Ordene os comandos para desenvolver 'card.css' em uma branch isolada e integrá-la à main (deixe o distrator de fora).",
+          "enunciado": "Ordene os comandos para desenvolver 'style.css' em uma branch isolada e integrá-la à main (deixe o distrator de fora).",
           "pedirNivelCerteza": false,
           "feedbackErroComum": "Crie a branch com switch -c, comite nela, volte à main com git switch main, e então rode git merge.",
           "cardRevisaoGerado": {
@@ -603,9 +603,9 @@
           "payload": {
             "categorias": ["Argumento Válido", "Falácia Formal"],
             "itens": [
-              { "id": "b4a1", "texto": "(p → q), p ⊢ q  (Modus Ponens)", "categoriaCorreta": "Argumento Válido", "explicacao": "Afirma o antecedente." },
-              { "id": "b4a2", "texto": "(p → q), ¬q ⊢ ¬p  (Modus Tollens)", "categoriaCorreta": "Argumento Válido", "explicacao": "Nega o consequente." },
-              { "id": "b4a3", "texto": "(p → q), q ⊢ p  (Afirmar Consequente)", "categoriaCorreta": "Falácia Formal", "explicacao": "Contraexemplo: p=F, q=V." }
+              { "id": "b4a1", "texto": "(p → q), p ⊢ q", "categoriaCorreta": "Argumento Válido", "explicacao": "Modus Ponens: afirma o antecedente." },
+              { "id": "b4a2", "texto": "(p → q), ¬q ⊢ ¬p", "categoriaCorreta": "Argumento Válido", "explicacao": "Modus Tollens: nega o consequente." },
+              { "id": "b4a3", "texto": "(p → q), q ⊢ p", "categoriaCorreta": "Falácia Formal", "explicacao": "Afirmar o Consequente — contraexemplo: p=F, q=V." }
             ]
           }
         },
@@ -673,9 +673,9 @@
           "tipo": "predict-code",
           "tempoEstimadoMin": 2,
           "titulo": "Revisão de C: Divisão inteira vs. (double) cast",
-          "enunciado": "Qual será a saída exata impressa pelas duas linhas de printf?",
+          "enunciado": "Qual será a saída exata impressa pela linha de printf?",
           "pedirNivelCerteza": true,
-          "feedbackErroComum": "No primeiro printf, (9 / 4) é int/int = 2 antes do cast -> 2.0. No segundo, (double)9 / 4 faz 9.0 / 4 -> 2.25.",
+          "feedbackErroComum": "No primeiro valor (%.2lf), (9 / 4) é int/int = 2 antes do cast -> 2.00. No segundo, (double)9 / 4 faz 9.0 / 4 -> 2.25.",
           "cardRevisaoGerado": {
             "frente": "Compare '(double)(9 / 4)' vs '(double)9 / 4' em C.",
             "verso": "2.00 vs 2.25 (parênteses ao redor de 9 / 4 forçam divisão inteira antes do cast).",
@@ -721,7 +721,7 @@
           "trilha": "web-1",
           "tipo": "bug-hunt",
           "tempoEstimadoMin": 3,
-          "titulo": "JS no DOM: Bug de localStorage e ===",
+          "titulo": "JS no DOM: Bug de serialização no localStorage",
           "enunciado": "Ao salvar um array de metas no Painel SI, ao recarregar o usuário só lê a string '[object Object]' ou lista quebrada! Onde corrigir?",
           "pedirNivelCerteza": true,
           "feedbackErroComum": "localStorage guarda apenas texto! Arrays/objetos precisam ser serializados com JSON.stringify(metas).",

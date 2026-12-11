@@ -6,11 +6,11 @@ end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[*.{c,h,cpp,hpp,java,cs,ps1}]
+[*.{c,h,cpp,hpp,ps1}]
 indent_style = space
 indent_size = 4
 
-[*.{html,css,js,ts,tsx,json,jsonc,sql,md,yml,yaml}]
+[*.{html,css,js,ts,tsx,json,jsonc,md,yml,yaml}]
 indent_style = space
 indent_size = 2
 

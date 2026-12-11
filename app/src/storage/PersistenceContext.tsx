@@ -54,7 +54,7 @@ export function PersistenceProvider({ children }: { children: React.ReactNode })
     [snapshot, loading, error, refresh],
   );
 
-  if (error && !loading && snapshot.lessonProgress.length === 0 && snapshot.fsrsCards.length === 0) {
+  if (error && !loading) {
     return (
       <PersistenceContext.Provider value={value}>
         <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] p-4">

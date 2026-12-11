@@ -3,7 +3,7 @@ import { Code2, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
 import { Button, Card, EmptyState, Tabs } from '../components/ui/index.ts';
-import { BEECROWD_PROBLEMS } from '../content/catalog.ts';
+import { BEECROWD_INDEX } from '../content/catalog-index.ts';
 import type { BeecrowdBlock } from '../schemas/beecrowd.schema.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
 
@@ -22,14 +22,14 @@ export function BeecrowdListPage() {
     [snapshot.beecrowdProgress],
   );
 
-  const essSolved = BEECROWD_PROBLEMS.filter(
+  const essSolved = BEECROWD_INDEX.filter(
     (p) => p.prioridade === 'essencial' && progressMap.get(p.id)?.status === 'resolvido',
   ).length;
-  const refSolved = BEECROWD_PROBLEMS.filter(
+  const refSolved = BEECROWD_INDEX.filter(
     (p) => p.prioridade === 'reforco' && progressMap.get(p.id)?.status === 'resolvido',
   ).length;
 
-  const filtered = BEECROWD_PROBLEMS.filter((p) => {
+  const filtered = BEECROWD_INDEX.filter((p) => {
     if (priorityFilter !== 'todos' && p.prioridade !== priorityFilter) return false;
     if (blockFilter !== 'todos' && p.bloco !== blockFilter) return false;
     const st = progressMap.get(p.id)?.status ?? 'pendente';
@@ -57,45 +57,35 @@ export function BeecrowdListPage() {
           tabs={[
             { id: 'essencial', label: 'Essenciais', badge: `${essSolved}/20` },
             { id: 'reforco', label: 'Reforço', badge: `${refSolved}/24` },
-            { id: 'todos', label: 'Todos', badge: BEECROWD_PROBLEMS.length },
+            { id: 'todos', label: 'Todos', badge: BEECROWD_INDEX.length },
           ]}
         />
 
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          {(['todos', 'pendente', 'resolvido'] as const).map((st) => (
-            <button
-              key={st}
-              type="button"
-              onClick={() => setStatusFilter(st)}
-              className={`min-h-[32px] rounded-full border px-3 py-1 capitalize ${
-                statusFilter === st
-                  ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
-              }`}
-            >
-              {st}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Filtro por Bloco A..F */}
-      <div className="flex flex-wrap items-center gap-1.5 text-xs">
-        <span className="text-[var(--text-muted)] mr-1">Bloco:</span>
-        {BLOCK_FILTERS.map((blk) => (
-          <button
-            key={blk}
-            type="button"
-            onClick={() => setBlockFilter(blk)}
-            className={`min-h-[30px] rounded-[var(--radius-sm)] border px-2.5 py-1 font-mono ${
-              blockFilter === blk
-                ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
-                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <select
+            aria-label="Filtrar por status"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value as 'todos' | 'pendente' | 'resolvido')}
+            className="min-h-[34px] rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
           >
-            {blk === 'todos' ? 'Todos' : `Bloco ${blk}`}
-          </button>
-        ))}
+            <option value="todos">Status: Todos</option>
+            <option value="pendente">Status: Pendentes</option>
+            <option value="resolvido">Status: Resolvidos</option>
+          </select>
+
+          <select
+            aria-label="Filtrar por bloco"
+            value={blockFilter}
+            onChange={(e) => setBlockFilter(e.target.value as 'todos' | BeecrowdBlock)}
+            className="min-h-[34px] rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-2.5 py-1.5 font-mono text-xs text-[var(--text-primary)]"
+          >
+            {BLOCK_FILTERS.map((blk) => (
+              <option key={blk} value={blk}>
+                {blk === 'todos' ? 'Bloco: Todos' : `Bloco ${blk}`}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div className="space-y-3">
@@ -166,7 +156,7 @@ export function BeecrowdListPage() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`Abrir ${prob.id} no Beecrowd`}
-                    className="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
                   >
                     <ExternalLink className="h-4 w-4" />
                   </a>

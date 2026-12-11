@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 
 export interface AccordionProps {
@@ -26,6 +26,12 @@ export function Accordion({
   const isControlled = controlledOpen !== undefined;
   const isOpen = isControlled ? controlledOpen : internalOpen;
 
+  useEffect(() => {
+    if (!isControlled) {
+      setInternalOpen(defaultOpen);
+    }
+  }, [defaultOpen, isControlled]);
+
   function handleToggle() {
     const next = !isOpen;
     if (!isControlled) {
@@ -42,9 +48,9 @@ export function Accordion({
         type="button"
         aria-expanded={isOpen}
         onClick={handleToggle}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5 text-left hover:bg-[var(--bg-elevated)]/60 transition-colors"
+        className="w-full flex flex-wrap items-center justify-between gap-2 sm:gap-3 px-4 py-3.5 sm:px-5 text-left hover:bg-[var(--bg-elevated)]/60 transition-colors"
       >
-        <div className="flex min-w-0 items-start gap-2.5">
+        <div className="flex min-w-0 flex-1 items-start gap-2.5">
           <span className="mt-0.5 shrink-0 text-[var(--text-muted)]">
             {isOpen ? (
               <ChevronDown className="h-4 w-4 text-[var(--sem-blue-text)]" />
@@ -65,7 +71,7 @@ export function Accordion({
         </div>
 
         {rightMeta ? (
-          <div className="shrink-0 flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+          <div className="shrink-0 flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
             {rightMeta}
           </div>
         ) : null}

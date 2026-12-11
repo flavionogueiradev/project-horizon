@@ -3,7 +3,7 @@ import { CheckCircle2, Info, RotateCw } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
 import { Button, Card, EmptyState, ProgressBar } from '../components/ui/index.ts';
-import { getTrailById } from '../content/catalog.ts';
+import { getTrailById } from '../content/catalog-index.ts';
 import { getLessonCatalogItem } from '../content/lessons/index.ts';
 import {
   buildDailyQueue,
@@ -90,14 +90,14 @@ export function ReviewPage() {
       setIsSubmitting(true);
 
       try {
-        await port.submitFsrsReview(currentCard.id, rating);
+        const updatedCard = await port.submitFsrsReview(currentCard.id, rating);
 
         setSessionQueue((prev) => {
           const [head, ...rest] = prev;
           if (!head) return [];
-          // [1] Errei re-enfileira ao fim da sessão atual até o aluno acertar
+          // [1] Errei re-enfileira o card atualizado ao fim da sessão atual até o aluno acertar
           if (rating === 1) {
-            return [...rest, head];
+            return [...rest, updatedCard ?? head];
           }
           return rest;
         });
@@ -139,6 +139,16 @@ export function ReviewPage() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [currentCard, revealed, handleRate]);
 
+  const activeFilterTrail = filterTrilha ? getTrailById(filterTrilha) : undefined;
+
+  if (loading || initializedKey !== filterKey) {
+    return (
+      <div className="py-12 text-center text-sm text-[var(--text-secondary)]">
+        Carregando fila de revisão FSRS...
+      </div>
+    );
+  }
+
   if (snapshot.fsrsCards.length === 0) {
     const firstLesson = getLessonCatalogItem('M0.1')?.disponivel ? 'M0.1' : 'L1.3';
     return (
@@ -163,6 +173,17 @@ export function ReviewPage() {
   if (!currentCard) {
     return (
       <Card padding="lg" className="border-[var(--sem-green-border)] space-y-4">
+        {filterTrilha ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-3 py-2 text-xs">
+            <span className="text-[var(--text-primary)]">
+              Filtro ativo: <strong>{activeFilterTrail?.tituloCurto ?? filterTrilha}</strong>
+            </span>
+            <Link to="/revisao" className="font-semibold text-[var(--sem-blue-text)] underline">
+              Ver toda a fila
+            </Link>
+          </div>
+        ) : null}
+
         <div className="flex items-center gap-2 text-[var(--sem-green-text)]">
           <CheckCircle2 className="h-6 w-6" />
           <h1 className="text-xl font-bold text-[var(--text-primary)]">
@@ -179,9 +200,15 @@ export function ReviewPage() {
             : 'Seus cards já estão dentro do intervalo ideal de memória ou atingiram o teto diário anti-burnout.'}
         </p>
         <div className="flex flex-wrap gap-2.5">
-          <Link to="/">
-            <Button variant="primary">Voltar para a Home</Button>
-          </Link>
+          {filterTrilha ? (
+            <Link to="/revisao">
+              <Button variant="primary">Ver toda a fila</Button>
+            </Link>
+          ) : (
+            <Link to="/">
+              <Button variant="primary">Voltar para a Home</Button>
+            </Link>
+          )}
           <Link to="/dominio">
             <Button variant="secondary">Ver Painel de Domínio</Button>
           </Link>
@@ -197,6 +224,17 @@ export function ReviewPage() {
 
   return (
     <div className="space-y-4">
+      {filterTrilha ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-4 py-2 text-xs">
+          <span className="text-[var(--text-primary)]">
+            Filtrando fila pela trilha:{' '}
+            <strong>{activeFilterTrail?.tituloCurto ?? filterTrilha}</strong>
+          </span>
+          <Link to="/revisao" className="font-semibold text-[var(--sem-blue-text)] underline">
+            Ver toda a fila
+          </Link>
+        </div>
+      ) : null}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-xs text-[var(--text-secondary)] tabular-nums">
           Card <strong className="text-[var(--text-primary)]">{currentPosition}</strong> de{' '}

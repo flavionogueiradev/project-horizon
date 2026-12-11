@@ -114,25 +114,6 @@ export function upsertSingleHypercorrectionCard(
   };
 }
 
-export function upsertHypercorrectionCard(
-  existingCards: FsrsCardRecord[],
-  input: NewFsrsCardInput,
-  now: Date = new Date(),
-): FsrsCardRecord[] {
-  const idx = existingCards.findIndex((c) => c.id === input.id);
-  const updated = upsertSingleHypercorrectionCard(
-    idx === -1 ? undefined : existingCards[idx],
-    input,
-    now,
-  );
-  if (idx === -1) {
-    return [...existingCards, updated];
-  }
-  const copy = [...existingCards];
-  copy[idx] = updated;
-  return copy;
-}
-
 export function getCardRetrievability(card: FsrsCardRecord, now: Date = new Date()): number {
   const hydrated = hydrateCardDates(card.cardState);
   if (hydrated.state === State.New && hydrated.reps === 0) {
@@ -215,8 +196,8 @@ export function reviewFsrsCard(
  * Intercala cards por trilha (round-robin) para aplicar Interleaving.
  */
 function interleaveByTrail(cards: FsrsCardRecord[]): FsrsCardRecord[] {
-  const buckets = new Map<TrailId, FsrsCardRecord[]>();
-  const trailOrder: TrailId[] = [
+  const buckets = new Map<string, FsrsCardRecord[]>();
+  const orderedKeys: string[] = [
     'logica-aplicada',
     'algoritmos-1',
     'base-matematica',
@@ -224,21 +205,25 @@ function interleaveByTrail(cards: FsrsCardRecord[]): FsrsCardRecord[] {
     'projetos-comunicacao',
   ];
 
-  for (const t of trailOrder) {
+  for (const t of orderedKeys) {
     buckets.set(t, []);
   }
 
   for (const card of cards) {
-    const list = buckets.get(card.trilha) ?? [];
+    let list = buckets.get(card.trilha);
+    if (!list) {
+      list = [];
+      buckets.set(card.trilha, list);
+      orderedKeys.push(card.trilha);
+    }
     list.push(card);
-    buckets.set(card.trilha, list);
   }
 
   const result: FsrsCardRecord[] = [];
   let added = true;
   while (added) {
     added = false;
-    for (const t of trailOrder) {
+    for (const t of orderedKeys) {
       const list = buckets.get(t);
       if (list && list.length > 0) {
         const next = list.shift();
@@ -267,16 +252,31 @@ export function buildDailyQueue(
     ? allCards.filter((c) => c.trilha === options.filterTrilha)
     : allCards;
 
+  const filteredCardIds = new Set(filtered.map((c) => c.id));
+  const cardById = new Map(filtered.map((c) => [c.id, c]));
+
   const todayKey = toLocalDayKey(now);
   const distinctReviewedTodayIds = new Set<string>();
   const earliestDayByCard = new Map<string, string>();
+  const todayLogCountByCard = new Map<string, number>();
+  const firstTodayLogByCard = new Map<string, { ts: number; recuperabilidadeAntes: number }>();
 
   for (const log of options?.reviewLogs ?? []) {
+    if (options?.filterTrilha && !filteredCardIds.has(log.cardId)) continue;
     const logDate = new Date(log.reviewedAt);
-    if (Number.isNaN(logDate.getTime())) continue;
+    const ts = logDate.getTime();
+    if (Number.isNaN(ts)) continue;
     const dayKey = toLocalDayKey(logDate);
     if (dayKey === todayKey) {
       distinctReviewedTodayIds.add(log.cardId);
+      todayLogCountByCard.set(log.cardId, (todayLogCountByCard.get(log.cardId) ?? 0) + 1);
+      const prevFirst = firstTodayLogByCard.get(log.cardId);
+      if (!prevFirst || ts < prevFirst.ts) {
+        firstTodayLogByCard.set(log.cardId, {
+          ts,
+          recuperabilidadeAntes: log.recuperabilidadeAntes,
+        });
+      }
     }
     const prevEarliest = earliestDayByCard.get(log.cardId);
     if (!prevEarliest || dayKey < prevEarliest) {
@@ -284,13 +284,24 @@ export function buildDailyQueue(
     }
   }
 
-  const newStartedTodayCount = Array.from(earliestDayByCard.values()).filter(
-    (dayKey) => dayKey === todayKey,
-  ).length;
-  const dueReviewedTodayCount = Math.max(
-    0,
-    distinctReviewedTodayIds.size - newStartedTodayCount,
-  );
+  let newStartedTodayCount = 0;
+  let dueReviewedTodayCount = 0;
+  for (const cardId of distinctReviewedTodayIds) {
+    const earliestDay = earliestDayByCard.get(cardId);
+    const firstToday = firstTodayLogByCard.get(cardId);
+    const card = cardById.get(cardId);
+    const todayLogs = todayLogCountByCard.get(cardId) ?? 0;
+    const isNewStartedToday =
+      earliestDay === todayKey &&
+      firstToday?.recuperabilidadeAntes === 1 &&
+      (!card || card.cardState.reps <= todayLogs);
+
+    if (isNewStartedToday) {
+      newStartedTodayCount++;
+    } else {
+      dueReviewedTodayCount++;
+    }
+  }
 
   const dueReviews: FsrsCardRecord[] = [];
   const newCards: FsrsCardRecord[] = [];
@@ -332,11 +343,13 @@ export function buildDailyQueue(
       return getCardRetrievability(a, now) - getCardRetrievability(b, now);
     });
 
-    const selected = sortedCritical.slice(0, 8);
-    const remainingSlots = Math.max(0, 8 - selected.length);
+    const gentleCap = Math.min(8, settings.tetoRevisoesDia);
+    const remainingGentleSlots = Math.max(0, gentleCap - distinctReviewedTodayIds.size);
+    const selected = sortedCritical.slice(0, remainingGentleSlots);
+    const remainingSlots = Math.max(0, remainingGentleSlots - selected.length);
     const remainingNewBudget = Math.max(0, settings.tetoNovosDia - newStartedTodayCount);
     const extraNew =
-      options?.forceGentleRecovery && selected.length < 8
+      options?.forceGentleRecovery && remainingSlots > 0
         ? newCards.slice(0, Math.min(remainingNewBudget, remainingSlots))
         : [];
 
@@ -350,19 +363,10 @@ export function buildDailyQueue(
     };
   }
 
-  const remainingDailyBudget = Math.max(
-    0,
-    settings.tetoRevisoesDia - distinctReviewedTodayIds.size,
-  );
   const remainingDueBudget = Math.max(0, settings.tetoRevisoesDia - dueReviewedTodayCount);
-  const allowedReviews = dueReviews.slice(
-    0,
-    Math.min(remainingDailyBudget, remainingDueBudget),
-  );
-  const slotsLeftToday = Math.max(0, remainingDailyBudget - allowedReviews.length);
+  const allowedReviews = dueReviews.slice(0, remainingDueBudget);
   const remainingNewBudget = Math.max(0, settings.tetoNovosDia - newStartedTodayCount);
-  const allowedNewCount = Math.min(remainingNewBudget, slotsLeftToday);
-  const allowedNew = newCards.slice(0, allowedNewCount);
+  const allowedNew = newCards.slice(0, remainingNewBudget);
 
   const queue = interleaveByTrail([...allowedReviews, ...allowedNew]);
 
@@ -389,6 +393,7 @@ export function applyTrapVaultReview(
       ...trap,
       status: 'ativa',
       acertosConsecutivosFSRS: 0,
+      ultimaRevisaoContadaEm: null,
       superadaEm: null,
     };
   }

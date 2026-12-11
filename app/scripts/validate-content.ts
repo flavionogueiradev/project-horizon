@@ -3,16 +3,31 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import katex from 'katex';
+import { BEECROWD_INDEX, CHALLENGE_INDEX } from '../src/content/catalog-index.ts';
+import {
+  evaluateBoxModelMission,
+  evaluateFlexboxMission,
+} from '../src/engines/css-playground/engine.ts';
+import { evaluateLogicCircuitMission } from '../src/engines/logic-circuit/engine.ts';
+import { buildTruthTable, compareExpressions } from '../src/engines/truth-table/evaluator.ts';
 import { parseLogicExpression } from '../src/engines/truth-table/parser.ts';
-import { BeecrowdCatalogSchema } from '../src/schemas/beecrowd.schema.ts';
+import { computeClockStep } from '../src/engines/widgets/engine.ts';
+import {
+  BeecrowdCatalogSchema,
+  type BeecrowdBlock,
+  type BeecrowdProblem,
+} from '../src/schemas/beecrowd.schema.ts';
 import {
   ChallengeCollectionSchema,
   SimulatorConfigsFileSchema,
+  type OwnChallenge,
+  type SimulatorConfig,
 } from '../src/schemas/challenge.schema.ts';
 import {
   GlossaryDataSchema,
   MicroLessonSchema,
   TrailsDataSchema,
+  type TrailId,
 } from '../src/schemas/lesson.schema.ts';
 import { SprintBossCollectionSchema } from '../src/schemas/sprint-boss.schema.ts';
 
@@ -21,6 +36,15 @@ const __dirname = path.dirname(__filename);
 const CONTENT_DIR = path.resolve(__dirname, '../src/content');
 const STRICT_FULL = process.argv.includes('--strict-full');
 const MAX_PARAGRAPH_CHARS = 320;
+
+const BEECROWD_BLOCKS: readonly BeecrowdBlock[] = ['A', 'B', 'C', 'D', 'E', 'F'];
+const SIMULATOR_TRAIL_FILES: readonly { file: string; trilha: TrailId; suffix: string }[] = [
+  { file: 'trilha-0.json', trilha: 'base-matematica', suffix: '-M0.' },
+  { file: 'trilha-1.json', trilha: 'logica-aplicada', suffix: '-L1.' },
+  { file: 'trilha-2.json', trilha: 'algoritmos-1', suffix: '-A2.' },
+  { file: 'trilha-3.json', trilha: 'web-1', suffix: '-W3.' },
+  { file: 'trilha-4.json', trilha: 'projetos-comunicacao', suffix: '-P4.' },
+];
 
 // RT-08: padrões sintáticos inequívocos de C (sem falso positivo em ";" de português)
 const C_CODE_FORBIDDEN_PATTERNS = [
@@ -53,6 +77,159 @@ function collectJsonFilesRecursive(dir: string): string[] {
 
 function countLines(code: string): number {
   return code.split(/\r?\n/).length;
+}
+
+function validateChallengeIntegrity(
+  ch: OwnChallenge,
+  contextLabel: string,
+  allLessonIdsInTrails: Set<string>,
+  trailByLessonId: Map<string, string>,
+  errors: string[],
+): void {
+  if (!allLessonIdsInTrails.has(ch.microLicao)) {
+    errors.push(`${contextLabel}: microLicao inexistente "${ch.microLicao}".`);
+  } else {
+    const expectedTrail = trailByLessonId.get(ch.microLicao);
+    if (expectedTrail && ch.trilha !== expectedTrail) {
+      errors.push(
+        `${contextLabel}: trilha "${ch.trilha}" diverge da trilha "${expectedTrail}" da lição "${ch.microLicao}".`,
+      );
+    }
+  }
+
+  switch (ch.tipo) {
+    case 'bug-hunt': {
+      const total = countLines(ch.payload.codigo);
+      if (ch.payload.linhaBug < 1 || ch.payload.linhaBug > total) {
+        errors.push(`${contextLabel}: linhaBug (${ch.payload.linhaBug}) fora de 1..${total}.`);
+      }
+      if (
+        ch.payload.correcaoCorretaIndex < 0 ||
+        ch.payload.correcaoCorretaIndex >= ch.payload.opcoesCorrecao.length
+      ) {
+        errors.push(
+          `${contextLabel}: correcaoCorretaIndex (${ch.payload.correcaoCorretaIndex}) fora de opcoesCorrecao.`,
+        );
+      }
+      const normOpts = ch.payload.opcoesCorrecao.map((o) => o.trim());
+      if (new Set(normOpts).size !== normOpts.length) {
+        errors.push(`${contextLabel}: opcoesCorrecao contém alternativas duplicadas.`);
+      }
+      break;
+    }
+
+    case 'predict-code': {
+      if (ch.payload.linhaDestaque !== undefined) {
+        const total = countLines(ch.payload.codigo);
+        if (ch.payload.linhaDestaque < 1 || ch.payload.linhaDestaque > total) {
+          errors.push(
+            `${contextLabel}: linhaDestaque (${ch.payload.linhaDestaque}) fora de 1..${total}.`,
+          );
+        }
+      }
+      if (ch.payload.modoResposta === 'alternativas') {
+        const alts = ch.payload.alternativas ?? [];
+        if (!alts.includes(ch.payload.respostaEsperada)) {
+          errors.push(
+            `${contextLabel}: respostaEsperada "${ch.payload.respostaEsperada}" ausente em alternativas.`,
+          );
+        }
+        const normAlts = alts.map((a) => a.trim());
+        if (new Set(normAlts).size !== normAlts.length) {
+          errors.push(`${contextLabel}: alternativas contém opções duplicadas.`);
+        }
+      }
+      break;
+    }
+
+    case 'faded-code': {
+      const code = ch.payload.codigoComLacunas;
+      if (code.includes('{{{') || code.includes('}}}')) {
+        errors.push(`${contextLabel}: codigoComLacunas contém chaves triplas proibidas "{{{" ou "}}}".`);
+      }
+      const placeholders = Array.from(code.matchAll(/\{\{([^{}]+)\}\}/g), (m) => m[1]);
+      const placeholderSet = new Set(placeholders);
+      const declaredIds = ch.payload.lacunas.map((l) => l.id);
+      const declaredSet = new Set(declaredIds);
+
+      if (declaredSet.size !== declaredIds.length) {
+        errors.push(`${contextLabel}: lacunas possui IDs duplicados.`);
+      }
+      for (const id of placeholderSet) {
+        if (!declaredSet.has(id)) {
+          errors.push(`${contextLabel}: marcador "{{${id}}}" no código não possui entrada em lacunas.`);
+        }
+      }
+      for (const l of ch.payload.lacunas) {
+        if (!placeholderSet.has(l.id)) {
+          errors.push(`${contextLabel}: lacuna "${l.id}" não aparece como "{{${l.id}}}" em codigoComLacunas.`);
+        }
+        if (l.respostasAceitas.some((ans) => ans.trim().length === 0)) {
+          errors.push(`${contextLabel}: lacuna "${l.id}" contém resposta aceita vazia/espaços.`);
+        }
+      }
+      break;
+    }
+
+    case 'parsons': {
+      const blockIds = ch.payload.blocos.map((b) => b.id);
+      if (new Set(blockIds).size !== blockIds.length) {
+        errors.push(`${contextLabel}: blocos contém IDs duplicados.`);
+      }
+      const blockCodes = ch.payload.blocos.map((b) => b.codigo.trim());
+      if (new Set(blockCodes).size !== blockCodes.length) {
+        errors.push(`${contextLabel}: blocos contém códigos duplicados.`);
+      }
+      const orderIds = ch.payload.ordemCorretaIds;
+      if (new Set(orderIds).size !== orderIds.length) {
+        errors.push(`${contextLabel}: ordemCorretaIds contém IDs duplicados.`);
+      }
+      const blockById = new Map(ch.payload.blocos.map((b) => [b.id, b]));
+      for (const id of orderIds) {
+        const blk = blockById.get(id);
+        if (!blk) {
+          errors.push(`${contextLabel}: ordemCorretaIds referencia bloco inexistente "${id}".`);
+        } else if (blk.distrator) {
+          errors.push(`${contextLabel}: ordemCorretaIds inclui distrator "${id}".`);
+        }
+      }
+      const nonDistractorIds = ch.payload.blocos.filter((b) => !b.distrator).map((b) => b.id);
+      const orderSet = new Set(orderIds);
+      if (
+        nonDistractorIds.length !== orderIds.length ||
+        nonDistractorIds.some((id) => !orderSet.has(id))
+      ) {
+        errors.push(
+          `${contextLabel}: ordemCorretaIds deve conter exatamente todos os blocos não-distratores.`,
+        );
+      }
+      break;
+    }
+
+    case 'classify-match': {
+      const cats = ch.payload.categorias;
+      if (new Set(cats).size !== cats.length) {
+        errors.push(`${contextLabel}: categorias contém valores duplicados.`);
+      }
+      const catSet = new Set(cats);
+      const itemIds = new Set<string>();
+      for (const item of ch.payload.itens) {
+        if (itemIds.has(item.id)) {
+          errors.push(`${contextLabel}: item com id duplicado "${item.id}".`);
+        }
+        itemIds.add(item.id);
+        if (!catSet.has(item.categoriaCorreta)) {
+          errors.push(
+            `${contextLabel}: item "${item.id}" referencia categoriaCorreta inexistente "${item.categoriaCorreta}".`,
+          );
+        }
+      }
+      break;
+    }
+
+    case 'self-explain':
+      break;
+  }
 }
 
 function main(): void {
@@ -140,22 +317,66 @@ function main(): void {
     }
   }
 
-  // 3. Validar beecrowd/problems.json
-  const beeRaw = readJson(path.join(CONTENT_DIR, 'beecrowd/problems.json'));
-  const beeParsed = BeecrowdCatalogSchema.safeParse(beeRaw);
-  const beeById = new Map<number, (typeof beeParsed)['data'] extends infer D
-    ? D extends { problems: (infer P)[] }
-      ? P
-      : never
-    : never>();
-  if (!beeParsed.success) {
-    errors.push(`beecrowd/problems.json inválido: ${beeParsed.error.message}`);
-  } else {
+  // 3. Validar beecrowd/bloco-A..F.json + ordenação por bloco + sincronia com BEECROWD_INDEX
+  const legacyBeePath = path.join(CONTENT_DIR, 'beecrowd/problems.json');
+  if (fs.existsSync(legacyBeePath)) {
+    errors.push('Arquivo monolítico obsoleto beecrowd/problems.json ainda existe; use beecrowd/bloco-A..F.json.');
+  }
+
+  const beeById = new Map<number, BeecrowdProblem>();
+  const orderedBeeProblems: BeecrowdProblem[] = [];
+
+  for (const expectedBlock of BEECROWD_BLOCKS) {
+    const filePath = path.join(CONTENT_DIR, 'beecrowd', `bloco-${expectedBlock}.json`);
+    if (!fs.existsSync(filePath)) {
+      errors.push(`Arquivo obrigatório ausente: beecrowd/bloco-${expectedBlock}.json`);
+      continue;
+    }
+
+    const beeParsed = BeecrowdCatalogSchema.safeParse(readJson(filePath));
+    if (!beeParsed.success) {
+      errors.push(`beecrowd/bloco-${expectedBlock}.json inválido: ${beeParsed.error.message}`);
+      continue;
+    }
+
+    let seenReforcoInBlock = false;
+    let prevEssencialId = -1;
+    let prevReforcoId = -1;
+
     for (const prob of beeParsed.data.problems) {
       if (beeById.has(prob.id)) {
         errors.push(`Beecrowd duplicado: ${prob.id}`);
       }
       beeById.set(prob.id, prob);
+      orderedBeeProblems.push(prob);
+
+      if (prob.bloco !== expectedBlock) {
+        errors.push(
+          `beecrowd/bloco-${expectedBlock}.json contém problema ${prob.id} com bloco "${prob.bloco}".`,
+        );
+      }
+
+      if (prob.prioridade === 'essencial') {
+        if (seenReforcoInBlock) {
+          errors.push(
+            `beecrowd/bloco-${expectedBlock}.json: essencial ${prob.id} aparece após problema de reforço.`,
+          );
+        }
+        if (prob.id <= prevEssencialId) {
+          errors.push(
+            `beecrowd/bloco-${expectedBlock}.json: essenciais fora de ordem crescente (${prob.id} após ${prevEssencialId}).`,
+          );
+        }
+        prevEssencialId = prob.id;
+      } else {
+        seenReforcoInBlock = true;
+        if (prob.id <= prevReforcoId) {
+          errors.push(
+            `beecrowd/bloco-${expectedBlock}.json: reforço fora de ordem crescente (${prob.id} após ${prevReforcoId}).`,
+          );
+        }
+        prevReforcoId = prob.id;
+      }
 
       if (!allLessonIdsInTrails.has(prob.microLicaoRef)) {
         errors.push(`Beecrowd ${prob.id} referencia lição inexistente: ${prob.microLicaoRef}`);
@@ -169,33 +390,79 @@ function main(): void {
         }
       }
     }
+  }
 
-    if (STRICT_FULL) {
-      const essCount = beeParsed.data.problems.filter((p) => p.prioridade === 'essencial').length;
-      const refCount = beeParsed.data.problems.filter((p) => p.prioridade === 'reforco').length;
-      if (essCount !== 20 || refCount !== 24) {
-        errors.push(
-          `Modo --strict-full exige 20 essenciais + 24 reforço; encontrados ${essCount} + ${refCount}.`,
-        );
+  if (STRICT_FULL) {
+    const essCount = orderedBeeProblems.filter((p) => p.prioridade === 'essencial').length;
+    const refCount = orderedBeeProblems.filter((p) => p.prioridade === 'reforco').length;
+    if (essCount !== 20 || refCount !== 24) {
+      errors.push(
+        `Modo --strict-full exige 20 essenciais + 24 reforço; encontrados ${essCount} + ${refCount}.`,
+      );
+    }
+  }
+
+  if (BEECROWD_INDEX.length !== orderedBeeProblems.length) {
+    errors.push(
+      `BEECROWD_INDEX em catalog-index.ts (${BEECROWD_INDEX.length}) diverge de beecrowd/bloco-*.json (${orderedBeeProblems.length}).`,
+    );
+  } else {
+    for (let i = 0; i < orderedBeeProblems.length; i++) {
+      const p = orderedBeeProblems[i];
+      const idx = BEECROWD_INDEX[i];
+      if (
+        idx.id !== p.id ||
+        idx.titulo !== p.titulo ||
+        idx.prioridade !== p.prioridade ||
+        idx.bloco !== p.bloco ||
+        idx.microLicaoRef !== p.microLicaoRef ||
+        idx.urlOficial !== p.urlOficial ||
+        idx.conceitoPrincipal !== p.conceitoPrincipal
+      ) {
+        errors.push(`BEECROWD_INDEX[${i}] (id=${idx.id}) está dessincronizado com beecrowd/bloco-${p.bloco}.json (id=${p.id}).`);
       }
     }
   }
 
-  // 4. Validar simulators/configs.json + expressões lógicas + bounds DryRun
-  const simRaw = readJson(path.join(CONTENT_DIR, 'simulators/configs.json'));
-  const simParsed = SimulatorConfigsFileSchema.safeParse(simRaw);
-  const simConfigById = new Map<
-    string,
-    NonNullable<(typeof simParsed)['data']>['configs'][number]
-  >();
-  if (!simParsed.success) {
-    errors.push(`simulators/configs.json inválido: ${simParsed.error.message}`);
-  } else {
+  // 4. Validar simulators/trilha-0..4.json + validação matemática + detecção de pré-resolvidas
+  const legacySimPath = path.join(CONTENT_DIR, 'simulators/configs.json');
+  if (fs.existsSync(legacySimPath)) {
+    errors.push('Arquivo monolítico obsoleto simulators/configs.json ainda existe; use simulators/trilha-0..4.json.');
+  }
+
+  const simConfigById = new Map<string, SimulatorConfig>();
+
+  for (const entry of SIMULATOR_TRAIL_FILES) {
+    const filePath = path.join(CONTENT_DIR, 'simulators', entry.file);
+    if (!fs.existsSync(filePath)) {
+      errors.push(`Arquivo obrigatório ausente: simulators/${entry.file}`);
+      continue;
+    }
+
+    const simParsed = SimulatorConfigsFileSchema.safeParse(readJson(filePath));
+    if (!simParsed.success) {
+      errors.push(`simulators/${entry.file} inválido: ${simParsed.error.message}`);
+      continue;
+    }
+
     for (const cfg of simParsed.data.configs) {
+      if (!cfg.id.includes(entry.suffix)) {
+        errors.push(
+          `simulators/${entry.file}: config "${cfg.id}" não corresponde à trilha ${entry.trilha} (sufixo esperado "${entry.suffix}").`,
+        );
+      }
       if (simConfigById.has(cfg.id)) {
         errors.push(`Config de simulador duplicada: ${cfg.id}`);
       }
       simConfigById.set(cfg.id, cfg);
+
+      const seenMissionIds = new Set<string>();
+      for (const m of cfg.missoes) {
+        if (seenMissionIds.has(m.id)) {
+          errors.push(`Simulador ${cfg.id}: ID de missão duplicado "${m.id}".`);
+        }
+        seenMissionIds.add(m.id);
+      }
 
       if (cfg.motor === 'truth-table') {
         for (const m of cfg.missoes) {
@@ -206,6 +473,112 @@ function main(): void {
             errors.push(
               `Simulador ${cfg.id} missão "${m.id}": expressão lógica inválida (${err instanceof Error ? err.message : String(err)})`,
             );
+            continue;
+          }
+
+          const tableA = buildTruthTable(m.expressaoA);
+          if (m.classificacaoEsperada && tableA.classification !== m.classificacaoEsperada) {
+            errors.push(
+              `Simulador ${cfg.id} missão "${m.id}": classificacaoEsperada="${m.classificacaoEsperada}", mas tabela dá "${tableA.classification}".`,
+            );
+          }
+          if (m.modo === 'compare') {
+            const cmp = compareExpressions(m.expressaoA, m.expressaoB ?? '');
+            if (cmp.equivalentes !== m.esperaEquivalencia) {
+              errors.push(
+                `Simulador ${cfg.id} missão "${m.id}": esperaEquivalencia=${m.esperaEquivalencia}, mas comparação dá ${cmp.equivalentes}.`,
+              );
+            }
+          }
+        }
+      }
+
+      if (cfg.motor === 'modulo-clock') {
+        for (const m of cfg.missoes) {
+          const step = computeClockStep(m.valorInicial, m.deslocamento, m.base);
+          if (step.quociente !== m.quocienteEsperado || step.resto !== m.restoEsperado) {
+            errors.push(
+              `Simulador ${cfg.id} missão "${m.id}": esperado q=${step.quociente}, r=${step.resto}, mas config tem q=${m.quocienteEsperado}, r=${m.restoEsperado}.`,
+            );
+          }
+        }
+      }
+
+      if (cfg.motor === 'logic-circuit') {
+        for (const m of cfg.missoes) {
+          if (m.portaFixa && !cfg.portasPermitidas.includes(m.portaFixa)) {
+            errors.push(
+              `Simulador ${cfg.id} missão "${m.id}": portaFixa "${m.portaFixa}" não está em portasPermitidas.`,
+            );
+          }
+          if (m.portaAlvo && !cfg.portasPermitidas.includes(m.portaAlvo)) {
+            errors.push(
+              `Simulador ${cfg.id} missão "${m.id}": portaAlvo "${m.portaAlvo}" não está em portasPermitidas.`,
+            );
+          }
+          if (m.portaFixa && m.portaAlvo && m.portaFixa !== m.portaAlvo) {
+            errors.push(
+              `Simulador ${cfg.id} missão "${m.id}": portaFixa "${m.portaFixa}" conflita com portaAlvo "${m.portaAlvo}".`,
+            );
+          }
+
+          // Estado inicial exatamente como LogicCircuitSimulator inicializa
+          const initGate = m.portaFixa ?? cfg.portasPermitidas[0];
+          const initA =
+            m.entradaAFixa ??
+            m.entradaAInicial ??
+            (m.entradaAAlvo !== undefined ? !m.entradaAAlvo : false);
+          const initB =
+            m.entradaBFixa ??
+            m.entradaBInicial ??
+            (m.entradaBAlvo !== undefined ? !m.entradaBAlvo : false);
+
+          const initialEval = evaluateLogicCircuitMission(m, initGate, initA, initB);
+          if (initialEval.ok) {
+            errors.push(
+              `Simulador ${cfg.id} missão "${m.id}": missão já nasce pré-resolvida no estado inicial!`,
+            );
+          }
+
+          // Provar matematicamente que existe ao menos 1 solução alcançável
+          const candidateGates = m.portaFixa ? [m.portaFixa] : cfg.portasPermitidas;
+          const candidateA = m.entradaAFixa !== undefined ? [m.entradaAFixa] : [false, true];
+          const candidateB = m.entradaBFixa !== undefined ? [m.entradaBFixa] : [false, true];
+          let hasSolution = false;
+          for (const g of candidateGates) {
+            for (const a of candidateA) {
+              for (const b of candidateB) {
+                if (evaluateLogicCircuitMission(m, g, a, b).ok) {
+                  hasSolution = true;
+                  break;
+                }
+              }
+              if (hasSolution) break;
+            }
+            if (hasSolution) break;
+          }
+          if (!hasSolution) {
+            errors.push(
+              `Simulador ${cfg.id} missão "${m.id}": nenhuma combinação de porta/entradas satisfaz a missão!`,
+            );
+          }
+        }
+      }
+
+      if (cfg.motor === 'css-playground') {
+        for (const m of cfg.missoes) {
+          if (m.modo === 'box-model') {
+            if (evaluateBoxModelMission(m.initial, m).ok) {
+              errors.push(
+                `Simulador ${cfg.id} missão "${m.id}": box-model já nasce pré-resolvido no estado inicial!`,
+              );
+            }
+          } else {
+            if (evaluateFlexboxMission(m.initial, m.alvo).ok) {
+              errors.push(
+                `Simulador ${cfg.id} missão "${m.id}": flexbox já nasce pré-resolvido no estado inicial!`,
+              );
+            }
           }
         }
       }
@@ -225,9 +598,11 @@ function main(): void {
     }
   }
 
-  // 5. Validar challenges/*.json + bounds de linha
+  // 5. Validar challenges/*.json + integridade de payloads + sincronia com CHALLENGE_INDEX
   const challengeFiles = collectJsonFilesRecursive(path.join(CONTENT_DIR, 'challenges'));
   const challengeIds = new Set<string>();
+  const challengeById = new Map<string, OwnChallenge>();
+
   for (const file of challengeFiles) {
     const rel = path.relative(CONTENT_DIR, file);
     const parsed = ChallengeCollectionSchema.safeParse(readJson(file));
@@ -240,29 +615,41 @@ function main(): void {
         errors.push(`ID de desafio duplicado: ${ch.id}`);
       }
       challengeIds.add(ch.id);
-      if (!allLessonIdsInTrails.has(ch.microLicao)) {
-        errors.push(`Desafio ${ch.id} referencia microLicao inexistente: ${ch.microLicao}`);
+      challengeById.set(ch.id, ch);
+
+      validateChallengeIntegrity(
+        ch,
+        `Desafio ${ch.id} (${rel})`,
+        allLessonIdsInTrails,
+        trailByLessonId,
+        errors,
+      );
+    }
+  }
+
+  if (CHALLENGE_INDEX.length !== challengeById.size) {
+    errors.push(
+      `CHALLENGE_INDEX em catalog-index.ts (${CHALLENGE_INDEX.length}) diverge de challenges/*.json (${challengeById.size}).`,
+    );
+  } else {
+    const seenIndexIds = new Set<string>();
+    for (const idx of CHALLENGE_INDEX) {
+      if (seenIndexIds.has(idx.id)) {
+        errors.push(`CHALLENGE_INDEX possui ID duplicado: ${idx.id}`);
       }
-      if (ch.tipo === 'bug-hunt') {
-        const total = countLines(ch.payload.codigo);
-        if (ch.payload.linhaBug < 1 || ch.payload.linhaBug > total) {
-          errors.push(
-            `Desafio ${ch.id}: linhaBug (${ch.payload.linhaBug}) fora de 1..${total}.`,
-          );
-        }
-      }
-      if (ch.tipo === 'predict-code' && ch.payload.linhaDestaque !== undefined) {
-        const total = countLines(ch.payload.codigo);
-        if (ch.payload.linhaDestaque < 1 || ch.payload.linhaDestaque > total) {
-          errors.push(
-            `Desafio ${ch.id}: linhaDestaque (${ch.payload.linhaDestaque}) fora de 1..${total}.`,
-          );
-        }
+      seenIndexIds.add(idx.id);
+      const ch = challengeById.get(idx.id);
+      if (!ch) {
+        errors.push(`CHALLENGE_INDEX referencia desafio inexistente: ${idx.id}`);
+      } else if (ch.trilha !== idx.trilha || ch.microLicao !== idx.microLicao) {
+        errors.push(
+          `CHALLENGE_INDEX["${idx.id}"] (${idx.trilha}/${idx.microLicao}) diverge de challenges/*.json (${ch.trilha}/${ch.microLicao}).`,
+        );
       }
     }
   }
 
-  // 6. Validar sprint-bosses.json
+  // 6. Validar sprint-bosses.json (bossId, IDs únicos, integridade completa das questões)
   const bossPath = path.join(CONTENT_DIR, 'sprint-bosses.json');
   let bossCount = 0;
   if (fs.existsSync(bossPath)) {
@@ -272,18 +659,44 @@ function main(): void {
     } else {
       bossCount = bossParsed.data.bosses.length;
       const seenSprints = new Set<number>();
+      const seenBossIds = new Set<string>();
+      const seenQuestionIds = new Set<string>();
+
       for (const boss of bossParsed.data.bosses) {
+        if (seenBossIds.has(boss.id)) {
+          errors.push(`sprint-bosses.json: boss.id duplicado "${boss.id}".`);
+        }
+        seenBossIds.add(boss.id);
+
+        const expectedBossId = `boss-sprint-${boss.sprint}`;
+        if (boss.id !== expectedBossId) {
+          errors.push(
+            `sprint-bosses.json: boss.id "${boss.id}" deveria ser "${expectedBossId}".`,
+          );
+        }
+
         if (seenSprints.has(boss.sprint)) {
           errors.push(`sprint-bosses.json: sprint ${boss.sprint} duplicado.`);
         }
         seenSprints.add(boss.sprint);
+
         for (const q of boss.questoes) {
-          if (q.tipo === 'bug-hunt') {
-            const total = countLines(q.payload.codigo);
-            if (q.payload.linhaBug < 1 || q.payload.linhaBug > total) {
-              errors.push(`Boss ${boss.id} questão ${q.id}: linhaBug fora de 1..${total}.`);
-            }
+          if (seenQuestionIds.has(q.id)) {
+            errors.push(`Boss ${boss.id}: ID de questão duplicado "${q.id}".`);
           }
+          seenQuestionIds.add(q.id);
+
+          if (challengeIds.has(q.id)) {
+            errors.push(`Boss ${boss.id}: questão "${q.id}" colide com ID em challenges/*.json.`);
+          }
+
+          validateChallengeIntegrity(
+            q,
+            `Boss ${boss.id} questão ${q.id}`,
+            allLessonIdsInTrails,
+            trailByLessonId,
+            errors,
+          );
         }
       }
       if (STRICT_FULL && bossCount !== 4) {
@@ -294,10 +707,13 @@ function main(): void {
     errors.push('Modo --strict-full exige app/src/content/sprint-bosses.json.');
   }
 
-  // 7. Validar lições JSON em lessons/trilha-*/*.json
+  // 7. Validar lições JSON em lessons/trilha-*/*.json + rastrear referências
   const lessonFiles = collectJsonFilesRecursive(path.join(CONTENT_DIR, 'lessons'));
   const loadedLessonIds = new Set<string>();
   const seenFsrsCardIds = new Set<string>();
+  const referencedSimConfigs = new Set<string>();
+  const referencedChallenges = new Set<string>();
+  const referencedBeecrowdIds = new Set<number>();
 
   for (const file of lessonFiles) {
     const rel = path.relative(CONTENT_DIR, file);
@@ -337,27 +753,41 @@ function main(): void {
     const simConfig = simConfigById.get(lesson.simulador.configId);
     if (!simConfig) {
       errors.push(
-        `${rel}: simulador.configId "${lesson.simulador.configId}" não encontrado em simulators/configs.json`,
+        `${rel}: simulador.configId "${lesson.simulador.configId}" não encontrado em simulators/trilha-*.json`,
       );
-    } else if (simConfig.motor !== lesson.simulador.motor) {
-      errors.push(
-        `${rel}: simulador.motor "${lesson.simulador.motor}" != config.motor "${simConfig.motor}"`,
-      );
+    } else {
+      referencedSimConfigs.add(simConfig.id);
+      if (simConfig.motor !== lesson.simulador.motor) {
+        errors.push(
+          `${rel}: simulador.motor "${lesson.simulador.motor}" != config.motor "${simConfig.motor}"`,
+        );
+      }
+      if (
+        lesson.simulador.missoesObrigatorias < 1 ||
+        lesson.simulador.missoesObrigatorias > simConfig.missoes.length
+      ) {
+        errors.push(
+          `${rel}: simulador.missoesObrigatorias (${lesson.simulador.missoesObrigatorias}) fora de 1..${simConfig.missoes.length} (${simConfig.id}).`,
+        );
+      }
     }
 
     if (!challengeIds.has(lesson.predictDesafioId)) {
       errors.push(
         `${rel}: predictDesafioId "${lesson.predictDesafioId}" não encontrado em challenges/*.json`,
       );
+    } else {
+      referencedChallenges.add(lesson.predictDesafioId);
     }
 
-    if (
-      lesson.praticaGuiada.desafioFadedOuParsonsId &&
-      !challengeIds.has(lesson.praticaGuiada.desafioFadedOuParsonsId)
-    ) {
-      errors.push(
-        `${rel}: desafioFadedOuParsonsId "${lesson.praticaGuiada.desafioFadedOuParsonsId}" não encontrado`,
-      );
+    if (lesson.praticaGuiada.desafioFadedOuParsonsId) {
+      if (!challengeIds.has(lesson.praticaGuiada.desafioFadedOuParsonsId)) {
+        errors.push(
+          `${rel}: desafioFadedOuParsonsId "${lesson.praticaGuiada.desafioFadedOuParsonsId}" não encontrado`,
+        );
+      } else {
+        referencedChallenges.add(lesson.praticaGuiada.desafioFadedOuParsonsId);
+      }
     }
 
     // Bounds de anotacoesLinha no workedExample
@@ -375,22 +805,30 @@ function main(): void {
       const p = beeById.get(beeId);
       if (!p) {
         errors.push(`${rel}: Beecrowd essencial ${beeId} não encontrado.`);
-      } else if (p.prioridade !== 'essencial') {
-        errors.push(`${rel}: Beecrowd ${beeId} está em beecrowdEssenciais mas tem prioridade "${p.prioridade}".`);
+      } else {
+        referencedBeecrowdIds.add(beeId);
+        if (p.prioridade !== 'essencial') {
+          errors.push(`${rel}: Beecrowd ${beeId} está em beecrowdEssenciais mas tem prioridade "${p.prioridade}".`);
+        }
       }
     }
     for (const beeId of lesson.pontePratica.beecrowdReforco) {
       const p = beeById.get(beeId);
       if (!p) {
         errors.push(`${rel}: Beecrowd reforço ${beeId} não encontrado.`);
-      } else if (p.prioridade !== 'reforco') {
-        errors.push(`${rel}: Beecrowd ${beeId} está em beecrowdReforco mas tem prioridade "${p.prioridade}".`);
+      } else {
+        referencedBeecrowdIds.add(beeId);
+        if (p.prioridade !== 'reforco') {
+          errors.push(`${rel}: Beecrowd ${beeId} está em beecrowdReforco mas tem prioridade "${p.prioridade}".`);
+        }
       }
     }
 
     for (const chId of lesson.pontePratica.desafiosProprios) {
       if (!challengeIds.has(chId)) {
         errors.push(`${rel}: desafio próprio "${chId}" não encontrado`);
+      } else {
+        referencedChallenges.add(chId);
       }
     }
 
@@ -434,6 +872,25 @@ function main(): void {
     errors.push(
       `Modo --strict-full exige 29 lições completas; encontradas ${loadedLessonIds.size}.`,
     );
+  }
+
+  // 8. Verificar itens órfãos (simuladores, desafios e problemas Beecrowd não referenciados por nenhuma lição)
+  if (STRICT_FULL || loadedLessonIds.size === 29) {
+    for (const simId of simConfigById.keys()) {
+      if (!referencedSimConfigs.has(simId)) {
+        errors.push(`Config de simulador órfã (não usada por nenhuma lição): "${simId}".`);
+      }
+    }
+    for (const chId of challengeIds) {
+      if (!referencedChallenges.has(chId)) {
+        errors.push(`Desafio órfão (não referenciado por nenhuma lição): "${chId}".`);
+      }
+    }
+    for (const beeId of beeById.keys()) {
+      if (!referencedBeecrowdIds.has(beeId)) {
+        errors.push(`Problema Beecrowd órfão (não referenciado por nenhuma lição): ${beeId}.`);
+      }
+    }
   }
 
   console.log(

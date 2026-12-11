@@ -17,113 +17,46 @@ import { MasteryChecklist } from '../components/didactic/MasteryChecklist.tsx';
 import { StepRoadmap, type LessonStepNumber } from '../components/didactic/StepRoadmap.tsx';
 import { Button, Card } from '../components/ui/index.ts';
 import {
-  getBeecrowdById,
-  getChallengeById,
-  getSimulatorConfigById,
+  getBeecrowdIndexById,
   getSprintByNumber,
   getTrailById,
-} from '../content/catalog.ts';
-import { getLessonCatalogItem, loadLessonById } from '../content/lessons/index.ts';
-import { CodeChallengeRunner } from '../features/simulators/CodeChallengeRunner.tsx';
+} from '../content/catalog-index.ts';
+import { getLessonCatalogItem } from '../content/lessons/index.ts';
+import { CodeChallengeRunner } from '../features/challenges/CodeChallengeRunner.tsx';
 import { SimulatorDispatcher } from '../features/simulators/SimulatorDispatcher.tsx';
-import type { MicroLesson } from '../schemas/lesson.schema.ts';
-import { usePersistence } from '../storage/PersistenceContext.tsx';
-import type { LessonProgressRecord, NewFsrsCardInput } from '../storage/persistence-port.ts';
-
-function toLocalDayKey(date: Date): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
+import { useLessonProgress } from './useLessonProgress.ts';
 
 export function LessonPage() {
   const { id = '' } = useParams();
   const catalogMeta = getLessonCatalogItem(id);
-  const { port, snapshot, refresh } = usePersistence();
 
-  const [lesson, setLesson] = useState<MicroLesson | null>(null);
-  const [loadingLesson, setLoadingLesson] = useState(true);
-  const [step, setStep] = useState<LessonStepNumber>(1);
-  const [missoesConcluidas, setMissoesConcluidas] = useState<string[]>([]);
-  const [checklist, setChecklist] = useState<boolean[]>([]);
-  const [autoexplicacao, setAutoexplicacao] = useState('');
+  const {
+    lesson,
+    loadingLesson,
+    step,
+    checklist,
+    autoexplicacao,
+    completedNotice,
+    isCompleting,
+    simConfig,
+    trailChallenges,
+    existingRecord,
+    effectiveCompletedMissions,
+    snapshot,
+    persistProgress,
+    goToStep,
+    setAutoexplicacao,
+    toggleChecklistItem,
+    resetChecklist,
+    handleCompleteMission,
+    handleCompleteLesson,
+  } = useLessonProgress(id);
+
   const [showMonitoriaPoints, setShowMonitoriaPoints] = useState(false);
-  const [zeigarnikHook, setZeigarnikHook] = useState('');
-  const [completedNotice, setCompletedNotice] = useState(false);
-  const [isCompleting, setIsCompleting] = useState(false);
 
   useEffect(() => {
-    let cancelled = false;
-    setLoadingLesson(true);
-    setCompletedNotice(false);
     setShowMonitoriaPoints(false);
-    setZeigarnikHook('');
-
-    void loadLessonById(id).then(async (loaded) => {
-      if (cancelled) return;
-      setLesson(loaded);
-      setLoadingLesson(false);
-
-      if (!loaded) return;
-
-      const existing = await port.getLessonProgress(loaded.id);
-      if (cancelled) return;
-
-      if (existing) {
-        setStep(existing.passoAtual);
-        setMissoesConcluidas(existing.missoesConcluidas);
-        setChecklist(
-          loaded.fechamento.checklistDominio.map((_, idx) =>
-            Boolean(existing.checklistDominio[idx]),
-          ),
-        );
-        setAutoexplicacao(existing.autoexplicacaoTexto);
-        setCompletedNotice(existing.status === 'concluida');
-      } else {
-        setStep(1);
-        setMissoesConcluidas([]);
-        setChecklist(loaded.fechamento.checklistDominio.map(() => false));
-        setAutoexplicacao('');
-      }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [id, port]);
-
-  async function persistProgress(patch: Partial<LessonProgressRecord>) {
-    if (!lesson) return;
-    const existing = await port.getLessonProgress(lesson.id);
-    const next: LessonProgressRecord = {
-      lessonId: lesson.id,
-      trilha: lesson.trilha,
-      status: existing?.status ?? 'em_andamento',
-      passoAtual: patch.passoAtual ?? step,
-      missoesConcluidas: patch.missoesConcluidas ?? missoesConcluidas,
-      checklistDominio: patch.checklistDominio ?? checklist,
-      autoexplicacaoTexto: patch.autoexplicacaoTexto ?? autoexplicacao,
-      iniciadaEm: existing?.iniciadaEm ?? new Date().toISOString(),
-      concluidaEm: existing?.concluidaEm ?? null,
-      ...patch,
-    };
-    await port.saveLessonProgress(next);
-    await refresh();
-  }
-
-  function goToStep(nextStep: LessonStepNumber) {
-    setStep(nextStep);
-    void persistProgress({ passoAtual: nextStep });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  async function handleCompleteMission(missionId: string) {
-    if (missoesConcluidas.includes(missionId)) return;
-    const updated = [...missoesConcluidas, missionId];
-    setMissoesConcluidas(updated);
-    await persistProgress({ missoesConcluidas: updated });
-  }
+  }, [id]);
 
   if (loadingLesson) {
     return (
@@ -168,20 +101,20 @@ export function LessonPage() {
   }
 
   const trail = getTrailById(lesson.trilha);
-  const simConfig = getSimulatorConfigById(lesson.simulador.configId);
-  const predictChallenge = getChallengeById(lesson.predictDesafioId);
+  const challengeById = new Map(trailChallenges.map((c) => [c.id, c]));
+  const predictChallenge = challengeById.get(lesson.predictDesafioId);
   const guidedChallenge = lesson.praticaGuiada.desafioFadedOuParsonsId
-    ? getChallengeById(lesson.praticaGuiada.desafioFadedOuParsonsId)
+    ? challengeById.get(lesson.praticaGuiada.desafioFadedOuParsonsId)
     : undefined;
 
+  const alreadyCompleted = existingRecord?.status === 'concluida';
+
   const solvedChallengeIds = new Set(snapshot.challengeProgress.map((cp) => cp.challengeId));
-  const step2Done = missoesConcluidas.length >= lesson.simulador.missoesObrigatorias;
+  const step2Done = effectiveCompletedMissions.length >= lesson.simulador.missoesObrigatorias;
   const step3Done = solvedChallengeIds.has(lesson.predictDesafioId);
   const step4Done = lesson.praticaGuiada.desafioFadedOuParsonsId
     ? solvedChallengeIds.has(lesson.praticaGuiada.desafioFadedOuParsonsId)
     : true;
-  const existingRecord = snapshot.lessonProgress.find((lp) => lp.lessonId === lesson.id);
-  const alreadyCompleted = existingRecord?.status === 'concluida';
 
   const completedSteps: LessonStepNumber[] = [];
   if (step > 1 || alreadyCompleted) completedSteps.push(1);
@@ -195,7 +128,7 @@ export function LessonPage() {
   if (!step2Done) {
     missingRequirements.push({
       stepNum: 2,
-      label: `Concluir ${lesson.simulador.missoesObrigatorias} missão(ões) no Simulador (${missoesConcluidas.length}/${lesson.simulador.missoesObrigatorias})`,
+      label: `Concluir ${lesson.simulador.missoesObrigatorias} missão(ões) no Simulador (${effectiveCompletedMissions.length}/${lesson.simulador.missoesObrigatorias})`,
     });
   }
   if (!step3Done) {
@@ -209,69 +142,6 @@ export function LessonPage() {
       stepNum: 4,
       label: 'Concluir o desafio da Prática Guiada (Passo 4)',
     });
-  }
-
-  async function handleCompleteLesson() {
-    if (!lesson || isCompleting || (missingRequirements.length > 0 && !alreadyCompleted)) return;
-    setIsCompleting(true);
-    try {
-      const now = new Date();
-      const nowIso = now.toISOString();
-      const wasAlreadyDone = existingRecord?.status === 'concluida';
-
-      const record: LessonProgressRecord = {
-        lessonId: lesson.id,
-        trilha: lesson.trilha,
-        status: 'concluida',
-        passoAtual: 6,
-        missoesConcluidas,
-        checklistDominio: checklist,
-        autoexplicacaoTexto: autoexplicacao,
-        iniciadaEm: existingRecord?.iniciadaEm ?? nowIso,
-        concluidaEm: existingRecord?.concluidaEm ?? nowIso,
-      };
-
-      const cardsToUnlock: NewFsrsCardInput[] = lesson.fechamento.cardsBaseFSRS.map((c) => ({
-        id: c.id,
-        trilha: lesson.trilha,
-        origem: c.tagTipo === 'vocabulario' ? 'vocabulario' : 'base',
-        microLicaoRef: lesson.id,
-        frente: c.frente,
-        verso: c.verso,
-        explicacaoExtra: c.explicacaoExtra,
-      }));
-
-      if (autoexplicacao.trim().length >= 10) {
-        cardsToUnlock.push({
-          id: `${lesson.id}-autoexplicacao`,
-          trilha: lesson.trilha,
-          origem: 'autoexplicacao',
-          microLicaoRef: lesson.id,
-          frente: lesson.fechamento.promptAutoexplicacao,
-          verso: autoexplicacao.trim(),
-          explicacaoExtra: lesson.fechamento.pontosChaveMonitoria.join(' • '),
-        });
-      }
-
-      await port.completeLessonAndUnlockCards(record, cardsToUnlock);
-
-      // Só registra gancho Zeigarnik novo se preenchido e ainda não salvo na conclusão
-      if (!wasAlreadyDone && zeigarnikHook.trim()) {
-        await port.addStudySession({
-          dataDia: toLocalDayKey(now),
-          modo: 'foco_25',
-          iniciadaEm: nowIso,
-          duracaoSeg: 0,
-          concluida: false,
-          ganchoZeigarnik: zeigarnikHook.trim(),
-        });
-      }
-
-      setCompletedNotice(true);
-      await refresh();
-    } finally {
-      setIsCompleting(false);
-    }
   }
 
   // Determinar Próximo Episódio na Jornada
@@ -328,7 +198,7 @@ export function LessonPage() {
             <SimulatorDispatcher
               key={`${lesson.id}-${simConfig.id}`}
               config={simConfig}
-              completedMissionIds={missoesConcluidas}
+              completedMissionIds={effectiveCompletedMissions}
               onCompleteMission={(mId) => void handleCompleteMission(mId)}
             />
           ) : null}
@@ -381,7 +251,7 @@ export function LessonPage() {
                   ...lesson.pontePratica.beecrowdEssenciais,
                   ...lesson.pontePratica.beecrowdReforco,
                 ].map((beeId) => {
-                  const prob = getBeecrowdById(beeId);
+                  const prob = getBeecrowdIndexById(beeId);
                   if (!prob) return null;
                   const beeProg = snapshot.beecrowdProgress.find((b) => b.problemId === beeId);
 
@@ -451,7 +321,7 @@ export function LessonPage() {
           ) : null}
 
           {lesson.pontePratica.desafiosProprios.map((chId) => {
-            const ch = getChallengeById(chId);
+            const ch = challengeById.get(chId);
             return ch ? <CodeChallengeRunner key={ch.id} challenge={ch} /> : null;
           })}
         </div>
@@ -497,17 +367,8 @@ export function LessonPage() {
           <MasteryChecklist
             items={lesson.fechamento.checklistDominio}
             checked={checklist}
-            onToggle={(idx) => {
-              const next = [...checklist];
-              next[idx] = !next[idx];
-              setChecklist(next);
-              void persistProgress({ checklistDominio: next });
-            }}
-            onReset={() => {
-              const cleared = lesson.fechamento.checklistDominio.map(() => false);
-              setChecklist(cleared);
-              void persistProgress({ checklistDominio: cleared });
-            }}
+            onToggle={toggleChecklistItem}
+            onReset={resetChecklist}
           />
 
           <Card padding="md" className="space-y-3">
@@ -534,26 +395,11 @@ export function LessonPage() {
               </div>
             ) : null}
 
-            <label
-              htmlFor="lesson-zeigarnik"
-              className="block text-xs font-medium text-[var(--text-secondary)]"
-            >
-              Gancho Zeigarnik opcional para a próxima sessão:
-            </label>
-            <input
-              id="lesson-zeigarnik"
-              type="text"
-              value={zeigarnikHook}
-              onChange={(e) => setZeigarnikHook(e.target.value)}
-              placeholder="Ex.: Resolver Beecrowd 1021 convertendo para centavos inteiros"
-              className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-3 py-2 text-sm text-[var(--text-primary)]"
-            />
-
             <Button
               variant="success"
               size="md"
               disabled={isCompleting || (missingRequirements.length > 0 && !alreadyCompleted)}
-              onClick={() => void handleCompleteLesson()}
+              onClick={() => void handleCompleteLesson(missingRequirements.length)}
               leftIcon={<Sparkles className="h-4 w-4" />}
             >
               {alreadyCompleted

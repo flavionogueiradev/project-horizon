@@ -55,7 +55,17 @@ export function validateDryRunCheckpoint(
     return { ok: false, feedback: 'Digite sua previsão antes de confirmar.' };
   }
 
-  if (normalizedUser === normalizedExpected) {
+  const numericPattern = /^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/;
+  let isMatch = normalizedUser === normalizedExpected;
+  if (!isMatch && numericPattern.test(normalizedUser) && numericPattern.test(normalizedExpected)) {
+    const userNum = Number(normalizedUser.replace(',', '.'));
+    const expectedNum = Number(normalizedExpected.replace(',', '.'));
+    if (Number.isFinite(userNum) && Number.isFinite(expectedNum)) {
+      isMatch = Math.abs(userNum - expectedNum) <= 1e-9;
+    }
+  }
+
+  if (isMatch) {
     return {
       ok: true,
       feedback: `Exato! ${step.checkpoint.variavelAlvo} vale ${normalizedExpected} neste ponto.`,

@@ -92,4 +92,43 @@ describe('Backup v1/v2 e lembrete', () => {
     expect(needsBackupReminder('2026-03-18T12:00:00.000Z', true, now)).toBe(false);
     expect(needsBackupReminder('2026-03-10T12:00:00.000Z', true, now)).toBe(true);
   });
+
+  it('descarta last_review inválido, aceita backup legado com lastVisitedRoute e rejeita dias > 7', async () => {
+    const importBackup = vi.fn().mockResolvedValue(undefined);
+    const mockPort = { importBackup } as unknown as PersistencePort;
+
+    const legacyV1 = makeV1Backup() as unknown as Record<string, unknown>;
+    const dataObj = legacyV1.data as Record<string, unknown>;
+    dataObj.userSettings = [
+      {
+        ...DEFAULT_USER_SETTINGS,
+        lastVisitedRoute: '/licao/L1.3',
+        lastActiveLabel: 'L1.3',
+      },
+    ];
+    const cardsArr = dataObj.fsrsCards as Array<Record<string, unknown>>;
+    cardsArr[0] = {
+      ...cardsArr[0],
+      cardState: {
+        ...(cardsArr[0].cardState as Record<string, unknown>),
+        last_review: 'data-invalida',
+      },
+    };
+
+    const res = await parseAndImportBackup(mockPort, JSON.stringify(legacyV1));
+    expect(res.data.fsrsCards[0].cardState.last_review).toBeUndefined();
+    expect(
+      'lastVisitedRoute' in (res.data.userSettings[0] as unknown as Record<string, unknown>),
+    ).toBe(false);
+
+    const invalidDays = makeV1Backup();
+    invalidDays.data.userSettings[0] = {
+      ...DEFAULT_USER_SETTINGS,
+      metaSemanalTipo: 'dias',
+      metaSemanalAlvo: 10,
+    };
+    await expect(
+      parseAndImportBackup(mockPort, JSON.stringify(invalidDays)),
+    ).rejects.toThrow(/1 e 7/);
+  });
 });

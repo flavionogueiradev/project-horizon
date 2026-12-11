@@ -1,17 +1,36 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell.tsx';
 import { SessionProvider } from './components/session/SessionContext.tsx';
-import { BeecrowdDetailPage } from './pages/BeecrowdDetailPage.tsx';
-import { BeecrowdListPage } from './pages/BeecrowdListPage.tsx';
-import { DomainPage } from './pages/DomainPage.tsx';
-import { HomePage } from './pages/HomePage.tsx';
-import { LessonPage } from './pages/LessonPage.tsx';
-import { ReviewPage } from './pages/ReviewPage.tsx';
-import { SettingsPage } from './pages/SettingsPage.tsx';
-import { SprintBossPage } from './pages/SprintBossPage.tsx';
-import { TrailsPage } from './pages/TrailsPage.tsx';
 import { PersistenceProvider } from './storage/PersistenceContext.tsx';
+
+const BeecrowdDetailPage = lazy(() =>
+  import('./pages/BeecrowdDetailPage.tsx').then((m) => ({ default: m.BeecrowdDetailPage })),
+);
+const BeecrowdListPage = lazy(() =>
+  import('./pages/BeecrowdListPage.tsx').then((m) => ({ default: m.BeecrowdListPage })),
+);
+const DomainPage = lazy(() =>
+  import('./pages/DomainPage.tsx').then((m) => ({ default: m.DomainPage })),
+);
+const HomePage = lazy(() =>
+  import('./pages/HomePage.tsx').then((m) => ({ default: m.HomePage })),
+);
+const LessonPage = lazy(() =>
+  import('./pages/LessonPage.tsx').then((m) => ({ default: m.LessonPage })),
+);
+const ReviewPage = lazy(() =>
+  import('./pages/ReviewPage.tsx').then((m) => ({ default: m.ReviewPage })),
+);
+const SettingsPage = lazy(() =>
+  import('./pages/SettingsPage.tsx').then((m) => ({ default: m.SettingsPage })),
+);
+const SprintBossPage = lazy(() =>
+  import('./pages/SprintBossPage.tsx').then((m) => ({ default: m.SprintBossPage })),
+);
+const TrailsPage = lazy(() =>
+  import('./pages/TrailsPage.tsx').then((m) => ({ default: m.TrailsPage })),
+);
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -65,18 +84,26 @@ export function App() {
         <PersistenceProvider>
           <SessionProvider>
             <AppShell>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/trilhas" element={<TrailsPage />} />
-                <Route path="/licao/:id" element={<LessonPage />} />
-                <Route path="/sprint/:sprintId/boss" element={<SprintBossPage />} />
-                <Route path="/beecrowd" element={<BeecrowdListPage />} />
-                <Route path="/beecrowd/:id" element={<BeecrowdDetailPage />} />
-                <Route path="/revisao" element={<ReviewPage />} />
-                <Route path="/dominio" element={<DomainPage />} />
-                <Route path="/config" element={<SettingsPage />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
+              <Suspense
+                fallback={
+                  <div className="py-12 text-center text-sm text-[var(--text-secondary)]">
+                    Carregando página...
+                  </div>
+                }
+              >
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/trilhas" element={<TrailsPage />} />
+                  <Route path="/licao/:id" element={<LessonPage />} />
+                  <Route path="/sprint/:sprintId/boss" element={<SprintBossPage />} />
+                  <Route path="/beecrowd" element={<BeecrowdListPage />} />
+                  <Route path="/beecrowd/:id" element={<BeecrowdDetailPage />} />
+                  <Route path="/revisao" element={<ReviewPage />} />
+                  <Route path="/dominio" element={<DomainPage />} />
+                  <Route path="/config" element={<SettingsPage />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </Suspense>
             </AppShell>
           </SessionProvider>
         </PersistenceProvider>

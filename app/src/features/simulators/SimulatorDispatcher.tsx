@@ -1,13 +1,33 @@
+import { Suspense, lazy } from 'react';
 import type { SimulatorConfig } from '../../schemas/challenge.schema.ts';
-import { BitLampsSimulator } from './BitLampsSimulator.tsx';
-import { CDryRunSimulator } from './CDryRunSimulator.tsx';
-import { CssPlaygroundSimulator } from './CssPlaygroundSimulator.tsx';
-import { GitSimulator } from './GitSimulator.tsx';
-import { LogicCircuitSimulator } from './LogicCircuitSimulator.tsx';
-import { ModuloClockWidget } from './ModuloClockWidget.tsx';
-import { TruthTableSimulator } from './TruthTableSimulator.tsx';
-import { VennDiagramWidget } from './VennDiagramWidget.tsx';
-import { WebFlowMiniWidget } from './WebFlowMiniWidget.tsx';
+
+const BitLampsSimulator = lazy(() =>
+  import('./BitLampsSimulator.tsx').then((m) => ({ default: m.BitLampsSimulator })),
+);
+const CDryRunSimulator = lazy(() =>
+  import('./CDryRunSimulator.tsx').then((m) => ({ default: m.CDryRunSimulator })),
+);
+const CssPlaygroundSimulator = lazy(() =>
+  import('./CssPlaygroundSimulator.tsx').then((m) => ({ default: m.CssPlaygroundSimulator })),
+);
+const GitSimulator = lazy(() =>
+  import('./GitSimulator.tsx').then((m) => ({ default: m.GitSimulator })),
+);
+const LogicCircuitSimulator = lazy(() =>
+  import('./LogicCircuitSimulator.tsx').then((m) => ({ default: m.LogicCircuitSimulator })),
+);
+const ModuloClockWidget = lazy(() =>
+  import('./ModuloClockWidget.tsx').then((m) => ({ default: m.ModuloClockWidget })),
+);
+const TruthTableSimulator = lazy(() =>
+  import('./TruthTableSimulator.tsx').then((m) => ({ default: m.TruthTableSimulator })),
+);
+const VennDiagramWidget = lazy(() =>
+  import('./VennDiagramWidget.tsx').then((m) => ({ default: m.VennDiagramWidget })),
+);
+const WebFlowMiniWidget = lazy(() =>
+  import('./WebFlowMiniWidget.tsx').then((m) => ({ default: m.WebFlowMiniWidget })),
+);
 
 interface SimulatorDispatcherProps {
   config: SimulatorConfig;
@@ -15,11 +35,11 @@ interface SimulatorDispatcherProps {
   onCompleteMission: (missionId: string) => void;
 }
 
-export function SimulatorDispatcher({
-  config,
-  completedMissionIds,
-  onCompleteMission,
-}: SimulatorDispatcherProps) {
+function renderSimulator(
+  config: SimulatorConfig,
+  completedMissionIds: string[],
+  onCompleteMission: (missionId: string) => void,
+) {
   switch (config.motor) {
     case 'truth-table':
       return (
@@ -94,4 +114,22 @@ export function SimulatorDispatcher({
         />
       );
   }
+}
+
+export function SimulatorDispatcher({
+  config,
+  completedMissionIds,
+  onCompleteMission,
+}: SimulatorDispatcherProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center text-xs text-[var(--text-secondary)]">
+          Carregando simulador...
+        </div>
+      }
+    >
+      {renderSimulator(config, completedMissionIds, onCompleteMission)}
+    </Suspense>
+  );
 }

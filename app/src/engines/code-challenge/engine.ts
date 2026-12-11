@@ -166,12 +166,13 @@ export function evaluateBugHunt(
     selectedCorrectionIndex === payload.correcaoCorretaIndex;
 
   if (correto) {
+    const diagPrefix = payload.linguagem === 'c' ? 'Tradução do gcc:' : 'Diagnóstico:';
     return {
       correto: true,
       gerarCardFSRS: false,
       altaPrioridade: false,
       registrarArmadilha: false,
-      feedback: `Bug corrigido! Tradução do gcc: ${payload.avisoGccTraduzido}`,
+      feedback: `Bug corrigido! ${diagPrefix} ${payload.avisoGccTraduzido}`,
     };
   }
 
@@ -227,11 +228,45 @@ export function evaluateClassifyMatch(
 }
 
 function normalizeBlankAnswer(raw: string, language: FadedCodePayload['linguagem']): string {
-  const trimmed = raw.trim();
-  if (language === 'c' || language === 'logica' || language === 'css' || language === 'js') {
-    return trimmed.replace(/\s+/g, ' ');
+  const collapsed = raw.trim().replace(/\s+/g, ' ');
+  if (language === 'git') {
+    return collapsed;
   }
-  return trimmed;
+
+  const cased =
+    language === 'logica' || language === 'html' || language === 'css'
+      ? collapsed.toLowerCase()
+      : collapsed;
+
+  return cased.replace(/\s*(<->|->|===|!==|==|!=|<=|>=|&&|\|\||[,;:=<>!+\-*/%&|^~∧∨→↔¬()])\s*/g, '$1');
+}
+
+function matchesFadedAnswer(
+  userNorm: string,
+  acceptedNorm: string,
+  language: FadedCodePayload['linguagem'],
+): boolean {
+  if (userNorm === acceptedNorm) return true;
+  if (
+    language === 'logica' &&
+    userNorm.includes(',') &&
+    acceptedNorm.includes(',') &&
+    !/[()=→↔∧∨<>!]/.test(userNorm) &&
+    !/[()=→↔∧∨<>!]/.test(acceptedNorm)
+  ) {
+    const userTokens = userNorm.split(',').map((t) => t.trim());
+    const acceptedTokens = acceptedNorm.split(',').map((t) => t.trim());
+    if (
+      userTokens.length === acceptedTokens.length &&
+      userTokens.every((t) => t.length > 0) &&
+      acceptedTokens.every((t) => t.length > 0)
+    ) {
+      const sortedUser = [...userTokens].sort();
+      const sortedAccepted = [...acceptedTokens].sort();
+      return sortedUser.every((t, idx) => t === sortedAccepted[idx]);
+    }
+  }
+  return false;
 }
 
 export function evaluateFadedCode(
@@ -245,8 +280,8 @@ export function evaluateFadedCode(
 
   for (const blank of payload.lacunas) {
     const userVal = normalizeBlankAnswer(userAnswersById[blank.id] ?? '', payload.linguagem);
-    const accepted = blank.respostasAceitas.some(
-      (ans) => normalizeBlankAnswer(ans, payload.linguagem) === userVal,
+    const accepted = blank.respostasAceitas.some((ans) =>
+      matchesFadedAnswer(userVal, normalizeBlankAnswer(ans, payload.linguagem), payload.linguagem),
     );
     lacunasCorretas[blank.id] = accepted;
     if (!accepted) {

@@ -20,7 +20,8 @@ export function ProgressBar({
   label,
   className = '',
 }: ProgressBarProps) {
-  const clamped = Math.max(0, Math.min(100, Math.round(value)));
+  const safeValue = Number.isFinite(value) ? value : 0;
+  const clamped = Math.max(0, Math.min(100, Math.round(safeValue)));
   const heightClass = size === 'xs' ? 'h-1' : 'h-1.5';
 
   return (

@@ -219,4 +219,123 @@ describe('Motor metrics', () => {
     const logicMetric = metrics.trilhas.find((t) => t.trilha === 'logica-aplicada');
     expect(logicMetric?.memoriaStatus).toBe('fresco');
   });
+
+  it('não conta lições em dobro no dominioPct e exige acerto em reviewLogs para vocabScorePct', () => {
+    const now = new Date('2026-03-11T12:00:00Z');
+    const baseMatChallenges = [
+      {
+        id: 'D0.1-predict',
+        trilha: 'base-matematica' as const,
+        microLicao: 'M0.1',
+        tipo: 'predict-code' as const,
+        titulo: 'T',
+        enunciado: 'E',
+        tempoEstimadoMin: 2,
+        pedirNivelCerteza: true,
+        payload: {
+          linguagem: 'logica' as const,
+          codigo: '1',
+          modoResposta: 'alternativas' as const,
+          alternativas: ['A', 'B'],
+          respostaEsperada: 'A',
+          explicacaoAcerto: 'Exp',
+        },
+        feedbackErroComum: 'Err',
+        cardRevisaoGerado: { frente: 'F', verso: 'V' },
+      },
+    ];
+
+    // 100% das lições de base-matematica concluídas + 0% dos desafios próprios => exatamente 60%
+    const onlyLessons = computeDomainMetrics({
+      trails: trailsFixture,
+      beecrowdProblems: beeFixture,
+      lessonProgress: ['M0.1', 'M0.2', 'M0.3', 'M0.4'].map((lessonId) => ({
+        lessonId,
+        trilha: 'base-matematica',
+        status: 'concluida',
+        passoAtual: 6,
+        missoesConcluidas: [],
+        checklistDominio: [true],
+        autoexplicacaoTexto: '',
+        iniciadaEm: now.toISOString(),
+        concluidaEm: now.toISOString(),
+      })),
+      beecrowdProgress: [],
+      fsrsCards: [],
+      trapsVault: [],
+      studySessions: [],
+      ownChallenges: baseMatChallenges,
+      challengeProgress: [],
+      settings: { metaSemanalTipo: 'dias', metaSemanalAlvo: 4 },
+      now,
+    });
+
+    const baseMatMetric = onlyLessons.trilhas.find((t) => t.trilha === 'base-matematica');
+    expect(baseMatMetric?.dominioPct).toBe(60);
+    expect(baseMatMetric?.totalPraticas).toBe(1);
+    expect(baseMatMetric?.praticasConcluidas).toBe(0);
+
+    // 1 card de vocabulário avaliado com rating=1 (Errei) NÃO deve inflacionar vocabScorePct
+    const vocab1 = createFsrsCardRecord(
+      {
+        id: 'v-only-1',
+        trilha: 'logica-aplicada',
+        origem: 'vocabulario',
+        microLicaoRef: 'L1.1',
+        frente: 'Termo',
+        verso: 'Tradução',
+      },
+      now,
+    );
+    const { updatedCard: vocabFailed } = reviewFsrsCard(vocab1, 1, now);
+
+    const withFailedVocab = computeDomainMetrics({
+      trails: trailsFixture,
+      beecrowdProblems: [],
+      lessonProgress: [],
+      beecrowdProgress: [],
+      fsrsCards: [vocabFailed],
+      trapsVault: [],
+      studySessions: [],
+      reviewLogs: [
+        {
+          cardId: 'v-only-1',
+          rating: 1,
+          recuperabilidadeAntes: 1,
+          reviewedAt: now.toISOString(),
+        },
+      ],
+      settings: { metaSemanalTipo: 'dias', metaSemanalAlvo: 4 },
+      now,
+    });
+    expect(withFailedVocab.termometroMonitoriaPct).toBe(0);
+
+    // Mesmo card reavaliado como Bom (rating=3) passa a pontuar 1/7 * 80% * 15%
+    const withGoodVocab = computeDomainMetrics({
+      trails: trailsFixture,
+      beecrowdProblems: [],
+      lessonProgress: [],
+      beecrowdProgress: [],
+      fsrsCards: [vocabFailed],
+      trapsVault: [],
+      studySessions: [],
+      reviewLogs: [
+        {
+          cardId: 'v-only-1',
+          rating: 1,
+          recuperabilidadeAntes: 1,
+          reviewedAt: '2026-03-11T10:00:00Z',
+        },
+        {
+          cardId: 'v-only-1',
+          rating: 3,
+          recuperabilidadeAntes: 0.9,
+          reviewedAt: '2026-03-11T12:00:00Z',
+        },
+      ],
+      settings: { metaSemanalTipo: 'dias', metaSemanalAlvo: 4 },
+      now,
+    });
+    expect(withGoodVocab.termometroMonitoriaPct).toBeGreaterThan(0);
+  });
 });

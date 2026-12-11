@@ -29,7 +29,7 @@
     "blocosExplicativos": [
       {
         "tipo": "tabela-rapida",
-        "titulo": "Os 4 tipos que NÃO são proposições (armadilhas de prova)",
+        "titulo": "Proposição falsa vs. 3 tipos que NÃO são proposições (armadilhas de prova)",
         "colunas": ["Tipo de frase", "Exemplo", "É Proposição?", "Motivo direto"],
         "linhas": [
           ["Declarativa falsa", "Brasília fica na Bahia.", "SIM (valor F)", "Proposição falsa ainda é proposição!"],

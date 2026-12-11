@@ -23,8 +23,8 @@ export function StepRoadmap({
   onSelectStep,
 }: StepRoadmapProps) {
   return (
-    <nav aria-label="Etapas da micro-lição" className="mb-4 overflow-x-auto">
-      <ol className="grid min-w-[540px] grid-cols-6 gap-1.5">
+    <nav aria-label="Etapas da micro-lição" className="mb-4">
+      <ol className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
         {STEP_LABELS.map((step) => {
           const isCurrent = step.num === currentStep;
           const isDone = completedSteps.includes(step.num);
@@ -45,7 +45,7 @@ export function StepRoadmap({
                 <span
                   className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
                     isCurrent
-                      ? 'bg-[var(--sem-blue)] text-white'
+                      ? 'bg-[var(--sem-blue-solid)] text-white'
                       : isDone
                         ? 'bg-[var(--sem-green)] text-black'
                         : 'bg-[var(--bg-inset)] text-[var(--text-muted)]'

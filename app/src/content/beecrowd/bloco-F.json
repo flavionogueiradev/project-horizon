@@ -1,0 +1,123 @@
+{
+  "problems": [
+    {
+      "id": 1180,
+      "titulo": "Menor e Posição",
+      "prioridade": "essencial",
+      "bloco": "F",
+      "microLicaoRef": "A2.8",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1180",
+      "conceitoPrincipal": "Leitura e busca do menor valor e seu índice base-0 em vetor 1D",
+      "armadilhaClassica": "Começar contagem da posição em 1 (vício do Lua!) em vez de 0..N-1",
+      "resumoEnunciado": "Leia N (1 < N < 1000) e preencha um vetor X[N] de inteiros. Imprima o menor valor encontrado e sua posição base-0.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: inteiro N e depois N inteiros. Saída: 'Menor valor: %d\\n' e 'Posicao: %d\\n' (sem cedilha/til e com índice 0-based!).",
+        "camada2Armadilha": "Aqui a posição começa em 0 (diferente do 1080 que começava em 1!), e o texto 'Posicao' não leva cedilha nem til.",
+        "camada3RoteiroLogico": [
+          "Leia N e preencha as N posições do vetor da casa 0 até N-1.",
+          "Assuma o elemento da posição 0 como menor inicial e posição inicial 0.",
+          "Percorra o vetor da casa 1 até N-1 atualizando menor e posição apenas quando achar valor estritamente menor.",
+          "Imprima 'Menor valor' e 'Posicao' sem acentuação."
+        ]
+      },
+      "checklistBordas": [
+        "Reporta posição começando em 0?",
+        "Escreveu 'Posicao:' sem cedilha nem til?"
+      ]
+    },
+    {
+      "id": 1172,
+      "titulo": "Substituição em Vetor I",
+      "prioridade": "reforco",
+      "bloco": "F",
+      "microLicaoRef": "A2.8",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1172",
+      "conceitoPrincipal": "Varredura linear de vetor fixo de 10 posições substituindo valores <= 0 por 1",
+      "armadilhaClassica": "Substituir apenas negativos (< 0) e esquecer o zero (== 0), pois a regra pede <= 0",
+      "resumoEnunciado": "Leia um vetor X[10]. Substitua todos os valores nulos ou negativos por 1 e exiba 'X[i] = valor' para cada posição de 0 a 9.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 10 inteiros. Saída: 10 linhas no padrão 'X[%d] = %d\\n' para i de 0 a 9.",
+        "camada2Armadilha": "Valores NULOS (0) e NEGATIVOS devem virar 1 — portanto teste X[i] <= 0 (não apenas < 0).",
+        "camada3RoteiroLogico": [
+          "Crie um vetor de 10 inteiros e leia os 10 valores nas posições 0 a 9.",
+          "Se o elemento lido for menor ou igual a zero, grave 1 naquela posição.",
+          "Imprima cada posição no padrão X[i] = valor."
+        ]
+      },
+      "checklistBordas": [
+        "Troca tanto 0 quanto negativos por 1?"
+      ]
+    },
+    {
+      "id": 1173,
+      "titulo": "Preenchimento de Vetor I",
+      "prioridade": "reforco",
+      "bloco": "F",
+      "microLicaoRef": "A2.8",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1173",
+      "conceitoPrincipal": "Recorrência em vetor N[i] = N[i - 1] * 2 começando do índice 1",
+      "armadilhaClassica": "Iniciar o laço de preenchimento em i = 0 tentando ler N[-1] (estouro de limite negativo)",
+      "resumoEnunciado": "Leia um inteiro V (<= 50), coloque em N[0], e preencha N[1..9] sempre com o dobro da posição anterior, imprimindo N[i] = valor.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 1 inteiro V. Saída: 10 linhas 'N[%d] = %d\\n' de 0 até 9.",
+        "camada2Armadilha": "Leia direto para N[0] antes do laço e faça o for começar em i = 1 para N[i - 1] nunca acessar índice -1!",
+        "camada3RoteiroLogico": [
+          "Leia V para a posição 0 do vetor de 10 inteiros.",
+          "Num laço de 1 até 9, calcule cada posição como o dobro da posição anterior.",
+          "Imprima as 10 posições de 0 a 9 no formato pedido."
+        ]
+      },
+      "checklistBordas": [
+        "O laço de multiplicação começa em 1 (protegendo a casa 0)?"
+      ]
+    },
+    {
+      "id": 1174,
+      "titulo": "Seleção em Vetor I",
+      "prioridade": "reforco",
+      "bloco": "F",
+      "microLicaoRef": "A2.8",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1174",
+      "conceitoPrincipal": "Filtragem de vetor double de 100 elementos imprimindo valores <= 10.0 com 1 casa",
+      "armadilhaClassica": "Declarar o vetor como int quando a entrada aceita reais, ou usar < 10 em vez de <= 10",
+      "resumoEnunciado": "Leia um vetor A[100] de números reais e exiba todas as posições (0..99) cujo valor seja menor ou igual a 10 no formato 'A[i] = valor'.",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 100 números double (%lf). Saída: 'A[%d] = %.1lf\\n' apenas para quem tiver valor <= 10.0.",
+        "camada2Armadilha": "O vetor deve ser do tipo double (aceita decimais como -5.6), a condição é <= 10.0 inclusive e o valor imprime com 1 casa decimal.",
+        "camada3RoteiroLogico": [
+          "Declare um vetor de 100 posições em dupla precisão (double).",
+          "Percorra de 0 a 99 lendo cada elemento.",
+          "Sempre que o elemento lido for menor ou igual a 10.0, imprima seu índice e o valor com uma casa decimal."
+        ]
+      },
+      "checklistBordas": [
+        "Vetor declarado em double e formatado com 1 casa decimal?",
+        "Inclui valores exatamente iguais a 10.0?"
+      ]
+    },
+    {
+      "id": 1175,
+      "titulo": "Troca em Vetor I",
+      "prioridade": "reforco",
+      "bloco": "F",
+      "microLicaoRef": "A2.8",
+      "urlOficial": "https://judge.beecrowd.com/pt/problems/view/1175",
+      "conceitoPrincipal": "Inversão in-place de vetor de 20 elementos parando na metade (i < 10)",
+      "armadilhaClassica": "Fazer o laço de troca até i < 20 (desfazendo a inversão) ou errar o índice espelho (19 - i)",
+      "resumoEnunciado": "Leia um vetor N[20], troque o 1º elemento com o último, o 2º com o penúltimo até a metade, e imprima N[0..19].",
+      "dicas3Camadas": {
+        "camada1IO": "Entrada: 20 inteiros. Saída: 20 linhas 'N[%d] = %d\\n' após inverter.",
+        "camada2Armadilha": "Se você trocar i até 19 em vez de parar em < 10, destroca tudo de volta para a ordem original! E o espelho de i em tamanho 20 é (19 - i).",
+        "camada3RoteiroLogico": [
+          "Leia os 20 inteiros nas posições 0 a 19 do vetor.",
+          "Percorra apenas da posição 0 até a 9 usando uma variável temporária para trocar a posição atual com a posição (19 - atual).",
+          "Ao final, faça outro laço de 0 a 19 imprimindo todas as posições no padrão pedido."
+        ]
+      },
+      "checklistBordas": [
+        "O laço de troca para exatamente em 10 voltas (0..9)?",
+        "Usa variável auxiliar para não perder valor na troca?"
+      ]
+    }
+  ]
+}

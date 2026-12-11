@@ -60,6 +60,7 @@ export function buildPowersSumExpression(bits: readonly BitValue[]): string {
 export function checkBitLampsMission(
   bits: readonly BitValue[],
   mission: BitLampsMission,
+  options?: { revealHint?: boolean },
 ): {
   ok: boolean;
   currentDecimal: number;
@@ -75,10 +76,15 @@ export function checkBitLampsMission(
   }
 
   const diff = mission.alvoDecimal - currentDecimal;
+  const revealHint = options?.revealHint ?? false;
   const hint =
     diff > 0
-      ? `Faltam ${diff} unidade(s). ${mission.dicaPotencias}`
-      : `Passou ${Math.abs(diff)} unidade(s). Desligue alguma lâmpada maior e ajuste os bits.`;
+      ? revealHint
+        ? `Faltam ${diff} unidade(s). ${mission.dicaPotencias}`
+        : `Faltam ${diff} unidade(s). Ligue lâmpadas maiores à esquerda ou some potências de 2.`
+      : revealHint
+        ? `Passou ${Math.abs(diff)} unidade(s). ${mission.dicaPotencias}`
+        : `Passou ${Math.abs(diff)} unidade(s). Desligue alguma lâmpada maior e ajuste os bits.`;
 
   return {
     ok: false,

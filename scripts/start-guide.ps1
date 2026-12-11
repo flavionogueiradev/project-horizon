@@ -15,44 +15,48 @@ if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
 if (-not (Test-Path $nodeModulesDir)) {
     Write-Host "[ERRO] Dependencias nao instaladas em '$appDir'." -ForegroundColor Red
     Write-Host 'Execute primeiro:' -ForegroundColor Yellow
-    Write-Host '  cd app' -ForegroundColor Gray
+    Write-Host '  Set-Location app' -ForegroundColor Gray
     Write-Host '  npm install' -ForegroundColor Gray
     exit 1
 }
 
-function Test-PortInUse {
+function Get-ServerResponse {
     try {
-        $resp = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 2
-        return $resp
+        return Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 2
     } catch {
         return $null
     }
 }
 
-function Test-GuideServer {
-    $resp = Test-PortInUse
+function Test-IsProjectHorizonResponse($resp) {
     if (-not $resp) { return $false }
     return ($resp.StatusCode -ge 200 -and $resp.StatusCode -lt 400 -and ($resp.Content -match 'Project Horizon'))
 }
 
-$existingResp = Test-PortInUse
-if ($existingResp -and -not ($existingResp.Content -match 'Project Horizon')) {
+$existingResp = Get-ServerResponse
+if ($existingResp -and -not (Test-IsProjectHorizonResponse $existingResp)) {
     Write-Host "[ERRO] A porta $port ja esta ocupada por outro servico que nao e o Project Horizon." -ForegroundColor Red
-    Write-Host "Encerre o processo na porta $port ou suba manualmente em outra porta (ex.: cd app; npm run dev -- --port 5174)." -ForegroundColor Yellow
+    Write-Host "Encerre o processo na porta $port ou suba manualmente em outra porta (ex.: Set-Location app; npm run dev -- --port 5174)." -ForegroundColor Yellow
     exit 1
 }
 
-if (-not (Test-GuideServer)) {
+if (-not (Test-IsProjectHorizonResponse $existingResp)) {
     Write-Host "[Project Horizon] Iniciando servidor local do 2o monitor na porta $port..." -ForegroundColor Cyan
-    Start-Process -FilePath 'cmd.exe' `
+    $proc = Start-Process -FilePath 'cmd.exe' `
         -ArgumentList @('/c', 'npm', 'run', 'dev', '--', '--port', "$port", '--strictPort') `
         -WorkingDirectory $appDir `
-        -WindowStyle Minimized
+        -WindowStyle Minimized `
+        -PassThru
 
     $ready = $false
     for ($i = 0; $i -lt 30; $i++) {
+        if ($proc.HasExited) {
+            Write-Host "[ERRO] O processo do servidor Vite encerrou inesperadamente (codigo $($proc.ExitCode))." -ForegroundColor Red
+            Write-Host "Rode 'Set-Location app; npm run dev' manualmente para ver os detalhes do erro." -ForegroundColor Yellow
+            exit 1
+        }
         Start-Sleep -Milliseconds 500
-        if (Test-GuideServer) {
+        if (Test-IsProjectHorizonResponse (Get-ServerResponse)) {
             $ready = $true
             break
         }

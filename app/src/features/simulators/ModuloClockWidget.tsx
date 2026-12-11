@@ -6,6 +6,7 @@ import {
   type ModuloClockMission,
 } from '../../engines/widgets/engine.ts';
 import type { ModuloClockConfig } from '../../schemas/challenge.schema.ts';
+import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
 
 interface ModuloClockWidgetProps {
   config: ModuloClockConfig;
@@ -18,48 +19,21 @@ export function ModuloClockWidget({
   completedMissionIds,
   onCompleteMission,
 }: ModuloClockWidgetProps) {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const mission = config.missoes[activeIdx] ?? config.missoes[0];
-
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
-        <div className="text-xs font-medium text-[var(--text-secondary)]">
-          Missão {activeIdx + 1} de {config.missoes.length}:{' '}
-          <span className="text-[var(--text-primary)]">{mission.titulo}</span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {config.missoes.map((m, i) => {
-            const done = completedMissionIds.includes(m.id);
-            const active = i === activeIdx;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setActiveIdx(i)}
-                className={`inline-flex items-center gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors ${
-                  active
-                    ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
-                    : done
-                      ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)]'
-                }`}
-              >
-                {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
-                <span>Missão {i + 1}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <ModuloClockMissionView
-        key={mission.id}
-        mission={mission}
-        alreadyCompleted={completedMissionIds.includes(mission.id)}
-        onSuccess={() => onCompleteMission(mission.id)}
-      />
-    </div>
+    <SimulatorMissionShell
+      missions={config.missoes}
+      completedMissionIds={completedMissionIds}
+      onCompleteMission={onCompleteMission}
+    >
+      {({ mission, alreadyCompleted, onSuccess }) => (
+        <ModuloClockMissionView
+          key={mission.id}
+          mission={mission}
+          alreadyCompleted={alreadyCompleted}
+          onSuccess={onSuccess}
+        />
+      )}
+    </SimulatorMissionShell>
   );
 }
 
@@ -79,7 +53,14 @@ function ModuloClockMissionView({
   const calc = computeClockStep(mission.valorInicial, mission.deslocamento, mission.base);
   const showVisualClock = mission.base <= 24;
   const totalMarks = showVisualClock ? mission.base : 12;
-  const activePos = showVisualClock ? calc.resto : calc.resto % 12;
+  const startValue = ((mission.valorInicial % mission.base) + mission.base) % mission.base;
+  const isSolvedVisual = Boolean(feedback?.ok) || alreadyCompleted;
+
+  const endAngle = (calc.resto / mission.base) * Math.PI * 2 - Math.PI / 2;
+  const endPointerX = 90 + Math.cos(endAngle) * 44;
+  const endPointerY = 90 + Math.sin(endAngle) * 44;
+  const endRimX = 90 + Math.cos(endAngle) * 56;
+  const endRimY = 90 + Math.sin(endAngle) * 56;
 
   function handleValidate(e: React.FormEvent) {
     e.preventDefault();
@@ -104,12 +85,26 @@ function ModuloClockMissionView({
               stroke="var(--border-strong)"
               strokeWidth="2"
             />
+            {isSolvedVisual ? (
+              <line
+                x1="90"
+                y1="90"
+                x2={endPointerX}
+                y2={endPointerY}
+                stroke="var(--sem-green)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            ) : null}
             {Array.from({ length: totalMarks }, (_, i) => {
-              const angle = (i / totalMarks) * Math.PI * 2 - Math.PI / 2;
+              const markValue = showVisualClock
+                ? i
+                : Math.round((i * mission.base) / totalMarks);
+              const angle = (markValue / mission.base) * Math.PI * 2 - Math.PI / 2;
               const x = 90 + Math.cos(angle) * 56;
               const y = 90 + Math.sin(angle) * 56;
-              const isStart = i === mission.valorInicial % totalMarks;
-              const isEnd = Boolean(feedback?.ok) && i === activePos;
+              const isStart = markValue === startValue;
+              const isEnd = isSolvedVisual && markValue === calc.resto;
               return (
                 <g key={i}>
                   <circle
@@ -134,11 +129,24 @@ function ModuloClockMissionView({
                     fontFamily="var(--font-mono)"
                     fill={isEnd ? '#000' : isStart ? '#fff' : 'var(--text-secondary)'}
                   >
-                    {i}
+                    {markValue}
                   </text>
                 </g>
               );
             })}
+            {isSolvedVisual &&
+            !Array.from({ length: totalMarks }, (_, i) =>
+              showVisualClock ? i : Math.round((i * mission.base) / totalMarks),
+            ).includes(calc.resto) ? (
+              <circle
+                cx={endRimX}
+                cy={endRimY}
+                r="5"
+                fill="var(--sem-green)"
+                stroke="var(--bg-surface)"
+                strokeWidth="1.5"
+              />
+            ) : null}
             <text
               x="90"
               y="88"

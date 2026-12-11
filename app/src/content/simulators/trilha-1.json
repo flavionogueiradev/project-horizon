@@ -1,0 +1,229 @@
+{
+  "configs": [
+    {
+      "id": "truth-table-L1.3",
+      "motor": "truth-table",
+      "missoes": [
+        {
+          "id": "m-l13-builder-prec",
+          "titulo": "Missão 1 — Precedência sem parênteses: ¬p ∧ q",
+          "enunciado": "Clique nas células '?' para preencher primeiro ¬p e depois ¬p ∧ q. Lembre-se: ¬ agarra só o p!",
+          "modo": "builder",
+          "expressaoA": "¬p ∧ q"
+        },
+        {
+          "id": "m-l13-builder-8linhas",
+          "titulo": "Missão 2 — Tabela de 8 linhas (3 variáveis): (p ∧ q) → r",
+          "enunciado": "Com 3 variáveis temos 2³ = 8 linhas. Preencha (p ∧ q) e depois o condicional (p ∧ q) → r.",
+          "modo": "builder",
+          "expressaoA": "(p ∧ q) → r"
+        }
+      ]
+    },
+    {
+      "id": "logic-circuit-L1.1",
+      "motor": "logic-circuit",
+      "portasPermitidas": [
+        "NOT"
+      ],
+      "missoes": [
+        {
+          "id": "m-l11-v",
+          "titulo": "Negação simples de proposição Verdadeira",
+          "enunciado": "Suponha p = '2 é um número primo' (1 / V). Qual é o valor de ¬p? Ajuste a entrada para produzir saída 0 (F).",
+          "portaFixa": "NOT",
+          "entradaAAlvo": true,
+          "saidaAlvo": false,
+          "explicacaoSucesso": "Como p = V (1), sua negação ¬p obrigatoriamente vale F (0) pelo Princípio da Não-Contradição."
+        },
+        {
+          "id": "m-l11-f",
+          "titulo": "Negando uma proposição Falsa",
+          "enunciado": "Agora suponha p = 'Brasília fica no litoral' (0 / F). Produza o valor-verdade de ¬p na saída (1 / V).",
+          "portaFixa": "NOT",
+          "entradaAInicial": true,
+          "entradaAAlvo": false,
+          "saidaAlvo": true,
+          "explicacaoSucesso": "Perfeito! A negação de uma proposição falsa resulta em uma proposição verdadeira (¬F = V)."
+        }
+      ]
+    },
+    {
+      "id": "logic-circuit-L1.2",
+      "motor": "logic-circuit",
+      "portasPermitidas": [
+        "AND",
+        "OR",
+        "IMP",
+        "BICOND"
+      ],
+      "missoes": [
+        {
+          "id": "m-l12-quebra-promessa",
+          "titulo": "O único caso falso de p → q",
+          "enunciado": "Selecione o conectivo Condicional (IMP: A → B) e escolha A e B para gerar a ÚNICA saída 0 (Falso) possível.",
+          "portaAlvo": "IMP",
+          "entradaAAlvo": true,
+          "entradaBAlvo": false,
+          "saidaAlvo": false,
+          "explicacaoSucesso": "Exato! V → F (prometeu e não cumpriu) é o único caso em que o condicional dá Falso."
+        },
+        {
+          "id": "m-l12-ff",
+          "titulo": "Comprovando F → F",
+          "enunciado": "Com o Condicional (IMP) fixo e Entrada A = 0 (F), ajuste B = 0 (F) e confirme o resultado na saída.",
+          "portaFixa": "IMP",
+          "entradaAFixa": false,
+          "entradaBInicial": true,
+          "entradaBAlvo": false,
+          "saidaAlvo": true,
+          "explicacaoSucesso": "Confirmado! F → F resulta em 1 (Verdadeiro), nunca Falso."
+        },
+        {
+          "id": "m-l12-bicond",
+          "titulo": "Bicondicional (A ↔ B) com ambos falsos",
+          "enunciado": "Escolha BICOND e configure A=0, B=0 para comprovar que dois falsos equivalem a Verdadeiro no 'se e somente se'.",
+          "portaAlvo": "BICOND",
+          "entradaAAlvo": false,
+          "entradaBAlvo": false,
+          "saidaAlvo": true,
+          "explicacaoSucesso": "No bicondicional (↔), valores iguais (1↔1 ou 0↔0) sempre resultam em Verdadeiro (1)."
+        }
+      ]
+    },
+    {
+      "id": "truth-table-L1.4",
+      "motor": "truth-table",
+      "missoes": [
+        {
+          "id": "m-l14-tau",
+          "titulo": "Missão 1 — Prove a Tautologia (p ∧ q) → p",
+          "enunciado": "Preencha a tabela completa de (p ∧ q) → p e classifique se o resultado final é Tautologia, Contradição ou Contingência.",
+          "modo": "builder",
+          "expressaoA": "(p ∧ q) → p",
+          "classificacaoEsperada": "tautologia",
+          "explicacaoConclusao": "Todas as 4 linhas dão V! Se p e q são verdadeiros juntos, p certamente é verdadeiro."
+        },
+        {
+          "id": "m-l14-contra",
+          "titulo": "Missão 2 — Detecte a Contradição p ∧ ¬p",
+          "enunciado": "Preencha ¬p e depois p ∧ ¬p, e classifique o resultado final.",
+          "modo": "builder",
+          "expressaoA": "p ∧ ¬p",
+          "classificacaoEsperada": "contradicao",
+          "explicacaoConclusao": "100% F! Nada pode ser verdadeiro e falso ao mesmo tempo."
+        },
+        {
+          "id": "m-l14-cont",
+          "titulo": "Missão 3 — Confirme a Contingência p → q",
+          "enunciado": "Preencha a tabela de p → q e classifique corretamente.",
+          "modo": "builder",
+          "expressaoA": "p → q",
+          "classificacaoEsperada": "contingencia",
+          "explicacaoConclusao": "Tem três linhas V e uma linha F (V→F), logo é uma Contingência."
+        }
+      ]
+    },
+    {
+      "id": "truth-table-L1.5",
+      "motor": "truth-table",
+      "missoes": [
+        {
+          "id": "m-l15-demorgan",
+          "titulo": "Missão 1 — Prove De Morgan: ¬(p ∧ q) vs. ¬p ∨ ¬q",
+          "enunciado": "Compare linha a linha os valores de ¬(p ∧ q) e ¬p ∨ ¬q, marcando se coincidem em cada linha, e conclua se as fórmulas são equivalentes.",
+          "modo": "compare",
+          "expressaoA": "¬(p ∧ q)",
+          "expressaoB": "¬p ∨ ¬q",
+          "esperaEquivalencia": true,
+          "explicacaoConclusao": "1ª Lei de De Morgan provada! Negar um E vira um OU com os dois lados negados."
+        },
+        {
+          "id": "m-l15-contrapositiva",
+          "titulo": "Missão 2 — Prove a Contrapositiva: p → q vs. ¬q → ¬p",
+          "enunciado": "Compare p → q com sua Contrapositiva (¬q → ¬p) linha por linha.",
+          "modo": "compare",
+          "expressaoA": "p → q",
+          "expressaoB": "¬q → ¬p",
+          "esperaEquivalencia": true,
+          "explicacaoConclusao": "Equivalentes! Sempre que p → q é F (em p=V, q=F), ¬q → ¬p vira V → F = F também."
+        },
+        {
+          "id": "m-l15-armadilha",
+          "titulo": "Missão 3 — Desmascare a pegadinha: ¬(p → q) vs. ¬p → ¬q",
+          "enunciado": "Muita gente jura que negar 'Se p, então q' é 'Se ¬p, então ¬q'. Compare as tabelas e comprove!",
+          "modo": "compare",
+          "expressaoA": "¬(p → q)",
+          "expressaoB": "¬p → ¬q",
+          "esperaEquivalencia": false,
+          "explicacaoConclusao": "NÃO são equivalentes! A negação real de (p → q) é (p ∧ ¬q)."
+        }
+      ]
+    },
+    {
+      "id": "venn-diagram-L1.6",
+      "motor": "venn-diagram",
+      "rotuloA": "A = Pares {2, 4, 6}",
+      "rotuloB": "B = Primos {2, 3, 5}",
+      "missoes": [
+        {
+          "id": "m-l16-contra",
+          "titulo": "Posicione o contraexemplo de 'Todo primo é ímpar'",
+          "enunciado": "Aloque 2 (par e primo), 4 (par não primo), 3 (primo ímpar) e 9 (ímpar não primo).",
+          "modo": "alocar-elementos",
+          "elementos": [
+            {
+              "texto": "2",
+              "regiaoCorreta": "intersecao"
+            },
+            {
+              "texto": "4",
+              "regiaoCorreta": "so_A"
+            },
+            {
+              "texto": "3",
+              "regiaoCorreta": "so_B"
+            },
+            {
+              "texto": "9",
+              "regiaoCorreta": "fora"
+            }
+          ]
+        },
+        {
+          "id": "m-l16-regiao",
+          "titulo": "Região que refuta 'Todo B é ímpar'",
+          "enunciado": "Destaque a região de Venn onde moram os elementos que são Primos (B) e Pares (A) — o contraexemplo!",
+          "modo": "destacar-operacao",
+          "operacaoAlvo": [
+            "intersecao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "truth-table-L1.7",
+      "motor": "truth-table",
+      "missoes": [
+        {
+          "id": "m-l17-ponens",
+          "titulo": "Missão 1 — Prove que Modus Ponens ((p → q) ∧ p) → q é Válido",
+          "enunciado": "Preencha a tabela completa de ((p → q) ∧ p) → q e confirme se é uma Tautologia.",
+          "modo": "builder",
+          "expressaoA": "((p → q) ∧ p) → q",
+          "classificacaoEsperada": "tautologia",
+          "explicacaoConclusao": "100% V (Tautologia)! Portanto o argumento Modus Ponens é formalmente Válido."
+        },
+        {
+          "id": "m-l17-falacia",
+          "titulo": "Missão 2 — Desmascare a Falácia ((p → q) ∧ q) → p",
+          "enunciado": "Preencha a tabela de Afirmação do Consequente ((p → q) ∧ q) → p e descubra a linha onde as premissas são V e a conclusão falha.",
+          "modo": "builder",
+          "expressaoA": "((p → q) ∧ q) → p",
+          "classificacaoEsperada": "contingencia",
+          "explicacaoConclusao": "Falhou em p=F, q=V! Deu Contingência, logo é uma Falácia Formal."
+        }
+      ]
+    }
+  ]
+}

@@ -56,10 +56,10 @@ export function LessonHeader({
         </button>
       </div>
 
-      <h1 className="mt-1 text-lg sm:text-xl font-bold leading-snug text-[var(--text-primary)] truncate">
+      <h1 className="mt-1 text-lg sm:text-xl font-bold leading-snug text-[var(--text-primary)] break-words">
         {titulo}
       </h1>
-      <p className="mt-0.5 text-xs text-[var(--text-secondary)] truncate">
+      <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)] break-words">
         <strong className="font-medium text-[var(--text-primary)]">Objetivo:</strong>{' '}
         {objetivoPratico}
       </p>

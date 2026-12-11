@@ -1,0 +1,261 @@
+{
+  "configs": [
+    {
+      "id": "git-simulator-P4.1",
+      "motor": "git-simulator",
+      "missoes": [
+        {
+          "id": "m-p41-ciclo",
+          "titulo": "Missão 1 — Salve só o arquivo C e envie para o GitHub",
+          "enunciado": "Você criou 'beecrowd-1001.c' (untracked) e compilou 'app.exe' (já bloqueado pelo .gitignore). Rode add, commit e push para publicar apenas o código-fonte.",
+          "arquivosIniciais": [
+            {
+              "nome": "README.md",
+              "estadoInicial": "committed"
+            },
+            {
+              "nome": "beecrowd-1001.c",
+              "estadoInicial": "untracked"
+            },
+            {
+              "nome": "app.exe",
+              "estadoInicial": "untracked"
+            }
+          ],
+          "gitignoreRegras": [
+            "*.exe"
+          ],
+          "branchesIniciais": [
+            "main"
+          ],
+          "branchInicial": "main",
+          "objetivo": {
+            "arquivosComitados": [
+              "README.md",
+              "beecrowd-1001.c"
+            ],
+            "arquivosIgnoradosIntactos": [
+              "app.exe"
+            ],
+            "exigirPushOrigin": true
+          }
+        },
+        {
+          "id": "m-p41-seletivo",
+          "titulo": "Missão 2 — Add seletivo deixando rascunho de fora",
+          "enunciado": "Você editou 'notas.c' e criou um 'rascunho.txt'. Comite APENAS 'notas.c' (sem enviar o rascunho) e faça push.",
+          "arquivosIniciais": [
+            {
+              "nome": "notas.c",
+              "estadoInicial": "modified"
+            },
+            {
+              "nome": "rascunho.txt",
+              "estadoInicial": "untracked"
+            }
+          ],
+          "gitignoreRegras": [],
+          "branchesIniciais": [
+            "main"
+          ],
+          "branchInicial": "main",
+          "objetivo": {
+            "arquivosComitados": [
+              "notas.c"
+            ],
+            "arquivosIgnoradosIntactos": [
+              "rascunho.txt"
+            ],
+            "exigirPushOrigin": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "git-simulator-P4.2",
+      "motor": "git-simulator",
+      "missoes": [
+        {
+          "id": "m-p42-gitignore",
+          "titulo": "Missão 1 — Proteja o projeto de .exe antes de comitar",
+          "enunciado": "O arquivo 'painel.css' foi modificado e existe um 'teste.exe' compilado na pasta (filtrado pelo .gitignore). Rode 'git add .' (ou add painel.css) e faça o commit.",
+          "arquivosIniciais": [
+            {
+              "nome": ".gitignore",
+              "estadoInicial": "committed"
+            },
+            {
+              "nome": "painel.css",
+              "estadoInicial": "modified"
+            },
+            {
+              "nome": "teste.exe",
+              "estadoInicial": "untracked"
+            }
+          ],
+          "gitignoreRegras": [
+            "*.exe"
+          ],
+          "branchesIniciais": [
+            "main"
+          ],
+          "branchInicial": "main",
+          "objetivo": {
+            "arquivosComitados": [
+              ".gitignore",
+              "painel.css"
+            ],
+            "arquivosIgnoradosIntactos": [
+              "teste.exe"
+            ],
+            "exigirPushOrigin": false
+          }
+        },
+        {
+          "id": "m-p42-branch-merge",
+          "titulo": "Missão 2 — Crie branch 'feat-painel', comite 'style.css' e faça merge na main",
+          "enunciado": "1) Crie e mude: git switch -c feat-painel | 2) Adicione e comite style.css | 3) Volte para main (git switch main) e rode git merge feat-painel.",
+          "arquivosIniciais": [
+            {
+              "nome": "index.html",
+              "estadoInicial": "committed"
+            },
+            {
+              "nome": "style.css",
+              "estadoInicial": "untracked"
+            }
+          ],
+          "gitignoreRegras": [
+            "*.exe"
+          ],
+          "branchesIniciais": [
+            "main"
+          ],
+          "branchInicial": "main",
+          "objetivo": {
+            "arquivosComitados": [
+              "index.html",
+              "style.css"
+            ],
+            "arquivosIgnoradosIntactos": [],
+            "branchAlvo": "main",
+            "branchMescladaEmMain": "feat-painel",
+            "exigirPushOrigin": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "git-simulator-P4.3",
+      "motor": "git-simulator",
+      "missoes": [
+        {
+          "id": "m-p43-readme",
+          "titulo": "Missão 1 — Publique README.md e index.html no GitHub Pages",
+          "enunciado": "Adicione 'README.md' e 'app.js' (já temos index.html comitado), faça commit na main e rode git push para publicar no GitHub.",
+          "arquivosIniciais": [
+            {
+              "nome": "index.html",
+              "estadoInicial": "committed"
+            },
+            {
+              "nome": "README.md",
+              "estadoInicial": "untracked"
+            },
+            {
+              "nome": "app.js",
+              "estadoInicial": "modified"
+            }
+          ],
+          "gitignoreRegras": [
+            "*.log"
+          ],
+          "branchesIniciais": [
+            "main"
+          ],
+          "branchInicial": "main",
+          "objetivo": {
+            "arquivosComitados": [
+              "index.html",
+              "README.md",
+              "app.js"
+            ],
+            "arquivosIgnoradosIntactos": [],
+            "exigirPushOrigin": true
+          }
+        },
+        {
+          "id": "m-p43-limpeza",
+          "titulo": "Missão 2 — Envie só o código ignorando build.log",
+          "enunciado": "Adicione 'style.css' (deixando 'build.log' ignorado fora do repo), comite e faça push para atualizar a vitrine.",
+          "arquivosIniciais": [
+            {
+              "nome": "README.md",
+              "estadoInicial": "committed"
+            },
+            {
+              "nome": "style.css",
+              "estadoInicial": "modified"
+            },
+            {
+              "nome": "build.log",
+              "estadoInicial": "untracked"
+            }
+          ],
+          "gitignoreRegras": [
+            "*.log"
+          ],
+          "branchesIniciais": [
+            "main"
+          ],
+          "branchInicial": "main",
+          "objetivo": {
+            "arquivosComitados": [
+              "README.md",
+              "style.css"
+            ],
+            "arquivosIgnoradosIntactos": [
+              "build.log"
+            ],
+            "exigirPushOrigin": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "web-flow-P4.4",
+      "motor": "web-flow-mini",
+      "variante": "vocab-monitoria",
+      "missoes": [
+        {
+          "id": "m-p44-edge",
+          "titulo": "Diagnóstico 1 — Caso de Borda (Edge Case)",
+          "enunciado": "Um colega diz: 'Meu código funciona para 10 e 20, mas falha em 0 e negativos'. Qual conceito explica isso?",
+          "acaoEsperada": "Edge Case (Caso de Borda): entrada extrema/limite que revela falhas ocultas",
+          "explicacao": "Exato! Testar 0, negativos e valores de fronteira garante robustez."
+        },
+        {
+          "id": "m-p44-cast",
+          "titulo": "Diagnóstico 2 — Divisão inteira em C",
+          "enunciado": "Um aluno escreveu 'double m = soma / qtd;' com dois int e deu errado. Como o monitor explica em termos técnicos PT↔EN?",
+          "acaoEsperada": "Integer Division -> aplicar Type Casting explícito com (double) antes do operando",
+          "explicacao": "Perfeito! Nomear Integer Division e ensinar Type Casting resolve o bug na raiz."
+        },
+        {
+          "id": "m-p44-idx",
+          "titulo": "Diagnóstico 3 — Vetor base zero",
+          "enunciado": "Um aluno vindo do Lua começou o loop em i = 1 até N no vetor int v[N]. Qual o nome técnico da correção?",
+          "acaoEsperada": "Zero-Based Indexing: vetores em C começam em v[0] e terminam em v[N-1]",
+          "explicacao": "Isso! Sem invadir v[N] (Out-of-Bounds)."
+        },
+        {
+          "id": "m-p44-feynman",
+          "titulo": "Diagnóstico 4 — Quebrando a Ilusão de Fluência",
+          "enunciado": "Qual postura didática consolida o aprendizado para a prova e seleção de monitoria?",
+          "acaoEsperada": "Técnica Feynman: explicar simples com suas palavras antes de olhar a solução",
+          "explicacao": "Recuperação ativa + autoexplicação em 1 frase vencem qualquer leitura passiva!"
+        }
+      ]
+    }
+  ]
+}

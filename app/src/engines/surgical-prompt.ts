@@ -8,14 +8,6 @@ export interface SurgicalPromptInput {
   saidaObtida: string;
 }
 
-export interface MultiTrailSurgicalPromptInput {
-  trilha: 'c' | 'logica' | 'web' | 'git';
-  referencia: string;
-  objetivo: string;
-  trecho: string;
-  duvida: string;
-}
-
 export interface SurgicalPromptOutput {
   prompt: string;
   lineCount: number;
@@ -42,35 +34,5 @@ export function buildSurgicalPrompt(input: SurgicalPromptInput): SurgicalPromptO
 
   const estimatedTokens = Math.max(1, Math.ceil(prompt.length / 4));
 
-  return { prompt, lineCount, estimatedTokens };
-}
-
-const TRAIL_LABEL: Record<MultiTrailSurgicalPromptInput['trilha'], { name: string; lang: string }> = {
-  c: { name: 'Algoritmos I (C)', lang: 'c' },
-  logica: { name: 'Lógica Aplicada', lang: 'text' },
-  web: { name: 'Web I (HTML/CSS/JS)', lang: 'html' },
-  git: { name: 'Git / GitHub', lang: 'bash' },
-};
-
-export function buildMultiTrailSurgicalPrompt(
-  input: MultiTrailSurgicalPromptInput,
-): SurgicalPromptOutput {
-  const snippet = input.trecho.trim();
-  const lines = snippet ? snippet.split(/\r?\n/) : [];
-  const lineCount = lines.length;
-  const meta = TRAIL_LABEL[input.trilha];
-
-  const prompt = [
-    `Trilha: ${meta.name} • Ref: ${input.referencia}.`,
-    `Objetivo: ${input.objetivo}.`,
-    `Regra: responda com APENAS 1 pista curta, sem entregar a resposta completa.`,
-    `Trecho (${lineCount} linhas):`,
-    `\`\`\`${meta.lang}`,
-    snippet || '(sem trecho colado)',
-    '```',
-    `Minha dúvida pontual: ${input.duvida.trim() || 'não sei onde está o erro lógico'}.`,
-  ].join('\n');
-
-  const estimatedTokens = Math.max(1, Math.ceil(prompt.length / 4));
   return { prompt, lineCount, estimatedTokens };
 }

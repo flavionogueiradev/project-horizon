@@ -214,9 +214,9 @@
         "linguagem": "logica",
         "codigoComLacunas": "// a = vou à aula | c = chove | r = tenho carona\n({{op1}}c {{op2}} r) {{op3}} a",
         "lacunas": [
-          { "id": "op1", "respostasAceitas": ["¬", "~", "!"], "placeholder": "op", "dicaCurta": "Negação ('não chover')." },
-          { "id": "op2", "respostasAceitas": ["∧", "^", "e"], "placeholder": "op", "dicaCurta": "Conjunção ('e')." },
-          { "id": "op3", "respostasAceitas": ["→", "->"], "placeholder": "op", "dicaCurta": "Condicional (leva para a)." }
+          { "id": "op1", "respostasAceitas": ["¬", "~", "!", "nao", "não", "not"], "placeholder": "op", "dicaCurta": "Negação ('não chover')." },
+          { "id": "op2", "respostasAceitas": ["∧", "^", "e", "&&", "&", "and", "/\\"], "placeholder": "op", "dicaCurta": "Conjunção ('e')." },
+          { "id": "op3", "respostasAceitas": ["→", "->", "=>", "entao", "então"], "placeholder": "op", "dicaCurta": "Condicional (leva para a)." }
         ],
         "explicacaoCompleta": "(¬c ∧ r) → a: se não chover e houver carona, então vou à aula."
       }
@@ -366,8 +366,8 @@
         "linguagem": "logica",
         "codigoComLacunas": "// De Morgan:\n¬(p ∧ q) ≡ ¬p {{op1}} ¬q\n// Contrapositiva:\n(p → q) ≡ ¬q → {{term}}",
         "lacunas": [
-          { "id": "op1", "respostasAceitas": ["∨", "ou", "||"], "placeholder": "op", "dicaCurta": "O ∧ vira seu oposto." },
-          { "id": "term", "respostasAceitas": ["¬p", "~p", "!p"], "placeholder": "¬?", "dicaCurta": "Negação do antecedente original." }
+          { "id": "op1", "respostasAceitas": ["∨", "v", "ou", "||", "|", "or", "\\/"], "placeholder": "op", "dicaCurta": "O ∧ vira seu oposto." },
+          { "id": "term", "respostasAceitas": ["¬p", "~p", "!p", "nao p", "não p", "not p"], "placeholder": "¬?", "dicaCurta": "Negação do antecedente original." }
         ],
         "explicacaoCompleta": "De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q; Contrapositiva: (p → q) ≡ (¬q → ¬p)."
       }
@@ -470,8 +470,8 @@
         "linguagem": "logica",
         "codigoComLacunas": "¬(∀x P(x)) ≡ {{q}}x ¬P(x)\nContraexemplo de 'Todo primo é ímpar': n = {{num}}",
         "lacunas": [
-          { "id": "q", "respostasAceitas": ["∃", "E", "existe"], "placeholder": "∀/∃", "dicaCurta": "Quantificador existencial." },
-          { "id": "num", "respostasAceitas": ["2"], "placeholder": "?", "dicaCurta": "Menor número primo." }
+          { "id": "q", "respostasAceitas": ["∃", "E", "e", "existe", "algum"], "placeholder": "∀/∃", "dicaCurta": "Quantificador existencial." },
+          { "id": "num", "respostasAceitas": ["2", "dois"], "placeholder": "?", "dicaCurta": "Menor número primo." }
         ],
         "explicacaoCompleta": "Negar ∀ gera ∃x ¬P(x), e 2 prova que nem todo primo é ímpar."
       }
@@ -523,10 +523,10 @@
       "payload": {
         "categorias": ["Argumento Válido", "Falácia Formal"],
         "itens": [
-          { "id": "a1", "texto": "Modus Ponens: p → q, p ⊢ q", "categoriaCorreta": "Argumento Válido", "explicacao": "Afirma o antecedente p." },
-          { "id": "a2", "texto": "Modus Tollens: p → q, ¬q ⊢ ¬p", "categoriaCorreta": "Argumento Válido", "explicacao": "Nega o consequente q." },
-          { "id": "a3", "texto": "Afirmar Consequente: p → q, q ⊢ p", "categoriaCorreta": "Falácia Formal", "explicacao": "Falha se p=F e q=V." },
-          { "id": "a4", "texto": "Negar Antecedente: p → q, ¬p ⊢ ¬q", "categoriaCorreta": "Falácia Formal", "explicacao": "Falha se p=F e q=V." }
+          { "id": "a1", "texto": "p → q, p ⊢ q", "categoriaCorreta": "Argumento Válido", "explicacao": "Modus Ponens: afirma o antecedente p." },
+          { "id": "a2", "texto": "p → q, ¬q ⊢ ¬p", "categoriaCorreta": "Argumento Válido", "explicacao": "Modus Tollens: nega o consequente q." },
+          { "id": "a3", "texto": "p → q, q ⊢ p", "categoriaCorreta": "Falácia Formal", "explicacao": "Afirmação do Consequente: falha se p=F e q=V." },
+          { "id": "a4", "texto": "p → q, ¬p ⊢ ¬q", "categoriaCorreta": "Falácia Formal", "explicacao": "Negação do Antecedente: falha se p=F e q=V." }
         ]
       }
     },

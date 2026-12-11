@@ -23,7 +23,7 @@ export function computeBoxModelMetrics(
   const paddingAndBorder = 2 * state.padding + 2 * state.border;
 
   const renderedWidth = isBorderBox
-    ? state.width
+    ? Math.max(state.width, paddingAndBorder)
     : state.width + paddingAndBorder;
   const contentWidth = isBorderBox
     ? Math.max(0, state.width - paddingAndBorder)

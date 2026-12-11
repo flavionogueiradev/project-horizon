@@ -12,6 +12,7 @@ import {
   type BitTuple8,
 } from '../../engines/bit-lamps/engine.ts';
 import type { BitLampsConfig, BitLampsMission } from '../../schemas/challenge.schema.ts';
+import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
 
 interface BitLampsSimulatorProps {
   config: BitLampsConfig;
@@ -24,49 +25,22 @@ export function BitLampsSimulator({
   completedMissionIds,
   onCompleteMission,
 }: BitLampsSimulatorProps) {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const mission = config.missoes[activeIdx] ?? config.missoes[0];
-
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
-        <div className="text-xs font-medium text-[var(--text-secondary)]">
-          Missão {activeIdx + 1} de {config.missoes.length}:{' '}
-          <span className="text-[var(--text-primary)]">{mission.titulo}</span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {config.missoes.map((m, i) => {
-            const done = completedMissionIds.includes(m.id);
-            const active = i === activeIdx;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setActiveIdx(i)}
-                className={`inline-flex items-center gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors ${
-                  active
-                    ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
-                    : done
-                      ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)]'
-                }`}
-              >
-                {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
-                <span>Missão {i + 1}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <BitLampsMissionView
-        key={mission.id}
-        mission={mission}
-        initialBits={config.bitsIniciais as BitTuple8 | undefined}
-        alreadyCompleted={completedMissionIds.includes(mission.id)}
-        onSuccess={() => onCompleteMission(mission.id)}
-      />
-    </div>
+    <SimulatorMissionShell
+      missions={config.missoes}
+      completedMissionIds={completedMissionIds}
+      onCompleteMission={onCompleteMission}
+    >
+      {({ mission, alreadyCompleted, onSuccess }) => (
+        <BitLampsMissionView
+          key={mission.id}
+          mission={mission}
+          initialBits={config.bitsIniciais as BitTuple8 | undefined}
+          alreadyCompleted={alreadyCompleted}
+          onSuccess={onSuccess}
+        />
+      )}
+    </SimulatorMissionShell>
   );
 }
 
@@ -82,6 +56,8 @@ function BitLampsMissionView({
   onSuccess: () => void;
 }) {
   const [bits, setBits] = useState<BitTuple8>(() => initialBits ?? createEmptyBits());
+  const [wrongAttempts, setWrongAttempts] = useState(0);
+  const [showHint, setShowHint] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
   const decimal = bitsToDecimal(bits);
@@ -97,9 +73,50 @@ function BitLampsMissionView({
         : `${mission.alvoDecimal}₁₀`;
 
   function handleValidate() {
-    const res = checkBitLampsMission(bits, mission);
+    const nextWrong = wrongAttempts + 1;
+    const shouldReveal = showHint || nextWrong >= 2;
+    const res = checkBitLampsMission(bits, mission, { revealHint: shouldReveal });
     setFeedback({ ok: res.ok, text: res.feedback });
-    if (res.ok) onSuccess();
+    if (res.ok) {
+      onSuccess();
+    } else {
+      setWrongAttempts(nextWrong);
+      if (nextWrong >= 2) {
+        setShowHint(true);
+      }
+    }
+  }
+
+  function renderBitButton(bit: 0 | 1, idx: number) {
+    const weight = BIT_WEIGHTS[idx];
+    const bitLabel = `Bit ${7 - idx}`;
+    const isOn = bit === 1;
+
+    return (
+      <button
+        key={idx}
+        type="button"
+        aria-pressed={isOn}
+        onClick={() => {
+          setBits((prev) => toggleBitAt(prev, idx));
+          setFeedback(null);
+        }}
+        className={`flex flex-col items-center justify-center rounded-[var(--radius-md)] border p-2.5 transition-colors ${
+          isOn
+            ? 'border-[var(--sem-amber)] bg-[var(--sem-amber-bg)] text-[var(--sem-amber-text)]'
+            : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:border-[var(--border-strong)]'
+        }`}
+      >
+        <span className="text-[10px] font-mono uppercase">{bitLabel}</span>
+        <Lightbulb
+          className={`my-1.5 h-5 w-5 ${
+            isOn ? 'text-[var(--sem-amber-text)]' : 'text-[var(--sem-off)]'
+          }`}
+        />
+        <span className="font-mono text-base font-bold tabular-nums">{bit}</span>
+        <span className="mt-0.5 font-mono text-[11px] tabular-nums">+{weight}</span>
+      </button>
+    );
   }
 
   return (
@@ -126,39 +143,32 @@ function BitLampsMissionView({
         </button>
       </div>
 
-      {/* 8 Lâmpadas Clicáveis (Bit 7 .. Bit 0) */}
-      <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
-        {bits.map((bit, idx) => {
-          const weight = BIT_WEIGHTS[idx];
-          const bitLabel = `Bit ${7 - idx}`;
-          const isOn = bit === 1;
+      {/* 8 Lâmpadas Clicáveis agrupadas em 2 nibbles (Bits 7-4 | Bits 3-0) */}
+      <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-stretch gap-3">
+        <div className="space-y-1.5">
+          <div className="text-[10px] font-mono uppercase tracking-[0.06em] text-[var(--text-muted)]">
+            Nibble Alto (Bits 7–4)
+          </div>
+          <div className="grid grid-cols-4 gap-2">
+            {bits.slice(0, 4).map((bit, idx) => renderBitButton(bit, idx))}
+          </div>
+        </div>
 
-          return (
-            <button
-              key={idx}
-              type="button"
-              aria-pressed={isOn}
-              onClick={() => {
-                setBits((prev) => toggleBitAt(prev, idx));
-                setFeedback(null);
-              }}
-              className={`flex flex-col items-center justify-center rounded-[var(--radius-md)] border p-2.5 transition-colors ${
-                isOn
-                  ? 'border-[var(--sem-amber)] bg-[var(--sem-amber-bg)] text-[var(--sem-amber-text)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:border-[var(--border-strong)]'
-              }`}
-            >
-              <span className="text-[10px] font-mono uppercase">{bitLabel}</span>
-              <Lightbulb
-                className={`my-1.5 h-5 w-5 ${
-                  isOn ? 'text-[var(--sem-amber-text)]' : 'text-[var(--sem-off)]'
-                }`}
-              />
-              <span className="font-mono text-base font-bold tabular-nums">{bit}</span>
-              <span className="mt-0.5 font-mono text-[11px] tabular-nums">+{weight}</span>
-            </button>
-          );
-        })}
+        <div
+          aria-hidden="true"
+          className="hidden sm:flex items-center justify-center px-1"
+        >
+          <div className="h-full w-px bg-[var(--border-strong)]" />
+        </div>
+
+        <div className="space-y-1.5">
+          <div className="text-[10px] font-mono uppercase tracking-[0.06em] text-[var(--text-muted)]">
+            Nibble Baixo (Bits 3–0)
+          </div>
+          <div className="grid grid-cols-4 gap-2">
+            {bits.slice(4, 8).map((bit, idx) => renderBitButton(bit, idx + 4))}
+          </div>
+        </div>
       </div>
 
       {/* Painel Bin / Dec / Hex ao vivo */}
@@ -188,13 +198,24 @@ function BitLampsMissionView({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={handleValidate}
-          className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
-        >
-          Validar Byte
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleValidate}
+            className="min-h-[36px] rounded-[var(--radius-sm)] bg-[var(--sem-blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+          >
+            Validar Byte
+          </button>
+          {wrongAttempts >= 1 && !showHint && !feedback?.ok ? (
+            <button
+              type="button"
+              onClick={() => setShowHint(true)}
+              className="min-h-[36px] rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              Ver dica
+            </button>
+          ) : null}
+        </div>
         {alreadyCompleted ? (
           <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--sem-green-text)]">
             <CheckCircle2 className="h-4 w-4" />
@@ -202,6 +223,12 @@ function BitLampsMissionView({
           </span>
         ) : null}
       </div>
+
+      {showHint && !feedback?.ok ? (
+        <div className="rounded-[var(--radius-sm)] border border-[var(--sem-amber-border)] bg-[var(--sem-amber-bg)] p-2.5 text-xs text-[var(--sem-amber-text)]">
+          Dica: {mission.dicaPotencias}
+        </div>
+      ) : null}
 
       {feedback ? (
         <div

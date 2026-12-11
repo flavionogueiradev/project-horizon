@@ -1,0 +1,163 @@
+{
+  "configs": [
+    {
+      "id": "venn-diagram-M0.1",
+      "motor": "venn-diagram",
+      "rotuloA": "A = Pares {2, 4, 6}",
+      "rotuloB": "B = Múltiplos de 3 {3, 6, 9}",
+      "missoes": [
+        {
+          "id": "m-m01-alocar",
+          "titulo": "Aloque cada número na região correta",
+          "enunciado": "Clique em cada elemento abaixo e posicione-o em Só A, Interseção (A ∩ B), Só B ou Fora.",
+          "modo": "alocar-elementos",
+          "elementos": [
+            {
+              "texto": "2",
+              "regiaoCorreta": "so_A"
+            },
+            {
+              "texto": "6",
+              "regiaoCorreta": "intersecao"
+            },
+            {
+              "texto": "9",
+              "regiaoCorreta": "so_B"
+            },
+            {
+              "texto": "5",
+              "regiaoCorreta": "fora"
+            }
+          ]
+        },
+        {
+          "id": "m-m01-diferenca",
+          "titulo": "Pinte a região da diferença A − B",
+          "enunciado": "Selecione apenas as regiões do diagrama que pertencem a A mas NÃO pertencem a B (A − B).",
+          "modo": "destacar-operacao",
+          "operacaoAlvo": [
+            "so_A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modulo-clock-M0.2",
+      "motor": "modulo-clock",
+      "baseRelogio": 12,
+      "missoes": [
+        {
+          "id": "m-m02-relogio",
+          "titulo": "Relógio 12h: 10h + 5h",
+          "enunciado": "São 10h e avançamos 5h (total 15) em ciclo base 12. Informe quociente (voltas inteiras /) e resto (hora marcada %).",
+          "valorInicial": 10,
+          "deslocamento": 5,
+          "base": 12,
+          "quocienteEsperado": 1,
+          "restoEsperado": 3
+        },
+        {
+          "id": "m-m02-minutos",
+          "titulo": "Ciclo 60 min: 0 + 125 min",
+          "enunciado": "Converta 125 minutos em horas (quociente / 60) e minutos sobrando (resto % 60).",
+          "valorInicial": 0,
+          "deslocamento": 125,
+          "base": 60,
+          "quocienteEsperado": 2,
+          "restoEsperado": 5
+        },
+        {
+          "id": "m-m02-semana",
+          "titulo": "Ciclo semanal (base 7): dia 5 + 10 dias",
+          "enunciado": "Sexta-feira é dia 5 (seg=1..dom=0). Somando 10 dias (total 15) em base 7, qual é o quociente e o resto?",
+          "valorInicial": 5,
+          "deslocamento": 10,
+          "base": 7,
+          "quocienteEsperado": 2,
+          "restoEsperado": 1
+        }
+      ]
+    },
+    {
+      "id": "bit-lamps-M0.3",
+      "motor": "bit-lamps",
+      "bitsIniciais": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "missoes": [
+        {
+          "id": "m-m03-13",
+          "titulo": "Forme o número decimal 13",
+          "enunciado": "Acenda as lâmpadas corretas de 8 bits para que a soma das potências de 2 resulte exatamente em 13.",
+          "alvoDecimal": 13,
+          "exibirAlvoEm": "decimal",
+          "dicaPotencias": "13 = 8 + 4 + 1 (bits 00001101)."
+        },
+        {
+          "id": "m-m03-42",
+          "titulo": "Forme o número decimal 42",
+          "enunciado": "Acenda os bits necessários para formar 42 usando a regra da maior potência que cabe (32...).",
+          "alvoDecimal": 42,
+          "exibirAlvoEm": "decimal",
+          "dicaPotencias": "42 = 32 + 8 + 2 (00101010)."
+        },
+        {
+          "id": "m-m03-a6",
+          "titulo": "Forme o valor Hexadecimal 0xA6",
+          "enunciado": "Converta o código Hex A6 diretamente nas duas metades (nibbles): A (10) nos 4 bits da esquerda e 6 nos 4 da direita.",
+          "alvoDecimal": 166,
+          "exibirAlvoEm": "hex",
+          "dicaPotencias": "A=10 (1010 = 128+32) e 6 (0110 = 4+2) → 128 + 32 + 4 + 2 = 166."
+        }
+      ]
+    },
+    {
+      "id": "logic-circuit-M0.4",
+      "motor": "logic-circuit",
+      "portasPermitidas": [
+        "AND",
+        "OR",
+        "NOT",
+        "XOR"
+      ],
+      "missoes": [
+        {
+          "id": "m-m04-and",
+          "titulo": "Ligar alarme só com as duas chaves (AND)",
+          "enunciado": "Com Entrada A fixada em 1, selecione a porta AND e ajuste B para obter Saída = 1.",
+          "entradaAFixa": true,
+          "portaAlvo": "AND",
+          "entradaBAlvo": true,
+          "saidaAlvo": true,
+          "explicacaoSucesso": "Na porta AND, 1 AND 1 = 1! Se qualquer entrada cair para 0, a saída apaga."
+        },
+        {
+          "id": "m-m04-xor",
+          "titulo": "Interruptor de escada (XOR apagado)",
+          "enunciado": "Com Entrada A = 1, escolha a porta XOR e ajuste a Entrada B para que a Saída dê 0 (apagada).",
+          "entradaAFixa": true,
+          "portaAlvo": "XOR",
+          "entradaBAlvo": true,
+          "saidaAlvo": false,
+          "explicacaoSucesso": "Isso! No OU Exclusivo (XOR), duas entradas iguais (1 XOR 1) resultam em 0."
+        },
+        {
+          "id": "m-m04-not",
+          "titulo": "Invertendo o sinal (NOT)",
+          "enunciado": "Selecione a porta inversora NOT e configure A para que a saída final acenda (1).",
+          "portaAlvo": "NOT",
+          "entradaAAlvo": false,
+          "saidaAlvo": true,
+          "explicacaoSucesso": "A porta NOT inverte 0 para 1! Ela ignora a entrada B porque é unária."
+        }
+      ]
+    }
+  ]
+}

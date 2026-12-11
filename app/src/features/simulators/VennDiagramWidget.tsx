@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { useId, useState } from 'react';
 import { evaluateVennMission, type VennMission } from '../../engines/widgets/engine.ts';
 import type { VennDiagramConfig, VennRegion } from '../../schemas/challenge.schema.ts';
+import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
 
 interface VennDiagramWidgetProps {
   config: VennDiagramConfig;
@@ -21,49 +21,22 @@ export function VennDiagramWidget({
   completedMissionIds,
   onCompleteMission,
 }: VennDiagramWidgetProps) {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const mission = config.missoes[activeIdx] ?? config.missoes[0];
-
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
-        <div className="text-xs font-medium text-[var(--text-secondary)]">
-          Missão {activeIdx + 1} de {config.missoes.length}:{' '}
-          <span className="text-[var(--text-primary)]">{mission.titulo}</span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {config.missoes.map((m, i) => {
-            const done = completedMissionIds.includes(m.id);
-            const active = i === activeIdx;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setActiveIdx(i)}
-                className={`inline-flex items-center gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors ${
-                  active
-                    ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
-                    : done
-                      ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)]'
-                }`}
-              >
-                {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
-                <span>Missão {i + 1}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <VennMissionView
-        key={mission.id}
-        config={config}
-        mission={mission}
-        alreadyCompleted={completedMissionIds.includes(mission.id)}
-        onSuccess={() => onCompleteMission(mission.id)}
-      />
-    </div>
+    <SimulatorMissionShell
+      missions={config.missoes}
+      completedMissionIds={completedMissionIds}
+      onCompleteMission={onCompleteMission}
+    >
+      {({ mission, alreadyCompleted, onSuccess }) => (
+        <VennMissionView
+          key={mission.id}
+          config={config}
+          mission={mission}
+          alreadyCompleted={alreadyCompleted}
+          onSuccess={onSuccess}
+        />
+      )}
+    </SimulatorMissionShell>
   );
 }
 
@@ -78,6 +51,12 @@ function VennMissionView({
   alreadyCompleted: boolean;
   onSuccess: () => void;
 }) {
+  const uid = useId().replace(/:/g, '');
+  const clipAId = `venn-clip-a-${uid}`;
+  const maskOnlyAId = `venn-mask-only-a-${uid}`;
+  const maskOnlyBId = `venn-mask-only-b-${uid}`;
+  const maskOutsideId = `venn-mask-outside-${uid}`;
+
   const [allocations, setAllocations] = useState<Record<string, VennRegion>>({});
   const [selectedRegions, setSelectedRegions] = useState<VennRegion[]>([]);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
@@ -97,6 +76,26 @@ function VennMissionView({
 
   const isHighlighted = (r: VennRegion) => selectedRegions.includes(r);
 
+  const elementsByRegion: Record<VennRegion, string[]> = {
+    so_A: [],
+    intersecao: [],
+    so_B: [],
+    fora: [],
+  };
+  if (mission.modo === 'alocar-elementos') {
+    for (const el of mission.elementos ?? []) {
+      const reg = allocations[el.texto];
+      if (reg) elementsByRegion[reg].push(el.texto);
+    }
+  }
+
+  const regionAnchor: Record<VennRegion, { x: number; y: number; color: string }> = {
+    so_A: { x: 100, y: 98, color: 'var(--sem-blue-text)' },
+    intersecao: { x: 170, y: 126, color: 'var(--sem-amber-text)' },
+    so_B: { x: 240, y: 98, color: 'var(--sem-green-text)' },
+    fora: { x: 34, y: 184, color: 'var(--text-primary)' },
+  };
+
   return (
     <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-4">
       <p className="text-sm text-[var(--text-secondary)] prose-66ch">{mission.enunciado}</p>
@@ -104,82 +103,115 @@ function VennMissionView({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
         {/* SVG Diagrama de Venn */}
         <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3">
-          <svg viewBox="0 0 320 200" className="w-full h-48" aria-label="Diagrama de Venn">
+          <svg viewBox="0 0 340 220" className="w-full h-52" aria-label="Diagrama de Venn">
+            <defs>
+              <clipPath id={clipAId}>
+                <circle cx="132" cy="112" r="62" />
+              </clipPath>
+              <mask id={maskOnlyAId}>
+                <rect x="0" y="0" width="340" height="220" fill="white" />
+                <circle cx="208" cy="112" r="62" fill="black" />
+              </mask>
+              <mask id={maskOnlyBId}>
+                <rect x="0" y="0" width="340" height="220" fill="white" />
+                <circle cx="132" cy="112" r="62" fill="black" />
+              </mask>
+              <mask id={maskOutsideId}>
+                <rect x="0" y="0" width="340" height="220" fill="white" />
+                <circle cx="132" cy="112" r="62" fill="black" />
+                <circle cx="208" cy="112" r="62" fill="black" />
+              </mask>
+            </defs>
+
+            {/* Fundo base do Universo */}
             <rect
               x="8"
               y="8"
-              width="304"
-              height="184"
+              width="324"
+              height="204"
               rx="10"
-              fill={isHighlighted('fora') ? 'var(--sem-amber-bg)' : 'var(--bg-surface)'}
+              fill="var(--bg-surface)"
               stroke={isHighlighted('fora') ? 'var(--sem-amber)' : 'var(--border-subtle)'}
               strokeWidth="1.5"
+            />
+
+            {/* Região Fora (U \ (A ∪ B)) com máscara real */}
+            <rect
+              x="8"
+              y="8"
+              width="324"
+              height="204"
+              rx="10"
+              mask={`url(#${maskOutsideId})`}
+              fill={isHighlighted('fora') ? 'rgba(245, 158, 11, 0.28)' : 'transparent'}
               className={mission.modo === 'destacar-operacao' ? 'cursor-pointer' : ''}
               onClick={() => {
                 if (mission.modo === 'destacar-operacao') toggleRegion('fora');
               }}
             />
-            <text x="18" y="26" fill="var(--text-muted)" fontSize="11" fontFamily="var(--font-mono)">
+
+            <text
+              x="18"
+              y="23"
+              fill="var(--text-muted)"
+              fontSize="11"
+              fontFamily="var(--font-mono)"
+              pointerEvents="none"
+            >
               Universo (U)
             </text>
 
-            {/* Conjunto A */}
+            {/* Rótulo A (acima do círculo A para dar respiro) */}
+            <text
+              x="18"
+              y="40"
+              textAnchor="start"
+              fill="var(--sem-blue-text)"
+              fontSize="10"
+              fontWeight="700"
+              fontFamily="var(--font-mono)"
+              pointerEvents="none"
+            >
+              {config.rotuloA}
+            </text>
+
+            {/* Só A (exclui A ∩ B via mask) */}
             <circle
-              cx="125"
-              cy="104"
+              cx="132"
+              cy="112"
               r="62"
-              fill={isHighlighted('so_A') ? 'var(--sem-blue-bg)' : 'rgba(59,130,246,0.08)'}
-              stroke="var(--sem-blue)"
-              strokeWidth="2"
+              mask={`url(#${maskOnlyAId})`}
+              fill={isHighlighted('so_A') ? 'rgba(59, 130, 246, 0.48)' : 'rgba(59,130,246,0.10)'}
               className={mission.modo === 'destacar-operacao' ? 'cursor-pointer' : ''}
               onClick={() => {
                 if (mission.modo === 'destacar-operacao') toggleRegion('so_A');
               }}
             />
-            <text
-              x="86"
-              y="56"
-              fill="var(--sem-blue-text)"
-              fontSize="12"
-              fontWeight="700"
-              fontFamily="var(--font-mono)"
-            >
-              {config.rotuloA}
-            </text>
 
-            {/* Conjunto B */}
+            {/* Só B (exclui A ∩ B via mask) */}
             <circle
-              cx="195"
-              cy="104"
+              cx="208"
+              cy="112"
               r="62"
-              fill={isHighlighted('so_B') ? 'var(--sem-green-bg)' : 'rgba(34,197,94,0.08)'}
-              stroke="var(--sem-green)"
-              strokeWidth="2"
+              mask={`url(#${maskOnlyBId})`}
+              fill={isHighlighted('so_B') ? 'rgba(34, 197, 94, 0.48)' : 'rgba(34,197,94,0.10)'}
               className={mission.modo === 'destacar-operacao' ? 'cursor-pointer' : ''}
               onClick={() => {
                 if (mission.modo === 'destacar-operacao') toggleRegion('so_B');
               }}
             />
-            <text
-              x="212"
-              y="56"
-              fill="var(--sem-green-text)"
-              fontSize="12"
-              fontWeight="700"
-              fontFamily="var(--font-mono)"
-            >
-              {config.rotuloB}
-            </text>
 
-            {/* Zona central interativa */}
-            <ellipse
-              cx="160"
-              cy="104"
-              rx="26"
-              ry="48"
-              fill={isHighlighted('intersecao') ? 'var(--sem-amber-bg)' : 'transparent'}
-              stroke={isHighlighted('intersecao') ? 'var(--sem-amber)' : 'transparent'}
-              strokeDasharray="3 3"
+            {/* Interseção A ∩ B (lente exata usando clipPath de A sobre B) */}
+            <circle
+              cx="208"
+              cy="112"
+              r="62"
+              clipPath={`url(#${clipAId})`}
+              fill={
+                isHighlighted('intersecao')
+                  ? 'rgba(245, 158, 11, 0.56)'
+                  : 'rgba(148, 163, 184, 0.08)'
+              }
               className={mission.modo === 'destacar-operacao' ? 'cursor-pointer' : ''}
               onClick={(e) => {
                 if (mission.modo === 'destacar-operacao') {
@@ -188,17 +220,95 @@ function VennMissionView({
                 }
               }}
             />
+
+            {/* Contornos dos conjuntos por cima */}
+            <circle
+              cx="132"
+              cy="112"
+              r="62"
+              fill="none"
+              stroke="var(--sem-blue)"
+              strokeWidth={isHighlighted('so_A') ? 3 : 2}
+              pointerEvents="none"
+            />
+            <circle
+              cx="208"
+              cy="112"
+              r="62"
+              fill="none"
+              stroke="var(--sem-green)"
+              strokeWidth={isHighlighted('so_B') ? 3 : 2}
+              pointerEvents="none"
+            />
+
             <text
-              x="160"
-              y="107"
+              x="170"
+              y="108"
               textAnchor="middle"
-              fill="var(--text-secondary)"
+              fill={isHighlighted('intersecao') ? 'var(--sem-amber-text)' : 'var(--text-secondary)'}
               fontSize="10"
+              fontWeight="700"
               fontFamily="var(--font-mono)"
               pointerEvents="none"
             >
               A∩B
             </text>
+
+            {/* Rótulo B (abaixo do círculo B para dar respiro) */}
+            <text
+              x="322"
+              y="201"
+              textAnchor="end"
+              fill="var(--sem-green-text)"
+              fontSize="10"
+              fontWeight="700"
+              fontFamily="var(--font-mono)"
+              pointerEvents="none"
+            >
+              {config.rotuloB}
+            </text>
+
+            {/* Badges dos elementos alocados no modo alocar-elementos */}
+            {mission.modo === 'alocar-elementos'
+              ? (['so_A', 'intersecao', 'so_B', 'fora'] as const).map((reg) => {
+                  const items = elementsByRegion[reg];
+                  const base = regionAnchor[reg];
+                  return items.map((label, idx) => {
+                    const textVal = label.length > 6 ? `${label.slice(0, 5)}…` : label;
+                    const badgeW = Math.max(22, textVal.length * 7 + 10);
+                    const offsetX =
+                      reg === 'fora' ? idx * (badgeW + 4) : ((idx % 2) - 0.5 * (items.length > 1 ? 1 : 0)) * (badgeW + 4);
+                    const offsetY = reg === 'fora' ? 0 : Math.floor(idx / 2) * 20;
+                    const cx = base.x + offsetX;
+                    const cy = base.y + offsetY;
+                    return (
+                      <g key={`${reg}-${label}`} pointerEvents="none">
+                        <rect
+                          x={cx - badgeW / 2}
+                          y={cy - 9}
+                          width={badgeW}
+                          height="18"
+                          rx="5"
+                          fill="var(--bg-elevated)"
+                          stroke={base.color}
+                          strokeWidth="1.2"
+                        />
+                        <text
+                          x={cx}
+                          y={cy + 3.5}
+                          textAnchor="middle"
+                          fontSize="10"
+                          fontWeight="700"
+                          fontFamily="var(--font-mono)"
+                          fill="var(--text-primary)"
+                        >
+                          {textVal}
+                        </text>
+                      </g>
+                    );
+                  });
+                })
+              : null}
           </svg>
         </div>
 
@@ -256,6 +366,11 @@ function VennMissionView({
                 </button>
               ))}
             </div>
+            <div className="text-xs text-[var(--text-muted)]">
+              {selectedRegions.length > 0
+                ? `Selecionadas: ${selectedRegions.map((r) => REGION_LABELS[r]).join(', ')}`
+                : 'Nenhuma região selecionada — clique em uma região e depois em "Validar Diagrama"'}
+            </div>
           </div>
         )}
       </div>
@@ -269,9 +384,8 @@ function VennMissionView({
           Validar Diagrama
         </button>
         {alreadyCompleted ? (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--sem-green-text)]">
-            <CheckCircle2 className="h-4 w-4" />
-            Missão concluída
+          <span className="text-xs font-medium text-[var(--sem-green-text)]">
+            ✓ Missão concluída
           </span>
         ) : null}
       </div>

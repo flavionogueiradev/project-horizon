@@ -32,18 +32,12 @@ export const DEFAULT_USER_SETTINGS: UserSettingsRecord = {
       se: 'Se eu abrir o VS Code para estudar C',
       entao: 'Abro o Project Horizon no 2º monitor com timer de 25 min',
     },
-    {
-      se: 'Se eu estiver cansado após a aula',
-      entao: 'Faço apenas um Arranque Rápido de 5 min na fila FSRS',
-    },
   ],
   metaSemanalTipo: 'dias',
   metaSemanalAlvo: 4,
   tetoRevisoesDia: 12,
   tetoNovosDia: 5,
   ultimoBackupEm: null,
-  lastVisitedRoute: '/licao/M0.1',
-  lastActiveLabel: 'M0.1 — Conjuntos sem trauma (∪, ∩, −, ∈, ⊆ e Venn)',
 };
 
 class HorizonDexieDB extends Dexie {
@@ -147,12 +141,6 @@ export class DexiePersistenceAdapter implements PersistencePort {
     return db.beecrowdProgress.toArray();
   }
 
-  async getBeecrowdProgress(
-    problemId: number,
-  ): Promise<BeecrowdProgressRecord | undefined> {
-    return db.beecrowdProgress.get(problemId);
-  }
-
   async saveBeecrowdProgress(record: BeecrowdProgressRecord): Promise<void> {
     await db.beecrowdProgress.put(record);
   }
@@ -163,18 +151,6 @@ export class DexiePersistenceAdapter implements PersistencePort {
       ...c,
       cardState: hydrateCardDates(c.cardState),
     }));
-  }
-
-  async upsertFsrsCards(cards: NewFsrsCardInput[]): Promise<void> {
-    if (cards.length === 0) return;
-    const now = new Date();
-    await db.transaction('rw', db.fsrsCards, async () => {
-      for (const item of cards) {
-        const existing = await db.fsrsCards.get(item.id);
-        const updated = upsertSingleHypercorrectionCard(existing, item, now);
-        await db.fsrsCards.put(updated);
-      }
-    });
   }
 
   async recordChallengeMistake(input: RecordMistakeInput): Promise<void> {
@@ -216,7 +192,8 @@ export class DexiePersistenceAdapter implements PersistencePort {
     cardId: string,
     rating: FsrsRatingNumber,
     now: Date = new Date(),
-  ): Promise<void> {
+  ): Promise<FsrsCardRecord | undefined> {
+    let savedCard: FsrsCardRecord | undefined;
     await db.transaction(
       'rw',
       db.fsrsCards,
@@ -232,6 +209,7 @@ export class DexiePersistenceAdapter implements PersistencePort {
           now,
         );
         await db.fsrsCards.put(updatedCard);
+        savedCard = updatedCard;
         await db.reviewLogs.add({
           cardId,
           rating,
@@ -249,6 +227,7 @@ export class DexiePersistenceAdapter implements PersistencePort {
         }
       },
     );
+    return savedCard;
   }
 
   async getAllReviewLogs(): Promise<ReviewLogRecord[]> {
@@ -257,10 +236,6 @@ export class DexiePersistenceAdapter implements PersistencePort {
 
   async getAllTraps(): Promise<TrapVaultRecord[]> {
     return db.trapsVault.toArray();
-  }
-
-  async saveTrap(trap: TrapVaultRecord): Promise<void> {
-    await db.trapsVault.put(trap);
   }
 
   async getAllStudySessions(): Promise<StudySessionRecord[]> {

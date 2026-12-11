@@ -32,9 +32,9 @@
       "tipo": "parsons",
       "tempoEstimadoMin": 4,
       "titulo": "Monte a decomposição de tempo sem cair no distrator",
-      "enunciado": "Ordene os blocos necessários para ler totalSeg e calcular horas, minutos e segundos. Cuidado: há 1 bloco armadilha que não deve ser usado!",
+      "enunciado": "Ordene os blocos atualizando 'totalSeg' em cascata para calcular horas, minutos e segundos. Cuidado: há 1 bloco armadilha que não deve ser usado!",
       "pedirNivelCerteza": false,
-      "feedbackErroComum": "Lembre da cascata: calcule horas com / 3600, extraia o resto com % 3600 e só então divida esse resto por 60.",
+      "feedbackErroComum": "Lembre da cascata estrita: leia totalSeg, calcule horas com / 3600, atualize totalSeg = totalSeg % 3600, extraia minutos com / 60 e por fim atualize totalSeg = totalSeg % 60.",
       "cardRevisaoGerado": {
         "frente": "Na conversão de segundos em horas:minutos:segundos, qual variável dividimos por 60 para achar os minutos?",
         "verso": "Dividimos o resto (totalSeg % 3600) por 60, e não o totalSeg original.",
@@ -55,28 +55,28 @@
           },
           {
             "id": "p3",
-            "codigo": "resto = totalSeg % 3600;",
+            "codigo": "totalSeg = totalSeg % 3600;",
             "indentacao": 0
           },
           {
             "id": "p4",
-            "codigo": "minutos = resto / 60;",
+            "codigo": "minutos = totalSeg / 60;",
             "indentacao": 0
           },
           {
             "id": "p5",
-            "codigo": "segundos = resto % 60;",
+            "codigo": "totalSeg = totalSeg % 60; // segundos restantes",
             "indentacao": 0
           },
           {
             "id": "p_trap",
-            "codigo": "minutos = totalSeg / 60;",
+            "codigo": "minutos = totalSeg % 3600;",
             "indentacao": 0,
             "distrator": true
           }
         ],
         "ordemCorretaIds": ["p1", "p2", "p3", "p4", "p5"],
-        "dicaOrdem": "Leia totalSeg, extraia horas e resto por 3600, depois use esse resto para minutos e segundos (deixe o distrator de fora)."
+        "dicaOrdem": "Leia totalSeg → calcule horas → sobrescreva totalSeg com % 3600 → calcule minutos → sobrescreva totalSeg com % 60."
       }
     },
     {
@@ -405,7 +405,7 @@
       },
       "payload": {
         "linguagem": "c",
-        "codigoComLacunas": "switch (ddd) {\n    {{c1}} 61: printf(\"Brasilia\\n\"); {{c2}};\n    case 34: printf(\"Uberlandia\\n\"); break;\n    {{c3}}: printf(\"DDD nao cadastrado\\n\"); break;\n}",
+        "codigoComLacunas": "switch (ddd) {\n    {{c1}} 61: printf(\"Brasilia\\n\"); {{c2}};\n    case 31: printf(\"Belo Horizonte\\n\"); break;\n    {{c3}}: printf(\"DDD nao cadastrado\\n\"); break;\n}",
         "lacunas": [
           { "id": "c1", "respostasAceitas": ["case"], "placeholder": "palavra", "dicaCurta": "Introduz uma opção exata no switch." },
           { "id": "c2", "respostasAceitas": ["break"], "placeholder": "palavra", "dicaCurta": "Freia o fall-through." },
@@ -586,7 +586,7 @@
       "tipo": "bug-hunt",
       "tempoEstimadoMin": 3,
       "titulo": "Caça ao Bug: Flag de primo não zerada entre casos (1165)",
-      "enunciado": "Neste loop externo do Beecrowd 1165, depois que aparece UM número não primo, todos os seguintes são ditos não primos! Encontre onde está o erro.",
+      "enunciado": "Neste loop externo do Beecrowd 1165, depois que aparece UM número não primo, todos os seguintes são ditos não primos! Clique na linha onde a flag 'ehPrimo' foi inicializada no lugar errado e escolha a correção.",
       "pedirNivelCerteza": true,
       "feedbackErroComum": "A flag 'ehPrimo = 1' precisa ser reiniciada DENTRO do laço externo para cada novo número x lido!",
       "cardRevisaoGerado": {
@@ -596,15 +596,15 @@
       },
       "payload": {
         "linguagem": "c",
-        "codigo": "int n, x, ehPrimo = 1;\nscanf(\"%d\", &n);\nwhile (n--) {\n    scanf(\"%d\", &x);\n    for (int d = 2; d * d <= x; d++) {\n        if (x % d == 0) ehPrimo = 0;\n    }\n    printf(\"%d %s\\n\", x, ehPrimo ? \"eh primo\" : \"nao eh primo\");\n}",
-        "linhaBug": 4,
+        "codigo": "int n, x;\nint ehPrimo = 1;\nscanf(\"%d\", &n);\nwhile (n--) {\n    scanf(\"%d\", &x);\n    for (int d = 2; d * d <= x; d++) {\n        if (x % d == 0) ehPrimo = 0;\n    }\n    printf(\"%d %s\\n\", x, ehPrimo ? \"eh primo\" : \"nao eh primo\");\n}",
+        "linhaBug": 2,
         "opcoesCorrecao": [
-          "scanf(\"%d\", &x); ehPrimo = (x > 1);",
-          "ehPrimo = 0; // fora do while",
-          "for (int d = 1; d <= x; d++)"
+          "Mover para dentro do while (logo após scanf): int ehPrimo = (x > 1);",
+          "Trocar para int ehPrimo = 0; fora do while",
+          "Alterar o for interno para começar em d = 1"
         ],
         "correcaoCorretaIndex": 0,
-        "avisoGccTraduzido": "Bug de estado persistente: ehPrimo fica preso em 0 após o 1º número composto!"
+        "avisoGccTraduzido": "Bug de estado persistente: 'ehPrimo = 1' fora do while mantém valor 0 após o 1º número composto!"
       }
     },
     {
@@ -651,8 +651,8 @@
         "linguagem": "c",
         "codigoComLacunas": "for (int i = 0; i < {{metade}}; i++) {\n    int aux = v[i];\n    v[i] = v[{{oposto}}];\n    v[{{oposto}}] = aux;\n}",
         "lacunas": [
-          { "id": "metade", "respostasAceitas": ["10"], "placeholder": "?", "dicaCurta": "Metade de 20 elementos." },
-          { "id": "oposto", "respostasAceitas": ["19 - i", "19-i"], "placeholder": "?", "dicaCurta": "Último índice (19) menos i." }
+          { "id": "metade", "respostasAceitas": ["10", "20 / 2", "20/2"], "placeholder": "?", "dicaCurta": "Metade de 20 elementos." },
+          { "id": "oposto", "respostasAceitas": ["19 - i", "19-i", "20 - 1 - i", "20-1-i"], "placeholder": "?", "dicaCurta": "Último índice (19) menos i." }
         ],
         "explicacaoCompleta": "Indo até i < 10 e trocando v[i] com v[19 - i], cada par troca uma única vez sem sair dos limites."
       }

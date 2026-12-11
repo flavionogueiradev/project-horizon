@@ -54,11 +54,26 @@ describe('keyboard & search utils', () => {
       tagName: 'DIV',
       getAttribute: (name: string) => (name === 'role' ? 'tab' : null),
     } as unknown as Element;
+    const fakeRadio = {
+      tagName: 'DIV',
+      getAttribute: (name: string) => (name === 'role' ? 'radio' : null),
+    } as unknown as Element;
+    const fakeCheckbox = {
+      tagName: 'DIV',
+      getAttribute: (name: string) => (name === 'role' ? 'checkbox' : null),
+    } as unknown as Element;
+    const fakeMenuitem = {
+      tagName: 'DIV',
+      getAttribute: (name: string) => (name === 'role' ? 'menuitem' : null),
+    } as unknown as Element;
 
     expect(isEditableElement(fakeInput)).toBe(true);
     expect(isEditableElement(fakeEditable)).toBe(true);
     expect(isInteractiveElement(fakeButton)).toBe(true);
     expect(isInteractiveElement(fakeTab)).toBe(true);
+    expect(isInteractiveElement(fakeRadio)).toBe(true);
+    expect(isInteractiveElement(fakeCheckbox)).toBe(true);
+    expect(isInteractiveElement(fakeMenuitem)).toBe(true);
 
     const spaceOnButton = {
       defaultPrevented: false,

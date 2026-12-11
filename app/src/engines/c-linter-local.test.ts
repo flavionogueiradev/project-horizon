@@ -65,4 +65,52 @@ describe('c-linter-local (10 regras determinísticas 0-tokens)', () => {
 
     expect(analyzeCommonCBugs(cleanCode)).toEqual([]);
   });
+
+  it('usa parser balanceado em if/while, aceita puts/putchar, agrupa float e suporta switch aninhado/inline', () => {
+    // if (x == 0) y = (a + b); NÃO é atribuição na condição
+    const balancedIf = 'if (x == 0) y = (a + b);\nprintf("ok\\n");';
+    expect(analyzeCommonCBugs(balancedIf)).toEqual([]);
+
+    // if ((x = 1) != 0) DEVE detectar atribuição na condição
+    const assignInsideNested = 'if ((x = 1) != 0) {\n  printf("ok\\n");\n}';
+    expect(
+      analyzeCommonCBugs(assignInsideNested).some((a) => a.ruleId === 'assignment-in-condition'),
+    ).toBe(true);
+
+    // switch com if { ... } interno + case inline com break vs sem break
+    const switchWithIf = [
+      'switch (op) {',
+      '  case 1: x = 1;',
+      '  case 2:',
+      '    if (x > 0) {',
+      '      y = 2;',
+      '    }',
+      '    break;',
+      '  case 3: z = 3; break;',
+      '  default: z = 0; break;',
+      '}',
+    ].join('\n');
+    const switchAlerts = analyzeCommonCBugs(switchWithIf);
+    expect(switchAlerts.filter((a) => a.ruleId === 'switch-missing-break')).toHaveLength(1);
+    expect(switchAlerts[0].line).toBe(2);
+
+    // sqrt(d) com guarda na variável d e puts/putchar('\n')
+    const sqrtAndPuts = [
+      'double d = 9.0;',
+      'if (d >= 0) {',
+      '  printf("%.2lf", sqrt(d));',
+      "  putchar('\\n');",
+      '}',
+      'puts("fim");',
+    ].join('\n');
+    expect(analyzeCommonCBugs(sqrtAndPuts)).toEqual([]);
+
+    // Múltiplas linhas com float agrupadas em 1 alerta resumo
+    const multiFloat = 'float a = 1.0;\nfloat b = 2.0;\nfloat c = 3.0;\nprintf("ok\\n");';
+    const floatAlerts = analyzeCommonCBugs(multiFloat);
+    expect(floatAlerts).toHaveLength(1);
+    expect(floatAlerts[0].ruleId).toBe('float-precision-risk');
+    expect(floatAlerts[0].line).toBe(1);
+    expect(floatAlerts[0].title).toContain('3 linhas');
+  });
 });

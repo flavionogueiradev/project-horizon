@@ -317,6 +317,8 @@ export const LogicCircuitMissionSchema = z.object({
   portaFixa: LogicGateTypeSchema.optional(),
   entradaAFixa: z.boolean().optional(),
   entradaBFixa: z.boolean().optional(),
+  entradaAInicial: z.boolean().optional(),
+  entradaBInicial: z.boolean().optional(),
   portaAlvo: LogicGateTypeSchema.optional(),
   entradaAAlvo: z.boolean().optional(),
   entradaBAlvo: z.boolean().optional(),
@@ -469,7 +471,7 @@ export type ModuloClockConfig = z.infer<typeof ModuloClockConfigSchema>;
 export const WebFlowMiniConfigSchema = z.object({
   id: z.string().min(1),
   motor: z.literal('web-flow-mini'),
-  variante: z.enum(['http-cycle', 'dom-events', 'semantic-form']),
+  variante: z.enum(['http-cycle', 'dom-events', 'semantic-form', 'vocab-monitoria']),
   missoes: z
     .array(
       z.object({

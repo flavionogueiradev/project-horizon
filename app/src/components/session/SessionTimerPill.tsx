@@ -20,21 +20,26 @@ export function SessionTimerPill() {
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!open) return;
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(false);
+      }
     }
     function onClickOutside(e: MouseEvent) {
       if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     }
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKeyDown, true);
     window.addEventListener('mousedown', onClickOutside);
     return () => {
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('mousedown', onClickOutside);
     };
-  }, []);
+  }, [open]);
 
   const currentMeta = SESSION_MODES[mode];
   const isBreak = phase === 'break';
@@ -45,7 +50,7 @@ export function SessionTimerPill() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         title="Timer de sessão (Alt+T para iniciar/pausar)"
-        className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium tabular-nums transition-colors ${
+        className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-2 sm:px-2.5 text-xs font-medium tabular-nums transition-colors ${
           isBreak
             ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
             : running
@@ -55,12 +60,18 @@ export function SessionTimerPill() {
       >
         {isBreak ? <Coffee className="h-3.5 w-3.5" /> : <Timer className="h-3.5 w-3.5" />}
         <span>
-          {isBreak ? 'Pausa' : currentMeta.shortLabel} {formatClock(secondsLeft)}
+          <span className="hidden min-[480px]:inline">
+            {isBreak ? 'Pausa' : currentMeta.shortLabel}{' '}
+          </span>
+          {formatClock(secondsLeft)}
         </span>
       </button>
 
       {open ? (
         <div
+          role="dialog"
+          aria-label="Opções do timer de sessão"
+          data-modal-open="true"
           className="absolute right-0 mt-2 w-64 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-3 z-50"
           style={{ boxShadow: '0 12px 32px rgba(0,0,0,0.45)' }}
         >

@@ -1,7 +1,15 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeftRight, CheckCircle2, Globe, MousePointerClick, Tag } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  BookOpenCheck,
+  CheckCircle2,
+  Globe,
+  MousePointerClick,
+  Tag,
+} from 'lucide-react';
 import { evaluateWebFlowMission, type WebFlowMission } from '../../engines/widgets/engine.ts';
 import type { WebFlowMiniConfig } from '../../schemas/challenge.schema.ts';
+import { SimulatorMissionShell } from './SimulatorMissionShell.tsx';
 
 interface WebFlowMiniWidgetProps {
   config: WebFlowMiniConfig;
@@ -29,6 +37,12 @@ const DISTRACTORS_BY_VARIANT: Record<WebFlowMiniConfig['variante'], string[]> = 
     '<article> para conteúdo independente com sentido próprio',
     'Atributo alt descritivo em <img>',
   ],
+  'vocab-monitoria': [
+    'Edge Case (Caso de Borda): entrada extrema/limite que revela falhas ocultas',
+    'Integer Division -> aplicar Type Casting explícito com (double) antes do operando',
+    'Syntax Error acontece antes da execução; Logic Error gera resultado errado',
+    'Off-by-one Error: erro de 1 unidade no limite do laço (< vs <=)',
+  ],
 };
 
 export function WebFlowMiniWidget({
@@ -36,50 +50,23 @@ export function WebFlowMiniWidget({
   completedMissionIds,
   onCompleteMission,
 }: WebFlowMiniWidgetProps) {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const mission = config.missoes[activeIdx] ?? config.missoes[0];
-
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
-        <div className="text-xs font-medium text-[var(--text-secondary)]">
-          Missão {activeIdx + 1} de {config.missoes.length}:{' '}
-          <span className="text-[var(--text-primary)]">{mission.titulo}</span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {config.missoes.map((m, i) => {
-            const done = completedMissionIds.includes(m.id);
-            const active = i === activeIdx;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => setActiveIdx(i)}
-                className={`inline-flex items-center gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors ${
-                  active
-                    ? 'border-[var(--sem-blue)] bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
-                    : done
-                      ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-secondary)]'
-                }`}
-              >
-                {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : null}
-                <span>Missão {i + 1}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <WebFlowMissionView
-        key={mission.id}
-        variante={config.variante}
-        mission={mission}
-        allMissions={config.missoes}
-        alreadyCompleted={completedMissionIds.includes(mission.id)}
-        onSuccess={() => onCompleteMission(mission.id)}
-      />
-    </div>
+    <SimulatorMissionShell
+      missions={config.missoes}
+      completedMissionIds={completedMissionIds}
+      onCompleteMission={onCompleteMission}
+    >
+      {({ mission, alreadyCompleted, onSuccess }) => (
+        <WebFlowMissionView
+          key={mission.id}
+          variante={config.variante}
+          mission={mission}
+          allMissions={config.missoes}
+          alreadyCompleted={alreadyCompleted}
+          onSuccess={onSuccess}
+        />
+      )}
+    </SimulatorMissionShell>
   );
 }
 
@@ -126,6 +113,8 @@ function WebFlowMissionView({
             <Globe className="h-4 w-4" />
           ) : variante === 'dom-events' ? (
             <MousePointerClick className="h-4 w-4" />
+          ) : variante === 'vocab-monitoria' ? (
+            <BookOpenCheck className="h-4 w-4" />
           ) : (
             <Tag className="h-4 w-4" />
           )}
@@ -134,13 +123,15 @@ function WebFlowMissionView({
               ? 'Navegador (Cliente)'
               : variante === 'dom-events'
                 ? 'Evento do Usuário'
-                : 'Estrutura HTML5'}
+                : variante === 'vocab-monitoria'
+                  ? 'Diagnóstico de Monitoria'
+                  : 'Estrutura HTML5'}
           </span>
         </div>
 
-        <ArrowLeftRight className="h-4 w-4 text-[var(--text-muted)]" />
+        <ArrowLeftRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
 
-        <div className="rounded border border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] px-3 py-2 text-[var(--sem-green-text)]">
+        <div className="min-w-0 max-w-full break-words rounded border border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] px-3 py-2 text-[var(--sem-green-text)]">
           {selected || 'Selecione a etapa/regra correta abaixo'}
         </div>
       </div>

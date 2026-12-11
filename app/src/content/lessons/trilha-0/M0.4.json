@@ -113,8 +113,8 @@
       },
       {
         "id": "M0.4-base-2",
-        "frente": "Quais operadores em C correspondem diretamente às portas AND, OR e NOT?",
-        "verso": "AND = &&, OR = || e NOT = !.",
+        "frente": "Qual a regra de saída das portas elétricas AND, OR e NOT?",
+        "verso": "AND só dá 1 quando todas as entradas são 1; OR dá 1 se pelo menos uma entrada for 1; NOT inverte a entrada única (0 ↔ 1).",
         "tagTipo": "conceito"
       }
     ]
