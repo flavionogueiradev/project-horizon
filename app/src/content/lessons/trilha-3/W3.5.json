@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 30,
   "objetivoPratico": "Alinhar cards com flex-direction, justify-content, align-items e gap adaptando o Painel SI ao celular.",
   "ganchoCuriosidade": "Flexbox resolve 90% dos alinhamentos que antes exigiam gambiarras em CSS.",
+  "niveis": {
+    "crianca": "Flexbox é uma prateleira mágica: você diz \"coloque os itens em fila\", \"centralize\", \"espalhe\" — e ela arruma sozinha. Se a tela fica pequena (celular), você pode mandar a fila virar uma pilha. Media query é a regra \"se a tela for menor que tal tamanho, faça assim\".",
+    "prova": "display: flex vai no elemento pai (container). flex-direction define o eixo principal (row ou column). justify-content alinha no eixo principal (flex-start, center, space-between…); align-items alinha no eixo transversal. gap dá espaço entre os itens; flex-wrap: wrap deixa quebrar linha. Grid organiza linhas e colunas: grid-template-columns: repeat(3, 1fr). Responsividade: unidades relativas (rem, %) e @media (max-width: 600px) { … }.",
+    "pro": "Flexbox é unidimensional (uma linha ou uma coluna por vez); Grid é bidimensional (linhas e colunas juntas). Truque de profissional: grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) cria cards responsivos sem nenhuma media query. E pense mobile-first: escreva o CSS do celular primeiro e use min-width nas media queries para ir acrescentando o layout das telas maiores."
+  },
+  "falaApresentacao": "Para o layout usei Flexbox, que organiza os itens ao longo de um eixo principal, com justify-content, e de um eixo transversal, com align-items. Para estruturas em linhas e colunas usei o CSS Grid. A responsividade foi feita com unidades relativas, como rem e porcentagem, e com media queries, que aplicam estilos diferentes conforme a largura da tela.",
   "termosChave": [
     {
       "pt": "Eixo Principal vs. Transversal",
@@ -83,7 +89,7 @@
     "pontosChaveMonitoria": [
       "justify-content atua no eixo principal (horizontal em row, vertical em column); align-items atua no eixo cruzado.",
       "display: flex vai no elemento PAI; gap define o respiro entre filhos sem margem extra nas pontas.",
-      "Preferir rem/% + flex-wrap + @media (max-width: ...) garante responsividade no 2º monitor e celular."
+      "Preferir rem/% + flex-wrap + @media (max-width: ...) faz a página caber bem no monitor e no celular (responsividade)."
     ],
     "checklistDominio": [
       {

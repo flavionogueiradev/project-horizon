@@ -1,0 +1,183 @@
+{
+  "id": "AR6.3",
+  "trilha": "arsenal",
+  "sprint": null,
+  "titulo": "Números que mentem: overflow, long long e double",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Prever quando um int estoura, escolher long long com %lld e comparar números reais com tolerância (EPS) em vez de ==.",
+  "ganchoCuriosidade": "Em 1996 o foguete Ariane 5 explodiu cerca de 40 segundos após o lançamento porque um número não coube na variável. No juiz o estrago é menor, mas o \"Resposta errada\" é o mesmo.",
+  "niveis": {
+    "crianca": "Um hodômetro de carro antigo só tem 6 dígitos: depois de 999999 km ele volta para 000000. O int é assim: só cabe até 2.147.483.647; passou disso, \"dá a volta\" e vira um número negativo esquisito. E números com vírgula são como medir com uma régua meio torta: 0,1 + 0,2 não dá exatamente 0,3.",
+    "prova": "int (32 bits) vai de −2.147.483.648 a 2.147.483.647; long long (64 bits) vai até cerca de 9,2·10^18 e usa %lld. Overflow de inteiro com sinal é comportamento indefinido em C. A conta é feita no tipo dos operandos: int * int estoura mesmo guardando em long long; force com (long long) a * b. double tem uns 15 dígitos significativos e não representa 0,1 exatamente: compare com fabs(a − b) < 1e-9.",
+    "pro": "Truques de quem já levou WA: 1) 2^31 ≈ 2,1·10^9 e 2^63 ≈ 9,2·10^18; se n chega a 10^5, n² = 10^10 já não cabe em int. 2) Para mostrar, printf com %.2f arredonda; para decidir num if, use EPS. 3) Evite float: tem só uns 7 dígitos. 4) Dinheiro? Trabalhe em centavos com inteiros: 19,99 vira 1999."
+  },
+  "falaApresentacao": "O overflow ocorre quando o resultado de uma operação excede a faixa do tipo: o int de 32 bits vai até cerca de 2,1 bilhões. Em C, o overflow de inteiro com sinal é comportamento indefinido, por isso usamos long long, de 64 bits, e convertemos os operandos antes da multiplicação. Já os números de ponto flutuante têm precisão limitada, então comparamos valores reais com uma tolerância, o épsilon, em vez do operador de igualdade.",
+  "termosChave": [
+    {
+      "pt": "Estouro de inteiro",
+      "en": "Integer overflow",
+      "definicaoCurta": "O resultado não cabe no tipo e \"dá a volta\" (em C, com sinal, é comportamento indefinido)."
+    },
+    {
+      "pt": "Comportamento indefinido",
+      "en": "Undefined behavior",
+      "definicaoCurta": "O padrão do C não garante nada: pode dar lixo, travar ou \"funcionar\" por acaso."
+    },
+    {
+      "pt": "Épsilon",
+      "en": "Epsilon tolerance",
+      "definicaoCurta": "Margem pequena (ex.: 1e-9) para comparar double: fabs(a − b) < EPS."
+    },
+    {
+      "pt": "Conversão explícita",
+      "en": "Type cast",
+      "definicaoCurta": "(long long) a força a conta em 64 bits antes de multiplicar."
+    }
+  ],
+  "analogia": {
+    "titulo": "O hodômetro que dá a volta",
+    "texto": "Um hodômetro de 6 dígitos volta a 000000 depois de 999999. O int faz parecido: passou de 2.147.483.647, o valor dá a volta para os negativos. A solução é trocar por um hodômetro maior: o long long.",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Tipos numéricos no gcc",
+        "colunas": [
+          "Tipo",
+          "Faixa / precisão",
+          "printf / scanf"
+        ],
+        "linhas": [
+          [
+            "int",
+            "−2.147.483.648 a 2.147.483.647",
+            "%d"
+          ],
+          [
+            "long long",
+            "≈ ±9,2·10^18",
+            "%lld"
+          ],
+          [
+            "unsigned int",
+            "0 a 4.294.967.295",
+            "%u"
+          ],
+          [
+            "double",
+            "≈ 15 dígitos significativos",
+            "%lf no scanf, %f no printf"
+          ],
+          [
+            "float",
+            "≈ 7 dígitos (evite)",
+            "%f"
+          ]
+        ]
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Onde o (long long) entra",
+        "esquerda": {
+          "rotulo": "Tarde demais",
+          "simbolo": "long long r = a * b;",
+          "definicao": "a e b são int: a multiplicação estoura ANTES de ir para r.",
+          "exemplo": "a = b = 100000 → lixo"
+        },
+        "direita": {
+          "rotulo": "Na hora certa",
+          "simbolo": "long long r = (long long) a * b;",
+          "definicao": "Converte antes: a conta inteira é feita em 64 bits.",
+          "exemplo": "a = b = 100000 → 10000000000"
+        }
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "double guarda números em binário, e 0,1 em binário é uma dízima infinita (como 1/3 em decimal). Por isso 0.1 + 0.2 == 0.3 dá falso em C.",
+          "Regra: para decidir, compare com tolerância, if (fabs(a - b) < 1e-9). Para mostrar, printf com %.2f já arredonda certinho."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-AR6.3",
+    "missoesObrigatorias": 1
+  },
+  "predictDesafioId": "D6.3-predict-double",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Total sem estouro e comparação segura de reais",
+      "linguagem": "c",
+      "codigoOuExpressao": "#include <math.h>\n#define EPS 1e-9\n\nlong long total = 0;\nint n, x;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {\n    scanf(\"%d\", &x);\n    total += x;\n}\ndouble media = (double) total / n;\nif (fabs(media - 7.0) < EPS) printf(\"Media exatamente 7\\n\");\nprintf(\"%.2f\\n\", media);",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "EPS: a tolerância para comparar double."
+        },
+        {
+          "linha": 4,
+          "explicacao": "total é long long: somar 10^5 números de até 10^9 passa de 2·10^9."
+        },
+        {
+          "linha": 11,
+          "explicacao": "(double) total / n: converte antes de dividir, senão a divisão é inteira."
+        },
+        {
+          "linha": 12,
+          "explicacao": "Nunca media == 7.0: compare a distância com EPS."
+        },
+        {
+          "linha": 13,
+          "explicacao": "Para mostrar, %.2f já arredonda."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D6.3-faded-longlong"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [
+      1021
+    ],
+    "beecrowdReforco": [
+      1014
+    ],
+    "desafiosProprios": [
+      "D6.3-bug-cast-tarde"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique por que long long r = a * b; pode dar errado mesmo com r sendo long long, e como corrigir.",
+    "pontosChaveMonitoria": [
+      "A conta é feita no tipo dos operandos: int * int estoura antes de virar long long.",
+      "Corrija convertendo um operando antes: (long long) a * b, e imprima com %lld.",
+      "Para comparar double use tolerância: fabs(a - b) < 1e-9, nunca ==."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-ar63-faixa",
+        "titulo": "Sei os limites de cor",
+        "criterio": "Sei que int vai até ~2,1·10^9 e long long até ~9,2·10^18, e estimo se a resposta cabe."
+      },
+      {
+        "id": "chk-ar63-eps",
+        "titulo": "Comparo double com EPS",
+        "criterio": "Uso fabs(a - b) < EPS em vez de == para números reais."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "AR6.3-base-1",
+        "frente": "Qual o maior valor de um int de 32 bits?",
+        "verso": "2.147.483.647 (≈ 2,1·10^9). Passou disso: overflow.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "AR6.3-base-2",
+        "frente": "Por que 0.1 + 0.2 == 0.3 é falso em C?",
+        "verso": "double guarda em binário e 0,1 não tem representação exata. Compare com fabs(a - b) < EPS.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

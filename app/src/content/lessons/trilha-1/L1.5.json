@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 30,
   "objetivoPratico": "Negar expressões com ∧, ∨ e → usando De Morgan e reconhecer que p → q equivale a ¬q → ¬p.",
   "ganchoCuriosidade": "A negação de 'Se estudo, então passo' NÃO é 'Se não estudo, não passo' — essa pegadinha cai em toda prova.",
+  "niveis": {
+    "crianca": "Promessa: \"se fizer sol, vou à praia\". Como provar que a pessoa mentiu? Só de um jeito: fez sol E ela não foi. Isso é negar uma promessa. E De Morgan é a regra do NÃO que entra nos parênteses: \"não (chocolate e bala)\" quer dizer \"sem chocolate ou sem bala\". O NÃO entra e troca o E pelo OU.",
+    "prova": "Leis de De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q e ¬(p ∨ q) ≡ ¬p ∧ ¬q. Negação do condicional: ¬(p → q) ≡ p ∧ ¬q (mantém p, nega q). Contrapositiva: p → q ≡ ¬q → ¬p (inverte e nega). Cuidado: a recíproca (q → p) e a inversa (¬p → ¬q) NÃO são equivalentes a p → q. Também vale: p → q ≡ ¬p ∨ q.",
+    "pro": "De Morgan é ferramenta diária de quem programa: !(a && b) é o mesmo que !a || !b. Exemplo real: \"repita enquanto a nota NÃO for válida\", com válida = (n >= 0 && n <= 10), vira while (n < 0 || n > 10) — e explica por que usar && na validação é o erro clássico. Quando um if ficar confuso, aplique De Morgan no papel antes de codar."
+  },
+  "falaApresentacao": "As Leis de De Morgan dizem que a negação de uma conjunção é a disjunção das negações, e a negação de uma disjunção é a conjunção das negações. A negação do condicional p implica q é p e não q. E a contrapositiva, não q implica não p, é equivalente ao condicional original, enquanto a recíproca não é.",
   "termosChave": [
     {
       "pt": "Leis de De Morgan",

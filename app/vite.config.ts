@@ -1,9 +1,17 @@
+import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { horizonLocalApi } from './server/local-api.ts';
 
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
+export default defineConfig(({ mode }) => ({
+  plugins: [
+    react(),
+    tailwindcss(),
+    // API local (gcc + proxy NVIDIA). A chave vem de NVIDIA_API_KEY (ambiente, .env.local ou
+    // variável de usuário do Windows) e fica só no servidor — nunca vai para o bundle do navegador.
+    horizonLocalApi({ nvidiaKeyFromEnvFile: loadEnv(mode, process.cwd(), 'NVIDIA_').NVIDIA_API_KEY }),
+  ],
   build: {
     rollupOptions: {
       output: {
@@ -37,6 +45,6 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'server/**/*.test.ts'],
   },
-});
+}));

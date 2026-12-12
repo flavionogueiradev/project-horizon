@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Negar afirmações com Todo (∀) e Existe (∃) usando contraexemplos concretos sem trocar pelo oposto extremo.",
   "ganchoCuriosidade": "Para provar que 'Todo número primo é ímpar' é falso, basta um único contraexemplo: o 2.",
+  "niveis": {
+    "crianca": "\"Todo aluno da sala tem celular.\" Para provar que é mentira, você não precisa mostrar que ninguém tem: basta achar UM aluno sem celular. E \"existe alguém de cabelo azul\" só é mentira se ninguém, ninguém mesmo, tiver cabelo azul.",
+    "prova": "∀x P(x): \"para todo x, P(x)\". ∃x P(x): \"existe pelo menos um x tal que P(x)\". Negações: ¬∀x P(x) ≡ ∃x ¬P(x) (\"existe um que não\") e ¬∃x P(x) ≡ ∀x ¬P(x) (\"nenhum\"). Um único contraexemplo derruba uma afirmação universal. Pegadinha: a negação de \"todos passaram\" é \"algum não passou\", e não \"ninguém passou\".",
+    "pro": "Quantificador é laço disfarçado. ∀ é um for que procura contraexemplo: começa com tudoOk = 1 e, ao achar um elemento que falha, zera e para (break). ∃ é um for que procura exemplo: começa com achou = 0 e vira 1 no primeiro sucesso. Isso transforma questões de lógica em código de busca — é exatamente o padrão \"bandeira\" (flag) que você usa em C."
+  },
+  "falaApresentacao": "O quantificador universal afirma que uma propriedade vale para todos os elementos de um domínio, e o existencial afirma que vale para pelo menos um. Para negar um universal, troco por um existencial com a propriedade negada: existe pelo menos um que não satisfaz. Por isso um único contraexemplo basta para refutar uma afirmação universal.",
   "termosChave": [
     {
       "pt": "Quantificador Universal (∀)",

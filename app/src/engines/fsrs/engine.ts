@@ -35,6 +35,22 @@ export interface DailyQueueResult {
   totalNew: number;
   gentleRecoveryActive: boolean;
   hiddenBacklogCount: number;
+  /** Cards criados hoje (lição ou erro de hoje): entram na fila amanhã. */
+  novosDeHoje: number;
+}
+
+/** Meia-noite do dia seguinte, no horário local. */
+function startOfNextDay(now: Date): Date {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+}
+
+/**
+ * O app conta em dias, não em minutos: quem lembrou só revê o card em outro dia.
+ * Quem errou continua com o card para hoje.
+ */
+function scheduleByDay(due: Date, rating: FsrsRatingNumber, now: Date): Date {
+  const amanha = startOfNextDay(now);
+  return rating !== 1 && due < amanha ? amanha : due;
 }
 
 export function toLocalDayKey(date: Date): string {
@@ -98,10 +114,11 @@ export function upsertSingleHypercorrectionCard(
   }
 
   const hydrated = hydrateCardDates(existing.cardState);
-  const nextCardState: Card = {
-    ...hydrated,
-    due: now,
-  };
+  // Errou de novo: volta amanhã, sem esperar o intervalo antigo. Card nunca revisado guarda a data
+  // de criação em `due`, e a fila já só o mostra no dia seguinte.
+  const nuncaRevisado = hydrated.state === State.New && hydrated.reps === 0;
+  const due = nuncaRevisado ? now : startOfNextDay(now);
+  const nextCardState: Card = { ...hydrated, due };
 
   return {
     ...existing,
@@ -109,7 +126,7 @@ export function upsertSingleHypercorrectionCard(
     verso: input.verso,
     explicacaoExtra: input.explicacaoExtra ?? existing.explicacaoExtra,
     altaPrioridade: existing.altaPrioridade || input.altaPrioridade || false,
-    dueAt: now.toISOString(),
+    dueAt: due.toISOString(),
     cardState: nextCardState,
   };
 }
@@ -123,19 +140,16 @@ export function getCardRetrievability(card: FsrsCardRecord, now: Date = new Date
   return typeof value === 'number' && !Number.isNaN(value) ? value : 1;
 }
 
+/** Distância em dias do calendário: às 23h, "amanhã" é amanhã, não "1 h". */
 export function formatIntervalPt(from: Date, to: Date): string {
-  const diffMs = Math.max(0, to.getTime() - from.getTime());
-  const diffMin = Math.round(diffMs / 60000);
-  if (diffMin < 60) {
-    return `${Math.max(1, diffMin)} min`;
+  const inicio = new Date(from.getFullYear(), from.getMonth(), from.getDate()).getTime();
+  const fim = new Date(to.getFullYear(), to.getMonth(), to.getDate()).getTime();
+  const diffDays = Math.round((fim - inicio) / 86_400_000);
+  if (diffDays <= 0) {
+    return 'hoje';
   }
-  const diffHours = Math.round(diffMin / 60);
-  if (diffHours < 24) {
-    return `${diffHours} h`;
-  }
-  const diffDays = Math.round(diffHours / 24);
   if (diffDays === 1) {
-    return '1 dia';
+    return 'amanhã';
   }
   if (diffDays < 30) {
     return `${diffDays} dias`;
@@ -159,12 +173,12 @@ export function getSchedulingPreviews(
   ];
 
   return items.map((item) => {
-    const nextCard = outcomes[item.grade].card;
+    const nextDue = scheduleByDay(outcomes[item.grade].card.due, item.rating, now);
     return {
       rating: item.rating,
       label: item.label,
-      intervalLabel: formatIntervalPt(now, nextCard.due),
-      nextDue: nextCard.due,
+      intervalLabel: formatIntervalPt(now, nextDue),
+      nextDue,
     };
   });
 }
@@ -180,7 +194,7 @@ export function reviewFsrsCard(
   const recuperabilidadeAntes = getCardRetrievability(card, now);
   const hydrated = hydrateCardDates(card.cardState);
   const result = FSRS_ENGINE.next(hydrated, now, toTsFsrsGrade(rating));
-  const nextState = result.card;
+  const nextState: Card = { ...result.card, due: scheduleByDay(result.card.due, rating, now) };
 
   return {
     recuperabilidadeAntes,
@@ -204,6 +218,7 @@ function interleaveByTrail(cards: FsrsCardRecord[]): FsrsCardRecord[] {
     'web-1',
     'projetos-comunicacao',
     'portugues',
+    'arsenal',
   ];
 
   for (const t of orderedKeys) {
@@ -247,6 +262,8 @@ export function buildDailyQueue(
     forceGentleRecovery?: boolean;
     filterTrilha?: TrailId;
     reviewLogs?: ReviewLogRecord[];
+    /** Só quando o aluno pede: revisar no mesmo dia o que acabou de ver fixa menos. */
+    incluirNovosDeHoje?: boolean;
   },
 ): DailyQueueResult {
   const filtered = options?.filterTrilha
@@ -306,12 +323,17 @@ export function buildDailyQueue(
 
   const dueReviews: FsrsCardRecord[] = [];
   const newCards: FsrsCardRecord[] = [];
+  const tomorrow = startOfNextDay(now);
+  let novosDeHoje = 0;
 
   for (const card of filtered) {
     const hydrated = hydrateCardDates(card.cardState);
     if (hydrated.state === State.New && hydrated.reps === 0) {
-      newCards.push(card);
-    } else if (hydrated.due.getTime() <= now.getTime()) {
+      const criadoHoje = toLocalDayKey(hydrated.due) === todayKey;
+      if (criadoHoje) novosDeHoje++;
+      if (!criadoHoje || options?.incluirNovosDeHoje) newCards.push(card);
+    } else if (hydrated.due < tomorrow) {
+      // Vale o dia, não a hora: card revisado às 20h já aparece de manhã no dia marcado.
       dueReviews.push(card);
     }
   }
@@ -361,6 +383,7 @@ export function buildDailyQueue(
       totalNew: newCards.length,
       gentleRecoveryActive: true,
       hiddenBacklogCount: Math.max(0, dueReviews.length + newCards.length - queue.length),
+      novosDeHoje,
     };
   }
 
@@ -377,6 +400,7 @@ export function buildDailyQueue(
     totalNew: newCards.length,
     gentleRecoveryActive: false,
     hiddenBacklogCount: Math.max(0, dueReviews.length + newCards.length - queue.length),
+    novosDeHoje,
   };
 }
 

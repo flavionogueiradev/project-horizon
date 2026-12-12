@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Escrever condicionais compostos com &&, || e == sem cair na armadilha silenciosa de if (x = 0).",
   "ganchoCuriosidade": "No Beecrowd 1036 (Bhaskara), calcular sqrt(delta) antes de testar delta < 0 derruba o programa.",
+  "niveis": {
+    "crianca": "O if é um porteiro: \"se a condição for verdade, entra\". O else é a outra porta. && quer dizer E (as duas coisas), || quer dizer OU (pelo menos uma) e ! quer dizer NÃO. E cuidado com o sinal de igual: um só (=) GUARDA um valor na caixa; dois (==) PERGUNTA se é igual.",
+    "prova": "Estrutura condicional: if (condição) { … } else if (outra) { … } else { … }. Em C, 0 é falso e qualquer valor diferente de 0 é verdadeiro. Relacionais: ==, !=, <, <=, >, >=. Lógicos: && (E), || (OU), ! (NÃO). Erro clássico: if (x = 0) atribui 0 e nunca entra. Curto-circuito: em a && b, se a é falso, b nem é avaliado — útil para proteger contas: if (a != 0 && b / a > 2).",
+    "pro": "O curto-circuito é uma trava de segurança: if (i < n && v[i] > 0) nunca lê v[n], porque se i < n for falso a segunda parte não roda — inverter a ordem pode travar o programa. E o gcc com -Wall avisa \"suggest parentheses around assignment used as truth value\" quando você escreve if (x = 0). Ler os warnings encontra esse bug antes do primeiro teste."
+  },
+  "falaApresentacao": "Uso a estrutura condicional if, else if e else para executar blocos diferentes conforme uma condição. Em C, zero é falso e qualquer valor diferente de zero é verdadeiro. Combino condições com os operadores lógicos E, OU e NÃO e tomo cuidado para não confundir a atribuição, um sinal de igual, com a comparação de igualdade, dois sinais. A avaliação em curto-circuito me permite proteger operações, como uma divisão por zero.",
   "termosChave": [
     {
       "pt": "Atribuição vs. Igualdade",

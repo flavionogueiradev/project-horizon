@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Nunca separar sujeito e verbo com vírgula e usar vírgula no vocativo, no aposto, em listas e antes de \"mas\".",
   "ganchoCuriosidade": "A vírgula entre sujeito e verbo é o erro de pontuação mais comum em trabalhos de faculdade.",
+  "niveis": {
+    "crianca": "A vírgula é uma pausa curtinha, mas ela não pode separar quem faz a ação da ação. \"O aluno, estudou\" está errado, porque separa o aluno do que ele fez. Use vírgula para chamar alguém (\"Pedro, venha aqui\"), para explicar algo (\"Ana, minha colega, chegou\") e em listas (\"pão, leite e café\").",
+    "prova": "Regra de ouro: não se separa por vírgula o sujeito do verbo, nem o verbo do complemento (objeto direto ou indireto). Usa-se vírgula para: isolar o vocativo (\"Professor, posso entrar?\"); isolar o aposto explicativo (\"O gcc, compilador de C, avisou\"); separar itens de uma enumeração (\"C, HTML e CSS\"); antes de conjunções adversativas (mas, porém, contudo); e para marcar adjuntos adverbiais deslocados (\"No sábado, estudei\").",
+    "pro": "Vírgula muda sentido como parêntese muda conta: \"Não, espere\" ≠ \"Não espere\". E sujeito longo engana: \"Os alunos que estudaram com antecedência, passaram\" está errado — a vírgula separa o sujeito do verbo. Teste rápido: reduza o sujeito a uma palavra (\"Eles passaram\"); se a vírgula não cabe ali, também não cabe na frase longa."
+  },
+  "falaApresentacao": "Na pontuação, sigo a regra de nunca separar com vírgula o sujeito do verbo nem o verbo de seus complementos. Uso a vírgula para isolar o vocativo e o aposto explicativo, para separar os elementos de uma enumeração, antes de conjunções adversativas como \"mas\" e \"porém\" e para marcar adjuntos adverbiais deslocados.",
   "termosChave": [
     {
       "pt": "Vocativo",

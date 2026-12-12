@@ -1,0 +1,174 @@
+{
+  "id": "AR6.11",
+  "trilha": "arsenal",
+  "sprint": null,
+  "titulo": "Bits na mão: &, |, ^, << e >> e truques de uma linha",
+  "tempoEstimadoMin": 30,
+  "objetivoPratico": "Usar operadores bit a bit para testar paridade, ligar e ler bits, multiplicar por potências de 2 e percorrer todos os subconjuntos.",
+  "ganchoCuriosidade": "x & 1 diz se um número é ímpar sem dividir, e (x & (x − 1)) == 0 diz se ele é potência de 2. Truques de uma linha que aparecem em entrevista de emprego.",
+  "niveis": {
+    "crianca": "Um número guardado no computador é uma fileira de lâmpadas acesas (1) e apagadas (0). Os operadores de bits mexem direto nas lâmpadas: & vê quais estão acesas nas duas fileiras, | acende se estiver acesa em qualquer uma, e << empurra todas uma casa para a esquerda (o número dobra).",
+    "prova": "Operadores bit a bit em C: & (E), | (OU), ^ (OU exclusivo), ~ (NÃO), << (desloca à esquerda) e >> (à direita). Usos: x & 1 vale 1 se x é ímpar; x << k multiplica por 2^k; x >> k divide por 2^k (para x ≥ 0); x | (1 << k) liga o bit k; x & ~(1 << k) desliga; (x >> k) & 1 lê o bit k. Não confunda & (bit a bit) com && (lógico).",
+    "pro": "Truques: (x & (x − 1)) == 0 testa potência de 2 (para x > 0); x & (x − 1) apaga o bit 1 mais à direita; a ^ a = 0, então o XOR de todo o vetor acha o único número sem par. Para percorrer os subconjuntos de n itens: for (mask = 0; mask < (1 << n); mask++), e o item i está dentro se (mask >> i) & 1. Cuidado com a precedência: == é avaliado antes de &, então use parênteses."
+  },
+  "falaApresentacao": "Os operadores bit a bit atuam diretamente na representação binária dos inteiros. O E bit a bit permite testar bits, como verificar a paridade com x E 1; o OU liga bits; o OU exclusivo inverte bits e tem a propriedade de que um valor combinado com ele mesmo resulta em zero; e os deslocamentos multiplicam ou dividem por potências de dois. Com máscaras de bits também representamos subconjuntos de forma compacta.",
+  "termosChave": [
+    {
+      "pt": "Operador bit a bit",
+      "en": "Bitwise operator",
+      "definicaoCurta": "&, |, ^, ~, << e >>: agem em cada bit do número."
+    },
+    {
+      "pt": "Máscara de bits",
+      "en": "Bitmask",
+      "definicaoCurta": "Inteiro usado como conjunto de interruptores: o bit i ligado = item i escolhido."
+    },
+    {
+      "pt": "Deslocamento",
+      "en": "Bit shift",
+      "definicaoCurta": "x << k multiplica por 2^k; x >> k divide por 2^k (x ≥ 0)."
+    },
+    {
+      "pt": "OU exclusivo",
+      "en": "XOR",
+      "definicaoCurta": "a ^ b liga o bit onde a e b diferem; a ^ a = 0."
+    }
+  ],
+  "analogia": {
+    "titulo": "Fileira de lâmpadas",
+    "texto": "13 em binário é 1101: lâmpadas 8, 4 e 1 acesas. & compara duas fileiras e deixa acesa só onde as duas estão; | acende onde qualquer uma está; << empurra tudo para a esquerda, dobrando o valor.",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Truques de uma linha",
+        "colunas": [
+          "Quero",
+          "Código",
+          "Exemplo"
+        ],
+        "linhas": [
+          [
+            "x é ímpar?",
+            "x & 1",
+            "13 & 1 = 1"
+          ],
+          [
+            "Multiplicar por 8",
+            "x << 3",
+            "5 << 3 = 40"
+          ],
+          [
+            "Dividir por 4 (x ≥ 0)",
+            "x >> 2",
+            "13 >> 2 = 3"
+          ],
+          [
+            "Ler o bit k",
+            "(x >> k) & 1",
+            "(13 >> 1) & 1 = 0"
+          ],
+          [
+            "Ligar o bit k",
+            "x | (1 << k)",
+            "13 | 2 = 15"
+          ],
+          [
+            "É potência de 2? (x > 0)",
+            "(x & (x - 1)) == 0",
+            "8 & 7 = 0"
+          ]
+        ]
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "& × &&",
+        "esquerda": {
+          "rotulo": "& (bit a bit)",
+          "simbolo": "6 & 3",
+          "definicao": "Faz E em cada bit: 110 & 011 = 010.",
+          "exemplo": "Resultado 2"
+        },
+        "direita": {
+          "rotulo": "&& (lógico)",
+          "simbolo": "6 && 3",
+          "definicao": "Verdadeiro se os DOIS valores forem diferentes de zero.",
+          "exemplo": "Resultado 1"
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-AR6.11",
+    "missoesObrigatorias": 1
+  },
+  "predictDesafioId": "D6.11-predict-xor",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Todos os subconjuntos: quantos somam 10?",
+      "linguagem": "c",
+      "codigoOuExpressao": "int v[4] = {3, 5, 2, 8}, n = 4, alvo = 10, formas = 0;\nfor (int mask = 0; mask < (1 << n); mask++) {\n    int soma = 0;\n    for (int i = 0; i < n; i++) {\n        if ((mask >> i) & 1) soma += v[i];\n    }\n    if (soma == alvo) formas++;\n}\nprintf(\"%d\\n\", formas);",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "1 << n = 2^n máscaras; cada uma é um subconjunto (n = 4 → 16)."
+        },
+        {
+          "linha": 5,
+          "explicacao": "O bit i ligado na máscara = o item i está no subconjunto."
+        },
+        {
+          "linha": 7,
+          "explicacao": "Custo O(2^n · n): ótimo até n ≈ 20."
+        },
+        {
+          "linha": 9,
+          "explicacao": "Aqui: {3, 5, 2} e {2, 8} somam 10 → imprime 2."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D6.11-faded-subconjuntos"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D6.11-bug-precedencia"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique como x & 1 diz se um número é ímpar e como uma máscara de bits representa um subconjunto.",
+    "pontosChaveMonitoria": [
+      "x & 1 vale 1 quando o último bit é 1, ou seja, quando x é ímpar.",
+      "x << k multiplica por 2^k e x >> k divide por 2^k (para x ≥ 0).",
+      "Uma máscara de n bits representa um subconjunto: o bit i ligado significa que o item i está dentro; há 2^n máscaras.",
+      "Use parênteses: == é avaliado antes de &."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-ar611-ops",
+        "titulo": "Operadores de bits",
+        "criterio": "Uso &, |, ^, << e >> para testar, ligar e ler bits."
+      },
+      {
+        "id": "chk-ar611-mask",
+        "titulo": "Subconjuntos por máscara",
+        "criterio": "Percorro todos os subconjuntos de até 20 itens com mask de 0 a (1 << n) − 1."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "AR6.11-base-1",
+        "frente": "Como saber se x é ímpar usando bits?",
+        "verso": "x & 1 vale 1 se x é ímpar (o último bit está ligado).",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "AR6.11-base-2",
+        "frente": "Quantos subconjuntos têm n itens e como percorrê-los?",
+        "verso": "2^n: for (mask = 0; mask < (1 << n); mask++).",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

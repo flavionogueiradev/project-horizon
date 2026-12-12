@@ -21,6 +21,8 @@ export type MemoryHealthStatus = 'fresco' | 'pedindo_revisao' | 'esfriando' | 's
 export interface TrailDomainMetric {
   trilha: TrailId;
   tituloCurto: string;
+  /** Trilha além da grade (Arsenal): aparece no mapa, mas não pesa no termômetro. */
+  extra: boolean;
   licoesConcluidas: number;
   totalLicoes: number;
   praticasConcluidas: number;
@@ -234,6 +236,7 @@ export function computeDomainMetrics(params: {
     return {
       trilha: trail.id,
       tituloCurto: trail.tituloCurto,
+      extra: trail.extra === true,
       licoesConcluidas,
       totalLicoes: trail.totalLicoes,
       praticasConcluidas: Math.min(totalPraticas, praticasValidadas),
@@ -268,9 +271,12 @@ export function computeDomainMetrics(params: {
   const armadilhasEmTreino = params.trapsVault.filter((t) => t.status === 'ativa').length;
 
   // Termômetro "Pronto para Monitoria": Lógica (35%) + Alg C (35%) + Autoexplicações (15%) + Vocabulário PT/EN real (15%)
-  const totalLicoesSistema = params.trails.reduce((acc, t) => acc + t.totalLicoes, 0);
+  // (só as trilhas da grade; as extras não podem baixar a nota de quem ainda não chegou nelas)
+  const trilhasDaGrade = params.trails.filter((t) => !t.extra);
+  const licoesDaGrade = new Set(trilhasDaGrade.flatMap((t) => t.licoesIds));
+  const totalLicoesSistema = trilhasDaGrade.reduce((acc, t) => acc + t.totalLicoes, 0);
   const autoexplicacoesConcluidas = params.lessonProgress.filter(
-    (lp) => lp.autoexplicacaoTexto.trim().length >= 10,
+    (lp) => licoesDaGrade.has(lp.lessonId) && lp.autoexplicacaoTexto.trim().length >= 10,
   ).length;
 
   const domLogica = trilhas.find((t) => t.trilha === 'logica-aplicada')?.dominioPct ?? 0;

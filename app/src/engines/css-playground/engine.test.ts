@@ -5,6 +5,7 @@ import {
   evaluateBoxModelMission,
   evaluateFlexboxMission,
   generateCleanCssSnippet,
+  type FlexboxState,
 } from './engine.ts';
 
 describe('Motor css-playground', () => {
@@ -41,6 +42,29 @@ describe('Motor css-playground', () => {
     expect(mBorder.contentWidth).toBe(156);
     expect(mBorder.overflowPx).toBe(0);
     expect(evaluateBoxModelMission(fixed, mission).ok).toBe(true);
+  });
+
+  it('o aviso de erro descreve o efeito, sem dizer o valor que falta', () => {
+    const alvo = {
+      flexDirection: 'column' as const,
+      justifyContent: 'space-between' as const,
+      alignItems: 'center' as const,
+      flexWrap: 'wrap' as const,
+    };
+    let estado: FlexboxState = {
+      flexDirection: 'row',
+      justifyContent: 'flex-start',
+      alignItems: 'stretch',
+      flexWrap: 'nowrap',
+      gapPx: 8,
+    };
+    for (const propriedade of ['flexDirection', 'justifyContent', 'alignItems', 'flexWrap'] as const) {
+      const { ok, feedback } = evaluateFlexboxMission(estado, alvo);
+      expect(ok).toBe(false);
+      expect(feedback).not.toMatch(new RegExp(`(^|[\\s"'(])${alvo[propriedade]}\\b`));
+      estado = { ...estado, [propriedade]: alvo[propriedade] };
+    }
+    expect(evaluateFlexboxMission(estado, alvo).ok).toBe(true);
   });
 
   it('valida Flexbox e gera snippet CSS limpo', () => {

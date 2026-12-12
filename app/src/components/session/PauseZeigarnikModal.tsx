@@ -13,7 +13,7 @@ export function PauseZeigarnikModal() {
     <Modal
       open={pauseModalOpen}
       onClose={closePauseModal}
-      title="Pausa saudável & Gancho de Retomada"
+      title="Pausa e gancho de retomada"
       maxWidth="sm"
     >
       <div className="space-y-3">
@@ -37,7 +37,7 @@ export function PauseZeigarnikModal() {
               htmlFor="zeigarnik-hook-input"
               className="block text-xs font-medium text-[var(--text-primary)]"
             >
-              Gancho Zeigarnik — Qual é o próximo micro-passo quando você voltar?
+              Qual é o próximo passo quando você voltar?
             </label>
             <input
               id="zeigarnik-hook-input"
@@ -55,7 +55,7 @@ export function PauseZeigarnikModal() {
               Cancelar
             </Button>
             <Button variant="success" size="sm" type="submit">
-              Salvar Gancho & Iniciar Pausa ({breakMin} min)
+              Salvar e pausar ({breakMin} min)
             </Button>
           </div>
         </form>

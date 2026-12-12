@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 30,
   "objetivoPratico": "Ler, medir e comparar textos em C usando vetor de char, o terminador \\0 e as funções de string.h.",
   "ganchoCuriosidade": "Em C não existe tipo string: texto é um vetor de char que termina num caractere invisível, o \\0. E == não compara textos!",
+  "niveis": {
+    "crianca": "Em C, uma palavra é um trem de vagões, cada vagão com uma letra. No fim sempre tem um vagão vazio especial (o \\0) que avisa: \"o trem acaba aqui\". Por isso a palavra \"oi\" precisa de 3 vagões: o, i e o vagão do fim.",
+    "prova": "Em C não existe tipo string: string é um vetor de char terminado pelo caractere nulo '\\0'. char nome[20] guarda até 19 letras + '\\0'. scanf(\"%s\", nome) lê uma palavra (sem &, pois o nome do vetor já é um endereço); fgets(nome, 20, stdin) lê a linha inteira, incluindo o '\\n'. Funções da string.h: strlen (tamanho, sem contar o \\0), strcmp (compara; 0 = iguais), strcpy (copia). Nunca compare strings com ==.",
+    "pro": "Por que == não funciona? Porque o nome do vetor vira o endereço da primeira letra; a == b compara se são o mesmo endereço, não o mesmo texto. Outra: strlen percorre a string até achar o \\0 (custo O(n)), então for (i = 0; i < strlen(s); i++) é O(n²) — guarde o tamanho numa variável. E scanf(\"%s\") sem limite pode estourar o vetor: prefira scanf(\"%19s\", nome) ou fgets."
+  },
+  "falaApresentacao": "Em C, uma string é um vetor de caracteres terminado pelo caractere nulo, a barra zero, que marca o fim do texto; por isso reservo uma posição a mais no vetor. Para ler uma linha inteira uso fgets, para medir o tamanho uso strlen e para comparar textos uso strcmp, porque o operador de igualdade compararia endereços de memória, e não o conteúdo.",
   "termosChave": [
     {
       "pt": "String em C",

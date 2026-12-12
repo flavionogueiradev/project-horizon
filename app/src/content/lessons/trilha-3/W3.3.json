@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Construir formulários com label ligado por for/id e tabelas com thead/tbody no Painel Pessoal SI.",
   "ganchoCuriosidade": "Um formulário sem label ligado ao id quebra acessibilidade e reduz a usabilidade no toque/clique.",
+  "niveis": {
+    "crianca": "Um formulário é uma ficha de cadastro. Cada caixinha de digitar (input) precisa de uma etiqueta (label) grudada nela, dizendo o que escrever. Se a etiqueta estiver solta, quem usa leitor de tela não sabe o que é a caixinha. E tabela serve para dados em linhas e colunas, como uma grade de horários.",
+    "prova": "<form> agrupa os campos. <label for=\"email\"> se liga ao <input id=\"email\"> pelo mesmo valor de for e id (clicar no label foca o campo). Tipos úteis: text, email, number, password, date, checkbox e radio. required torna o campo obrigatório. placeholder não substitui label. Tabelas: <table> com <thead> (cabeçalho, células <th scope=\"col\">) e <tbody> (dados, células <td>); cada linha é um <tr>.",
+    "pro": "O tipo certo de input é validação de graça: type=\"email\" já recusa texto sem @ e, no celular, abre o teclado certo. Mas validação no navegador é conforto, não segurança — qualquer um abre o F12 e apaga o required; por isso o servidor sempre valida de novo. E nunca use tabela para montar o layout da página: tabela é para dados tabulares; layout é trabalho do CSS (Flexbox e Grid)."
+  },
+  "falaApresentacao": "No formulário, associei cada label ao seu input usando o atributo for igual ao id do campo, o que garante acessibilidade, porque o leitor de tela anuncia o rótulo correto. Usei os tipos de input adequados, como email e number, para ter validação nativa. Nas tabelas de dados, separei o cabeçalho, com thead e th, do corpo, com tbody e td.",
   "termosChave": [
     {
       "pt": "Vínculo label[for] ↔ input[id]",

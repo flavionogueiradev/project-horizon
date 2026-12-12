@@ -75,7 +75,7 @@ export function ParsonsView({
     if (evalRes.correto) {
       await onSuccess(nextAttempts, false);
     } else {
-      await onMistake('Ordem ou bloco distrator no Parsons', false);
+      await onMistake('Montou fora de ordem ou usou um bloco intruso', false);
     }
   }
 

@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 30,
   "objetivoPratico": "Rastrear contadores e acumuladores em laços for usando Teste de Mesa e testar ímpares negativos com % 2 != 0.",
   "ganchoCuriosidade": "Em C, -5 % 2 vale -1 e não 1! Quem escreve i % 2 == 1 erra o Beecrowd 1071 com negativos.",
+  "niveis": {
+    "crianca": "O for é um \"faça N vezes\". O contador é um dedo que você levanta a cada coisa contada (1, 2, 3…). O acumulador é um cofrinho onde você joga moedas de valores diferentes. E o teste de mesa é brincar de computador no papel: anotar o valor de cada variável a cada volta do laço.",
+    "prova": "for (inicialização; condição; incremento) { corpo }: a inicialização roda 1 vez; a condição é testada antes de cada volta; o incremento roda no fim de cada volta. Contador: cont = 0; … cont++. Acumulador: soma = 0; … soma += x. Ambos são inicializados antes do laço. Teste de mesa (rastreio): tabela com uma coluna por variável e uma linha por iteração. Ímpar seguro em C: x % 2 != 0 (funciona com negativos).",
+    "pro": "O erro \"um a mais\" (off-by-one) é o bug nº 1 do mundo: para repetir N vezes, escolha um padrão e nunca misture — for (i = 0; i < n; i++) ou for (i = 1; i <= n; i++). Otimização que pouca gente faz: tirar do laço o que não muda lá dentro. Calcular strlen(s) uma única vez antes do for, em vez de a cada volta, transforma um código O(n²) em O(n)."
+  },
+  "falaApresentacao": "O laço for é uma estrutura de repetição com inicialização, condição de parada e incremento. Uso um contador para contar ocorrências e um acumulador para somar valores, sempre inicializados antes do laço. Para validar a lógica, faço o teste de mesa, rastreando o valor de cada variável a cada iteração.",
   "termosChave": [
     {
       "pt": "Contador vs. Acumulador",

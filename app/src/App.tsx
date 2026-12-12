@@ -15,11 +15,20 @@ const BeecrowdListPage = lazy(() =>
 const DomainPage = lazy(() =>
   import('./pages/DomainPage.tsx').then((m) => ({ default: m.DomainPage })),
 );
+const GlossaryPage = lazy(() =>
+  import('./pages/GlossaryPage.tsx').then((m) => ({ default: m.GlossaryPage })),
+);
 const HomePage = lazy(() =>
   import('./pages/HomePage.tsx').then((m) => ({ default: m.HomePage })),
 );
+const LabPage = lazy(() =>
+  import('./pages/LabPage.tsx').then((m) => ({ default: m.LabPage })),
+);
 const LessonPage = lazy(() =>
   import('./pages/LessonPage.tsx').then((m) => ({ default: m.LessonPage })),
+);
+const MethodPage = lazy(() =>
+  import('./pages/MethodPage.tsx').then((m) => ({ default: m.MethodPage })),
 );
 const ReviewPage = lazy(() =>
   import('./pages/ReviewPage.tsx').then((m) => ({ default: m.ReviewPage })),
@@ -29,6 +38,9 @@ const SettingsPage = lazy(() =>
 );
 const SprintBossPage = lazy(() =>
   import('./pages/SprintBossPage.tsx').then((m) => ({ default: m.SprintBossPage })),
+);
+const TrainingPage = lazy(() =>
+  import('./pages/TrainingPage.tsx').then((m) => ({ default: m.TrainingPage })),
 );
 const TrailsPage = lazy(() =>
   import('./pages/TrailsPage.tsx').then((m) => ({ default: m.TrailsPage })),
@@ -98,7 +110,11 @@ export function App() {
                   <Route path="/sprint/:sprintId/boss" element={<SprintBossPage />} />
                   <Route path="/beecrowd" element={<BeecrowdListPage />} />
                   <Route path="/beecrowd/:id" element={<BeecrowdDetailPage />} />
+                  <Route path="/lab" element={<LabPage />} />
+                  <Route path="/treino" element={<TrainingPage />} />
                   <Route path="/revisao" element={<ReviewPage />} />
+                  <Route path="/glossario" element={<GlossaryPage />} />
+                  <Route path="/metodo" element={<MethodPage />} />
                   <Route path="/dominio" element={<DomainPage />} />
                   <Route path="/config" element={<SettingsPage />} />
                   <Route path="*" element={<Navigate to="/" replace />} />

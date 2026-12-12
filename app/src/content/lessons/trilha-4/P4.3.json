@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 15,
   "objetivoPratico": "Escrever um README claro com objetivo, print/passos e colocar o Painel Pessoal SI no ar no GitHub Pages.",
   "ganchoCuriosidade": "Um projeto publicado com link vivo e README objetivo vale mais que dez repositórios sem descrição.",
+  "niveis": {
+    "crianca": "O README é a placa e a vitrine da sua loja: diz o que o projeto faz, mostra uma foto e explica como usar. Sem ele, ninguém entra. O GitHub Pages é um jeito grátis de colocar seu site no ar com um link que você pode mandar para qualquer pessoa.",
+    "prova": "README.md é o arquivo de documentação exibido na página do repositório, escrito em Markdown (# título, ## subtítulo, - lista, **negrito**, [link](url), ![imagem](caminho)). Conteúdo mínimo: objetivo em uma frase, link da demonstração, print, tecnologias usadas e como executar. O GitHub Pages hospeda sites estáticos (HTML, CSS e JS) e procura o index.html na raiz. Atenção: caminhos diferenciam maiúsculas de minúsculas.",
+    "pro": "Professor e recrutador olham um repositório por menos de um minuto: um GIF curto do projeto funcionando no topo do README vale mais que três parágrafos. E o GitHub Pages roda em servidor Linux, onde Style.css e style.css são arquivos diferentes — no Windows funciona, publicado quebra. Use sempre nomes de arquivo minúsculos, sem espaço e sem acento."
+  },
+  "falaApresentacao": "Documentei o projeto num README em Markdown, com o objetivo, o link da demonstração, as tecnologias utilizadas e as instruções de execução. O site foi publicado no GitHub Pages, que faz hospedagem estática a partir do index.html na raiz do repositório. Padronizei os nomes de arquivo em minúsculas, porque o servidor diferencia maiúsculas de minúsculas.",
   "termosChave": [
     {
       "pt": "Documentação de Entrada (README)",

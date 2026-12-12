@@ -17,8 +17,8 @@ import type { FsrsCardRecord } from '../storage/persistence-port.ts';
 import { LoadingState } from '../components/ui/LoadingState.tsx';
 
 const ORIGIN_LABEL: Record<string, string> = {
-  base: 'Card-Base da Lição',
-  hipercorrecao: 'Hipercorreção (Erro)',
+  base: 'Ideia da lição',
+  hipercorrecao: 'Erro que você cometeu',
   autoexplicacao: 'Autoexplicação',
   vocabulario: 'Vocabulário PT ↔ EN',
 };
@@ -28,13 +28,16 @@ export function ReviewPage() {
   const [searchParams] = useSearchParams();
   const filterTrilha = (searchParams.get('trilha') as TrailId | null) ?? undefined;
   const forceGentle = searchParams.get('modo') === 'recuperacao';
+  // Pedido explícito do aluno (ex.: revisar os erros do Chefão na hora).
+  const incluirNovosDeHoje = searchParams.get('modo') === 'hoje';
 
   const [sessionQueue, setSessionQueue] = useState<FsrsCardRecord[]>([]);
   const [sessionMeta, setSessionMeta] = useState<{
     initialTotal: number;
     gentleRecoveryActive: boolean;
     hiddenBacklogCount: number;
-  }>({ initialTotal: 0, gentleRecoveryActive: false, hiddenBacklogCount: 0 });
+    novosDeHoje: number;
+  }>({ initialTotal: 0, gentleRecoveryActive: false, hiddenBacklogCount: 0, novosDeHoje: 0 });
   const [initializedKey, setInitializedKey] = useState<string | null>(null);
 
   const [revealed, setRevealed] = useState(false);
@@ -43,7 +46,7 @@ export function ReviewPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const isSubmittingRef = useRef(false);
 
-  const filterKey = `${filterTrilha ?? 'all'}:${forceGentle ? 'gentle' : 'normal'}`;
+  const filterKey = `${filterTrilha ?? 'all'}:${forceGentle ? 'gentle' : incluirNovosDeHoje ? 'hoje' : 'normal'}`;
 
   // Congelar a fila inicial da sessão quando carregar ou quando o filtro mudar
   useEffect(() => {
@@ -54,6 +57,7 @@ export function ReviewPage() {
       forceGentleRecovery: forceGentle,
       filterTrilha,
       reviewLogs: snapshot.reviewLogs,
+      incluirNovosDeHoje,
     });
 
     setSessionQueue(daily.queue);
@@ -61,6 +65,7 @@ export function ReviewPage() {
       initialTotal: daily.queue.length,
       gentleRecoveryActive: daily.gentleRecoveryActive,
       hiddenBacklogCount: daily.hiddenBacklogCount,
+      novosDeHoje: daily.novosDeHoje,
     });
     setCompletedCount(0);
     setRequeuedCount(0);
@@ -75,6 +80,7 @@ export function ReviewPage() {
     snapshot.reviewLogs,
     forceGentle,
     filterTrilha,
+    incluirNovosDeHoje,
   ]);
 
   const currentCard = sessionQueue[0] ?? null;
@@ -144,7 +150,7 @@ export function ReviewPage() {
 
   if (loading || initializedKey !== filterKey) {
     return (
-      <LoadingState label="Carregando fila de revisão FSRS..." />
+      <LoadingState label="Carregando sua revisão..." />
     );
   }
 
@@ -153,12 +159,12 @@ export function ReviewPage() {
     return (
       <EmptyState
         icon={<RotateCw className="h-5 w-5" />}
-        title="Sua fila de Revisão Espaçada (FSRS) ainda está vazia"
-        description="Para evitar revisões sem contexto, os cards são destravados ao concluir uma micro-lição ou ao registrar erros nos desafios."
+        title="Sua Revisão ainda está vazia"
+        description="Os cards aparecem quando você conclui uma lição ou erra um desafio. Cada um volta no dia certo para você não esquecer."
         action={
           <>
             <ButtonLink to={`/licao/${firstLesson}`} variant="primary">
-              Ir para Micro-lição {firstLesson}
+              Ir para a lição {firstLesson}
             </ButtonLink>
             <ButtonLink to="/trilhas" variant="secondary">
               Ver Mapa de Sprints
@@ -170,6 +176,7 @@ export function ReviewPage() {
   }
 
   if (!currentCard) {
+    const novosAmanha = incluirNovosDeHoje ? 0 : sessionMeta.novosDeHoje;
     return (
       <Card padding="lg" className="border-[var(--sem-green-border)] space-y-4">
         {filterTrilha ? (
@@ -187,16 +194,21 @@ export function ReviewPage() {
           <CheckCircle2 className="h-6 w-6" />
           <h1 className="text-xl font-bold text-[var(--text-primary)]">
             {completedCount > 0
-              ? 'Sessão FSRS concluída por hoje!'
-              : 'Nenhum card vencido na fila neste momento'}
+              ? 'Revisão de hoje concluída!'
+              : 'Nada para revisar agora'}
           </h1>
         </div>
         <p className="text-sm text-[var(--text-secondary)] prose-66ch">
           {completedCount > 0
-            ? `Você concluiu ${completedCount} card(s) hoje${
-                requeuedCount > 0 ? ` (com ${requeuedCount} reforço(s) reaprendido(s) na sessão)` : ''
-              }. Os próximos intervalos já foram agendados para manter 90% de retenção.`
-            : 'Seus cards já estão dentro do intervalo ideal de memória ou atingiram o teto diário anti-burnout.'}
+            ? `${completedCount} ${completedCount === 1 ? 'card revisado' : 'cards revisados'}${
+                requeuedCount > 0
+                  ? `, repetindo até acertar (${requeuedCount} ${requeuedCount === 1 ? 'vez' : 'vezes'})`
+                  : ''
+              }. Cada um já tem o próximo dia marcado.`
+            : 'Seus cards ainda estão frescos na memória, ou você já chegou ao limite de revisões do dia.'}
+          {novosAmanha > 0
+            ? ` ${novosAmanha === 1 ? 'O card novo de hoje entra' : `Os ${novosAmanha} cards novos de hoje entram`} na fila amanhã: revisar no dia seguinte fixa mais do que agora.`
+            : ''}
         </p>
         <div className="flex flex-wrap gap-2.5">
           {filterTrilha ? (
@@ -205,12 +217,18 @@ export function ReviewPage() {
             </ButtonLink>
           ) : (
             <ButtonLink to="/" variant="primary">
-              Voltar para a Home
+              Voltar ao roteiro de hoje
             </ButtonLink>
           )}
-          <ButtonLink to="/dominio" variant="secondary">
-            Ver Painel de Domínio
-          </ButtonLink>
+          {novosAmanha > 0 ? (
+            <ButtonLink to="/revisao?modo=hoje" variant="secondary">
+              Revisar os de hoje mesmo assim
+            </ButtonLink>
+          ) : (
+            <ButtonLink to="/dominio" variant="secondary">
+              Ver Domínio Real
+            </ButtonLink>
+          )}
         </div>
       </Card>
     );
@@ -237,8 +255,7 @@ export function ReviewPage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-xs text-[var(--text-secondary)] tabular-nums">
           Card <strong className="text-[var(--text-primary)]">{currentPosition}</strong> de{' '}
-          <strong className="text-[var(--text-primary)]">{totalSessionTarget}</strong> • Fila
-          Intercalada ({sessionQueue.length} restante{sessionQueue.length === 1 ? '' : 's'})
+          <strong className="text-[var(--text-primary)]">{totalSessionTarget}</strong>
         </div>
         <div className="w-40">
           <ProgressBar value={progressPct} tone="green" size="sm" />
@@ -249,9 +266,8 @@ export function ReviewPage() {
         <div className="flex items-start gap-2.5 rounded-[var(--radius-md)] border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-4 py-3 text-xs text-[var(--text-primary)]">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--sem-blue-text)]" />
           <span>
-            <strong>Modo Recuperação Gentil ativo:</strong> selecionamos apenas os{' '}
-            {sessionMeta.initialTotal} cards mais críticos de hoje (
-            {sessionMeta.hiddenBacklogCount} restantes foram suavizados para os próximos dias).
+            <strong>Acumulou, e tudo bem.</strong> Hoje só os {sessionMeta.initialTotal} cards mais
+            importantes. Os outros {sessionMeta.hiddenBacklogCount} ficam para os próximos dias.
           </span>
         </div>
       ) : null}
@@ -277,7 +293,7 @@ export function ReviewPage() {
         {!revealed ? (
           <div className="mt-6 border-t border-[var(--border-subtle)] pt-4 flex items-center justify-between gap-3">
             <span className="text-xs text-[var(--text-muted)]">
-              Tente lembrar mentalmente antes de virar (Atalho: Space ou Enter)
+              Tente lembrar antes de virar. Atalho: barra de espaço.
             </span>
             <Button
               variant="primary"
@@ -285,7 +301,7 @@ export function ReviewPage() {
               leftIcon={<RotateCw className="h-3.5 w-3.5" />}
               onClick={() => setRevealed(true)}
             >
-              Mostrar Resposta
+              Mostrar resposta
             </Button>
           </div>
         ) : (
@@ -306,7 +322,7 @@ export function ReviewPage() {
 
             <div>
               <div className="mb-2 text-xs text-[var(--text-secondary)]">
-                Como foi lembrar disso? (Atalhos 1 a 4 — [1] Errei volta para o fim desta sessão)
+                Como foi lembrar? Seja sincero: é isso que acerta o próximo dia. Atalhos: teclas 1 a 4.
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {previews.map((p) => {
@@ -331,7 +347,7 @@ export function ReviewPage() {
                         [{p.rating}] {p.label}
                       </div>
                       <div className="mt-0.5 font-mono text-2xs text-[var(--text-muted)]">
-                        {p.rating === 1 ? 'volta nesta sessão' : p.intervalLabel}
+                        {p.rating === 1 ? 'volta já, no fim' : p.intervalLabel}
                       </div>
                     </button>
                   );

@@ -17,5 +17,5 @@
     "noFallthroughCasesInSwitch": true,
     "resolveJsonModule": true
   },
-  "include": ["vite.config.ts", "scripts", "src/schemas", "src/engines/truth-table/parser.ts"]
+  "include": ["vite.config.ts", "server", "scripts", "src/schemas", "src/engines/truth-table/parser.ts"]
 }

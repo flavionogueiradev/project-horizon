@@ -58,9 +58,11 @@ function CDryRunMissionView({
   const [state, setState] = useState(() => createInitialDryRunState());
   const [checkpointInput, setCheckpointInput] = useState('');
   const [checkpointFeedback, setCheckpointFeedback] = useState<{
-    ok: boolean;
+    tom: 'certo' | 'errado' | 'neutro';
     message: string;
   } | null>(null);
+  /** Erros por passo. A dica só mostra o caminho; depois de 2 erros dá para ver a resposta e não ficar travado. */
+  const [errosPorPasso, setErrosPorPasso] = useState<Record<number, number>>({});
 
   const currentStep = getCurrentDryRunStep(mission, state);
   const stdoutLines = computeStdoutAtStep(mission, state.stepIndex);
@@ -93,10 +95,23 @@ function CDryRunMissionView({
   function handleCheckCheckpoint(e: React.FormEvent) {
     e.preventDefault();
     const res = validateDryRunCheckpoint(currentStep, checkpointInput);
-    setCheckpointFeedback({ ok: res.ok, message: res.feedback });
+    setCheckpointFeedback({ tom: res.ok ? 'certo' : 'errado', message: res.feedback });
     if (res.ok) {
       setState((s) => resolveCurrentCheckpoint(s));
+    } else if (checkpointInput.trim()) {
+      setErrosPorPasso((e) => ({ ...e, [state.stepIndex]: (e[state.stepIndex] ?? 0) + 1 }));
     }
+  }
+
+  function revelarResposta() {
+    const checkpoint = currentStep.checkpoint;
+    if (!checkpoint) return;
+    setCheckpointInput(checkpoint.valorEsperado);
+    setCheckpointFeedback({
+      tom: 'neutro',
+      message: `A resposta é ${checkpoint.valorEsperado}. Antes de seguir, leia a explicação acima e refaça a conta de cabeça.`,
+    });
+    setState((s) => resolveCurrentCheckpoint(s));
   }
 
   const maskedVarName = checkpointPending ? currentStep.checkpoint?.variavelAlvo : null;
@@ -149,7 +164,7 @@ function CDryRunMissionView({
             <p className="mt-1 text-sm text-[var(--text-primary)]">
               {checkpointPending
                 ? currentStep.explicacaoPreCheckpoint ??
-                  'Faça sua previsão no checkpoint abaixo para revelar o valor na memória e a explicação deste passo.'
+                  'Faça sua previsão abaixo para revelar o valor na memória e a explicação deste passo.'
                 : currentStep.explicacao}
             </p>
           </div>
@@ -157,7 +172,7 @@ function CDryRunMissionView({
           {currentStep.checkpoint ? (
             <div className="rounded-[var(--radius-md)] border border-[var(--sem-amber-border)] bg-[var(--sem-amber-bg)] p-3.5">
               <div className="text-xs font-semibold text-[var(--sem-amber-text)]">
-                Checkpoint Interativo (Previsão obrigatória)
+                Pare e preveja antes de seguir
               </div>
               <p className="mt-1 text-xs text-[var(--text-primary)]">
                 {currentStep.checkpoint.pergunta}
@@ -166,10 +181,11 @@ function CDryRunMissionView({
               <form onSubmit={handleCheckCheckpoint} className="mt-2.5 flex items-center gap-2">
                 <input
                   type="text"
+                  aria-label={currentStep.checkpoint.pergunta}
                   value={checkpointInput}
                   disabled={!checkpointPending}
                   onChange={(e) => setCheckpointInput(e.target.value)}
-                  placeholder="Digite o valor..."
+                  placeholder="Seu palpite"
                   className="w-36 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-2.5 py-1.5 font-mono text-sm text-[var(--text-primary)] disabled:opacity-60"
                 />
                 <button
@@ -183,14 +199,27 @@ function CDryRunMissionView({
 
               {checkpointFeedback ? (
                 <p
+                  role="status"
                   className={`mt-2 text-xs ${
-                    checkpointFeedback.ok
+                    checkpointFeedback.tom === 'certo'
                       ? 'text-[var(--sem-green-text)]'
-                      : 'text-[var(--sem-coral-text)]'
+                      : checkpointFeedback.tom === 'errado'
+                        ? 'text-[var(--sem-coral-text)]'
+                        : 'text-[var(--text-primary)]'
                   }`}
                 >
                   {checkpointFeedback.message}
                 </p>
+              ) : null}
+
+              {checkpointPending && (errosPorPasso[state.stepIndex] ?? 0) >= 2 ? (
+                <button
+                  type="button"
+                  onClick={revelarResposta}
+                  className={buttonClasses({ variant: 'ghost', size: 'xs', className: 'mt-2' })}
+                >
+                  Ver a resposta
+                </button>
               ) : null}
             </div>
           ) : null}
@@ -228,6 +257,7 @@ function CDryRunMissionView({
               type="button"
               onClick={() => {
                 setState(createInitialDryRunState());
+                setErrosPorPasso({});
                 setCheckpointFeedback(null);
                 setCheckpointInput('');
               }}

@@ -105,7 +105,7 @@ export function SelfExplainView({
               onClick={() => void handleMissed()}
               className="min-h-[36px] rounded-[var(--radius-sm)] border border-[var(--sem-amber-border)] bg-[var(--sem-amber-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--sem-amber-text)] hover:opacity-90 disabled:opacity-50 transition-colors"
             >
-              Faltou ponto-chave (enviar para revisão FSRS)
+              Faltou ponto-chave (mandar para a Revisão)
             </button>
           </div>
 
@@ -117,7 +117,7 @@ export function SelfExplainView({
             <p className="text-xs text-[var(--sem-amber-text)]">
               {suppressAutoPersist
                 ? 'Ponto registrado para revisão ao finalizar o Chefão.'
-                : 'Card salvo na sua fila FSRS para você revisar esses pontos depois!'}
+                : 'Card salvo na sua Revisão para você retomar esses pontos depois.'}
             </p>
           ) : null}
         </div>

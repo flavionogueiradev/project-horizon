@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Classificar qualquer tabela-verdade concluída como Tautologia, Contradição ou Contingência.",
   "ganchoCuriosidade": "Saber detectar condições sempre verdadeiras ou impossíveis evita bugs silenciosos em if/while.",
+  "niveis": {
+    "crianca": "Pense em três previsões do tempo. \"Amanhã chove ou não chove\" — sempre acerta: tautologia. \"Amanhã chove e não chove\" — impossível, sempre erra: contradição. \"Amanhã chove\" — às vezes acerta, às vezes erra: contingência.",
+    "prova": "Monte a tabela-verdade e olhe só a coluna final. Só V: tautologia (ex.: p ∨ ¬p). Só F: contradição (ex.: p ∧ ¬p). Pelo menos um V e pelo menos um F: contingência (ex.: p → q). Uma fórmula A implica logicamente B quando A → B é tautologia, e A é equivalente a B quando A ↔ B é tautologia.",
+    "pro": "Isso acha bugs reais: if (x < 0 && x > 10) é uma contradição — o bloco nunca executa, e ferramentas de análise de código conseguem apontar isso. Já while (x >= 0 || x < 0) é tautologia: essa condição nunca para o laço. Quando seu if \"nunca entra\" ou seu while \"nunca para\", trate a condição como fórmula: pode ser contradição ou tautologia disfarçada."
+  },
+  "falaApresentacao": "Classifico uma fórmula pela coluna final da tabela-verdade. Se todos os valores são verdadeiros, é uma tautologia; se todos são falsos, uma contradição; se há pelo menos um verdadeiro e um falso, uma contingência. Na programação, uma condição contraditória cria um bloco que nunca executa, e uma tautológica cria um laço que nunca termina.",
   "termosChave": [
     {
       "pt": "Tautologia",

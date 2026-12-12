@@ -91,7 +91,7 @@
         {
           "id": "m-w34-two-cards",
           "modo": "box-model",
-          "titulo": "Missão 1 — Salve os 2 cards do estouro ativando border-box",
+          "titulo": "Missão 1 — Salve os 2 cards do estouro",
           "enunciado": "Dois cards de width=200px precisam caber lado a lado no container de 400px mantendo pelo menos 16px de padding interno.",
           "containerWidthPx": 400,
           "cardsCount": 2,
@@ -139,7 +139,7 @@
           "id": "m-w35-navbar",
           "modo": "flexbox",
           "titulo": "Missão 1 — Barra do Painel SI distribuída na horizontal",
-          "enunciado": "Alinhe os itens em linha (row), espalhe nas pontas (space-between), centralize na vertical (align-items: center) e use gap >= 12px.",
+          "enunciado": "Deixe a barra do topo igual ao modelo: itens lado a lado, o primeiro numa ponta e o último na outra, todos no meio da altura e com pelo menos 12px entre eles.",
           "itemsLabels": [
             "Logo SI",
             "Trilhas",
@@ -163,7 +163,7 @@
           "id": "m-w35-mobile",
           "modo": "flexbox",
           "titulo": "Missão 2 — Empilhamento responsivo para celular",
-          "enunciado": "Simule a Media Query mobile: troque para coluna (column), centralize no eixo principal (center), estique os cards (stretch) e use gap >= 8px.",
+          "enunciado": "Agora na tela do celular, deixe igual ao modelo: um card embaixo do outro, todos juntos no meio da altura, esticados de ponta a ponta e com pelo menos 8px entre eles.",
           "itemsLabels": [
             "Card Lógica",
             "Card C",

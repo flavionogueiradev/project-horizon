@@ -1,0 +1,160 @@
+{
+  "id": "AR6.5",
+  "trilha": "arsenal",
+  "sprint": null,
+  "titulo": "Soma de prefixos: mil perguntas de soma num piscar",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Pré-calcular pref[i] = v[0] + ... + v[i−1] para responder a soma de qualquer intervalo [l, r] em O(1).",
+  "ganchoCuriosidade": "Somar um intervalo do vetor a cada pergunta custa O(n). Com 10^5 perguntas isso vira 10^10 passos; com soma de prefixos, cada resposta sai com uma subtração.",
+  "niveis": {
+    "crianca": "No caminho da escola há placas dizendo quantos metros você já andou desde casa. Para saber a distância entre a padaria e a escola, você não mede de novo: faz placa da escola menos placa da padaria. A soma de prefixos são essas placas.",
+    "prova": "Vetor de prefixos: pref[0] = 0 e pref[i] = pref[i−1] + v[i−1], para i de 1 a n. A soma de v[l..r] (base 0, intervalo fechado) é pref[r+1] − pref[l]. Pré-processamento O(n) e cada consulta O(1). Use long long se as somas puderem passar de 2·10^9. Começar pref em 0 (tamanho n + 1) elimina o caso especial de l = 0.",
+    "pro": "A mesma ideia vale em 2D (soma de um retângulo da matriz em O(1) por inclusão-exclusão) e ao contrário: o vetor de diferenças soma +x num intervalo inteiro em O(1) (dif[l] += x; dif[r+1] −= x) e reconstrói tudo no fim com um prefixo. Combinada com frequência, conta \"quantos subvetores têm soma k\" em O(n)."
+  },
+  "falaApresentacao": "A soma de prefixos é uma técnica de pré-processamento em que calculamos, para cada posição, a soma acumulada dos elementos anteriores. Com esse vetor, a soma de qualquer intervalo é obtida pela diferença de dois prefixos, em tempo constante. O pré-processamento é linear e cada consulta custa O de um, o que torna viável responder a muitas consultas.",
+  "termosChave": [
+    {
+      "pt": "Soma de prefixos",
+      "en": "Prefix sum",
+      "definicaoCurta": "pref[i] guarda a soma dos i primeiros elementos."
+    },
+    {
+      "pt": "Consulta de intervalo",
+      "en": "Range query",
+      "definicaoCurta": "Pergunta sobre um trecho [l, r] do vetor, como a soma."
+    },
+    {
+      "pt": "Pré-processamento",
+      "en": "Preprocessing",
+      "definicaoCurta": "Trabalho feito uma vez antes das consultas para deixá-las rápidas."
+    },
+    {
+      "pt": "Vetor de diferenças",
+      "en": "Difference array",
+      "definicaoCurta": "Soma x num intervalo inteiro em O(1): dif[l] += x; dif[r + 1] −= x."
+    }
+  ],
+  "analogia": {
+    "titulo": "As placas de quilometragem",
+    "texto": "Placas na estrada dizem quantos km você já andou desde o início. Distância entre dois pontos? Placa do fim menos placa do começo. O pref[] é a placa de cada posição do vetor.",
+    "blocosExplicativos": [
+      {
+        "tipo": "katex",
+        "formula": "\\text{soma}(l, r) = \\mathrm{pref}[r+1] - \\mathrm{pref}[l]",
+        "legenda": "Índices base 0, intervalo fechado [l, r]; pref tem n + 1 posições e pref[0] = 0."
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Exemplo: v = {3, 1, 4, 1, 5}",
+        "colunas": [
+          "i",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "linhas": [
+          [
+            "v[i]",
+            "3",
+            "1",
+            "4",
+            "1",
+            "5",
+            "—"
+          ],
+          [
+            "pref[i]",
+            "0",
+            "3",
+            "4",
+            "8",
+            "9",
+            "14"
+          ]
+        ]
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "Soma de v[1..3] = 1 + 4 + 1 = 6. Pelos prefixos: pref[4] − pref[1] = 9 − 3 = 6. Bateu, e sem percorrer nada."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-AR6.5",
+    "missoesObrigatorias": 1
+  },
+  "predictDesafioId": "D6.5-predict-prefixo",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Muitas consultas de soma, O(1) cada",
+      "linguagem": "c",
+      "codigoOuExpressao": "int n, q;\nscanf(\"%d %d\", &n, &q);\nstatic long long pref[100001];\nfor (int i = 1; i <= n; i++) {\n    long long x;\n    scanf(\"%lld\", &x);\n    pref[i] = pref[i - 1] + x;\n}\nwhile (q--) {\n    int l, r;                 // 1 <= l <= r <= n (base 1)\n    scanf(\"%d %d\", &l, &r);\n    printf(\"%lld\\n\", pref[r] - pref[l - 1]);\n}",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "static: fica fora da pilha e já nasce zerado (pref[0] = 0)."
+        },
+        {
+          "linha": 7,
+          "explicacao": "pref[i] guarda a soma dos i primeiros valores lidos."
+        },
+        {
+          "linha": 9,
+          "explicacao": "while (q--) repete exatamente q vezes."
+        },
+        {
+          "linha": 12,
+          "explicacao": "Aqui l e r são base 1: soma = pref[r] − pref[l − 1]. Uma subtração por consulta."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D6.5-faded-consulta"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D6.5-bug-off-by-one"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique por que, com o vetor de prefixos, a soma de um intervalo sai com uma única subtração.",
+    "pontosChaveMonitoria": [
+      "pref[i] guarda a soma dos i primeiros elementos, com pref[0] = 0.",
+      "Soma de v[l..r] em base 0 é pref[r + 1] − pref[l]; em base 1 é pref[r] − pref[l − 1].",
+      "Pré-processa em O(n) e responde cada consulta em O(1); use long long se a soma puder estourar."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-ar65-construir",
+        "titulo": "Construo o vetor de prefixos",
+        "criterio": "Monto pref com n + 1 posições e pref[0] = 0 sem errar os índices."
+      },
+      {
+        "id": "chk-ar65-consulta",
+        "titulo": "Respondo consulta de intervalo",
+        "criterio": "Escrevo a fórmula da soma de [l, r] em base 0 e em base 1."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "AR6.5-base-1",
+        "frente": "Com pref[0] = 0 e pref[i] = pref[i−1] + v[i−1], qual a soma de v[l..r] (base 0)?",
+        "verso": "pref[r + 1] − pref[l].",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "AR6.5-base-2",
+        "frente": "Qual a vantagem da soma de prefixos com muitas consultas?",
+        "verso": "Cada consulta vira O(1) em vez de O(n): 10^5 consultas custam 10^5 passos, não 10^10.",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

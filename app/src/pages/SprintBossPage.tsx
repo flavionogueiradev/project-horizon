@@ -236,7 +236,8 @@ export function SprintBossPage() {
               </div>
             ) : (
               <div className="rounded-[var(--radius-md)] border border-[var(--sem-amber-border)] bg-[var(--sem-amber-bg)] px-4 py-2 text-xs text-[var(--sem-amber-text)]">
-                Faltou pouco para os {boss.notaCorteSeloPct}% — seus erros já entraram no FSRS!
+                O selo pede {boss.notaCorteSeloPct}%. Seus erros já entraram na Revisão: treine e
+                tente de novo.
               </div>
             )}
           </div>
@@ -275,12 +276,13 @@ export function SprintBossPage() {
               Tentar Novamente
             </Button>
             {summary.mistakesToPersist.length > 0 ? (
-              <ButtonLink to="/revisao" variant="primary" size="sm">
-                Revisar {summary.mistakesToPersist.length} Erro(s) no FSRS
+              <ButtonLink to="/revisao?modo=hoje" variant="primary" size="sm">
+                Revisar {summary.mistakesToPersist.length}{' '}
+                {summary.mistakesToPersist.length === 1 ? 'erro' : 'erros'}
               </ButtonLink>
             ) : (
               <ButtonLink to="/dominio" variant="primary" size="sm">
-                Ver Selo no Painel de Domínio
+                Ver o selo no Domínio Real
               </ButtonLink>
             )}
           </div>
@@ -350,8 +352,8 @@ export function SprintBossPage() {
                         <XCircle className="h-4 w-4 shrink-0" />
                       )}
                       {lockedOutcome.correct
-                        ? 'Resultado oficial travado na 1ª tentativa: Acerto registrado.'
-                        : 'Resultado oficial travado na 1ª tentativa: Erro registrado (entrará no FSRS).'}
+                        ? 'Vale a primeira resposta: acerto registrado.'
+                        : 'Vale a primeira resposta: erro registrado, vai para a sua Revisão.'}
                     </span>
                     <span className="font-mono text-2xs opacity-85">Questão travada</span>
                   </div>

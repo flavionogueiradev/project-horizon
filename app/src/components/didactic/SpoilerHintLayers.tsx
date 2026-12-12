@@ -35,10 +35,10 @@ export function SpoilerHintLayers({
     <section className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <div className="eyebrow text-[var(--text-muted)]">
-          Dicas em 3 camadas (abra só se travar)
+          Dicas, da mais leve à mais forte (abra só se travar)
         </div>
         <div className="text-xs text-[var(--text-secondary)]">
-          Camada máxima aberta:{' '}
+          Abertas:{' '}
           <span className="font-mono text-[var(--text-primary)]">{camadaMaximaAberta}/3</span>
         </div>
       </div>
@@ -47,6 +47,7 @@ export function SpoilerHintLayers({
       <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden">
         <button
           type="button"
+          aria-expanded={openLayers[1]}
           onClick={() => toggleLayer(1)}
           className="w-full min-h-[42px] flex items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
         >
@@ -56,11 +57,11 @@ export function SpoilerHintLayers({
             ) : (
               <ChevronRight className="h-4 w-4 text-[var(--text-muted)]" />
             )}
-            <span>Camada 1 — Leitura & Entrada/Saída (I/O)</span>
+            <span>Dica 1: como ler a entrada e mostrar a saída</span>
           </span>
           <span className="text-xs text-[var(--sem-blue-text)] flex items-center gap-1">
             <Eye className="h-3.5 w-3.5" />
-            {openLayers[1] ? 'Aberta' : 'Revelar'}
+            {openLayers[1] ? 'Fechar' : 'Abrir'}
           </span>
         </button>
         {openLayers[1] ? (
@@ -74,6 +75,7 @@ export function SpoilerHintLayers({
       <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden">
         <button
           type="button"
+          aria-expanded={openLayers[2]}
           onClick={() => toggleLayer(2)}
           className="w-full min-h-[42px] flex items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
         >
@@ -83,11 +85,11 @@ export function SpoilerHintLayers({
             ) : (
               <ChevronRight className="h-4 w-4 text-[var(--text-muted)]" />
             )}
-            <span>Camada 2 — Armadilha Clássica & Caso de Borda</span>
+            <span>Dica 2: a armadilha deste problema</span>
           </span>
           <span className="text-xs text-[var(--sem-amber-text)] flex items-center gap-1">
             <Eye className="h-3.5 w-3.5" />
-            {openLayers[2] ? 'Aberta' : 'Revelar'}
+            {openLayers[2] ? 'Fechar' : 'Abrir'}
           </span>
         </button>
         {openLayers[2] ? (
@@ -101,6 +103,7 @@ export function SpoilerHintLayers({
       <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden">
         <button
           type="button"
+          aria-expanded={openLayers[3]}
           onClick={() => toggleLayer(3)}
           className="w-full min-h-[42px] flex items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
         >
@@ -110,11 +113,11 @@ export function SpoilerHintLayers({
             ) : (
               <ChevronRight className="h-4 w-4 text-[var(--text-muted)]" />
             )}
-            <span>Camada 3 — Roteiro Lógico em PT-BR (reduz autonomia em C)</span>
+            <span>Dica 3: o passo a passo em português</span>
           </span>
           <span className="text-xs text-[var(--text-secondary)] flex items-center gap-1">
             <Eye className="h-3.5 w-3.5" />
-            {openLayers[3] ? 'Aberta' : 'Último recurso'}
+            {openLayers[3] ? 'Fechar' : 'Último recurso'}
           </span>
         </button>
         {openLayers[3] ? (

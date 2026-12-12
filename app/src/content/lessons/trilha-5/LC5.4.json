@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Fazer o verbo concordar com o sujeito mesmo quando ele vem depois, e acertar meio, anexo, menos e proibido.",
   "ganchoCuriosidade": "\"Falta dois dias\" e \"segue anexo as notas\" soam naturais, mas estão errados — e o professor percebe.",
+  "niveis": {
+    "crianca": "Concordância é combinar as palavras como roupas que combinam: se o sujeito é \"os alunos\" (vários), o verbo também vai para o plural: \"os alunos chegaram\". O truque é perguntar ao verbo \"quem?\" ou \"o quê?\". \"Faltam dois dias\" — o que falta? Dois dias, plural, então \"faltam\".",
+    "prova": "Concordância verbal: o verbo concorda em número e pessoa com o núcleo do sujeito, mesmo quando o sujeito vem depois (sujeito posposto): \"Faltam dois dias\", \"Chegaram as notas\". Concordância nominal: artigos, adjetivos e numerais concordam com o substantivo. Anexo, incluso e obrigado concordam (\"seguem anexas as notas\"); menos é invariável; meio como advérbio (= um pouco) não varia (\"ela está meio cansada\"), mas como numeral varia (\"meia hora\").",
+    "pro": "A técnica dos revisores profissionais: ache o verbo, pergunte \"quem/o quê\" e circule o NÚCLEO, ignorando o que está no meio. Em \"A lista de exercícios das aulas estão…\", o núcleo é \"lista\" → \"está\". Os termos intercalados (\"de exercícios das aulas\") são os que enganam o ouvido. Bônus: \"É proibido entrada\" (sem artigo, invariável) vs. \"É proibida a entrada\" (com artigo, concorda)."
+  },
+  "falaApresentacao": "Na concordância verbal, o verbo concorda em número e pessoa com o núcleo do sujeito, mesmo quando o sujeito aparece depois do verbo. Na concordância nominal, artigos, adjetivos e numerais concordam com o substantivo a que se referem. Palavras como \"anexo\" concordam, enquanto \"menos\" é invariável e \"meio\", no sentido de \"um pouco\", também não varia.",
   "termosChave": [
     {
       "pt": "Concordância verbal",

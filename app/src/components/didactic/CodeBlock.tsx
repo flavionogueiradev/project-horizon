@@ -1,6 +1,6 @@
 import { Highlight, themes, type PrismTheme } from 'prism-react-renderer';
 
-const ACCESSIBLE_DARK_THEME: PrismTheme = {
+export const ACCESSIBLE_DARK_THEME: PrismTheme = {
   ...themes.vsDark,
   plain: {
     ...themes.vsDark.plain,
@@ -69,6 +69,9 @@ export function CodeBlock({
   const rawLines = code.trimEnd().split(/\r?\n/);
   // Texto em português: fonte de leitura e quebra de linha natural (não é código)
   const isProse = language === 'pt';
+  // Fora de código, o número da linha só ajuda quando dá para clicar nela ou quando há notas.
+  const hideLineNumbers =
+    (isProse || language === 'logica') && !clickableLines && !annotations?.length;
 
   const renderLines = (
     renderContent: (lineIndex: number) => React.ReactNode,
@@ -125,15 +128,17 @@ export function CodeBlock({
                 .filter(Boolean)
                 .join(' ')}
             >
-              <span
-                className={`w-8 shrink-0 select-none text-right pr-3 text-xs ${
-                  isSelected
-                    ? 'font-bold text-[var(--sem-coral-text)]'
-                    : 'text-[var(--text-muted)]'
-                }`}
-              >
-                {lineNum}
-              </span>
+              {hideLineNumbers ? null : (
+                <span
+                  className={`w-8 shrink-0 select-none text-right pr-3 text-xs ${
+                    isSelected
+                      ? 'font-bold text-[var(--sem-coral-text)]'
+                      : 'text-[var(--text-muted)]'
+                  }`}
+                >
+                  {lineNum}
+                </span>
+              )}
               <span className={`flex-1 ${isProse ? 'whitespace-pre-wrap py-0.5' : 'whitespace-pre'}`}>
                 {renderContent(i)}
               </span>

@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Escrever, compilar com gcc -Wall -Wextra e rodar seu primeiro programa em C sem esquecer ; ou {}.",
   "ganchoCuriosidade": "Você já conhece Python e Lua; só precisa traduzir blocos e tipagem para destravar o Beecrowd em C.",
+  "niveis": {
+    "crianca": "Python e Lua são como um ator que improvisa: lê e faz na hora. C é como um filme: o roteiro inteiro é conferido e gravado antes (isso é compilar). Por isso o C é chato com detalhes — toda frase termina com ponto e vírgula, todo bloco fica entre chaves — mas, depois de pronto, roda muito rápido.",
+    "prova": "C é uma linguagem compilada: o gcc traduz o código-fonte (.c) em código de máquina (.exe) antes da execução. Todo programa começa pela função main (ponto de entrada). Estrutura mínima: #include <stdio.h> (biblioteca de entrada e saída) e int main(void) { … return 0; }. Instruções terminam com ; e blocos ficam entre { }. Compilar: gcc -Wall -Wextra arq.c -o arq. Executar: ./arq.",
+    "pro": "O gcc faz 4 etapas que pouca gente conhece: pré-processamento (resolve #include e #define), compilação (C → assembly), montagem (assembly → objeto .o) e ligação/linkagem (junta com as bibliotecas e gera o executável). Por isso existem erros de compilação e erros de link (\"undefined reference\"). E nunca ignore warnings: -Wall -Wextra é um professor particular gratuito que aponta o bug antes de você rodar."
+  },
+  "falaApresentacao": "C é uma linguagem compilada: o compilador gcc traduz o código-fonte em um executável antes da execução. Todo programa tem a função main como ponto de entrada, inclui bibliotecas como a stdio.h com a diretiva #include, delimita blocos com chaves e termina as instruções com ponto e vírgula. Compilo sempre com as flags -Wall e -Wextra para o compilador apontar os avisos.",
   "termosChave": [
     {
       "pt": "Compilador",

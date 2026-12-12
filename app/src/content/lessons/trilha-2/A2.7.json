@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 30,
   "objetivoPratico": "Controlar laços while com valor sentinela, validar entradas fora da faixa com || e evitar loops infinitos.",
   "ganchoCuriosidade": "Usar && em vez de || na validação de nota (nota < 0 || nota > 10) faz o loop aceitar qualquer lixo.",
+  "niveis": {
+    "crianca": "O while é um porteiro que pergunta antes: \"pode entrar?\". Se a resposta já for não, ninguém entra nem uma vez. O do-while é uma catraca que deixa passar primeiro e confere depois — roda pelo menos uma vez. O sentinela é a palavra mágica para parar, tipo \"digite 0 para sair\".",
+    "prova": "while (condição) testa antes (laço pré-testado: pode executar 0 vezes); do { … } while (condição); testa depois (pós-testado: executa pelo menos 1 vez). Sentinela é um valor especial que marca o fim da entrada (ex.: 0 ou -1) e não deve ser processado: leia antes do laço e repita a leitura no fim do corpo. Validação de faixa: while (n < 0 || n > 10) pede de novo. Laço infinito: a condição nunca fica falsa.",
+    "pro": "for quando você sabe quantas vezes (laço contado); while quando depende de um evento (até ler 0, até acertar a senha). Padrão profissional para ler \"até acabar a entrada\": while (scanf(\"%d\", &x) == 1) { … } — sem sentinela e sem contador. Vários problemas do Beecrowd terminam em EOF (fim do arquivo), e quem não conhece esse padrão trava."
+  },
+  "falaApresentacao": "O laço while é pré-testado: verifica a condição antes de cada execução e pode não executar nenhuma vez. O do-while é pós-testado e executa o corpo pelo menos uma vez. Uso um valor sentinela para indicar o fim da entrada, com uma leitura antes do laço e outra no final do corpo, para que o sentinela nunca seja processado.",
   "termosChave": [
     {
       "pt": "Valor Sentinela",

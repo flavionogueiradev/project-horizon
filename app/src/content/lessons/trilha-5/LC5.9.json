@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Escrever parágrafos com ideia central, argumento, exemplo e conclusão, em linguagem adequada a trabalhos e provas.",
   "ganchoCuriosidade": "Um parágrafo bom tem a mesma estrutura de um hambúrguer: pão em cima, recheio no meio e pão embaixo. Sem um dos pães, tudo desmonta.",
+  "niveis": {
+    "crianca": "Um bom parágrafo é um hambúrguer. O pão de cima é a frase que diz a sua ideia. A carne e o queijo são o porquê e um exemplo. O pão de baixo fecha tudo, lembrando a ideia. Sem o pão de cima, ninguém sabe o que está comendo; sem o de baixo, tudo cai.",
+    "prova": "Estrutura: tópico frasal (ideia central em uma frase); desenvolvimento com argumento (responde \"por quê?\") e evidência ou exemplo (dado, fato, caso concreto); fechamento (frase conclusiva que retoma a ideia, com portanto, assim, por isso). Um parágrafo = uma ideia central. Linguagem formal: evite \"eu acho\", gírias e marcas da fala; prefira afirmações sustentadas e impessoais.",
+    "pro": "Modelo usado em universidades de língua inglesa, o PEEL: Point (a tese do parágrafo), Evidence (a evidência), Explanation (como a evidência prova o ponto) e Link (a ligação com a tese ou com o próximo parágrafo). O passo que quase todo mundo pula é o Explanation: não basta jogar um dado, é preciso dizer por que ele prova o que você afirmou. Revisão final: leia só a primeira frase de cada parágrafo — ela deve contar o texto inteiro."
+  },
+  "falaApresentacao": "Cada parágrafo argumentativo tem uma única ideia central, apresentada no tópico frasal. Em seguida, desenvolvo um argumento que explica o porquê dessa ideia e apresento uma evidência ou um exemplo concreto. Por fim, faço um fechamento que retoma a ideia central com conectivos conclusivos, como \"portanto\". Mantenho a linguagem formal e impessoal.",
   "termosChave": [
     {
       "pt": "Tópico Frasal",

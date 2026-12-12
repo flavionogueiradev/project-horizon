@@ -349,7 +349,7 @@ function VennMissionView({
         ) : (
           <div className="space-y-3">
             <div className="text-xs text-[var(--text-secondary)]">
-              Clique nas regiões abaixo (ou diretamente no diagrama SVG) para marcar a operação:
+              Clique nas regiões abaixo (ou direto no desenho) para marcar a operação:
             </div>
             <div className="flex flex-wrap gap-2">
               {(['so_A', 'intersecao', 'so_B', 'fora'] as const).map((reg) => (

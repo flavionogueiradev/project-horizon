@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 15,
   "objetivoPratico": "Separar frases que aceitam valor V ou F de perguntas, ordens e sentenças abertas como x + 2 = 5.",
   "ganchoCuriosidade": "Questão clássica da 1ª prova de Lógica: derruba quem confunde sentença aberta com proposição falsa.",
+  "niveis": {
+    "crianca": "Uma proposição é uma frase que dá para julgar como \"verdade\" ou \"mentira\", sem depender de nada. \"O céu é azul\" — dá para julgar. \"Feche a porta!\" — é ordem, não dá. \"Que horas são?\" — é pergunta, não dá. \"x + 2 = 5\" — depende de quem é o x, então ainda não dá.",
+    "prova": "Proposição é toda sentença declarativa fechada que admite um único valor-verdade: V ou F (princípios da não contradição e do terceiro excluído). Não são proposições: perguntas, ordens, exclamações e sentenças abertas (com variável livre, como x + 2 = 5). Atenção: proposição falsa continua sendo proposição — \"7 é par\" tem valor F. Notação usual: letras minúsculas p, q, r.",
+    "pro": "Em programação a ideia é idêntica: a expressão (idade >= 18) só vira verdadeira ou falsa quando idade tem valor — antes disso, é uma sentença aberta. Pegadinha de prova: \"Esta frase é falsa\" não é proposição, porque gera paradoxo (se for V, é F; se for F, é V). A lógica clássica exige exatamente um valor-verdade, nem zero, nem dois."
+  },
+  "falaApresentacao": "Proposição é uma sentença declarativa que admite um único valor-verdade, verdadeiro ou falso. Perguntas, ordens e sentenças abertas, como x + 2 = 5, não são proposições, porque não têm valor definido. Já uma frase falsa, como \"7 é par\", continua sendo proposição: o valor-verdade dela é falso.",
   "termosChave": [
     {
       "pt": "Proposição",

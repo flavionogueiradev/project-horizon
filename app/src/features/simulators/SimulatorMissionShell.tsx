@@ -59,7 +59,7 @@ export function SimulatorMissionShell<T extends SimulatorMissionSummary>({
         <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--text-secondary)]">
           <span>
             Missão {safeIdx + 1} de {missions.length}:{' '}
-            <span className="text-[var(--text-primary)]">{mission.titulo}</span>
+            <span className="text-[var(--text-primary)]">{mission.titulo.replace(/^Missão \d+\s*[—–:-]\s*/i, '')}</span>
           </span>
           <span
             className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-2xs font-semibold tabular-nums ${
@@ -112,8 +112,10 @@ export function SimulatorMissionShell<T extends SimulatorMissionSummary>({
         <div className="flex items-center gap-2 rounded-[var(--radius-md)] border border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] px-4 py-3 text-xs font-semibold text-[var(--sem-green-text)]">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>
-            Todas as {missions.length} missões concluídas! Você já pode avançar para o próximo
-            passo.
+            {missions.length === 1
+              ? 'Missão concluída!'
+              : `Todas as ${missions.length} missões concluídas!`}{' '}
+            Você já pode avançar para o próximo passo.
           </span>
         </div>
       ) : currentCompleted && onNextMission ? (

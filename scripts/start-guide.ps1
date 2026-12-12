@@ -68,5 +68,10 @@ if (-not (Test-IsProjectHorizonResponse $existingResp)) {
     }
 }
 
+$hasAiKey = [bool]$env:NVIDIA_API_KEY -or [bool]([Environment]::GetEnvironmentVariable('NVIDIA_API_KEY', 'User'))
+if (-not $hasAiKey) {
+    Write-Host '[Dica] Monitor IA desligado. Para ligar: dois cliques em scripts\ligar-ia.cmd e cole a chave da NVIDIA' -ForegroundColor DarkGray
+}
+
 Write-Host "[Project Horizon] Abrindo $url no navegador para o 2o monitor..." -ForegroundColor Green
 Start-Process $url

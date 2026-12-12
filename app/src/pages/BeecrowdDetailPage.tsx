@@ -3,21 +3,22 @@ import { ArrowLeft, Check, ClipboardCopy, Cpu, ExternalLink, Sparkles } from 'lu
 import { Link, useParams } from 'react-router-dom';
 import { SpoilerHintLayers } from '../components/didactic/SpoilerHintLayers.tsx';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
-import { Button, ButtonLink, Card, Modal, Toast } from '../components/ui/index.ts';
+import { Button, ButtonLink, buttonClasses, Card, Modal, Toast } from '../components/ui/index.ts';
 import { loadBeecrowdById } from '../content/catalog.ts';
 import type { BeecrowdProblem } from '../schemas/beecrowd.schema.ts';
 import { analyzeCommonCBugs } from '../engines/c-linter-local.ts';
+import { BeecrowdAiHint } from '../features/ai/AiButtons.tsx';
 import { buildSurgicalPrompt } from '../engines/surgical-prompt.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
 import type { BeecrowdProgressRecord } from '../storage/persistence-port.ts';
 import { LoadingState } from '../components/ui/LoadingState.tsx';
 
 const SYMPTOM_OPTIONS = [
-  'Wrong Answer (WA)',
-  'Presentation Error (PE)',
-  'Compilation Error / Warning no gcc',
-  'Time Limit Exceeded (Loop infinito)',
-  'Runtime Error',
+  'Resposta errada (Wrong Answer)',
+  'Formatação errada (Presentation Error)',
+  'Não compila ou dá aviso (Compilation Error)',
+  'Passou do tempo (Time Limit Exceeded)',
+  'Quebrou ao rodar (Runtime Error)',
 ];
 
 export function BeecrowdDetailPage() {
@@ -47,7 +48,7 @@ export function BeecrowdDetailPage() {
   const loadedProblemIdRef = useRef<number | null>(null);
   const persistQueueRef = useRef<Promise<void>>(Promise.resolve());
 
-  // Modal do Prompt Cirúrgico
+  // Modal "Achar o erro no meu código"
   const [promptOpen, setPromptOpen] = useState(false);
   const [sintoma, setSintoma] = useState(SYMPTOM_OPTIONS[0]);
   const [saidaObtida, setSaidaObtida] = useState('');
@@ -143,7 +144,7 @@ export function BeecrowdDetailPage() {
           Problema Beecrowd {id} não encontrado
         </h1>
         <p className="text-sm text-[var(--text-secondary)]">
-          Consulte a lista completa de exercícios curados no Companheiro Beecrowd.
+          Ele não está entre os problemas escolhidos para o 1º período. Volte à lista para ver todos.
         </p>
         <ButtonLink
           to="/beecrowd"
@@ -151,7 +152,7 @@ export function BeecrowdDetailPage() {
           size="sm"
           leftIcon={<ArrowLeft className="h-3.5 w-3.5" />}
         >
-          Voltar para lista Beecrowd
+          Voltar à lista
         </ButtonLink>
       </Card>
     );
@@ -267,18 +268,18 @@ export function BeecrowdDetailPage() {
           className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Voltar à lista Beecrowd
+          Voltar à lista
         </Link>
 
         <Link
           to={`/licao/${problem.microLicaoRef}`}
           className="text-xs text-[var(--sem-blue-text)] hover:underline transition-colors"
         >
-          Ver Micro-lição {problem.microLicaoRef} →
+          Rever a lição {problem.microLicaoRef} →
         </Link>
       </div>
 
-      {/* ZONA 1 — Ação no 1º Monitor */}
+      {/* O problema e o atalho para resolver */}
       <Card padding="lg" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -286,18 +287,24 @@ export function BeecrowdDetailPage() {
               variant={problem.prioridade === 'essencial' ? 'essencial' : 'reforco'}
             />
             <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 py-0.5 text-xs text-[var(--text-secondary)]">
-              Bloco {problem.bloco}
-            </span>
-            <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 py-0.5 text-xs text-[var(--text-secondary)]">
               Lição {problem.microLicaoRef}
             </span>
           </div>
 
-          <a href={problem.urlOficial} target="_blank" rel="noreferrer">
-            <Button variant="primary" size="sm" rightIcon={<ExternalLink className="h-3.5 w-3.5" />}>
-              Abrir Beecrowd {problem.id} no 1º Monitor
-            </Button>
-          </a>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={problem.urlOficial}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClasses({ variant: 'primary', size: 'sm' })}
+            >
+              Abrir no site do Beecrowd
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <ButtonLink to={`/lab?aba=c&beecrowd=${problem.id}`} variant="secondary" size="sm">
+              Testar meu código no Lab
+            </ButtonLink>
+          </div>
         </div>
 
         <div>
@@ -309,7 +316,7 @@ export function BeecrowdDetailPage() {
 
         <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5">
           <div className="eyebrow text-[var(--text-muted)]">
-            Resumo objetivo (sem sair do 2º monitor)
+            O que o problema pede
           </div>
           <p className="mt-1 text-sm leading-relaxed text-[var(--text-primary)] prose-66ch">
             {problem.resumoEnunciado}
@@ -319,7 +326,7 @@ export function BeecrowdDetailPage() {
         {/* Status + Autonomia */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-[var(--text-muted)] mr-1">Status:</span>
+            <span className="text-xs text-[var(--text-muted)] mr-1">Como está:</span>
             {(['pendente', 'tentando', 'resolvido'] as const).map((st) => (
               <button
                 key={st}
@@ -339,13 +346,12 @@ export function BeecrowdDetailPage() {
           </div>
 
           <div className="text-xs text-[var(--text-secondary)]">
-            Autonomia em C:{' '}
             <span
               className={`font-semibold ${
                 camadaMax <= 2 ? 'text-[var(--sem-green-text)]' : 'text-[var(--sem-amber-text)]'
               }`}
             >
-              {camadaMax <= 2 ? 'Intacta (sem Camada 3)' : 'Camada 3 aberta'}
+              {camadaMax <= 2 ? 'Por conta própria até aqui' : 'Você abriu a última dica'}
             </span>
           </div>
         </div>
@@ -355,7 +361,7 @@ export function BeecrowdDetailPage() {
         <Card padding="md" className="border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] space-y-2.5">
           <div className="flex items-center gap-2 text-sm font-semibold text-[var(--sem-green-text)]">
             <Sparkles className="h-4 w-4" />
-            <span>Boa! Quer salvar alguma armadilha deste problema no Cofre + FSRS?</span>
+            <span>Boa! Alguma armadilha deste problema merece ir para a Revisão?</span>
           </div>
           <input
             type="text"
@@ -369,7 +375,7 @@ export function BeecrowdDetailPage() {
           />
           <div className="flex flex-wrap gap-2">
             <Button variant="success" size="sm" onClick={() => void handleSaveSolvedTrap()}>
-              Salvar no Cofre + FSRS
+              Salvar no Cofre e na Revisão
             </Button>
             <Button variant="ghost" size="sm" onClick={() => setShowTrapCapture(false)}>
               Pular por agora
@@ -381,7 +387,7 @@ export function BeecrowdDetailPage() {
       {trapSavedToast ? (
         <Toast
           type="success"
-          message="Armadilha registrada no seu Cofre e agendada no FSRS!"
+          message="Armadilha guardada no Cofre e agendada na Revisão."
           onDismiss={() => setTrapSavedToast(false)}
         />
       ) : null}
@@ -389,7 +395,7 @@ export function BeecrowdDetailPage() {
       {/* Checklist antes de submeter */}
       <Card padding="md">
         <div className="eyebrow text-[var(--text-muted)]">
-          Checklist de bordas antes de submeter
+          Confira antes de enviar
         </div>
         <ul className="mt-2.5 space-y-2">
           {problem.checklistBordas.map((item, idx) => (
@@ -414,7 +420,7 @@ export function BeecrowdDetailPage() {
         </ul>
       </Card>
 
-      {/* ZONA 2 — Socorro Progressivo (Só se Travar) */}
+      {/* Ajuda em camadas, só se travar */}
       <div className="space-y-4 border-t border-[var(--border-subtle)] pt-4">
         <SpoilerHintLayers
           key={problem.id}
@@ -437,16 +443,16 @@ export function BeecrowdDetailPage() {
             leftIcon={<Cpu className="h-4 w-4 text-[var(--sem-amber-text)]" />}
             onClick={() => setPromptOpen(true)}
           >
-            Diagnosticar Trecho C (0 tokens) / Prompt Cirúrgico
+            Achar o erro no meu código
           </Button>
         </div>
       </div>
 
-      {/* Modal de Diagnóstico C Local (0 tokens) + Prompt Cirúrgico */}
+      {/* Conferência local do trecho + pista da IA */}
       <Modal
         open={promptOpen}
         onClose={() => setPromptOpen(false)}
-        title={`Diagnóstico C (0 tokens) & Prompt Cirúrgico — ${problem.id}`}
+        title={`Achar o erro no meu código (${problem.id})`}
         maxWidth="lg"
       >
         <div className="space-y-3">
@@ -469,7 +475,7 @@ export function BeecrowdDetailPage() {
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] mb-1">
-                Saída obtida (opcional):
+                O que o programa mostrou (opcional)
               </label>
               <input
                 type="text"
@@ -483,13 +489,13 @@ export function BeecrowdDetailPage() {
 
           <div>
             <label className="block text-xs text-[var(--text-secondary)] mb-1">
-              Cole apenas o trecho em C com dúvida (análise local instantânea a 0 tokens):
+              Cole o trecho em C que deu problema. O app confere na hora, sem internet:
             </label>
             <textarea
               rows={4}
               value={trechoCodigo}
               onChange={(e) => setTrechoCodigo(e.target.value)}
-              placeholder='scanf("%d", x); // cole aqui para detectar armadilhas na hora'
+              placeholder='Ex.: scanf("%d", x);'
               className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-2.5 font-mono text-xs text-[var(--text-primary)]"
             />
           </div>
@@ -498,16 +504,16 @@ export function BeecrowdDetailPage() {
             <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-[var(--sem-blue-text)]">
-                  Diagnóstico Local Instantâneo (0 tokens)
+                  O que o app encontrou
                 </span>
                 <span className="font-mono text-2xs text-[var(--text-muted)]">
-                  {localLintAlerts.length} alerta(s)
+                  {localLintAlerts.length === 1 ? '1 aviso' : `${localLintAlerts.length} avisos`}
                 </span>
               </div>
               {localLintAlerts.length === 0 ? (
                 <p className="text-xs text-[var(--sem-green-text)]">
-                  Nenhuma das 10 armadilhas clássicas em C detectada neste trecho. Se ainda falhar,
-                  copie o Prompt Cirúrgico abaixo.
+                  Nenhuma das 10 armadilhas mais comuns apareceu neste trecho. Se ainda falhar, peça uma
+                  pista à IA aqui embaixo.
                 </p>
               ) : (
                 <ul className="space-y-2">
@@ -534,31 +540,25 @@ export function BeecrowdDetailPage() {
             </div>
           ) : null}
 
-          <div>
-            <div className="flex items-center justify-between text-xs text-[var(--text-muted)] mb-1">
-              <span>Prévia pronta para copiar</span>
-              <span className="font-mono tabular-nums">
-                {surgical.lineCount} linhas • ~{surgical.estimatedTokens} tokens
-              </span>
-            </div>
+          <BeecrowdAiHint promptCirurgico={surgical.prompt} />
+
+          <details className="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] px-3 py-2">
+            <summary className="cursor-pointer text-xs text-[var(--text-secondary)]">
+              Prefere perguntar em outra IA? A pergunta já está pronta
+            </summary>
             <pre
               ref={promptPreRef}
-              className="max-h-40 overflow-y-auto rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 font-mono text-xs text-[var(--text-secondary)] whitespace-pre-wrap"
+              className="mt-2 max-h-40 overflow-y-auto rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 font-mono text-xs text-[var(--text-secondary)] whitespace-pre-wrap"
             >
               {surgical.prompt}
             </pre>
             {copyFallbackHint ? (
               <p className="mt-1.5 text-xs text-[var(--sem-amber-text)]">{copyFallbackHint}</p>
             ) : null}
-          </div>
-
-          <div className="flex justify-end gap-2 pt-1">
-            <Button variant="ghost" size="sm" onClick={() => setPromptOpen(false)}>
-              Fechar
-            </Button>
             <Button
-              variant="primary"
+              variant="secondary"
               size="sm"
+              className="mt-2"
               leftIcon={
                 copiedPrompt ? (
                   <Check className="h-3.5 w-3.5" />
@@ -568,7 +568,13 @@ export function BeecrowdDetailPage() {
               }
               onClick={() => void handleCopyPrompt()}
             >
-              {copiedPrompt ? 'Copiado!' : 'Copiar Prompt'}
+              {copiedPrompt ? 'Copiada!' : 'Copiar a pergunta'}
+            </Button>
+          </details>
+
+          <div className="flex justify-end pt-1">
+            <Button variant="ghost" size="sm" onClick={() => setPromptOpen(false)}>
+              Fechar
             </Button>
           </div>
         </div>

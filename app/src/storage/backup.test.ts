@@ -85,12 +85,14 @@ describe('Backup v1/v2 e lembrete', () => {
     ).rejects.toThrow();
   });
 
-  it('calcula needsBackupReminder corretamente após 7 dias com atividade', () => {
+  it('lembra do backup só depois de 7 dias do último, ou da primeira conclusão se nunca houve', () => {
     const now = new Date('2026-03-20T12:00:00.000Z');
-    expect(needsBackupReminder(null, false, now)).toBe(false);
-    expect(needsBackupReminder(null, true, now)).toBe(true);
-    expect(needsBackupReminder('2026-03-18T12:00:00.000Z', true, now)).toBe(false);
-    expect(needsBackupReminder('2026-03-10T12:00:00.000Z', true, now)).toBe(true);
+    const antiga = '2026-03-01T12:00:00.000Z';
+    expect(needsBackupReminder(null, null, now)).toBe(false);
+    expect(needsBackupReminder(null, '2026-03-20T11:00:00.000Z', now)).toBe(false);
+    expect(needsBackupReminder(null, antiga, now)).toBe(true);
+    expect(needsBackupReminder('2026-03-18T12:00:00.000Z', antiga, now)).toBe(false);
+    expect(needsBackupReminder('2026-03-10T12:00:00.000Z', antiga, now)).toBe(true);
   });
 
   it('descarta last_review inválido, aceita backup legado com lastVisitedRoute e rejeita dias > 7', async () => {

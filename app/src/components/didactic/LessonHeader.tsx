@@ -1,15 +1,18 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { ChevronDown, ChevronUp, Clock, Languages } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import type { BilingualTerm, Trail } from '../../schemas/lesson.schema.ts';
 
 interface LessonHeaderProps {
   lessonId: string;
   titulo: string;
-  sprint: number;
+  sprint: number | null;
   tempoEstimadoMin: number;
   objetivoPratico: string;
   trail?: Trail;
   termosChave: BilingualTerm[];
+  /** Lições da grade que convém fazer antes (só nas trilhas extras). */
+  depoisDe?: string[];
 }
 
 export function LessonHeader({
@@ -20,6 +23,7 @@ export function LessonHeader({
   objetivoPratico,
   trail,
   termosChave,
+  depoisDe = [],
 }: LessonHeaderProps) {
   const [vocabOpen, setVocabOpen] = useState(false);
 
@@ -31,13 +35,29 @@ export function LessonHeader({
             {lessonId}
           </span>
           <span className="text-[var(--text-secondary)]">
-            Sprint {sprint}
+            {sprint !== null ? `Sprint ${sprint}` : 'Além da grade'}
             {trail ? ` • ${trail.tituloCurto}` : ''}
           </span>
           <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">
             • <Clock className="h-3 w-3" />
             {tempoEstimadoMin} min
           </span>
+          {depoisDe.length > 0 ? (
+            <span className="text-[var(--text-muted)]">
+              • Faça antes:{' '}
+              {depoisDe.map((id, idx) => (
+                <Fragment key={id}>
+                  {idx > 0 ? ' e ' : ''}
+                  <Link
+                    to={`/licao/${id}`}
+                    className="font-mono text-[var(--text-secondary)] underline underline-offset-2 hover:text-[var(--text-primary)]"
+                  >
+                    {id}
+                  </Link>
+                </Fragment>
+              ))}
+            </span>
+          ) : null}
         </div>
 
         <button

@@ -65,6 +65,18 @@
       "corSemantica": "amber",
       "totalLicoes": 9,
       "licoesIds": ["LC5.1", "LC5.2", "LC5.3", "LC5.4", "LC5.5", "LC5.6", "LC5.7", "LC5.8", "LC5.9"]
+    },
+    {
+      "id": "arsenal",
+      "ordem": 6,
+      "titulo": "Arsenal do Programador (técnicas que poucos ensinam)",
+      "tituloCurto": "Arsenal",
+      "disciplinaOficial": "Extra — além da grade",
+      "cargaHoraria": null,
+      "corSemantica": "green",
+      "totalLicoes": 12,
+      "licoesIds": ["AR6.1", "AR6.2", "AR6.3", "AR6.4", "AR6.5", "AR6.6", "AR6.7", "AR6.8", "AR6.9", "AR6.10", "AR6.11", "AR6.12"],
+      "extra": true
     }
   ],
   "sprints": [
@@ -568,6 +580,138 @@
       "objetivoPratico": "Escrever parágrafos com ideia central, argumento, exemplo e conclusão, em linguagem adequada a trabalhos e provas.",
       "ganchoCuriosidade": "Um parágrafo bom tem a mesma estrutura de um hambúrguer: pão em cima, recheio no meio e pão embaixo. Sem um dos pães, tudo desmonta.",
       "tags": ["paragrafo", "argumentacao", "redacao"]
+    },
+    {
+      "id": "AR6.1",
+      "trilha": "arsenal",
+      "sprint": null,
+      "titulo": "Papéis das variáveis: o esqueleto de qualquer laço",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Reconhecer os papéis clássicos das variáveis (contador, acumulador, mais-alto, sentinela, bandeira) e usá-los para montar laços sem travar.",
+      "ganchoCuriosidade": "Um pesquisador finlandês, Jorma Sajaniemi, mostrou que uns 10 papéis explicam quase todas as variáveis de programas de iniciantes. Quem enxerga o papel entende o código com mais facilidade.",
+      "tags": ["papeis-variaveis", "contador", "acumulador", "sentinela", "flag"],
+      "depoisDe": ["A2.7", "A2.8"]
+    },
+    {
+      "id": "AR6.2",
+      "trilha": "arsenal",
+      "sprint": null,
+      "titulo": "Big-O na prática: prever se o código passa no tempo",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Estimar o custo de um algoritmo contando as voltas dos laços e prever se ele cabe no limite de tempo do juiz (cerca de 10^8 operações por segundo).",
+      "ganchoCuriosidade": "Para ordenar 100 mil números, um código certo responde em 0,01 s e outro, também certo, leva uns 20 segundos. A diferença está em contar voltas de laço.",
+      "tags": ["complexidade", "big-o", "tempo-limite", "eficiencia"],
+      "depoisDe": ["A2.8", "A2.10"]
+    },
+    {
+      "id": "AR6.3",
+      "trilha": "arsenal",
+      "sprint": null,
+      "titulo": "Números que mentem: overflow, long long e double",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Prever quando um int estoura, escolher long long com %lld e comparar números reais com tolerância (EPS) em vez de ==.",
+      "ganchoCuriosidade": "Em 1996 o foguete Ariane 5 explodiu cerca de 40 segundos após o lançamento porque um número não coube na variável. No juiz o estrago é menor, mas o \"Resposta errada\" é o mesmo.",
+      "tags": ["overflow", "long-long", "double", "epsilon", "precisao"],
+      "depoisDe": ["A2.6"]
+    },
+    {
+      "id": "AR6.4",
+      "trilha": "arsenal",
+      "sprint": null,
+      "titulo": "Vetor de frequência: contar sem procurar",
+      "tempoEstimadoMin": 20,
+      "objetivoPratico": "Usar o próprio valor como índice (freq[x]++) para contar ocorrências, achar repetidos e a moda em uma única passada, O(n).",
+      "ganchoCuriosidade": "Contar quantas vezes cada nota apareceu comparando todo mundo com todo mundo é O(n²). Com um vetor de frequência é uma passada só.",
+      "tags": ["vetor-frequencia", "contagem", "moda", "counting-sort"],
+      "depoisDe": ["A2.8", "A2.10"]
+    },
+    {
+      "id": "AR6.5",
+      "trilha": "arsenal",
+      "sprint": null,
+      "titulo": "Soma de prefixos: mil perguntas de soma num piscar",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Pré-calcular pref[i] = v[0] + ... + v[i−1] para responder a soma de qualquer intervalo [l, r] em O(1).",
+      "ganchoCuriosidade": "Somar um intervalo do vetor a cada pergunta custa O(n). Com 10^5 perguntas isso vira 10^10 passos; com soma de prefixos, cada resposta sai com uma subtração.",
+      "tags": ["soma-prefixos", "consulta-intervalo", "pre-processamento"],
+      "depoisDe": ["A2.8"]
+    },
+    {
+      "id": "AR6.6",
+      "trilha": "arsenal",
+      "sprint": null,
+      "titulo": "Dois ponteiros e janela deslizante",
+      "tempoEstimadoMin": 30,
+      "objetivoPratico": "Resolver problemas de pares e de subvetores em O(n) movendo dois índices pelo vetor, em vez de testar todas as combinações.",
+      "ganchoCuriosidade": "Achar dois números que somam S num vetor ordenado parece exigir testar todos os pares. Com dois ponteiros, um em cada ponta, sai em uma passada.",
+      "tags": ["dois-ponteiros", "janela-deslizante", "amortizado"],
+      "depoisDe": ["A2.8", "A2.10"]
+    },
+    {
+      "id": "AR6.7",
+      "trilha": "arsenal",
+      "sprint": null,
+      "titulo": "Ordenar como profissional: qsort e o comparador",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Ordenar vetores em O(n log n) com o qsort da stdlib.h, escrevendo comparadores corretos para ordem crescente, decrescente e desempate.",
+      "ganchoCuriosidade": "O bubble sort da aula leva uns 20 segundos para ordenar 100 mil números. O qsort, que já vem pronto no C, leva 0,01 s — se você souber escrever a função de comparação.",
+      "tags": ["ordenacao", "qsort", "comparador", "n-log-n"],
+      "depoisDe": ["A2.8", "A2.9"]
+    },
+    {
+      "id": "AR6.8",
+      "trilha": "arsenal",
+      "sprint": null,
+      "titulo": "Busca binária sem bug: o meio certo e o primeiro ≥ x",
+      "tempoEstimadoMin": 30,
+      "objetivoPratico": "Implementar busca binária correta em vetor ordenado (O(log n)), incluindo o \"primeiro elemento ≥ x\", sem laço infinito nem estouro no cálculo do meio.",
+      "ganchoCuriosidade": "Jon Bentley contou que, ao pedir uma busca binária a programadores profissionais, uns 90% entregaram código com bug. Dá para escrever a sua sem nenhum.",
+      "tags": ["busca-binaria", "lower-bound", "log-n", "invariante"],
+      "depoisDe": ["A2.8", "A2.9"]
+    },
+    {
+      "id": "AR6.9",
+      "trilha": "arsenal",
+      "sprint": null,
+      "titulo": "Matemática turbo: Euclides, crivo e potência rápida",
+      "tempoEstimadoMin": 35,
+      "objetivoPratico": "Calcular MDC e MMC por Euclides, listar primos com o Crivo de Eratóstenes e fazer potência com módulo em O(log n).",
+      "ganchoCuriosidade": "O algoritmo de Euclides tem mais de 2.300 anos e ainda é o jeito mais rápido de achar o MDC. O crivo é de Eratóstenes, outro grego. Matemática antiga, código moderno.",
+      "tags": ["mdc", "mmc", "primos", "crivo", "potencia-rapida", "modulo"],
+      "depoisDe": ["A2.8", "A2.9"]
+    },
+    {
+      "id": "AR6.10",
+      "trilha": "arsenal",
+      "sprint": null,
+      "titulo": "Recursão sem medo e memoização",
+      "tempoEstimadoMin": 35,
+      "objetivoPratico": "Escrever funções recursivas com caso base e passo, desenhar a pilha de chamadas e acelerar recursões repetitivas guardando resultados (memoização).",
+      "ganchoCuriosidade": "Fibonacci recursivo ingênuo para n = 50 faz dezenas de bilhões de chamadas. Guardando cada resposta num vetor, faz menos de 100. Mesma fórmula, outro mundo.",
+      "tags": ["recursao", "pilha-chamadas", "memoizacao", "programacao-dinamica"],
+      "depoisDe": ["A2.8", "A2.9"]
+    },
+    {
+      "id": "AR6.11",
+      "trilha": "arsenal",
+      "sprint": null,
+      "titulo": "Bits na mão: &, |, ^, << e >> e truques de uma linha",
+      "tempoEstimadoMin": 30,
+      "objetivoPratico": "Usar operadores bit a bit para testar paridade, ligar e ler bits, multiplicar por potências de 2 e percorrer todos os subconjuntos.",
+      "ganchoCuriosidade": "x & 1 diz se um número é ímpar sem dividir, e (x & (x − 1)) == 0 diz se ele é potência de 2. Truques de uma linha que aparecem em entrevista de emprego.",
+      "tags": ["bits", "bitwise", "mascara", "subconjuntos", "xor"],
+      "depoisDe": ["M0.3", "A2.8"]
+    },
+    {
+      "id": "AR6.12",
+      "trilha": "arsenal",
+      "sprint": null,
+      "titulo": "Depurar como profissional: EOF, stderr e casos de borda",
+      "tempoEstimadoMin": 25,
+      "objetivoPratico": "Ler entradas sem saber quantas linhas vêm (até o EOF), depurar com fprintf(stderr) sem sujar a saída e caçar bugs com casos de borda.",
+      "ganchoCuriosidade": "Muito problema de juiz não diz quantos números virão: a entrada simplesmente acaba. Quem não conhece o while (scanf(...) == 1) trava logo no primeiro.",
+      "tags": ["eof", "stderr", "depuracao", "casos-de-borda", "teste-estresse"],
+      "depoisDe": ["A2.7", "A2.10"]
     }
   ]
 }

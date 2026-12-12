@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Separar ideia principal de detalhe, diferenciar inferência de extrapolação e escrever um resumo fiel.",
   "ganchoCuriosidade": "Questão de interpretação derruba quem responde com a própria opinião em vez do que o texto diz.",
+  "niveis": {
+    "crianca": "Interpretar um texto é ser detetive: a resposta precisa ter pistas no texto. Se você usa só a sua opinião, está inventando. Resumir é contar o filme para um amigo em poucas frases: as partes principais, na ordem, sem dizer se você gostou do filme.",
+    "prova": "Ideia principal (tese) é o que o texto defende; ideias secundárias e exemplos a sustentam. Compreensão: o que está explícito. Inferência: conclusão que decorre necessariamente do texto. Extrapolação: ir além do que o texto permite (erro comum). Paráfrase: dizer o mesmo com outras palavras, sem mudar o sentido. Resumo: texto curto, com as ideias principais, na ordem do original, sem opinião e sem copiar trechos.",
+    "pro": "Técnica de quem gabarita interpretação: para cada alternativa, pergunte \"em que linha está a prova disso?\". Se não achar, descarte — mesmo que seja verdade no mundo real. Palavras absolutas (sempre, nunca, todos, apenas) costumam indicar extrapolação. E leia as perguntas antes do texto: você lê já procurando, como quem faz teste de mesa sabendo qual variável observar."
+  },
+  "falaApresentacao": "Na interpretação de texto, diferencio a ideia principal, que é a tese defendida, dos detalhes e exemplos que a sustentam. Uma inferência válida é uma conclusão que decorre do próprio texto, enquanto a extrapolação vai além do que ele permite. No resumo, apresento as ideias principais com minhas palavras, na ordem do original e sem opinião pessoal.",
   "termosChave": [
     {
       "pt": "Ideia principal",

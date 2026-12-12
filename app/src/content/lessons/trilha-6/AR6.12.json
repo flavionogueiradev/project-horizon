@@ -1,0 +1,173 @@
+{
+  "id": "AR6.12",
+  "trilha": "arsenal",
+  "sprint": null,
+  "titulo": "Depurar como profissional: EOF, stderr e casos de borda",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Ler entradas sem saber quantas linhas vêm (até o EOF), depurar com fprintf(stderr) sem sujar a saída e caçar bugs com casos de borda.",
+  "ganchoCuriosidade": "Muito problema de juiz não diz quantos números virão: a entrada simplesmente acaba. Quem não conhece o while (scanf(...) == 1) trava logo no primeiro.",
+  "niveis": {
+    "crianca": "Ler até o EOF é como comer biscoitos de um pacote no escuro: você não sabe quantos tem, então vai pegando até a mão não achar mais nenhum. E o stderr é um caderninho de rascunho que o professor (o juiz) não olha: dá para anotar o que quiser ali.",
+    "prova": "scanf devolve quantos itens conseguiu ler; no fim da entrada devolve EOF (−1). Padrão: while (scanf(\"%d\", &x) == 1) { ... }. Para linhas inteiras: while (fgets(linha, sizeof linha, stdin) != NULL). No terminal do Windows, o EOF é Ctrl+Z e Enter (no Linux, Ctrl+D). Para depurar sem estragar a resposta, escreva com fprintf(stderr, ...): o juiz só compara o stdout.",
+    "pro": "Rotina de quem não leva WA bobo: 1) teste os cantos: n mínimo e máximo, zero, negativos, todos iguais, já ordenado e ao contrário; 2) compare com uma força bruta lenta, mas obviamente certa, em entradas pequenas (teste de estresse); 3) compile com -Wall -Wextra e trate aviso como erro; 4) no Linux, -fsanitize=address,undefined pega acesso fora do vetor e overflow na hora. Depurar é ciência: hipótese, teste, conclusão."
+  },
+  "falaApresentacao": "A leitura até o fim do arquivo, o EOF, é feita testando o retorno da função scanf, que informa quantos itens foram lidos e devolve EOF quando a entrada termina. Para depurar sem interferir na saída avaliada, enviamos mensagens para a saída de erro padrão, o stderr. E validamos o programa com casos de borda e com testes de estresse, comparando com uma solução de força bruta.",
+  "termosChave": [
+    {
+      "pt": "Fim de arquivo",
+      "en": "End of file (EOF)",
+      "definicaoCurta": "Sinal de que a entrada acabou; scanf devolve EOF (−1)."
+    },
+    {
+      "pt": "Saída de erro padrão",
+      "en": "Standard error (stderr)",
+      "definicaoCurta": "Canal separado do stdout; o juiz não compara o que vai para ele."
+    },
+    {
+      "pt": "Caso de borda",
+      "en": "Edge case",
+      "definicaoCurta": "Entrada no limite: menor n, maior n, zero, negativos, todos iguais."
+    },
+    {
+      "pt": "Teste de estresse",
+      "en": "Stress testing",
+      "definicaoCurta": "Gerar muitas entradas pequenas e comparar sua solução com uma força bruta confiável."
+    }
+  ],
+  "analogia": {
+    "titulo": "Pacote de biscoitos no escuro",
+    "texto": "Você não sabe quantos biscoitos há: pega um por vez até a mão voltar vazia. Em C, a mão vazia é o scanf devolvendo algo diferente de 1. E o stderr é o rascunho que o juiz não corrige.",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "O que o scanf(\"%d\", &x) devolve",
+        "colunas": [
+          "Situação",
+          "Retorno"
+        ],
+        "linhas": [
+          [
+            "Leu um número",
+            "1"
+          ],
+          [
+            "Veio uma letra no lugar",
+            "0 (a letra fica na entrada)"
+          ],
+          [
+            "Acabou a entrada",
+            "EOF (−1)"
+          ]
+        ]
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "while (!feof(stdin)) × while (scanf(...) == 1)",
+        "esquerda": {
+          "rotulo": "Armadilha",
+          "simbolo": "while (!feof(stdin))",
+          "definicao": "feof só fica verdadeiro DEPOIS de uma leitura falhar: o último valor costuma ser processado duas vezes.",
+          "exemplo": "Soma sai com o último número em dobro"
+        },
+        "direita": {
+          "rotulo": "Padrão correto",
+          "simbolo": "while (scanf(\"%d\", &x) == 1)",
+          "definicao": "Testa a própria leitura: só entra no laço se leu de verdade.",
+          "exemplo": "Funciona com qualquer quantidade"
+        }
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "Checklist de bordas antes de enviar: menor n possível, maior n possível, zero, negativos, todos iguais, vetor já ordenado e ao contrário, e a resposta que estoura int."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-AR6.12",
+    "missoesObrigatorias": 1
+  },
+  "predictDesafioId": "D6.12-predict-feof",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Teste de estresse: compare com a força bruta",
+      "linguagem": "c",
+      "codigoOuExpressao": "// solução rápida (vai para o juiz) e lenta (obviamente certa)\nlong long rapida(int v[], int n) { /* sua ideia esperta */ return 0; }\nlong long lenta(int v[], int n)  { /* força bruta O(n²) */ return 0; }\n\nint main(void) {\n    srand(42);\n    for (int t = 1; t <= 1000; t++) {\n        int n = rand() % 8 + 1, v[8];\n        for (int i = 0; i < n; i++) v[i] = rand() % 21 - 10;\n        if (rapida(v, n) != lenta(v, n)) {\n            fprintf(stderr, \"ERRO no teste %d (n=%d)\\n\", t, n);\n            return 1;\n        }\n    }\n    fprintf(stderr, \"1000 testes OK\\n\");\n    return 0;\n}",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "A versão esperta que você quer validar."
+        },
+        {
+          "linha": 3,
+          "explicacao": "Uma versão lenta, simples e obviamente correta."
+        },
+        {
+          "linha": 6,
+          "explicacao": "Semente fixa: o mesmo teste se repete quando você roda de novo."
+        },
+        {
+          "linha": 8,
+          "explicacao": "n de 1 a 8: pequeno o bastante para depurar à mão."
+        },
+        {
+          "linha": 9,
+          "explicacao": "Valores de −10 a 10: inclui negativos e zero."
+        },
+        {
+          "linha": 10,
+          "explicacao": "Discordaram? Você achou um contraexemplo pequeno para depurar."
+        },
+        {
+          "linha": 11,
+          "explicacao": "Avisa no stderr, sem misturar com a saída."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D6.12-faded-eof"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D6.12-bug-debug-stdout"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique como ler números até o fim da entrada sem saber quantos são e por que while (!feof(stdin)) costuma dar errado.",
+    "pontosChaveMonitoria": [
+      "scanf devolve quantos itens leu; use while (scanf(\"%d\", &x) == 1) para ler até o EOF.",
+      "feof só fica verdadeiro depois de uma leitura falhar, então while (!feof(stdin)) repete o último valor.",
+      "Debug vai para o stderr (fprintf(stderr, ...)): o juiz só compara o stdout.",
+      "Teste bordas e compare com uma força bruta em entradas pequenas."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-ar612-eof",
+        "titulo": "Leitura até o EOF",
+        "criterio": "Leio números ou linhas sem saber a quantidade, testando o retorno de scanf ou fgets."
+      },
+      {
+        "id": "chk-ar612-debug",
+        "titulo": "Depuração limpa",
+        "criterio": "Uso fprintf(stderr, ...) para depurar e testo casos de borda antes de enviar."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "AR6.12-base-1",
+        "frente": "Como ler inteiros até o fim da entrada?",
+        "verso": "while (scanf(\"%d\", &x) == 1) { ... } — para quando scanf devolve EOF.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "AR6.12-base-2",
+        "frente": "O que é um teste de estresse?",
+        "verso": "Comparar sua solução com uma força bruta em muitas entradas pequenas aleatórias até achar uma diferença.",
+        "tagTipo": "vocabulario"
+      }
+    ]
+  }
+}

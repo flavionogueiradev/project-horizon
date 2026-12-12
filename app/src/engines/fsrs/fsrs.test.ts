@@ -5,6 +5,7 @@ import {
   buildDailyQueue,
   createFsrsCardRecord,
   getCardRetrievability,
+  getSchedulingPreviews,
   reviewFsrsCard,
   upsertSingleHypercorrectionCard,
 } from './engine.ts';
@@ -89,22 +90,23 @@ describe('Motor FSRS e Cofre de Armadilhas', () => {
 
   it('intercala trilhas na fila diária normal', () => {
     const now = new Date('2026-03-10T10:00:00Z');
+    const ontem = new Date('2026-03-09T10:00:00Z');
     const cards = [
       createFsrsCardRecord(
         { id: 'l1', trilha: 'logica-aplicada', origem: 'base', microLicaoRef: 'L1.3', frente: '1', verso: '1' },
-        now,
+        ontem,
       ),
       createFsrsCardRecord(
         { id: 'l2', trilha: 'logica-aplicada', origem: 'base', microLicaoRef: 'L1.3', frente: '2', verso: '2' },
-        now,
+        ontem,
       ),
       createFsrsCardRecord(
         { id: 'a1', trilha: 'algoritmos-1', origem: 'base', microLicaoRef: 'A2.3', frente: '3', verso: '3' },
-        now,
+        ontem,
       ),
       createFsrsCardRecord(
         { id: 'a2', trilha: 'algoritmos-1', origem: 'base', microLicaoRef: 'A2.3', frente: '4', verso: '4' },
-        now,
+        ontem,
       ),
     ];
 
@@ -185,6 +187,24 @@ describe('Motor FSRS e Cofre de Armadilhas', () => {
     expect(updated.dueAt).toBe(tFuture.toISOString());
   });
 
+  it('errar de novo um card já revisado traz ele de volta amanhã, não daqui a semanas', () => {
+    const limites = { tetoRevisoesDia: 12, tetoNovosDia: 5 };
+    const payload = {
+      id: 'trap-d21',
+      trilha: 'algoritmos-1' as const,
+      origem: 'hipercorrecao' as const,
+      microLicaoRef: 'A2.3',
+      frente: 'F',
+      verso: 'V',
+    };
+    const criado = upsertSingleHypercorrectionCard(undefined, payload, new Date('2026-03-01T10:00:00'));
+    const { updatedCard } = reviewFsrsCard(criado, 4, new Date('2026-03-02T10:00:00'));
+    const errouDeNovo = upsertSingleHypercorrectionCard(updatedCard, payload, new Date('2026-03-03T10:00:00'));
+
+    expect(buildDailyQueue([errouDeNovo], limites, new Date('2026-03-03T22:00:00')).queue).toHaveLength(0);
+    expect(buildDailyQueue([errouDeNovo], limites, new Date('2026-03-04T07:00:00')).queue).toHaveLength(1);
+  });
+
   it('aplica teto diário na Recuperação Gentil, separa orçamento de novos e filtra reviewLogs por trilha', () => {
     const now = new Date('2026-03-10T14:00:00');
     const past = new Date('2026-03-01T10:00:00');
@@ -229,7 +249,7 @@ describe('Motor FSRS e Cofre de Armadilhas', () => {
           frente: `N ${i}`,
           verso: `V ${i}`,
         },
-        now,
+        past,
       ),
     );
     const separateBudgets = buildDailyQueue(
@@ -253,7 +273,7 @@ describe('Motor FSRS e Cofre de Armadilhas', () => {
           frente: 'F',
           verso: 'V',
         },
-        now,
+        new Date('2026-03-09T10:00:00Z'),
       ),
       trilha: 'trilha-custom' as never,
     };
@@ -261,5 +281,56 @@ describe('Motor FSRS e Cofre de Armadilhas', () => {
     const res = buildDailyQueue([extraCard], { tetoRevisoesDia: 12, tetoNovosDia: 5 }, now);
     expect(res.queue).toHaveLength(1);
     expect(res.queue[0].id).toBe('extra-1');
+  });
+
+  describe('conta por dia, não por minuto', () => {
+    const limites = { tetoRevisoesDia: 12, tetoNovosDia: 5 };
+    const noite = new Date('2026-03-10T20:00:00');
+    const criar = (em: Date) =>
+      createFsrsCardRecord(
+        {
+          id: 'dia-1',
+          trilha: 'algoritmos-1',
+          origem: 'base',
+          microLicaoRef: 'A2.3',
+          frente: 'F',
+          verso: 'V',
+        },
+        em,
+      );
+
+    it('card criado hoje entra na fila só amanhã, a não ser que o aluno peça', () => {
+      const card = criar(noite);
+      const hoje = buildDailyQueue([card], limites, noite);
+      expect(hoje.queue).toHaveLength(0);
+      expect(hoje.novosDeHoje).toBe(1);
+      expect(buildDailyQueue([card], limites, noite, { incluirNovosDeHoje: true }).queue).toHaveLength(1);
+      expect(buildDailyQueue([card], limites, new Date('2026-03-11T07:00:00')).queue).toHaveLength(1);
+    });
+
+    it('quem lembrou não revê o card no mesmo dia; quem errou revê', () => {
+      const card = criar(new Date('2026-03-09T20:00:00'));
+      const maisTarde = new Date('2026-03-10T21:00:00');
+      for (const nota of [2, 3, 4] as const) {
+        const { updatedCard } = reviewFsrsCard(card, nota, noite);
+        expect(buildDailyQueue([updatedCard], limites, maisTarde).queue).toHaveLength(0);
+      }
+      const { updatedCard: errou } = reviewFsrsCard(card, 1, noite);
+      expect(buildDailyQueue([errou], limites, maisTarde).queue).toHaveLength(1);
+    });
+
+    it('no dia marcado o card já aparece de manhã, mesmo revisado à noite', () => {
+      const card = criar(new Date('2026-03-09T20:00:00'));
+      const { updatedCard } = reviewFsrsCard(card, 3, noite);
+      const marcado = new Date(updatedCard.dueAt);
+      const manha = new Date(marcado.getFullYear(), marcado.getMonth(), marcado.getDate(), 6);
+      expect(buildDailyQueue([updatedCard], limites, manha).queue).toHaveLength(1);
+    });
+
+    it('mostra o próximo encontro em dias do calendário', () => {
+      const previas = getSchedulingPreviews(criar(new Date('2026-03-09T20:00:00')), noite);
+      expect(previas[2].intervalLabel).toBe('amanhã');
+      expect(previas[3].intervalLabel).toMatch(/^\d+ dias$/);
+    });
   });
 });

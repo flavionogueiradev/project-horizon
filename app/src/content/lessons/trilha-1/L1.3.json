@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Construir tabelas-verdade de 4 e 8 linhas aplicando a precedência ¬ > ∧ > ∨ > → > ↔.",
   "ganchoCuriosidade": "Trocar o escopo de ¬p ∧ q por ¬(p ∧ q) muda totalmente a resposta na prova de Lógica e no if em C.",
+  "niveis": {
+    "crianca": "Na conta da escola, você faz a multiplicação antes da soma. Na lógica também existe fila: primeiro o NÃO, depois o E, depois o OU, depois o SE…ENTÃO e por último o SE E SOMENTE SE. Parênteses furam a fila. E a tabela-verdade é só testar todas as combinações de V e F, uma por linha.",
+    "prova": "Precedência: ( ) > ¬ > ∧ > ∨ > → > ↔. Assim, ¬p ∧ q significa (¬p) ∧ q, que é diferente de ¬(p ∧ q). Com n proposições simples, a tabela tem 2ⁿ linhas (2 → 4, 3 → 8). Monte as colunas base alternando: p em blocos de 4V/4F, q em 2V/2F e r em 1V/1F. Depois calcule cada subfórmula numa coluna própria, de dentro para fora, até a coluna final.",
+    "pro": "Truque de quem faz prova rápido: quando só precisa saber se algo pode ser falso, não monte a tabela inteira — procure a linha que derruba (um → só é F com V → F; force esse caso e veja se é possível). Em C a precedência também morde: ! vem antes de &&, que vem antes de ||, então a || b && c é a || (b && c). Na dúvida, parênteses: legível vale mais que esperto."
+  },
+  "falaApresentacao": "Para avaliar uma fórmula, respeito a precedência dos conectivos: primeiro parênteses, depois negação, conjunção, disjunção, condicional e bicondicional. Construo a tabela-verdade com 2 elevado a n linhas, sendo n o número de proposições simples, e calculo as subfórmulas em colunas, de dentro para fora, até chegar à coluna final.",
   "termosChave": [
     {
       "pt": "Precedência de Operadores",

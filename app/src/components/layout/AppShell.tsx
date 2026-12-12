@@ -17,15 +17,17 @@ import { PauseZeigarnikModal } from '../session/PauseZeigarnikModal.tsx';
 import { useSessionActions } from '../session/SessionContext.tsx';
 import { SessionTimerPill } from '../session/SessionTimerPill.tsx';
 import { buttonClasses } from '../ui/Button.tsx';
+import { NAV_ITEMS, NAV_SHORTCUTS, isNavItemActive } from './navigation.ts';
 import { TrailsDrawer } from './TrailsDrawer.tsx';
 
 const CommandPalette = lazy(() =>
   import('./CommandPalette.tsx').then((m) => ({ default: m.CommandPalette })),
 );
 
-function resolveRouteLabel(pathname: string): string {
-  if (pathname === '/') return 'Home';
-  if (pathname === '/trilhas') return 'Trilhas & Sprints';
+function resolveRouteLabel(location: { pathname: string; search: string }): string {
+  const item = NAV_ITEMS.find((i) => isNavItemActive(i, location));
+  if (item) return item.nome;
+  const { pathname } = location;
   if (pathname.startsWith('/licao/')) {
     const id = pathname.replace('/licao/', '');
     const meta = getLessonCatalogItem(id);
@@ -36,15 +38,11 @@ function resolveRouteLabel(pathname: string): string {
     const sp = getSprintByNumber(num);
     return sp ? `Chefão Sprint ${sp.sprint} — ${sp.marcoSprint.titulo}` : 'Chefão de Sprint';
   }
-  if (pathname === '/beecrowd') return 'Beecrowd';
   if (pathname.startsWith('/beecrowd/')) {
     const beeId = Number(pathname.replace('/beecrowd/', ''));
     const prob = getBeecrowdIndexById(beeId);
     return prob ? `Beecrowd ${prob.id} — ${prob.titulo}` : `Beecrowd ${beeId}`;
   }
-  if (pathname === '/revisao') return 'Revisão FSRS';
-  if (pathname === '/dominio') return 'Domínio Real';
-  if (pathname === '/config') return 'Configurações';
   return 'Guia';
 }
 
@@ -101,25 +99,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const breadcrumb = resolveRouteLabel(location.pathname);
+  const breadcrumb = resolveRouteLabel(location);
+  const isHome = location.pathname === '/';
+  // Na lição e no Chefão os atalhos somem: menos coisa na tela, mais foco.
+  const focusScreen =
+    location.pathname.startsWith('/licao/') || location.pathname.startsWith('/sprint/');
 
   // Título da aba acompanha a tela atual (útil com várias abas no 2º monitor)
   useEffect(() => {
     document.title =
-      breadcrumb === 'Home' ? 'Project Horizon — Guia do 2º Monitor' : `${breadcrumb} · Project Horizon`;
-  }, [breadcrumb]);
+      isHome ? 'Project Horizon' : `${breadcrumb} · Project Horizon`;
+  }, [breadcrumb, isHome]);
 
   // Cada nova tela começa do topo (mudanças só de ?query mantêm a rolagem)
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [location.pathname]);
 
-  const hasCompletedActivity =
-    snapshot.lessonProgress.some((lp) => lp.status === 'concluida') ||
-    snapshot.beecrowdProgress.some((bp) => bp.status === 'resolvido');
+  const primeiraConclusaoEm =
+    [
+      ...snapshot.lessonProgress.map((lp) => lp.concluidaEm),
+      ...snapshot.beecrowdProgress.map((bp) => bp.resolvidoEm),
+    ]
+      .filter((iso): iso is string => Boolean(iso))
+      .sort()[0] ?? null;
   const showBackupAlert =
     !backupBannerDismissed &&
-    needsBackupReminder(snapshot.settings.ultimoBackupEm, hasCompletedActivity);
+    needsBackupReminder(snapshot.settings.ultimoBackupEm, primeiraConclusaoEm);
 
   const showGentleCheckIn =
     !checkInDismissed && metrics.consistenciaSemanal.mostrarCheckInGentil;
@@ -142,23 +148,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              aria-label="Abrir trilhas e menu"
+              aria-label="Abrir menu"
               className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 sm:px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
             >
               <Menu className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Trilhas</span>
+              <span className="hidden sm:inline">Menu</span>
             </button>
 
             <div className="flex min-w-0 items-center gap-1.5 text-xs sm:text-sm">
               <Link
                 to="/"
                 className={`font-semibold text-[var(--text-primary)] hover:text-[var(--sem-blue-text)] truncate ${
-                  breadcrumb !== 'Home' ? 'hidden min-[480px]:inline shrink-0' : ''
+                  isHome ? '' : 'hidden min-[480px]:inline shrink-0'
                 }`}
               >
                 Project Horizon
               </Link>
-              {breadcrumb !== 'Home' ? (
+              {!isHome ? (
                 <>
                   <span className="hidden min-[480px]:inline text-[var(--text-muted)]">/</span>
                   <span className="truncate font-medium text-[var(--text-secondary)]">
@@ -168,6 +174,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ) : null}
             </div>
           </div>
+
+          {!focusScreen ? (
+            <nav
+              aria-label="Atalhos"
+              className="ml-auto mr-2 hidden shrink-0 items-center gap-0.5 min-[1120px]:flex"
+            >
+              {NAV_SHORTCUTS.map((item) => {
+                const ativo = isNavItemActive(item, location);
+                return (
+                  <Link
+                    key={item.rota}
+                    to={item.rota}
+                    title={item.dica}
+                    aria-current={ativo ? 'page' : undefined}
+                    className={`rounded-[var(--radius-sm)] px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                      ativo
+                        ? 'bg-[var(--sem-blue-bg)] text-[var(--sem-blue-text)]'
+                        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-inset)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {item.atalho}
+                  </Link>
+                );
+              })}
+            </nav>
+          ) : null}
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
@@ -185,9 +217,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             <Link
               to="/revisao"
-              aria-label={`Abrir fila de revisão FSRS (${dailyQueue.queue.length} pendentes)`}
+              aria-label={`Abrir a Revisão (${dailyQueue.queue.length} para hoje)`}
               className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 sm:px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] tabular-nums transition-colors"
-              title="Abrir fila de revisão FSRS"
+              title="Cards para revisar hoje"
             >
               <span
                 className={`h-2 w-2 rounded-full ${
@@ -195,7 +227,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 }`}
               />
               <span>{dailyQueue.queue.length}</span>
-              <span className="hidden min-[480px]:inline">FSRS</span>
+              <span className="hidden min-[480px]:inline">para revisar</span>
             </Link>
 
             <SessionTimerPill />
@@ -244,7 +276,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Info className="h-4 w-4 shrink-0 text-[var(--sem-blue-text)]" />
               <span>
                 Faz {metrics.consistenciaSemanal.diasDesdeUltimaAtividade} dias desde sua última
-                sessão — nada foi zerado. Quer um aquecimento de 5 min?
+                sessão e nada se perdeu. Quer um aquecimento de 5 min?
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -271,7 +303,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2">
           <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-2 text-xs">
             <span className="text-[var(--text-secondary)]">
-              Lembrete discreto: faz mais de 7 dias desde o último backup portátil em JSON.
+              Faz mais de 7 dias que você não guarda uma cópia do seu progresso.
             </span>
             <div className="flex items-center gap-2">
               <button
@@ -282,14 +314,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 className={buttonClasses({ variant: 'secondary', size: 'xs' })}
               >
                 <Download className="h-3.5 w-3.5" />
-                Exportar JSON
+                Baixar cópia
               </button>
               <button
                 type="button"
                 onClick={() => setBackupBannerDismissed(true)}
                 className="px-1.5 py-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
               >
-                Dispensar
+                Agora não
               </button>
             </div>
           </div>

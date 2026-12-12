@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Acentuar pela posição da sílaba tônica, usar tem/têm e vem/vêm e escrever certo as expressões que mais aparecem errado.",
   "ganchoCuriosidade": "Toda proparoxítona leva acento: lógica, código, número, máquina. Saber só essa regra já corrige metade dos erros de um trabalho.",
+  "niveis": {
+    "crianca": "Toda palavra tem uma sílaba mais forte, a sílaba tônica (fa-cul-DA-de). Para saber se tem acento, primeiro ache a sílaba forte. Se a forte for a antepenúltima (CÓ-di-go, LÓ-gi-ca), sempre tem acento. E \"tem\" vira \"têm\" quando são vários: \"ele tem\", \"eles têm\".",
+    "prova": "Pela sílaba tônica: oxítona (última: café, você), paroxítona (penúltima: fácil, caráter) e proparoxítona (antepenúltima: lógica, número). Regras: toda proparoxítona é acentuada; oxítonas terminadas em a(s), e(s), o(s), em, ens são acentuadas; paroxítonas se acentuam quando terminam em l, n, r, x, ps, i(s), us, um, uns, ã(s), ão(s) ou ditongo. Plural: ele tem/eles têm, ele vem/eles vêm. Separados: a gente, de repente, com certeza, por isso.",
+    "pro": "Por que a regra das paroxítonas é uma lista de exceções? Porque a maioria das palavras do português já é paroxítona sem acento (casa, mesa, livro): acentua-se só o que foge do padrão. Pegadinhas do Acordo Ortográfico: \"ideia\" e \"heroico\" perderam o acento (ditongo aberto em paroxítona), mas \"herói\" e \"chapéu\" mantêm (oxítonas). \"Para\" (verbo) perdeu o acento diferencial, mas \"pôr\" (verbo) e \"pôde\" (passado) continuam com o seu."
+  },
+  "falaApresentacao": "Para acentuar corretamente, identifico primeiro a sílaba tônica e classifico a palavra em oxítona, paroxítona ou proparoxítona. Todas as proparoxítonas são acentuadas, como \"lógica\" e \"código\". No plural dos verbos ter e vir uso o acento circunflexo, \"eles têm\" e \"eles vêm\", e escrevo separadas expressões como \"a gente\" e \"de repente\".",
   "termosChave": [
     {
       "pt": "Sílaba Tônica",

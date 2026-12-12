@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 15,
   "objetivoPratico": "Explicar conceitos das 5 trilhas em 1 frase precisa usando os termos técnicos em português e inglês.",
   "ganchoCuriosidade": "Para conquistar bolsa de monitoria no 2º semestre, saber explicar simples vale tanto quanto acertar a prova.",
+  "niveis": {
+    "crianca": "Explicar uma coisa para um amigo é o melhor teste para saber se você entendeu. Se você trava ou só repete palavras difíceis, achou um buraco no seu entendimento. Os termos técnicos (em português e em inglês) são os nomes certos das ferramentas: com eles, todo mundo entende o que você quer dizer.",
+    "prova": "Técnica Feynman: (1) escolha o conceito; (2) explique como para uma criança; (3) identifique onde travou e volte ao material; (4) simplifique com uma analogia. Ilusão de fluência: achar que sabe só porque o texto parece familiar ao reler. Caso de borda (edge case): entrada extrema que testa os limites do programa (zero, negativo, máximo, vazio). O vocabulário bilíngue ajuda a ler mensagens do compilador e documentação em inglês.",
+    "pro": "Estrutura de explicação usada por bons professores e em entrevistas técnicas: 1) a ideia numa frase simples; 2) o termo técnico exato; 3) um exemplo concreto; 4) o caso de borda ou o erro comum. Exemplo: \"Vetor é uma fila de caixas iguais (ideia); é uma estrutura homogênea e contígua (termo); int v[5] (exemplo); acessar v[5] sai dos limites (borda).\" Quem explica assim passa segurança na hora."
+  },
+  "falaApresentacao": "Para explicar um conceito, sigo uma estrutura: começo pela ideia em linguagem simples, apresento o termo técnico correto, dou um exemplo concreto e termino com um caso de borda ou erro comum. Uso a Técnica Feynman para testar meu entendimento: se não consigo explicar de forma simples, volto ao conteúdo, porque reconhecer um texto não é o mesmo que saber.",
   "termosChave": [
     {
       "pt": "Caso de Borda",

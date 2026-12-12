@@ -12,7 +12,9 @@
     "test:watch": "vitest",
     "validate:content": "tsx scripts/validate-content.ts",
     "validate:content:strict": "tsx scripts/validate-content.ts --strict-full",
-    "check": "npm run typecheck && npm run test && npm run validate:content:strict"
+    "check": "npm run typecheck && npm run test && npm run validate:content:strict",
+    "verify:lab": "tsx scripts/verify-lab.ts",
+    "verify:ia": "tsx scripts/verify-ia.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

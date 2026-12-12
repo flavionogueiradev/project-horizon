@@ -25,7 +25,7 @@ export function MasteryChecklist({
       <div className="flex items-center justify-between gap-3">
         <div>
           <div className="eyebrow text-[var(--text-muted)]">
-            Seu progresso nesta lição
+            Marque só o que você faz sem consultar
           </div>
           <div className="mt-0.5 text-sm font-semibold text-[var(--text-primary)] tabular-nums">
             {doneCount} / {items.length} critérios dominados
@@ -36,7 +36,7 @@ export function MasteryChecklist({
           onClick={onReset}
           className="text-xs text-[var(--text-muted)] underline hover:text-[var(--text-secondary)] transition-colors"
         >
-          Reiniciar acompanhamento
+          Desmarcar tudo
         </button>
       </div>
 

@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Converter bytes entre binário, decimal e hexadecimal e ligar 2^n às linhas da tabela-verdade.",
   "ganchoCuriosidade": "Entender por que 1 byte vai de 0 a 255 e por que cores CSS usam #FF00AA.",
+  "niveis": {
+    "crianca": "Imagine 8 lâmpadas em fila. A primeira da direita vale 1, a próxima 2, depois 4, 8, 16, 32, 64 e 128 — sempre o dobro. Para mostrar um número, acenda as lâmpadas cuja soma dá esse número: 5 = lâmpada do 4 + lâmpada do 1. Cada lâmpada é um bit; as 8 juntas formam um byte.",
+    "prova": "Bit é o menor dado: 0 ou 1. Byte = 8 bits = 2⁸ = 256 combinações (0 a 255). Binário → decimal: some os pesos 2ⁿ dos bits ligados (1011₂ = 8 + 2 + 1 = 11). Decimal → binário: divida por 2 e leia os restos de baixo para cima. Hexadecimal (base 16) usa 0–9 e A–F; cada dígito hex equivale a 4 bits (nibble): 1111₂ = F, logo 255 = FF. Com n variáveis, a tabela-verdade tem 2ⁿ linhas.",
+    "pro": "Por que programador ama hexadecimal? Porque 1 dígito hex = exatamente 4 bits, então a conversão é de cabeça: 0x3C = 0011 1100. Cores CSS (#FF8800) são 3 bytes: vermelho, verde e azul. E a conta que salva prova: 2¹⁰ = 1024 ≈ mil, então 2³⁰ ≈ 1 bilhão, quase o limite do int (2³¹ − 1 = 2.147.483.647). Saber isso de cabeça avisa na hora quando uma conta vai estourar."
+  },
+  "falaApresentacao": "O bit é a menor unidade de informação, valendo 0 ou 1, e um byte tem 8 bits, o que permite 2 elevado a 8, ou seja, 256 valores, de 0 a 255. Na base 2 cada posição vale uma potência de 2. Na base 16, a hexadecimal, cada dígito representa exatamente 4 bits, por isso ela é usada para escrever endereços de memória e cores, como #FF0000.",
   "termosChave": [
     {
       "pt": "Bit e Byte",

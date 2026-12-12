@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Decidir se há crase trocando a palavra feminina por uma masculina e reconhecer os casos proibidos.",
   "ganchoCuriosidade": "Crase cai em toda prova de Português — e o truque do \"ao\" resolve a maioria em 3 segundos.",
+  "niveis": {
+    "crianca": "Crase é quando duas letras \"a\" se juntam numa só e ganham um chapeuzinho para lembrar que eram duas: o \"a\" de \"para\" e o \"a\" de \"a menina\". Truque: troque a palavra feminina por uma masculina. Se virar \"ao\", tinha crase. \"Vou à escola\" → \"vou ao colégio\". Virou \"ao\"? Então é \"à\".",
+    "prova": "Crase é a fusão da preposição \"a\" com o artigo feminino \"a\" (ou com o \"a\" inicial de aquele, aquela, aquilo), marcada pelo acento grave (à). Ocorre quando o termo exige a preposição \"a\" e a palavra seguinte é feminina e admite artigo. Teste: troque por masculino; aparecer \"ao\" indica crase. Não há crase antes de palavra masculina, de verbo, de pronomes como \"você\" e \"ela\", nem no \"a\" singular diante de plural (\"a pessoas\").",
+    "pro": "Casos fixos que poucos lembram: locuções femininas levam crase (às vezes, à noite, à medida que, à direita) e horas exatas também (às 8h — mas \"desde as 8h\" não, porque \"desde\" já é preposição). Com cidades e estados, teste o \"volto de/da\": \"vou a Roma\" (volto de Roma) e \"vou à Bahia\" (volto da Bahia). E \"voltei a casa\" (o próprio lar) não tem crase, mas \"voltei à casa dos meus pais\" tem."
+  },
+  "falaApresentacao": "A crase é a fusão da preposição \"a\" com o artigo feminino \"a\", indicada pelo acento grave. Para confirmar, substituo a palavra feminina por uma masculina: se aparecer \"ao\", há crase. Ela não ocorre antes de palavras masculinas, de verbos nem de pronomes como \"você\", e aparece em locuções femininas, como \"às vezes\", e na indicação de horas.",
   "termosChave": [
     {
       "pt": "Crase",

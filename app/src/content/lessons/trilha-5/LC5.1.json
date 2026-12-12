@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Escolher entre por que, porque, por quê e porquê, e acertar mal/mau e mas/mais sem hesitar.",
   "ganchoCuriosidade": "São os erros mais vistos em e-mails e trabalhos — e os que o professor de Linguagem corrige de longe.",
+  "niveis": {
+    "crianca": "Pergunta e resposta usam porquês diferentes. Perguntou? \"Por que\", separado. Respondeu? \"Porque\", junto. Se cair no fim da frase, ganha chapéu: \"por quê?\". Com \"o\" na frente, vira nome: \"o porquê\". Mau é o contrário de bom; mal é o contrário de bem. Mas é \"porém\"; mais é o contrário de menos.",
+    "prova": "Por que: pergunta ou equivale a \"pelo qual\" (Por que você faltou? / O motivo por que saí). Porque: explicação, equivale a \"pois\". Por quê: no fim da frase ou antes de pausa forte (Você faltou por quê?). Porquê: substantivo, vem com artigo (Não entendi o porquê). Mau é adjetivo, oposto de bom (mau aluno); mal é advérbio, oposto de bem (dormiu mal), ou substantivo (o mal). Mas = porém; mais = quantidade ou intensidade.",
+    "pro": "Teste de substituição em 2 segundos: troque por \"pois\" — se couber, é \"porque\". Troque por \"bom/bem\" — \"mau\" vira \"bom\" e \"mal\" vira \"bem\". Troque por \"porém\" — se couber, é \"mas\". É o mesmo raciocínio do teste de mesa: em vez de decorar, você testa a substituição e vê se o resultado faz sentido."
+  },
+  "falaApresentacao": "Uso \"por que\" separado em perguntas; \"porque\" junto em explicações, equivalendo a \"pois\"; \"por quê\" com acento no fim da frase; e \"porquê\" como substantivo, acompanhado de artigo. Diferencio \"mau\", adjetivo oposto de \"bom\", de \"mal\", advérbio oposto de \"bem\", e \"mas\", conjunção adversativa equivalente a \"porém\", de \"mais\", que indica quantidade.",
   "termosChave": [
     {
       "pt": "Por que (pergunta)",

@@ -1,0 +1,177 @@
+{
+  "id": "AR6.2",
+  "trilha": "arsenal",
+  "sprint": null,
+  "titulo": "Big-O na prática: prever se o código passa no tempo",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Estimar o custo de um algoritmo contando as voltas dos laços e prever se ele cabe no limite de tempo do juiz (cerca de 10^8 operações por segundo).",
+  "ganchoCuriosidade": "Para ordenar 100 mil números, um código certo responde em 0,01 s e outro, também certo, leva uns 20 segundos. A diferença está em contar voltas de laço.",
+  "niveis": {
+    "crianca": "Procurar um nome na lista de chamada olhando um por um demora mais quanto maior a turma. Procurar no dicionário abrindo no meio e indo para a esquerda ou para a direita é muito mais rápido. Big-O é o jeito de dizer quanto o programa fica mais lento quando a entrada cresce.",
+    "prova": "A notação O (Big-O) descreve como o número de operações cresce com o tamanho da entrada n, ignorando constantes. Um laço de 0 a n é O(n); dois laços aninhados até n são O(n²); dividir o problema pela metade a cada passo é O(log n); ordenar bem é O(n log n). Regra prática: o juiz faz cerca de 10^8 operações simples por segundo. Para n = 10^5, O(n²) = 10^10 estoura; O(n log n) ≈ 1,7·10^6 passa.",
+    "pro": "Tabela de bolso: n ≤ 10 aceita O(n!); n ≤ 20, O(2^n); n ≤ 500, O(n³); n ≤ 5000, O(n²); n ≤ 10^6, O(n log n); acima disso, O(n) ou O(log n). Leia as restrições ANTES de codar: elas entregam a complexidade esperada. Cuidado com custo escondido: strlen(s) na condição do for percorre a string a cada volta e pode transformar O(n) em O(n²)."
+  },
+  "falaApresentacao": "A complexidade de tempo, expressa na notação O grande, descreve como o número de operações cresce em função do tamanho da entrada. Um laço simples é linear, O de n; laços aninhados são quadráticos, O de n ao quadrado; e a busca binária é logarítmica. Na prática, comparamos esse crescimento com o limite de tempo: cerca de cem milhões de operações simples por segundo.",
+  "termosChave": [
+    {
+      "pt": "Complexidade de tempo",
+      "en": "Time complexity",
+      "definicaoCurta": "Quantas operações o algoritmo faz em função do tamanho n da entrada."
+    },
+    {
+      "pt": "Notação O grande",
+      "en": "Big-O notation",
+      "definicaoCurta": "Descreve o crescimento ignorando constantes: 3n² + 5n vira O(n²)."
+    },
+    {
+      "pt": "Logarítmico",
+      "en": "Logarithmic",
+      "definicaoCurta": "Cresce bem devagar: dobrar n soma só 1 passo. Ex.: busca binária."
+    },
+    {
+      "pt": "Quadrático",
+      "en": "Quadratic",
+      "definicaoCurta": "Dois laços aninhados até n: n = 10^5 já vira 10^10 operações."
+    }
+  ],
+  "analogia": {
+    "titulo": "Lista de chamada × dicionário",
+    "texto": "Achar um nome olhando a lista inteira leva tantas olhadas quanto alunos: O(n). Abrir o dicionário no meio e descartar metade a cada vez leva umas 17 olhadas para 100 mil palavras: O(log n).",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Quanto cabe em 1 segundo (≈ 10^8 operações)",
+        "colunas": [
+          "Complexidade",
+          "Exemplo",
+          "Com n = 10^5",
+          "Passa em 1 s?"
+        ],
+        "linhas": [
+          [
+            "O(1)",
+            "fórmula n(n+1)/2",
+            "1 operação",
+            "Sim"
+          ],
+          [
+            "O(log n)",
+            "busca binária",
+            "≈ 17",
+            "Sim"
+          ],
+          [
+            "O(n)",
+            "um for de 0 a n",
+            "10^5",
+            "Sim"
+          ],
+          [
+            "O(n log n)",
+            "qsort",
+            "≈ 1,7·10^6",
+            "Sim"
+          ],
+          [
+            "O(n²)",
+            "for dentro de for",
+            "10^10",
+            "Não (≈ 100 s)"
+          ],
+          [
+            "O(2^n)",
+            "testar todos os subconjuntos",
+            "impossível",
+            "Só se n ≤ 20"
+          ]
+        ]
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "Como contar: cada laço que vai até n multiplica por n; laços um depois do outro somam (n + n = 2n, que ainda é O(n)). Constantes e termos menores somem: 3n² + 5n + 2 é O(n²).",
+          "Leia as restrições do enunciado primeiro. Se diz n ≤ 10^5, a solução esperada é O(n log n) ou melhor: dois for aninhados até n vão estourar o tempo."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-AR6.2",
+    "missoesObrigatorias": 1
+  },
+  "predictDesafioId": "D6.2-predict-dobrando",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "De O(n²) para O(n): pares com soma par",
+      "linguagem": "c",
+      "codigoOuExpressao": "// Força bruta O(n²): estoura com n = 10^5\nlong long pares = 0;\nfor (int i = 0; i < n; i++)\n    for (int j = i + 1; j < n; j++)\n        if ((v[i] + v[j]) % 2 == 0) pares++;\n\n// Esperto O(n): conta pares e ímpares\nlong long p = 0, im = 0;\nfor (int i = 0; i < n; i++) {\n    if (v[i] % 2 == 0) p++; else im++;\n}\nlong long resposta = p * (p - 1) / 2 + im * (im - 1) / 2;",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "long long: com n = 10^5 o número de pares passa de 2 bilhões."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Laços aninhados: cerca de n²/2 testes, 5·10^9 para n = 10^5."
+        },
+        {
+          "linha": 9,
+          "explicacao": "Uma passada só: O(n)."
+        },
+        {
+          "linha": 12,
+          "explicacao": "Par + par e ímpar + ímpar dão par: escolha 2 entre os pares ou 2 entre os ímpares, k·(k−1)/2."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D6.2-classify-complexidade"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D6.2-bug-strlen"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique por que dois for aninhados até n = 100 000 estouram o tempo do juiz, mas uma ordenação O(n log n) passa tranquila.",
+    "pontosChaveMonitoria": [
+      "O(n²) com n = 10^5 dá 10^10 operações; o juiz faz cerca de 10^8 por segundo, então levaria uns 100 s.",
+      "O(n log n) com n = 10^5 fica perto de 1,7·10^6 operações: passa com folga.",
+      "As restrições do enunciado indicam a complexidade que a solução precisa ter."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-ar62-contar",
+        "titulo": "Conto a complexidade pelos laços",
+        "criterio": "Olho um código e digo se é O(1), O(log n), O(n), O(n log n) ou O(n²)."
+      },
+      {
+        "id": "chk-ar62-limites",
+        "titulo": "Leio as restrições antes de codar",
+        "criterio": "Uso o tamanho máximo de n para decidir se a força bruta passa."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "AR6.2-base-1",
+        "frente": "Quantas operações simples por segundo dá para supor num juiz online?",
+        "verso": "Cerca de 10^8 (cem milhões). Use para estimar se a solução passa no tempo.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "AR6.2-base-2",
+        "frente": "n = 10^5. Uma solução O(n²) passa em 1 segundo?",
+        "verso": "Não: 10^10 operações ≈ 100 s. Precisa de O(n log n) ou melhor.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "AR6.2-base-3",
+        "frente": "Qual a complexidade de um laço em que i dobra a cada volta até n?",
+        "verso": "O(log n): para n = 1000 são só 10 voltas.",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Posicionar elementos em diagramas de Venn e diferenciar ∈ (pertence) de ⊆ (subconjunto).",
   "ganchoCuriosidade": "Quantificadores e consultas de banco de dados nascem direto das operações de conjuntos.",
+  "niveis": {
+    "crianca": "Um conjunto é uma caixa de brinquedos. Se o carrinho está dentro da caixa, ele \"pertence\" à caixa (∈). Se uma caixinha menor só tem coisas que também estão na caixa grande, ela \"está contida\" na grande (⊆). Juntar duas caixas numa só é a união (∪); ficar só com o que aparece nas duas ao mesmo tempo é a interseção (∩).",
+    "prova": "Conjunto é uma coleção de elementos sem repetição e sem ordem. ∈ (pertinência) liga ELEMENTO a conjunto: 2 ∈ {1, 2, 3}. ⊆ (inclusão) liga CONJUNTO a conjunto: {2} ⊆ {1, 2, 3}. A ∪ B: está em A ou em B. A ∩ B: está em A e em B. A − B: está em A e não está em B. O vazio (∅) é subconjunto de qualquer conjunto. Pegadinha: \"2 ⊆ {1, 2, 3}\" está errado, porque 2 não é conjunto; o certo é {2} ⊆ {1, 2, 3}.",
+    "pro": "Conjuntos estão por trás de quase tudo em computação: um filtro \"E\" numa busca é interseção, um \"OU\" é união, e o JOIN de banco de dados nasce daqui. Truque pouco ensinado: um conjunto pequeno vira um número binário (bitmask), em que cada bit diz se o elemento i está dentro. Aí A ∪ B vira a | b e A ∩ B vira a & b em C — uma única instrução do processador. Você vê isso na trilha Arsenal."
+  },
+  "falaApresentacao": "Um conjunto é uma coleção de elementos sem repetição. Uso a pertinência (∈) para dizer que um elemento está no conjunto e a inclusão (⊆) para dizer que um conjunto inteiro está contido em outro. A união junta tudo e corresponde ao OU lógico; a interseção pega só o que é comum e corresponde ao E. Um filtro de busca com \"e\" e \"ou\" é exatamente uma interseção e uma união.",
   "termosChave": [
     {
       "pt": "Pertinência",

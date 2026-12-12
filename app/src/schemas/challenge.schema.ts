@@ -236,7 +236,7 @@ export const TruthTableConfigSchema = z.object({
 export type TruthTableConfig = z.infer<typeof TruthTableConfigSchema>;
 
 export const DryRunVariableSchema = z.object({
-  tipo: z.enum(['int', 'double', 'char', 'int[]', 'char[]', 'int[][]']),
+  tipo: z.enum(['int', 'long long', 'double', 'char', 'int[]', 'char[]', 'int[][]']),
   valor: z.string(),
   alterada: z.boolean().optional(),
 });

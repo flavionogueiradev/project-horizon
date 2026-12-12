@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Bloquear binários .exe no .gitignore, isolar features em branches e fazer merge limpo para a main.",
   "ganchoCuriosidade": "Subir arquivos .exe ou node_modules suja o repositório e gera conflitos difíceis em projetos em grupo.",
+  "niveis": {
+    "crianca": "O .gitignore é uma lista de \"não fotografe isso\": arquivos de lixo, como o .exe que o compilador gera. Uma branch é uma folha de rascunho: você testa uma ideia nova sem bagunçar o caderno principal. Se a ideia ficou boa, você passa a limpo no caderno — isso é o merge.",
+    "prova": ".gitignore lista padrões de arquivos que o Git não deve rastrear (*.exe, node_modules/, .env). Branch é uma linha de desenvolvimento independente: git switch -c nova-feature cria e muda para ela. Para integrar: git switch main e depois git merge nova-feature. Conflito de merge ocorre quando as duas branches alteram a mesma linha: o Git marca o trecho e você decide. Mensagem de commit: verbo no imperativo e objetivo claro.",
+    "pro": "Arquivo já rastreado não some só porque entrou no .gitignore: é preciso tirá-lo do índice com git rm --cached arquivo. E segredo (senha, chave de API) que entrou num commit continua no histórico mesmo depois de apagado — a única saída segura é trocar a chave. Padrão de mensagem usado em empresas: Conventional Commits (feat: nova função, fix: correção, docs: documentação)."
+  },
+  "falaApresentacao": "Configurei o .gitignore para que o Git ignore arquivos gerados, como executáveis e dependências. Desenvolvo cada funcionalidade em uma branch separada, criada com git switch -c, e depois integro na main com git merge. Escrevo mensagens de commit descritivas, seguindo um padrão como o Conventional Commits, para que o histórico seja fácil de entender.",
   "termosChave": [
     {
       "pt": "Arquivo .gitignore",

@@ -1,0 +1,1246 @@
+{
+  "challenges": [
+    {
+      "id": "D6.1-predict-papeis",
+      "microLicao": "AR6.1",
+      "trilha": "arsenal",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Contador e acumulador no mesmo if",
+      "enunciado": "Identifique o papel de cada variável e preveja a saída exata.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Separe os papéis: o contador soma 1 por ocorrência; o acumulador soma o próprio valor.",
+      "cardRevisaoGerado": {
+        "frente": "Num laço, qual a diferença entre cont++ e soma += v[i]?",
+        "verso": "cont++ conta QUANTAS vezes (contador); soma += v[i] junta QUANTO (acumulador)."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int v[5] = {3, 8, 2, 8, 5};\nint cont = 0, soma = 0;\nfor (int i = 0; i < 5; i++) {\n    if (v[i] > 4) {\n        cont++;\n        soma += v[i];\n    }\n}\nprintf(\"%d %d\\n\", cont, soma);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "3 21",
+          "5 26",
+          "2 16",
+          "3 18"
+        ],
+        "respostaEsperada": "3 21",
+        "linhaDestaque": 5,
+        "explicacaoAcerto": "cont é contador (soma 1 para cada valor maior que 4: 8, 8 e 5) e soma é acumulador (8 + 8 + 5 = 21)."
+      }
+    },
+    {
+      "id": "D6.1-faded-sentinela",
+      "microLicao": "AR6.1",
+      "trilha": "arsenal",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete a média com sentinela -1",
+      "enunciado": "Leia números até aparecer -1 (sentinela, não entra na conta) e imprima a média com 2 casas. Complete as 3 lacunas.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Contador começa em 0, a sentinela é -1 e a média divide pela quantidade de valores válidos (cont).",
+      "cardRevisaoGerado": {
+        "frente": "Por que se lê o primeiro valor ANTES do while de sentinela?",
+        "verso": "Para o while testar a sentinela antes de processar; o próximo é lido no fim da volta.",
+        "tituloArmadilha": "Contar a sentinela na média"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "int x, cont = {{a}}, soma = 0;\nscanf(\"%d\", &x);\nwhile (x != {{b}}) {\n    cont++;\n    soma += x;\n    scanf(\"%d\", &x);\n}\nif (cont > 0) printf(\"%.2f\\n\", (double) soma / {{c}});",
+        "lacunas": [
+          {
+            "id": "a",
+            "respostasAceitas": [
+              "0"
+            ],
+            "placeholder": "início",
+            "dicaCurta": "Contador começa em..."
+          },
+          {
+            "id": "b",
+            "respostasAceitas": [
+              "-1"
+            ],
+            "placeholder": "sentinela",
+            "dicaCurta": "O valor que encerra a leitura."
+          },
+          {
+            "id": "c",
+            "respostasAceitas": [
+              "cont"
+            ],
+            "placeholder": "divisor",
+            "dicaCurta": "A média divide a soma pela quantidade lida."
+          }
+        ],
+        "explicacaoCompleta": "cont começa em 0, o while para no -1 sem contá-lo e a média é soma / cont (com cast para double antes da divisão)."
+      }
+    },
+    {
+      "id": "D6.1-bug-maior-zero",
+      "microLicao": "AR6.1",
+      "trilha": "arsenal",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: o maior que não foi lido",
+      "enunciado": "O programa deveria imprimir o maior de n números (podem ser negativos). Ache a linha com o erro de papel e escolha a correção.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "O mais-alto deve começar com um valor REAL da entrada, nunca com 0 chutado.",
+      "cardRevisaoGerado": {
+        "frente": "Por que maior = 0 é perigoso?",
+        "verso": "Com todos negativos, o 0 vence e aparece na saída sem ter sido lido. Comece com o primeiro valor.",
+        "tituloArmadilha": "Mais-alto começando em 0"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int n, x, maior = 0;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {\n    scanf(\"%d\", &x);\n    if (x > maior) maior = x;\n}\nprintf(\"%d\\n\", maior);",
+        "linhaBug": 1,
+        "opcoesCorrecao": [
+          "Começar maior com o primeiro valor lido (ou usar i == 0 || x > maior)",
+          "Trocar > por >=",
+          "Começar maior com 1",
+          "Trocar o for por while"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "O gcc não avisa nada: compila. O erro é de lógica — se todos os números forem negativos, imprime 0, que nem estava na entrada.",
+        "dicaPrimeiroErro": "Teste com n = 3 e os números -5 -2 -9."
+      }
+    },
+    {
+      "id": "D6.2-predict-dobrando",
+      "microLicao": "AR6.2",
+      "trilha": "arsenal",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Quantas voltas quando i dobra?",
+      "enunciado": "Preveja o valor impresso. Repare em como i cresce.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Quando a variável do laço dobra (ou cai pela metade) a cada volta, o número de voltas é perto de log₂ n.",
+      "cardRevisaoGerado": {
+        "frente": "Quantas voltas dá for (i = 1; i < n; i *= 2) com n = 1000?",
+        "verso": "10 voltas: é O(log n), não O(n)."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int n = 1000, cont = 0;\nfor (int i = 1; i < n; i *= 2) {\n    cont++;\n}\nprintf(\"%d\\n\", cont);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "10",
+          "500",
+          "1000",
+          "9"
+        ],
+        "respostaEsperada": "10",
+        "linhaDestaque": 2,
+        "explicacaoAcerto": "i vale 1, 2, 4, 8, ..., 512: são 10 valores menores que 1000. Dobrar a cada volta é O(log n)."
+      }
+    },
+    {
+      "id": "D6.2-classify-complexidade",
+      "microLicao": "AR6.2",
+      "trilha": "arsenal",
+      "tipo": "classify-match",
+      "tempoEstimadoMin": 4,
+      "titulo": "Classifique cada trecho pela complexidade",
+      "enunciado": "Arraste cada trecho para a complexidade de tempo correta (n é o tamanho da entrada).",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Laços aninhados multiplicam; laços em sequência somam; dobrar ou dividir por 2 dá log n.",
+      "cardRevisaoGerado": {
+        "frente": "Dois for até n, um DEPOIS do outro: qual a complexidade?",
+        "verso": "O(n): eles somam (2n), não multiplicam.",
+        "tituloArmadilha": "Confundir laços em sequência com aninhados"
+      },
+      "payload": {
+        "categorias": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "itens": [
+          {
+            "id": "i1",
+            "texto": "soma = n * (n + 1) / 2;",
+            "categoriaCorreta": "O(1)",
+            "explicacao": "Uma conta só, não importa o tamanho de n."
+          },
+          {
+            "id": "i2",
+            "texto": "for (i = 1; i < n; i *= 2) cont++;",
+            "categoriaCorreta": "O(log n)",
+            "explicacao": "i dobra a cada volta: cerca de log₂ n voltas."
+          },
+          {
+            "id": "i3",
+            "texto": "for (i = 0; i < n; i++) soma += v[i];",
+            "categoriaCorreta": "O(n)",
+            "explicacao": "Uma volta por elemento."
+          },
+          {
+            "id": "i4",
+            "texto": "for (i = 0; i < n; i++) for (j = 0; j < n; j++) cont++;",
+            "categoriaCorreta": "O(n²)",
+            "explicacao": "n voltas dentro de n voltas."
+          },
+          {
+            "id": "i5",
+            "texto": "busca binária num vetor ordenado",
+            "categoriaCorreta": "O(log n)",
+            "explicacao": "Corta o intervalo pela metade a cada comparação."
+          },
+          {
+            "id": "i6",
+            "texto": "um for até n e, depois dele, outro for até n",
+            "categoriaCorreta": "O(n)",
+            "explicacao": "Laços em sequência somam: 2n continua O(n)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "D6.2-bug-strlen",
+      "microLicao": "AR6.2",
+      "trilha": "arsenal",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 4,
+      "titulo": "Caça ao bug: o strlen que deixa tudo quadrático",
+      "enunciado": "Este código passa tudo para maiúscula. Com 1 milhão de letras ele leva quase 1 minuto. Ache a linha culpada.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "strlen custa O(n). Dentro da condição do for ele roda n vezes: O(n²). Calcule uma vez só, antes do laço.",
+      "cardRevisaoGerado": {
+        "frente": "Por que for (i = 0; i < strlen(s); i++) pode ser lento?",
+        "verso": "strlen percorre a string inteira a cada volta: O(n²). Guarde o tamanho antes do laço.",
+        "tituloArmadilha": "strlen na condição do for"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "char s[1000001];   // declarado fora da main: vetor gigante\nscanf(\"%1000000s\", s);\nfor (int i = 0; i < strlen(s); i++) {\n    if (s[i] >= 'a' && s[i] <= 'z') s[i] = s[i] - 32;\n}\nprintf(\"%s\\n\", s);",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "Calcular int n = strlen(s); antes do for e usar i < n",
+          "Trocar i++ por i += 2",
+          "Usar i <= strlen(s)",
+          "Declarar s com tamanho 1000"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "O gcc avisa \"comparison of integer expressions of different signedness\" (int com size_t), mas o problema maior é o tempo: strlen percorre a string inteira em toda volta, O(n²). Medido num PC comum: 50 s com o strlen no for e 0,001 s com ele fora. Segredo: se o laço só LÊ a string, o gcc -O2 pode tirar o strlen sozinho; se ALTERA, como aqui, não pode.",
+        "dicaPrimeiroErro": "Quantas vezes strlen(s) é chamada para uma string de 1 milhão de letras?"
+      }
+    },
+    {
+      "id": "D6.3-predict-double",
+      "microLicao": "AR6.3",
+      "trilha": "arsenal",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "0.1 + 0.2 é igual a 0.3?",
+      "enunciado": "Preveja exatamente o que é impresso.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "double é aproximado. Compare reais com fabs(a - b) < 1e-9, nunca com ==.",
+      "cardRevisaoGerado": {
+        "frente": "Como comparar dois double com segurança?",
+        "verso": "Com tolerância: fabs(a - b) < 1e-9 (EPS). O == falha por erro de arredondamento.",
+        "tituloArmadilha": "Comparar double com =="
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "double a = 0.1 + 0.2;\nif (a == 0.3) printf(\"igual\\n\");\nelse printf(\"diferente\\n\");",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "igual",
+          "diferente",
+          "Erro de compilação",
+          "0.3"
+        ],
+        "respostaEsperada": "diferente",
+        "linhaDestaque": 2,
+        "explicacaoAcerto": "0,1 e 0,2 não têm representação exata em binário: a soma vale 0.30000000000000004, e o 0.3 guardado é 0.29999999999999998. São diferentes."
+      }
+    },
+    {
+      "id": "D6.3-faded-longlong",
+      "microLicao": "AR6.3",
+      "trilha": "arsenal",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete a soma de Gauss sem estourar",
+      "enunciado": "n pode chegar a 100 000. Complete para calcular 1 + 2 + ... + n sem overflow e imprimir certo.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "O cast vai ANTES da multiplicação e long long usa %lld.",
+      "cardRevisaoGerado": {
+        "frente": "Como imprimir um long long com printf?",
+        "verso": "Com %lld (e ler com %lld no scanf).",
+        "tituloArmadilha": "Usar %d para long long"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "int n;\nscanf(\"%d\", &n);\nlong long soma = {{a}} n * (n + 1) / 2;\nprintf(\"{{b}}\\n\", soma);",
+        "lacunas": [
+          {
+            "id": "a",
+            "respostasAceitas": [
+              "(long long)",
+              "(long long int)"
+            ],
+            "placeholder": "conversão",
+            "dicaCurta": "Converta n para 64 bits ANTES de multiplicar."
+          },
+          {
+            "id": "b",
+            "respostasAceitas": [
+              "%lld",
+              "%lli"
+            ],
+            "placeholder": "formato",
+            "dicaCurta": "Especificador de long long no printf."
+          }
+        ],
+        "explicacaoCompleta": "Com (long long) n, a multiplicação n * (n + 1) é feita em 64 bits (100000 × 100001 = 10.000.100.000 não cabe em int). E long long se imprime com %lld."
+      }
+    },
+    {
+      "id": "D6.3-bug-cast-tarde",
+      "microLicao": "AR6.3",
+      "trilha": "arsenal",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: o long long que não salvou",
+      "enunciado": "a e b vão até 10^6. O resultado sai negativo em alguns testes. Ache a linha e a correção.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "O tipo da variável que recebe não muda o tipo da conta. Converta um dos operandos antes de multiplicar.",
+      "cardRevisaoGerado": {
+        "frente": "long long r = (long long)(a * b); resolve o overflow de a * b?",
+        "verso": "Não! A multiplicação já estourou em int. O certo é (long long) a * b.",
+        "tituloArmadilha": "Cast depois da multiplicação"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int a, b;\nscanf(\"%d %d\", &a, &b);\nlong long area = a * b;\nprintf(\"%lld\\n\", area);",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "long long area = (long long) a * b;",
+          "long long area = (long long)(a * b);",
+          "printf(\"%d\\n\", area);",
+          "int area = a * b;"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "O gcc não avisa: a multiplicação a * b é feita em int e estoura antes de ir para area. Converter o resultado depois, (long long)(a * b), também não adianta."
+      }
+    },
+    {
+      "id": "D6.4-predict-letras",
+      "microLicao": "AR6.4",
+      "trilha": "arsenal",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Frequência de letras em \"banana\"",
+      "enunciado": "Preveja a saída exata.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Letra menos 'a' dá a posição da letra no alfabeto, começando em 0.",
+      "cardRevisaoGerado": {
+        "frente": "Para que serve s[i] - 'a' num vetor de frequência?",
+        "verso": "Converte a letra em índice de 0 a 25 ('a' = 0, 'z' = 25)."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "char s[] = \"banana\";\nint freq[26] = {0};\nfor (int i = 0; s[i] != '\\0'; i++) freq[s[i] - 'a']++;\nprintf(\"%d %d %d\\n\", freq['a' - 'a'], freq['n' - 'a'], freq['b' - 'a']);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "3 2 1",
+          "1 2 3",
+          "3 2 0",
+          "6 0 0"
+        ],
+        "respostaEsperada": "3 2 1",
+        "linhaDestaque": 3,
+        "explicacaoAcerto": "s[i] - 'a' transforma a letra em índice (a = 0, b = 1, ..., n = 13). banana tem 3 a, 2 n e 1 b."
+      }
+    },
+    {
+      "id": "D6.4-faded-moda",
+      "microLicao": "AR6.4",
+      "trilha": "arsenal",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete a moda das notas",
+      "enunciado": "Leia n notas de 0 a 10 e imprima a moda (a nota mais frequente; no empate, a menor). Complete as lacunas.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Conte com freq[nota]++ e compare freq[v] com freq[moda].",
+      "cardRevisaoGerado": {
+        "frente": "Por que usar > (e não >=) ao escolher a moda?",
+        "verso": "Com >, no empate fica a primeira (menor) nota encontrada."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "int freq[11] = {0}, n, nota;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {\n    scanf(\"%d\", &nota);\n    freq[{{a}}]++;\n}\nint moda = 0;\nfor (int v = 1; v <= 10; v++) {\n    if (freq[v] > freq[{{b}}]) moda = v;\n}\nprintf(\"%d\\n\", moda);",
+        "lacunas": [
+          {
+            "id": "a",
+            "respostasAceitas": [
+              "nota"
+            ],
+            "placeholder": "índice",
+            "dicaCurta": "O próprio valor lido vira o índice."
+          },
+          {
+            "id": "b",
+            "respostasAceitas": [
+              "moda"
+            ],
+            "placeholder": "comparar com",
+            "dicaCurta": "Compare com a frequência da melhor nota até agora."
+          }
+        ],
+        "explicacaoCompleta": "freq[nota]++ conta cada nota. Depois, percorre de 1 a 10 e troca a moda só quando aparece frequência ESTRITAMENTE maior (assim, no empate, fica a menor nota)."
+      }
+    },
+    {
+      "id": "D6.4-bug-negativo",
+      "microLicao": "AR6.4",
+      "trilha": "arsenal",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: frequência com números negativos",
+      "enunciado": "Os valores vão de -100 a 100. O programa trava ou dá lixo. Ache a linha e corrija.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Desloque a faixa: x + 100 leva −100..100 para 0..200. abs(x) misturaria −5 com 5.",
+      "cardRevisaoGerado": {
+        "frente": "Valores de −100 a 100: qual o tamanho do vetor e qual índice usar?",
+        "verso": "201 posições e freq[x + 100] (vai de 0 a 200).",
+        "tituloArmadilha": "Índice negativo no vetor de frequência"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int freq[201] = {0}, n, x;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {\n    scanf(\"%d\", &x);\n    freq[x]++;\n}",
+        "linhaBug": 5,
+        "opcoesCorrecao": [
+          "freq[x + 100]++;",
+          "freq[x - 100]++;",
+          "freq[abs(x)]++;",
+          "freq[x]--;"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "O gcc não avisa. Com x negativo, freq[x] escreve antes do início do vetor (fora dos limites): comportamento indefinido.",
+        "dicaPrimeiroErro": "Qual índice é acessado quando x = -100?"
+      }
+    },
+    {
+      "id": "D6.5-predict-prefixo",
+      "microLicao": "AR6.5",
+      "trilha": "arsenal",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Leia o vetor de prefixos",
+      "enunciado": "Preveja a saída exata.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "pref[i] soma os i PRIMEIROS elementos; pref[b] − pref[a] soma de v[a] até v[b − 1].",
+      "cardRevisaoGerado": {
+        "frente": "pref[5] − pref[2] soma quais elementos (base 0)?",
+        "verso": "v[2], v[3] e v[4] (de 2 até 5 − 1)."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int v[6] = {2, 5, 1, 3, 4, 6};\nint pref[7] = {0};\nfor (int i = 1; i <= 6; i++) pref[i] = pref[i - 1] + v[i - 1];\nprintf(\"%d %d\\n\", pref[6], pref[5] - pref[2]);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "21 8",
+          "21 12",
+          "20 8",
+          "21 7"
+        ],
+        "respostaEsperada": "21 8",
+        "linhaDestaque": 4,
+        "explicacaoAcerto": "pref = {0, 2, 7, 8, 11, 15, 21}. pref[6] = 21 (tudo) e pref[5] − pref[2] = 15 − 7 = 8 = v[2] + v[3] + v[4] = 1 + 3 + 4."
+      }
+    },
+    {
+      "id": "D6.5-faded-consulta",
+      "microLicao": "AR6.5",
+      "trilha": "arsenal",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete o prefixo e a consulta",
+      "enunciado": "Complete a construção de pref (tamanho n + 1, pref[0] = 0) e a soma de v[l..r] em base 0.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Desenhe o exemplo pequeno: com pref deslocado em 1, o fim do intervalo usa r + 1.",
+      "cardRevisaoGerado": {
+        "frente": "Soma de v[l..r] (base 0) com pref de n + 1 posições?",
+        "verso": "pref[r + 1] − pref[l].",
+        "tituloArmadilha": "Esquecer o + 1 no fim do intervalo"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "long long pref[100001];\npref[0] = 0;\nfor (int i = 1; i <= n; i++) {\n    pref[i] = pref[i - 1] + {{a}};\n}\n// soma de v[l..r] (base 0, inclusivo)\nlong long soma = pref[{{b}}] - pref[{{c}}];",
+        "lacunas": [
+          {
+            "id": "a",
+            "respostasAceitas": [
+              "v[i - 1]",
+              "v[i-1]"
+            ],
+            "placeholder": "elemento",
+            "dicaCurta": "pref[i] acrescenta o i-ésimo elemento, que mora em v[i − 1]."
+          },
+          {
+            "id": "b",
+            "respostasAceitas": [
+              "r + 1",
+              "r+1"
+            ],
+            "placeholder": "fim",
+            "dicaCurta": "O prefixo que inclui v[r]."
+          },
+          {
+            "id": "c",
+            "respostasAceitas": [
+              "l"
+            ],
+            "placeholder": "início",
+            "dicaCurta": "O prefixo que para logo antes de v[l]."
+          }
+        ],
+        "explicacaoCompleta": "pref[i] = pref[i−1] + v[i−1]; a soma de v[l..r] é pref[r + 1] − pref[l]."
+      }
+    },
+    {
+      "id": "D6.5-bug-off-by-one",
+      "microLicao": "AR6.5",
+      "trilha": "arsenal",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: a consulta que perde um elemento",
+      "enunciado": "A consulta deveria somar v[1] + v[2] + v[3] = 6, mas imprime 5. Ache a linha e corrija.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Erro de \"um a mais/um a menos\" (off-by-one): teste com um exemplo pequeno feito à mão.",
+      "cardRevisaoGerado": {
+        "frente": "O que é um erro off-by-one?",
+        "verso": "Errar um índice por 1 (começar ou terminar uma posição antes/depois). Teste com exemplos pequenos.",
+        "tituloArmadilha": "Off-by-one na soma de prefixos"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int pref[6] = {0};\nint v[5] = {3, 1, 4, 1, 5};\nfor (int i = 1; i <= 5; i++) pref[i] = pref[i - 1] + v[i - 1];\nint l = 1, r = 3;\nprintf(\"%d\\n\", pref[r] - pref[l]);",
+        "linhaBug": 5,
+        "opcoesCorrecao": [
+          "printf(\"%d\\n\", pref[r + 1] - pref[l]);",
+          "printf(\"%d\\n\", pref[r] - pref[l - 1]);",
+          "printf(\"%d\\n\", pref[r + 1] - pref[l + 1]);",
+          "printf(\"%d\\n\", pref[r] + pref[l]);"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Compila sem aviso. Sai 5 em vez de 6: faltou o v[r]. Com pref de n + 1 posições, a soma de [l, r] é pref[r + 1] − pref[l]."
+      }
+    },
+    {
+      "id": "D6.6-predict-janela",
+      "microLicao": "AR6.6",
+      "trilha": "arsenal",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Maior soma de janela de tamanho 3",
+      "enunciado": "Preveja a saída exata.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Em cada passo a janela ganha v[i] e perde v[i − k].",
+      "cardRevisaoGerado": {
+        "frente": "Como atualizar a soma de uma janela de tamanho k ao andar uma posição?",
+        "verso": "soma += v[i] − v[i − k]: entra o novo, sai o mais antigo."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int v[7] = {2, 1, 5, 1, 3, 2, 4};\nint k = 3, soma = 0, melhor;\nfor (int i = 0; i < k; i++) soma += v[i];\nmelhor = soma;\nfor (int i = k; i < 7; i++) {\n    soma += v[i] - v[i - k];\n    if (soma > melhor) melhor = soma;\n}\nprintf(\"%d\\n\", melhor);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "9",
+          "8",
+          "10",
+          "18"
+        ],
+        "respostaEsperada": "9",
+        "linhaDestaque": 6,
+        "explicacaoAcerto": "Janelas: {2,1,5} = 8, {1,5,1} = 7, {5,1,3} = 9, {1,3,2} = 6, {3,2,4} = 9. A maior é 9. Cada passo soma o que entra e tira o que sai."
+      }
+    },
+    {
+      "id": "D6.6-faded-dois-ponteiros",
+      "microLicao": "AR6.6",
+      "trilha": "arsenal",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete os dois ponteiros",
+      "enunciado": "v está em ordem crescente. Complete para achar um par com soma alvo.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Pequena demais? Aumente a soma andando i. Grande demais? Diminua andando j.",
+      "cardRevisaoGerado": {
+        "frente": "Dois ponteiros: a soma ficou MENOR que o alvo. O que fazer?",
+        "verso": "i++ (o menor elemento não forma par com ninguém)."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "int i = 0, j = n - 1, achou = 0;\nwhile (i < j) {\n    int s = v[i] + v[j];\n    if (s == alvo) { achou = 1; break; }\n    if (s < alvo) {{a}};\n    else {{b}};\n}",
+        "lacunas": [
+          {
+            "id": "a",
+            "respostasAceitas": [
+              "i++",
+              "++i",
+              "i += 1",
+              "i = i + 1"
+            ],
+            "placeholder": "mover",
+            "dicaCurta": "Soma pequena: o menor elemento não tem par. Quem anda?"
+          },
+          {
+            "id": "b",
+            "respostasAceitas": [
+              "j--",
+              "--j",
+              "j -= 1",
+              "j = j - 1"
+            ],
+            "placeholder": "mover",
+            "dicaCurta": "Soma grande: o maior elemento não tem par. Quem anda?"
+          }
+        ],
+        "explicacaoCompleta": "Soma pequena → i++ (descarta o menor); soma grande → j−− (descarta o maior). Cada passo descarta um elemento: O(n)."
+      }
+    },
+    {
+      "id": "D6.6-bug-desordenado",
+      "microLicao": "AR6.6",
+      "trilha": "arsenal",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: dois ponteiros num vetor bagunçado",
+      "enunciado": "Existe o par 1 + 6 = 7, mas o programa imprime NAO. Qual linha viola o pré-requisito da técnica?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "O descarte de elementos só é válido se o vetor estiver em ordem.",
+      "cardRevisaoGerado": {
+        "frente": "Pré-requisito para usar dois ponteiros na busca de par com soma S?",
+        "verso": "O vetor precisa estar ordenado.",
+        "tituloArmadilha": "Dois ponteiros em vetor desordenado"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int v[5] = {8, 1, 6, 3, 2};     // existe par com soma 7? (1 + 6)\nint i = 0, j = 4, achou = 0;\nwhile (i < j) {\n    int s = v[i] + v[j];\n    if (s == 7) { achou = 1; break; }\n    if (s < 7) i++; else j--;\n}\nprintf(\"%s\\n\", achou ? \"SIM\" : \"NAO\");",
+        "linhaBug": 1,
+        "opcoesCorrecao": [
+          "Ordenar o vetor antes (ex.: com qsort) e só então usar os dois ponteiros",
+          "Trocar i < j por i <= j",
+          "Começar j em 5",
+          "Trocar o break por continue"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Compila sem aviso. Dois ponteiros só funciona em vetor ordenado: aqui o 8 fica na ponta esquerda, toda soma passa de 7 e j anda até encontrar i sem testar o par 1 + 6."
+      }
+    },
+    {
+      "id": "D6.7-predict-decrescente",
+      "microLicao": "AR6.7",
+      "trilha": "arsenal",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Que ordem este comparador produz?",
+      "enunciado": "Preveja a saída exata depois do qsort.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Trocar a ordem das comparações inverte a ordenação.",
+      "cardRevisaoGerado": {
+        "frente": "Qual comparador ordena int em ordem DECRESCENTE?",
+        "verso": "return (x < y) - (x > y);"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int cmp(const void *a, const void *b) {\n    int x = *(const int *)a, y = *(const int *)b;\n    return (x < y) - (x > y);\n}\nint v[5] = {4, 9, 1, 7, 3};\nqsort(v, 5, sizeof(int), cmp);\nprintf(\"%d %d %d\\n\", v[0], v[2], v[4]);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "9 4 1",
+          "1 4 9",
+          "9 7 1",
+          "4 1 3"
+        ],
+        "respostaEsperada": "9 4 1",
+        "linhaDestaque": 3,
+        "explicacaoAcerto": "(x < y) − (x > y) é o inverso do crescente: ordem decrescente {9, 7, 4, 3, 1}. v[0] = 9, v[2] = 4, v[4] = 1."
+      }
+    },
+    {
+      "id": "D6.7-faded-qsort",
+      "microLicao": "AR6.7",
+      "trilha": "arsenal",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete o comparador e a chamada do qsort",
+      "enunciado": "Complete para ordenar v[0..n−1] em ordem crescente.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "O qsort precisa do tamanho de cada elemento (sizeof), não do tamanho do vetor inteiro.",
+      "cardRevisaoGerado": {
+        "frente": "Quais os 4 argumentos do qsort?",
+        "verso": "Vetor, quantidade de elementos, tamanho de cada elemento (sizeof) e função de comparação."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "int cmp(const void *a, const void *b) {\n    int x = *(const int *){{a}};\n    int y = *(const int *)b;\n    return (x > y) - (x < y);\n}\n// no main, com v[0..n-1] lido:\nqsort(v, n, {{b}}, cmp);",
+        "lacunas": [
+          {
+            "id": "a",
+            "respostasAceitas": [
+              "a"
+            ],
+            "placeholder": "ponteiro",
+            "dicaCurta": "Qual parâmetro vira x?"
+          },
+          {
+            "id": "b",
+            "respostasAceitas": [
+              "sizeof(int)",
+              "sizeof v[0]",
+              "sizeof(v[0])"
+            ],
+            "placeholder": "tamanho",
+            "dicaCurta": "Quantos bytes tem cada elemento?"
+          }
+        ],
+        "explicacaoCompleta": "x vem do ponteiro a (convertido para const int *). O 3º argumento do qsort é o tamanho de UM elemento: sizeof(int)."
+      }
+    },
+    {
+      "id": "D6.7-bug-subtracao",
+      "microLicao": "AR6.7",
+      "trilha": "arsenal",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: o comparador que estoura",
+      "enunciado": "Com estes valores o vetor sai fora de ordem. Ache a linha e a correção.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Subtrair pode estourar; e converter para long long não ajuda porque o retorno volta a ser int.",
+      "cardRevisaoGerado": {
+        "frente": "Por que evitar return x - y no comparador do qsort?",
+        "verso": "Pode estourar o int e inverter o sinal. Use (x > y) - (x < y).",
+        "tituloArmadilha": "Comparador por subtração"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int cmp(const void *a, const void *b) {\n    int x = *(const int *)a, y = *(const int *)b;\n    return x - y;\n}\nint v[3] = {2000000000, -2000000000, 0};\nqsort(v, 3, sizeof(int), cmp);",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "return (x > y) - (x < y);",
+          "return y - x;",
+          "return x + y;",
+          "return (long long) x - y;"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "O gcc não avisa. x − y com 2·10^9 e −2·10^9 dá 4·10^9, que estoura o int e vira negativo: o qsort recebe a ordem errada."
+      }
+    },
+    {
+      "id": "D6.8-predict-lower-bound",
+      "microLicao": "AR6.8",
+      "trilha": "arsenal",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Onde mora o primeiro 3?",
+      "enunciado": "Este é o \"primeiro ≥ x\" (lower bound). Preveja a saída.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Quando v[m] ≥ x, m ainda pode ser a resposta: por isso hi = m (sem − 1).",
+      "cardRevisaoGerado": {
+        "frente": "No lower bound, por que hi = m e não hi = m − 1?",
+        "verso": "Porque v[m] ≥ x: m pode ser a primeira posição procurada, então não pode ser descartado."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int v[7] = {1, 3, 3, 3, 7, 9, 12};\nint lo = 0, hi = 7, x = 3;\nwhile (lo < hi) {\n    int m = lo + (hi - lo) / 2;\n    if (v[m] < x) lo = m + 1;\n    else hi = m;\n}\nprintf(\"%d\\n\", lo);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "1",
+          "3",
+          "2",
+          "0"
+        ],
+        "respostaEsperada": "1",
+        "linhaDestaque": 6,
+        "explicacaoAcerto": "m = 3 (v = 3, não é < 3) → hi = 3; m = 1 (3) → hi = 1; m = 0 (1 < 3) → lo = 1. Para em lo = hi = 1: a PRIMEIRA posição com valor ≥ 3."
+      }
+    },
+    {
+      "id": "D6.8-faded-binaria",
+      "microLicao": "AR6.8",
+      "trilha": "arsenal",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete a busca binária clássica",
+      "enunciado": "v está em ordem crescente. Complete para que pos receba a posição de x (ou fique −1).",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Na versão clássica o intervalo é fechado: lo <= hi, e o meio sempre é descartado (m ± 1).",
+      "cardRevisaoGerado": {
+        "frente": "Busca binária clássica com hi = n − 1: qual a condição do while?",
+        "verso": "while (lo <= hi), com lo = m + 1 e hi = m − 1."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "int lo = 0, hi = n - 1, pos = -1;\nwhile (lo {{a}} hi) {\n    int m = lo + (hi - lo) / 2;\n    if (v[m] == x) { pos = m; break; }\n    if (v[m] < x) lo = {{b}};\n    else hi = {{c}};\n}",
+        "lacunas": [
+          {
+            "id": "a",
+            "respostasAceitas": [
+              "<="
+            ],
+            "placeholder": "condição",
+            "dicaCurta": "O intervalo de um elemento só (lo == hi) ainda precisa ser testado."
+          },
+          {
+            "id": "b",
+            "respostasAceitas": [
+              "m + 1",
+              "m+1"
+            ],
+            "placeholder": "novo lo",
+            "dicaCurta": "O meio já foi testado: descarte-o."
+          },
+          {
+            "id": "c",
+            "respostasAceitas": [
+              "m - 1",
+              "m-1"
+            ],
+            "placeholder": "novo hi",
+            "dicaCurta": "O meio já foi testado: descarte-o."
+          }
+        ],
+        "explicacaoCompleta": "Com hi = n − 1, a condição é lo <= hi (o intervalo [lo, hi] é fechado). O meio já foi comparado, então sai do intervalo: m + 1 ou m − 1."
+      }
+    },
+    {
+      "id": "D6.8-bug-infinito",
+      "microLicao": "AR6.8",
+      "trilha": "arsenal",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: a busca binária que trava",
+      "enunciado": "Com v = {1, 5} e x = 5 o programa nunca termina. Ache a linha e corrija.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Todo passo precisa encolher o intervalo. O meio já testado tem de sair: lo = m + 1.",
+      "cardRevisaoGerado": {
+        "frente": "Por que lo = m (sem + 1) pode travar a busca binária?",
+        "verso": "Com hi = lo + 1, o meio é lo; se v[lo] < x, lo não muda e o laço nunca acaba.",
+        "tituloArmadilha": "Esquecer o + 1 na busca binária"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int lo = 0, hi = n - 1, pos = -1;\nwhile (lo <= hi) {\n    int m = lo + (hi - lo) / 2;\n    if (v[m] == x) { pos = m; break; }\n    if (v[m] < x) lo = m;\n    else hi = m - 1;\n}",
+        "linhaBug": 5,
+        "opcoesCorrecao": [
+          "if (v[m] < x) lo = m + 1;",
+          "if (v[m] < x) lo = m - 1;",
+          "while (lo < hi) {",
+          "int m = (lo + hi) / 2;"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Compila sem aviso, mas trava: com lo = 0, hi = 1 e v[0] < x, o meio é 0 e lo = m não sai do lugar (laço infinito → Tempo limite excedido).",
+        "dicaPrimeiroErro": "Simule com lo = 0 e hi = 1."
+      }
+    },
+    {
+      "id": "D6.9-predict-mdc",
+      "microLicao": "AR6.9",
+      "trilha": "arsenal",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "MDC recursivo e MMC",
+      "enunciado": "Preveja a saída exata.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "MMC = a / mdc · b. Dividir antes de multiplicar evita estouro.",
+      "cardRevisaoGerado": {
+        "frente": "Como calcular o MMC sem estourar?",
+        "verso": "mmc = a / mdc(a, b) * b (divide antes de multiplicar)."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int mdc(int a, int b) {\n    return b == 0 ? a : mdc(b, a % b);\n}\n// no main:\nprintf(\"%d %d\\n\", mdc(48, 18), 48 / mdc(48, 18) * 18);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "6 144",
+          "6 864",
+          "12 144",
+          "3 288"
+        ],
+        "respostaEsperada": "6 144",
+        "linhaDestaque": 2,
+        "explicacaoAcerto": "mdc(48, 18) = mdc(18, 12) = mdc(12, 6) = mdc(6, 0) = 6. MMC = 48 / 6 · 18 = 8 · 18 = 144."
+      }
+    },
+    {
+      "id": "D6.9-faded-crivo",
+      "microLicao": "AR6.9",
+      "trilha": "arsenal",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete o Crivo de Eratóstenes",
+      "enunciado": "Complete as lacunas para marcar todos os compostos até N (composto[i] = 1 se i NÃO é primo).",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Peneire só com p · p <= N e comece a riscar em p · p, andando de p em p.",
+      "cardRevisaoGerado": {
+        "frente": "No crivo, por que começar a riscar em p · p?",
+        "verso": "Os múltiplos menores (2p, 3p, ...) já foram riscados por primos menores que p."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "char composto[1000001];   // global: fora do main já nasce zerado\ncomposto[0] = composto[1] = 1;\nfor (int p = 2; {{a}} <= N; p++) {\n    if (!composto[p]) {\n        for (int m = {{b}}; m <= N; m += {{c}}) composto[m] = 1;\n    }\n}",
+        "lacunas": [
+          {
+            "id": "a",
+            "respostasAceitas": [
+              "p * p",
+              "p*p"
+            ],
+            "placeholder": "limite",
+            "dicaCurta": "Só vale peneirar com primos até √N."
+          },
+          {
+            "id": "b",
+            "respostasAceitas": [
+              "p * p",
+              "p*p"
+            ],
+            "placeholder": "começo",
+            "dicaCurta": "Múltiplos menores que p² já foram riscados por primos menores."
+          },
+          {
+            "id": "c",
+            "respostasAceitas": [
+              "p"
+            ],
+            "placeholder": "passo",
+            "dicaCurta": "De múltiplo em múltiplo de p."
+          }
+        ],
+        "explicacaoCompleta": "O laço externo vai enquanto p · p <= N; para cada primo p, risca p², p² + p, p² + 2p... O resultado: O(N log log N)."
+      }
+    },
+    {
+      "id": "D6.9-bug-primo-raiz",
+      "microLicao": "AR6.9",
+      "trilha": "arsenal",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: o 9 que virou primo",
+      "enunciado": "ehPrimo(9) devolve 1. Ache a linha e corrija.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Testar até a raiz INCLUSIVE: i * i <= n.",
+      "cardRevisaoGerado": {
+        "frente": "Por que testar divisores só até √n (i * i <= n)?",
+        "verso": "Se n = a · b com a ≤ b, então a ≤ √n: se nenhum divisor aparece até √n, n é primo.",
+        "tituloArmadilha": "i * i < n deixa quadrados perfeitos passarem"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int ehPrimo(int n) {\n    if (n < 2) return 0;\n    for (int i = 2; i * i < n; i++) {\n        if (n % i == 0) return 0;\n    }\n    return 1;\n}",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "for (int i = 2; i * i <= n; i++) {",
+          "for (int i = 1; i * i < n; i++) {",
+          "for (int i = 2; i < n / 2; i++) {",
+          "for (int i = 2; i * i < n; i += 2) {"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Compila sem aviso. Com i * i < n, quadrados perfeitos escapam: 9, 25 e 49 saem como primos. O certo é i * i <= n.",
+        "dicaPrimeiroErro": "Simule com n = 9: o laço chega a testar i = 3?"
+      }
+    },
+    {
+      "id": "D6.10-predict-recursao",
+      "microLicao": "AR6.10",
+      "trilha": "arsenal",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Imprimir antes ou depois de chamar?",
+      "enunciado": "O main chama f(3) e depois imprime uma quebra de linha. O que aparece?",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "O que fica depois da chamada recursiva só roda na volta da pilha, em ordem inversa à descida.",
+      "cardRevisaoGerado": {
+        "frente": "Numa função recursiva, o código DEPOIS da chamada roda quando?",
+        "verso": "Na volta da pilha, do caso base para cima (ordem inversa à descida)."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "void f(int n) {\n    if (n == 0) return;\n    f(n - 1);\n    printf(\"%d \", n);\n}",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "1 2 3",
+          "3 2 1",
+          "3 2 1 0",
+          "0 1 2 3"
+        ],
+        "respostaEsperada": "1 2 3",
+        "linhaDestaque": 4,
+        "explicacaoAcerto": "O printf vem DEPOIS da chamada recursiva: f(3) espera f(2), que espera f(1), que espera f(0). Os printf acontecem na volta: 1, 2, 3."
+      }
+    },
+    {
+      "id": "D6.10-faded-memo",
+      "microLicao": "AR6.10",
+      "trilha": "arsenal",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete o Fibonacci memoizado",
+      "enunciado": "fib(0) = 0, fib(1) = 1. Complete para nunca recalcular o mesmo fib(n).",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Caso base primeiro; depois o atalho da memória; por fim calcula e guarda.",
+      "cardRevisaoGerado": {
+        "frente": "O que é memoização?",
+        "verso": "Guardar o resultado de cada chamada (ex.: memo[n]) para nunca recalcular: Fibonacci cai de exponencial para O(n)."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "long long memo[91];          // global: começa zerado\n\nlong long fib(int n) {\n    if (n <= 1) return {{a}};\n    if (memo[n] != 0) return {{b}};\n    memo[n] = fib(n - 1) + fib(n - 2);\n    return memo[n];\n}",
+        "lacunas": [
+          {
+            "id": "a",
+            "respostasAceitas": [
+              "n"
+            ],
+            "placeholder": "caso base",
+            "dicaCurta": "fib(0) = 0 e fib(1) = 1: devolva o próprio n."
+          },
+          {
+            "id": "b",
+            "respostasAceitas": [
+              "memo[n]"
+            ],
+            "placeholder": "atalho",
+            "dicaCurta": "Se já calculou, devolva o que guardou."
+          }
+        ],
+        "explicacaoCompleta": "O caso base devolve n. Se memo[n] já foi preenchido, devolve na hora; senão calcula UMA vez, guarda e devolve. Custo O(n)."
+      }
+    },
+    {
+      "id": "D6.10-bug-sem-base",
+      "microLicao": "AR6.10",
+      "trilha": "arsenal",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: a recursão que não para",
+      "enunciado": "soma(n) deveria devolver 1 + 2 + ... + n. O programa morre com Erro de execução. Ache a linha que precisa de um caso base antes dela.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Sem caso base a função nunca para de se chamar. Toda recursão precisa de um if que devolve sem chamar.",
+      "cardRevisaoGerado": {
+        "frente": "O que acontece se a recursão não tiver caso base?",
+        "verso": "Ela nunca para: a pilha enche (stack overflow, Erro de execução) ou o programa trava (Tempo limite excedido).",
+        "tituloArmadilha": "Recursão sem caso base"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int soma(int n) {          // 1 + 2 + ... + n\n    return n + soma(n - 1);\n}",
+        "linhaBug": 2,
+        "opcoesCorrecao": [
+          "Colocar antes: if (n == 0) return 0;",
+          "Trocar n − 1 por n + 1",
+          "Trocar return por printf",
+          "Declarar n como long long"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Com -Wall, o gcc avisa \"infinite recursion detected\" (recursão infinita). Ao rodar, a pilha enche e o programa morre (stack overflow, Erro de execução). Com a otimização -O2, usada nos juízes e no Laboratório, o gcc pode trocar a recursão por um laço sem fim: aí dá Tempo limite excedido."
+      }
+    },
+    {
+      "id": "D6.11-predict-xor",
+      "microLicao": "AR6.11",
+      "trilha": "arsenal",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "O XOR que acha o solitário",
+      "enunciado": "Todos os números aparecem duas vezes, menos um. Preveja a saída.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "XOR de um número com ele mesmo dá 0: os pares somem.",
+      "cardRevisaoGerado": {
+        "frente": "Quanto vale a ^ a? E a ^ 0?",
+        "verso": "a ^ a = 0 e a ^ 0 = a: por isso o XOR de tudo acha o único sem par."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int v[7] = {4, 7, 2, 7, 4, 9, 2};\nint r = 0;\nfor (int i = 0; i < 7; i++) r ^= v[i];\nprintf(\"%d\\n\", r);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "9",
+          "0",
+          "35",
+          "7"
+        ],
+        "respostaEsperada": "9",
+        "linhaDestaque": 3,
+        "explicacaoAcerto": "a ^ a = 0 e a ^ 0 = a, e a ordem não importa. Os pares (4, 4), (7, 7) e (2, 2) se anulam e sobra o 9."
+      }
+    },
+    {
+      "id": "D6.11-faded-subconjuntos",
+      "microLicao": "AR6.11",
+      "trilha": "arsenal",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete a enumeração de subconjuntos",
+      "enunciado": "Complete para imprimir todos os subconjuntos de {0, 1, ..., n−1}, um por linha.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Há 2^n subconjuntos (1 << n) e o bit i diz se o item i entra.",
+      "cardRevisaoGerado": {
+        "frente": "Como saber se o item i está no subconjunto representado por mask?",
+        "verso": "(mask >> i) & 1 vale 1."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "for (int mask = 0; mask < ({{a}} << n); mask++) {\n    for (int i = 0; i < n; i++) {\n        if ((mask >> i) & {{b}}) printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n}",
+        "lacunas": [
+          {
+            "id": "a",
+            "respostasAceitas": [
+              "1"
+            ],
+            "placeholder": "base",
+            "dicaCurta": "Quantas máscaras existem? 2^n = 1 deslocado n casas."
+          },
+          {
+            "id": "b",
+            "respostasAceitas": [
+              "1"
+            ],
+            "placeholder": "bit",
+            "dicaCurta": "Isole o último bit depois do deslocamento."
+          }
+        ],
+        "explicacaoCompleta": "1 << n = 2^n máscaras, de 0 a 2^n − 1. O item i está no subconjunto quando o bit i da máscara vale 1: (mask >> i) & 1."
+      }
+    },
+    {
+      "id": "D6.11-bug-precedencia",
+      "microLicao": "AR6.11",
+      "trilha": "arsenal",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: a precedência que engana",
+      "enunciado": "Para x = 8 o programa imprime \"nao\". Ache a linha e corrija.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Operadores de bits têm precedência menor que ==. Sempre ponha parênteses em volta da conta de bits.",
+      "cardRevisaoGerado": {
+        "frente": "Por que x & (x − 1) == 0 dá errado em C?",
+        "verso": "== tem precedência maior que &: vira x & ((x − 1) == 0). Escreva (x & (x − 1)) == 0.",
+        "tituloArmadilha": "Precedência de & e =="
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int x;\nscanf(\"%d\", &x);\nif (x > 0 && x & (x - 1) == 0) printf(\"potencia de 2\\n\");\nelse printf(\"nao\\n\");",
+        "linhaBug": 3,
+        "opcoesCorrecao": [
+          "if (x > 0 && (x & (x - 1)) == 0) printf(\"potencia de 2\\n\");",
+          "if (x > 0 && x && (x - 1) == 0) printf(\"potencia de 2\\n\");",
+          "if (x > 0 & x & (x - 1) == 0) printf(\"potencia de 2\\n\");",
+          "if (x > 0 || x & (x - 1) == 0) printf(\"potencia de 2\\n\");"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "O gcc com -Wall avisa: \"suggest parentheses around comparison in operand of &\" (sugere parênteses). O == é feito antes do &, então a conta vira x & ((x − 1) == 0)."
+      }
+    },
+    {
+      "id": "D6.12-predict-feof",
+      "microLicao": "AR6.12",
+      "trilha": "arsenal",
+      "tipo": "predict-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "A armadilha do while (!feof(stdin))",
+      "enunciado": "A entrada é exatamente \"4 6\" seguida de uma quebra de linha. Preveja a saída.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "feof só fica verdadeiro depois de uma leitura falhar. Teste o retorno do scanf: while (scanf(\"%d\", &x) == 1).",
+      "cardRevisaoGerado": {
+        "frente": "Por que while (!feof(stdin)) costuma processar o último valor duas vezes?",
+        "verso": "feof só vira verdadeiro depois que uma leitura falha; a leitura que falhou deixa x com o valor antigo.",
+        "tituloArmadilha": "while (!feof(stdin))"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int x, soma = 0;\nwhile (!feof(stdin)) {\n    scanf(\"%d\", &x);\n    soma += x;\n}\nprintf(\"%d\\n\", soma);",
+        "modoResposta": "alternativas",
+        "alternativas": [
+          "16",
+          "10",
+          "6",
+          "0"
+        ],
+        "respostaEsperada": "16",
+        "linhaDestaque": 2,
+        "explicacaoAcerto": "Depois de ler o 6, ainda sobra a quebra de linha: feof continua falso. A 3ª leitura falha (EOF), x continua 6 e é somado de novo: 4 + 6 + 6 = 16."
+      }
+    },
+    {
+      "id": "D6.12-faded-eof",
+      "microLicao": "AR6.12",
+      "trilha": "arsenal",
+      "tipo": "faded-code",
+      "tempoEstimadoMin": 3,
+      "titulo": "Complete as leituras até o EOF",
+      "enunciado": "Dois padrões separados: somar números até a entrada acabar e ler linhas inteiras até acabar, com debug no rascunho certo.",
+      "pedirNivelCerteza": false,
+      "feedbackErroComum": "Teste o retorno da leitura (== 1 ou != NULL) e mande debug para o stderr.",
+      "cardRevisaoGerado": {
+        "frente": "O que scanf(\"%d\", &x) devolve no fim da entrada?",
+        "verso": "EOF (−1). Ao ler com sucesso devolve 1; se vier uma letra, 0."
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigoComLacunas": "// 1) números até acabar a entrada\nint x, soma = 0;\nwhile (scanf(\"%d\", &x) == {{a}}) soma += x;\n\n// 2) linhas inteiras até acabar a entrada\nchar linha[1001];\nwhile (fgets(linha, sizeof linha, stdin) != {{b}}) {\n    fprintf({{c}}, \"debug: li %s\", linha);   // rascunho que o juiz não vê\n}",
+        "lacunas": [
+          {
+            "id": "a",
+            "respostasAceitas": [
+              "1"
+            ],
+            "placeholder": "lidos",
+            "dicaCurta": "scanf devolve quantos itens conseguiu ler."
+          },
+          {
+            "id": "b",
+            "respostasAceitas": [
+              "NULL"
+            ],
+            "placeholder": "fim",
+            "dicaCurta": "fgets devolve este ponteiro quando a entrada acaba."
+          },
+          {
+            "id": "c",
+            "respostasAceitas": [
+              "stderr"
+            ],
+            "placeholder": "canal",
+            "dicaCurta": "O canal que o juiz não compara."
+          }
+        ],
+        "explicacaoCompleta": "scanf devolve 1 enquanto lê um número; fgets devolve NULL no fim; e o debug vai para o stderr."
+      }
+    },
+    {
+      "id": "D6.12-bug-debug-stdout",
+      "microLicao": "AR6.12",
+      "trilha": "arsenal",
+      "tipo": "bug-hunt",
+      "tempoEstimadoMin": 3,
+      "titulo": "Caça ao bug: o debug que custou o Aceito",
+      "enunciado": "A lógica está certa, mas o juiz responde \"Resposta errada\". Ache a linha culpada.",
+      "pedirNivelCerteza": true,
+      "feedbackErroComum": "Tudo que vai para o stdout é comparado com a saída esperada. Debug vai para o stderr.",
+      "cardRevisaoGerado": {
+        "frente": "Onde imprimir mensagens de depuração para não levar Resposta errada?",
+        "verso": "No stderr: fprintf(stderr, ...). O juiz só compara o stdout.",
+        "tituloArmadilha": "Debug no stdout"
+      },
+      "payload": {
+        "linguagem": "c",
+        "codigo": "int n, x, maior;\nscanf(\"%d\", &n);\nscanf(\"%d\", &maior);\nfor (int i = 1; i < n; i++) {\n    scanf(\"%d\", &x);\n    printf(\"debug: x=%d maior=%d\\n\", x, maior);\n    if (x > maior) maior = x;\n}\nprintf(\"%d\\n\", maior);",
+        "linhaBug": 6,
+        "opcoesCorrecao": [
+          "fprintf(stderr, \"debug: x=%d maior=%d\\n\", x, maior);",
+          "printf(\"debug: x=%d maior=%d\", x, maior);",
+          "puts(\"debug\");",
+          "printf(\"%d\\n\", x);"
+        ],
+        "correcaoCorretaIndex": 0,
+        "avisoGccTraduzido": "Compila sem aviso, mas as linhas de debug saem no stdout junto com a resposta e o juiz compara tudo. Mande o debug para o stderr (ou apague antes de enviar)."
+      }
+    }
+  ]
+}

@@ -166,6 +166,8 @@ export const BackupPayloadV2Schema = z.object({
     challengeProgress: z.array(ChallengeProgressRecordSchema),
     sprintBossResults: z.array(SprintBossRecordSchema),
   }),
+  /** Códigos do Laboratório, chutes de antes da lição e preferências (localStorage). */
+  dadosLocais: z.record(z.string(), z.string()).optional(),
 });
 
 export const BackupPayloadSchema = z.discriminatedUnion('schemaVersion', [

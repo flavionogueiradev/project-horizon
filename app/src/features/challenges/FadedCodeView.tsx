@@ -11,7 +11,11 @@ import { buttonClasses } from '../../components/ui/Button.tsx';
 interface FadedCodeViewProps {
   challenge: Extract<OwnChallenge, { tipo: 'faded-code' }>;
   onMistake: (erro: string, altaPrioridade: boolean, confidence?: ConfidenceLevel) => Promise<void>;
-  onSuccess: (tentativas: number, concluidoComCerteza: boolean) => Promise<void>;
+  onSuccess: (
+    tentativas: number,
+    concluidoComCerteza: boolean,
+    confidence?: ConfidenceLevel,
+  ) => Promise<void>;
 }
 
 export function FadedCodeView({
@@ -35,7 +39,7 @@ export function FadedCodeView({
   const disabledHint = !allFilled
     ? 'Preencha todas as lacunas acima para verificar.'
     : !hasConfidence
-      ? 'Selecione seu nível de certeza (Chute / Acho / Certeza) para verificar.'
+      ? 'Diga quanta certeza você tem para verificar.'
       : null;
 
   async function handleVerify() {
@@ -51,7 +55,7 @@ export function FadedCodeView({
     );
     setResult(evalRes);
     if (evalRes.correto) {
-      await onSuccess(nextAttempts, confidence === 'certeza');
+      await onSuccess(nextAttempts, confidence === 'certeza', confidence ?? undefined);
     } else {
       await onMistake(
         `Preencheu lacunas incorretas (${confidence ?? 'acho'})`,

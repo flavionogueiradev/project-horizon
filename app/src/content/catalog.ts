@@ -29,6 +29,7 @@ const challengeLoaders: Record<TrailId, () => Promise<ChallengeFileModule>> = {
   'web-1': () => import('./challenges/web-1.json') as Promise<ChallengeFileModule>,
   'projetos-comunicacao': () => import('./challenges/projetos-git.json') as Promise<ChallengeFileModule>,
   portugues: () => import('./challenges/portugues.json') as Promise<ChallengeFileModule>,
+  arsenal: () => import('./challenges/arsenal.json') as Promise<ChallengeFileModule>,
 };
 
 const challengeCache = new Map<TrailId, OwnChallenge[]>();

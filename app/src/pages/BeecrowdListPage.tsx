@@ -8,6 +8,15 @@ import { usePersistence } from '../storage/PersistenceContext.tsx';
 
 const BLOCK_FILTERS: ('todos' | BeecrowdBlock)[] = ['todos', 'A', 'B', 'C', 'D', 'E', 'F'];
 
+const BLOCK_LABEL: Record<BeecrowdBlock, string> = {
+  A: 'Entrada, saída e contas',
+  B: 'Divisão inteira e resto',
+  C: 'Decisões (if e switch)',
+  D: 'Repetição com for',
+  E: 'Repetição com while',
+  F: 'Vetores',
+};
+
 export function BeecrowdListPage() {
   const [priorityFilter, setPriorityFilter] = useState<'todos' | 'essencial' | 'reforco'>(
     'essencial',
@@ -41,11 +50,11 @@ export function BeecrowdListPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-bold text-[var(--text-primary)]">
-          Companheiro Beecrowd — 1º Período (C)
+          Beecrowd: problemas de verdade em C
         </h1>
         <p className="text-sm text-[var(--text-secondary)] prose-66ch">
-          44 problemas Iniciante organizados em 6 blocos (20 Essenciais + 24 Reforço) com Dicas
-          em 3 Camadas e checklist de bordas para o seu 2º monitor.
+          {BEECROWD_INDEX.length} problemas, cada um ligado à lição que ensina o que ele pede. Faça os 20
+          essenciais primeiro; o reforço é para quando um assunto ainda estiver bambo.
         </p>
       </div>
 
@@ -67,20 +76,20 @@ export function BeecrowdListPage() {
             onChange={(e) => setStatusFilter(e.target.value as 'todos' | 'pendente' | 'resolvido')}
             className="min-h-[34px] rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
           >
-            <option value="todos">Status: Todos</option>
-            <option value="pendente">Status: Pendentes</option>
-            <option value="resolvido">Status: Resolvidos</option>
+            <option value="todos">Todos</option>
+            <option value="pendente">Faltam resolver</option>
+            <option value="resolvido">Já resolvidos</option>
           </select>
 
           <select
-            aria-label="Filtrar por bloco"
+            aria-label="Filtrar por assunto"
             value={blockFilter}
             onChange={(e) => setBlockFilter(e.target.value as 'todos' | BeecrowdBlock)}
             className="min-h-[34px] rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
           >
             {BLOCK_FILTERS.map((blk) => (
               <option key={blk} value={blk}>
-                {blk === 'todos' ? 'Bloco: Todos' : `Bloco ${blk}`}
+                {blk === 'todos' ? 'Todos os assuntos' : BLOCK_LABEL[blk]}
               </option>
             ))}
           </select>
@@ -92,7 +101,7 @@ export function BeecrowdListPage() {
           <EmptyState
             icon={<Code2 className="h-5 w-5" />}
             title="Nenhum problema neste filtro"
-            description="Ajuste o bloco, a prioridade ou o status para visualizar outros exercícios curados."
+            description="Troque o assunto ou a situação para ver outros problemas."
             action={
               <Button
                 variant="secondary"
@@ -127,7 +136,7 @@ export function BeecrowdListPage() {
                       variant={prob.prioridade === 'essencial' ? 'essencial' : 'reforco'}
                     />
                     <span className="text-xs text-[var(--text-muted)]">
-                      Bloco {prob.bloco} • Lição {prob.microLicaoRef}
+                      {BLOCK_LABEL[prob.bloco]} • Lição {prob.microLicaoRef}
                     </span>
                   </div>
                   <h2 className="mt-1 text-base font-semibold text-[var(--text-primary)]">
@@ -146,7 +155,7 @@ export function BeecrowdListPage() {
                   ) : null}
 
                   <ButtonLink to={`/beecrowd/${prob.id}`} variant="primary" size="sm">
-                    Abrir Apoio
+                    Abrir
                   </ButtonLink>
                   <a
                     href={prob.urlOficial}

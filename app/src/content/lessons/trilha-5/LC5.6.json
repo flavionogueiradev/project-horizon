@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Escolher o conectivo pela relação de sentido (oposição, conclusão, causa) e usar \"onde\" só para lugar.",
   "ganchoCuriosidade": "Trocar \"portanto\" por \"porém\" muda o sentido do texto inteiro — é o erro que derruba redações.",
+  "niveis": {
+    "crianca": "Conectivos são pontes entre as frases: eles dizem se a próxima ideia é contra (mas), é a causa (pois) ou é a conclusão (portanto). Escolheu a ponte errada, o leitor cai no rio. E \"onde\" só serve para lugar: \"a cidade onde moro\" — não para \"a época onde\" ou \"a aula onde\".",
+    "prova": "Coesão é a ligação gramatical entre as partes do texto (conectivos, pronomes, sinônimos); coerência é a lógica do sentido. Conectivos por relação: oposição (mas, porém, contudo, entretanto, no entanto); conclusão (portanto, logo, assim, por isso); causa/explicação (pois, porque, já que); adição (e, além disso); concessão (embora, ainda que, com o verbo no subjuntivo). \"Onde\" só para lugar; nos outros casos, \"em que\", \"no qual\", \"na qual\".",
+    "pro": "Conectivo é o operador lógico do texto: \"portanto\" é o → (das premissas para a conclusão), \"mas\" é um E com contraste e \"pois\" aponta a causa. Truque de revisor: antes de escolher, escreva entre colchetes a relação ([oposição], [conclusão]) e só depois troque pela palavra. \"Embora\" pede subjuntivo (\"embora estude\") e \"mas\" pede indicativo (\"mas estuda\"): trocar um pelo outro sem ajustar o verbo é erro clássico."
+  },
+  "falaApresentacao": "A coesão textual é construída com conectivos que explicitam a relação entre as ideias: \"porém\" indica oposição, \"portanto\" indica conclusão e \"pois\" indica causa. Escolho o conectivo a partir da relação de sentido que quero expressar e uso \"onde\" apenas para indicar lugar, substituindo por \"em que\" ou \"no qual\" nos demais casos.",
   "termosChave": [
     {
       "pt": "Coesão",

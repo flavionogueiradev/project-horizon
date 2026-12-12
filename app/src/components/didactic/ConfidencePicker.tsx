@@ -16,7 +16,7 @@ export function ConfidencePicker({ value, onChange, disabled = false }: Confiden
   return (
     <div className="mt-4">
       <div className="text-xs font-medium text-[var(--text-secondary)] mb-2">
-        Nível de certeza antes de revelar (Hipercorreção):
+        Quanta certeza você tem?
       </div>
       <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Nível de certeza">
         {LEVELS.map((lvl) => {

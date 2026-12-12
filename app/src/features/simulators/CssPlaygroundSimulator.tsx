@@ -230,6 +230,51 @@ function BoxModelMissionView({
   );
 }
 
+/** Um quadro com os itens arrumados por Flexbox: usado para o modelo e para o resultado do aluno. */
+function FlexPreview({
+  titulo,
+  itens,
+  layout,
+  modelo = false,
+}: {
+  titulo: string;
+  itens: string[];
+  layout: FlexboxState;
+  modelo?: boolean;
+}) {
+  return (
+    <figure className="flex flex-col gap-1.5">
+      <figcaption className="eyebrow text-[var(--text-muted)]">{titulo}</figcaption>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: layout.flexDirection,
+          justifyContent: layout.justifyContent,
+          alignItems: layout.alignItems,
+          flexWrap: layout.flexWrap,
+          gap: `${layout.gapPx}px`,
+        }}
+        className={`min-h-[180px] flex-1 rounded-[var(--radius-md)] border bg-[var(--bg-inset)] p-3 ${
+          modelo ? 'border-dashed border-[var(--border-strong)]' : 'border-[var(--sem-blue-border)]'
+        }`}
+      >
+        {itens.map((item) => (
+          <div
+            key={item}
+            className={`rounded-[var(--radius-sm)] border px-3 py-2 font-mono text-xs font-semibold ${
+              modelo
+                ? 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                : 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
+            }`}
+          >
+            {item}
+          </div>
+        ))}
+      </div>
+    </figure>
+  );
+}
+
 function FlexboxMissionView({
   mission,
   alreadyCompleted,
@@ -243,6 +288,13 @@ function FlexboxMissionView({
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
   const cssSnippet = generateCleanCssSnippet('flexbox', state);
+  const layoutModelo: FlexboxState = {
+    flexDirection: mission.alvo.flexDirection,
+    justifyContent: mission.alvo.justifyContent,
+    alignItems: mission.alvo.alignItems,
+    flexWrap: mission.alvo.flexWrap ?? mission.initial.flexWrap,
+    gapPx: mission.alvo.gapMinPx ?? mission.initial.gapPx,
+  };
 
   function handleValidate() {
     const res = evaluateFlexboxMission(state, mission.alvo);
@@ -255,10 +307,14 @@ function FlexboxMissionView({
       <p className="text-sm text-[var(--text-secondary)] prose-66ch">{mission.enunciado}</p>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <FlexPreview titulo="Modelo: deixe igual a este" itens={mission.itemsLabels} layout={layoutModelo} modelo />
+        <FlexPreview titulo="O seu" itens={mission.itemsLabels} layout={state} />
+
         <div className="space-y-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 text-xs">
           <div>
             <label className="block text-[var(--text-secondary)] mb-1">flex-direction</label>
             <select
+              aria-label="flex-direction"
               value={state.flexDirection}
               onChange={(e) => {
                 setState((s) => ({
@@ -277,6 +333,7 @@ function FlexboxMissionView({
           <div>
             <label className="block text-[var(--text-secondary)] mb-1">justify-content</label>
             <select
+              aria-label="justify-content"
               value={state.justifyContent}
               onChange={(e) => {
                 setState((s) => ({
@@ -297,6 +354,7 @@ function FlexboxMissionView({
           <div>
             <label className="block text-[var(--text-secondary)] mb-1">align-items</label>
             <select
+              aria-label="align-items"
               value={state.alignItems}
               onChange={(e) => {
                 setState((s) => ({
@@ -317,6 +375,7 @@ function FlexboxMissionView({
           <div>
             <label className="block text-[var(--text-secondary)] mb-1">flex-wrap</label>
             <select
+              aria-label="flex-wrap"
               value={state.flexWrap}
               onChange={(e) => {
                 setState((s) => ({
@@ -354,32 +413,9 @@ function FlexboxMissionView({
           </label>
         </div>
 
-        <div className="space-y-3">
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: state.flexDirection,
-              justifyContent: state.justifyContent,
-              alignItems: state.alignItems,
-              flexWrap: state.flexWrap,
-              gap: `${state.gapPx}px`,
-            }}
-            className="min-h-[180px] rounded-[var(--radius-md)] border border-[var(--sem-blue-border)] bg-[var(--bg-inset)] p-3"
-          >
-            {mission.itemsLabels.map((lbl) => (
-              <div
-                key={lbl}
-                className="rounded-[var(--radius-sm)] border border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] px-3 py-2 font-mono text-xs font-semibold text-[var(--sem-green-text)]"
-              >
-                {lbl}
-              </div>
-            ))}
-          </div>
-
-          <pre className="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 font-mono text-xs text-[var(--text-secondary)]">
-            {cssSnippet}
-          </pre>
-        </div>
+        <pre className="rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3 font-mono text-xs text-[var(--text-secondary)]">
+          {cssSnippet}
+        </pre>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">

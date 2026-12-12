@@ -1,0 +1,178 @@
+{
+  "id": "AR6.9",
+  "trilha": "arsenal",
+  "sprint": null,
+  "titulo": "Matemática turbo: Euclides, crivo e potência rápida",
+  "tempoEstimadoMin": 35,
+  "objetivoPratico": "Calcular MDC e MMC por Euclides, listar primos com o Crivo de Eratóstenes e fazer potência com módulo em O(log n).",
+  "ganchoCuriosidade": "O algoritmo de Euclides tem mais de 2.300 anos e ainda é o jeito mais rápido de achar o MDC. O crivo é de Eratóstenes, outro grego. Matemática antiga, código moderno.",
+  "niveis": {
+    "crianca": "Para achar o maior pedaço que mede certinho duas tábuas de 12 e 18 cm, corte a maior usando a menor até sobrar um restinho e repita com o restinho. Quando não sobrar nada, o último pedaço é a resposta: 6 cm. Isso é o MDC de Euclides!",
+    "prova": "MDC por Euclides: mdc(a, b) = mdc(b, a % b) e mdc(a, 0) = a; custo O(log min(a, b)). MMC: mmc(a, b) = a / mdc(a, b) * b (divida antes de multiplicar para não estourar). Primo: teste divisores só até √n (i * i <= n): O(√n). Crivo de Eratóstenes: marca os múltiplos de cada primo a partir de p², listando todos os primos até N em O(N log log N).",
+    "pro": "Potência rápida (exponenciação binária): se b é par, a^b = (a^(b/2))²; se ímpar, a · a^(b−1). São O(log b) multiplicações em vez de b. Com % m em cada multiplicação (em long long), calcula 2^(10^18) mod 10^9 + 7 na hora. No crivo, comece a marcar em p · p: os múltiplos menores já foram marcados por primos menores. E prefira i * i <= n a i <= sqrt(n), que pode errar por arredondamento."
+  },
+  "falaApresentacao": "O algoritmo de Euclides calcula o máximo divisor comum usando a propriedade de que o MDC de a e b é igual ao MDC de b e do resto de a por b, com complexidade logarítmica. O crivo de Eratóstenes encontra todos os primos até N marcando os múltiplos de cada primo. E a exponenciação rápida reduz o cálculo de uma potência de b multiplicações para O de log b, elevando a base ao quadrado a cada passo.",
+  "termosChave": [
+    {
+      "pt": "MDC",
+      "en": "Greatest common divisor (GCD)",
+      "definicaoCurta": "Maior número que divide a e b. Euclides: mdc(a, b) = mdc(b, a % b)."
+    },
+    {
+      "pt": "MMC",
+      "en": "Least common multiple (LCM)",
+      "definicaoCurta": "Menor múltiplo comum: a / mdc(a, b) * b."
+    },
+    {
+      "pt": "Crivo de Eratóstenes",
+      "en": "Sieve of Eratosthenes",
+      "definicaoCurta": "Lista todos os primos até N riscando os múltiplos de cada primo."
+    },
+    {
+      "pt": "Exponenciação rápida",
+      "en": "Fast (binary) exponentiation",
+      "definicaoCurta": "Calcula a^b em O(log b) elevando ao quadrado e dividindo o expoente por 2."
+    },
+    {
+      "pt": "Aritmética modular",
+      "en": "Modular arithmetic",
+      "definicaoCurta": "Aplicar % m a cada passo: (a · b) % m = ((a % m) · (b % m)) % m."
+    }
+  ],
+  "analogia": {
+    "titulo": "Cortando tábuas até sobrar zero",
+    "texto": "Tábuas de 18 e 12: tira 12 de 18, sobra 6. Agora tábuas de 12 e 6: cabe exato, sobra 0. O último que mediu certinho (6) é o MDC. Em código: mdc(18, 12) = mdc(12, 6) = mdc(6, 0) = 6.",
+    "blocosExplicativos": [
+      {
+        "tipo": "katex",
+        "formula": "\\gcd(a,b)=\\gcd(b,\\ a \\bmod b),\\qquad \\gcd(a,0)=a",
+        "legenda": "Euclides: troca o par por (b, resto) até o resto zerar."
+      },
+      {
+        "tipo": "katex",
+        "formula": "a^b = \\begin{cases} (a^{b/2})^2 & \\text{se } b \\text{ é par} \\\\ a \\cdot a^{b-1} & \\text{se } b \\text{ é ímpar} \\end{cases}",
+        "legenda": "Potência rápida: O(log b) multiplicações."
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Custo de cada ferramenta",
+        "colunas": [
+          "Ferramenta",
+          "Custo",
+          "Quando usar"
+        ],
+        "linhas": [
+          [
+            "MDC de Euclides",
+            "O(log min(a, b))",
+            "Simplificar frações, MMC"
+          ],
+          [
+            "É primo? (até √n)",
+            "O(√n)",
+            "Poucos números"
+          ],
+          [
+            "Crivo até N",
+            "O(N log log N)",
+            "Muitos primos até ~10^7"
+          ],
+          [
+            "Potência rápida",
+            "O(log b)",
+            "a^b com módulo"
+          ]
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-AR6.9",
+    "missoesObrigatorias": 2
+  },
+  "predictDesafioId": "D6.9-predict-mdc",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Potência rápida com módulo (a^b mod 1.000.000.007)",
+      "linguagem": "c",
+      "codigoOuExpressao": "#define MOD 1000000007LL\n\nlong long potmod(long long a, long long b) {\n    long long res = 1;\n    a %= MOD;\n    while (b > 0) {\n        if (b & 1) res = res * a % MOD;\n        a = a * a % MOD;\n        b >>= 1;\n    }\n    return res;\n}",
+      "anotacoesLinha": [
+        {
+          "linha": 1,
+          "explicacao": "Módulo primo clássico de maratona: 10^9 + 7."
+        },
+        {
+          "linha": 5,
+          "explicacao": "Reduz a base antes: assim a < MOD e a · a cabe em long long."
+        },
+        {
+          "linha": 6,
+          "explicacao": "Roda O(log b) vezes: b = 10^18 dá só 60 voltas."
+        },
+        {
+          "linha": 7,
+          "explicacao": "b ímpar (último bit 1): este pedaço entra no resultado."
+        },
+        {
+          "linha": 8,
+          "explicacao": "Eleva a base ao quadrado: a, a², a⁴, a⁸..."
+        },
+        {
+          "linha": 9,
+          "explicacao": "Divide o expoente por 2 (desloca os bits; veja a lição de bits)."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D6.9-faded-crivo"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [
+      1165
+    ],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D6.9-bug-primo-raiz"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique como o algoritmo de Euclides acha o MDC de 252 e 105 e por que ele é tão rápido.",
+    "pontosChaveMonitoria": [
+      "mdc(a, b) = mdc(b, a % b) até o resto zerar; o último divisor é o MDC.",
+      "MMC = a / mdc · b, dividindo antes para não estourar.",
+      "Para primos, teste divisores até i * i <= n; para muitos primos, use o crivo começando em p · p.",
+      "Potência rápida eleva ao quadrado e divide o expoente por 2: O(log b)."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-ar69-euclides",
+        "titulo": "MDC e MMC sem estouro",
+        "criterio": "Escrevo mdc por Euclides e mmc como a / mdc * b."
+      },
+      {
+        "id": "chk-ar69-crivo",
+        "titulo": "Crivo de Eratóstenes",
+        "criterio": "Listo todos os primos até 10^6 com o crivo, marcando a partir de p · p."
+      },
+      {
+        "id": "chk-ar69-pot",
+        "titulo": "Potência rápida com módulo",
+        "criterio": "Calculo a^b mod m em O(log b) com long long."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "AR6.9-base-1",
+        "frente": "Qual a regra de Euclides para o MDC?",
+        "verso": "mdc(a, b) = mdc(b, a % b); quando b = 0, a resposta é a.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "AR6.9-base-2",
+        "frente": "Quantas multiplicações a potência rápida faz para a^b?",
+        "verso": "Cerca de log₂ b (duas por bit, no máximo): 10^18 dá umas 60 voltas.",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

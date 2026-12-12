@@ -1,0 +1,147 @@
+{
+  "id": "AR6.6",
+  "trilha": "arsenal",
+  "sprint": null,
+  "titulo": "Dois ponteiros e janela deslizante",
+  "tempoEstimadoMin": 30,
+  "objetivoPratico": "Resolver problemas de pares e de subvetores em O(n) movendo dois índices pelo vetor, em vez de testar todas as combinações.",
+  "ganchoCuriosidade": "Achar dois números que somam S num vetor ordenado parece exigir testar todos os pares. Com dois ponteiros, um em cada ponta, sai em uma passada.",
+  "niveis": {
+    "crianca": "Numa fila de crianças em ordem de altura, uma pessoa começa na mais baixa e outra na mais alta. Se juntas são altas demais, a da ponta alta dá um passo para dentro; se são baixas demais, anda a da ponta baixa. Elas se encontram no meio rapidinho.",
+    "prova": "Dois ponteiros (two pointers): índices i e j que só andam numa direção, totalizando O(n) passos. Par com soma S em vetor ORDENADO: i = 0, j = n − 1; se v[i] + v[j] < S, i++; se > S, j−−; se igual, achou. Janela deslizante (sliding window): mantenha a soma de uma janela de tamanho k; ao andar, some o elemento que entra e subtraia o que sai, sem recalcular tudo.",
+    "pro": "Por que é O(n) mesmo com while dentro de for? Cada ponteiro anda no máximo n vezes no total (análise amortizada). A janela de tamanho variável resolve \"menor subvetor com soma ≥ S\" quando os números são não negativos: avança a direita até passar de S e encolhe a esquerda enquanto der. Com negativos essa lógica quebra — aí entram os prefixos."
+  },
+  "falaApresentacao": "A técnica de dois ponteiros usa dois índices que percorrem o vetor de forma coordenada, cada um avançando no máximo n vezes, o que garante complexidade linear. Em um vetor ordenado, encontramos um par com soma alvo aproximando os ponteiros das extremidades. A janela deslizante é uma variação que mantém o resultado de um trecho contíguo e o atualiza incrementalmente quando a janela se move.",
+  "termosChave": [
+    {
+      "pt": "Dois ponteiros",
+      "en": "Two pointers",
+      "definicaoCurta": "Dois índices que andam de forma coordenada pelo vetor, em O(n)."
+    },
+    {
+      "pt": "Janela deslizante",
+      "en": "Sliding window",
+      "definicaoCurta": "Trecho contíguo que anda pelo vetor, atualizado com o que entra e o que sai."
+    },
+    {
+      "pt": "Análise amortizada",
+      "en": "Amortized analysis",
+      "definicaoCurta": "Somar o custo de todas as voltas: cada ponteiro anda no máximo n vezes, então tudo junto é O(n)."
+    },
+    {
+      "pt": "Subvetor contíguo",
+      "en": "Contiguous subarray",
+      "definicaoCurta": "Trecho sem buracos: v[l], v[l+1], ..., v[r]."
+    }
+  ],
+  "analogia": {
+    "titulo": "Duas pessoas se encontrando no meio da fila",
+    "texto": "Com a fila em ordem de altura, sai uma pessoa de cada ponta. A soma passou do alvo? A da ponta alta dá um passo para dentro. Ficou abaixo? Anda a da ponta baixa. Ninguém volta atrás.",
+    "blocosExplicativos": [
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Força bruta × dois ponteiros",
+        "esquerda": {
+          "rotulo": "Todos os pares",
+          "simbolo": "for i, for j > i",
+          "definicao": "Testa n(n−1)/2 pares: O(n²).",
+          "exemplo": "n = 10^5 → 5·10^9 testes"
+        },
+        "direita": {
+          "rotulo": "Dois ponteiros",
+          "simbolo": "i = 0, j = n − 1",
+          "definicao": "Cada passo descarta um elemento: O(n), com vetor ordenado.",
+          "exemplo": "n = 10^5 → no máximo 10^5 passos"
+        }
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "Por que pode descartar? Se v[i] + v[j] < S, até o maior parceiro possível de v[i] (o v[j]) é pequeno demais, então v[i] não forma par com ninguém: i++. O raciocínio espelhado vale para j−−.",
+          "Janela de tamanho k: soma += v[i] (entra) e soma −= v[i − k] (sai). Cada passo custa O(1), em vez de somar k elementos de novo."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-AR6.6",
+    "missoesObrigatorias": 1
+  },
+  "predictDesafioId": "D6.6-predict-janela",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Menor janela com soma ≥ S (números positivos)",
+      "linguagem": "c",
+      "codigoOuExpressao": "int ini = 0, melhor = n + 1;\nlong long soma = 0;\nfor (int fim = 0; fim < n; fim++) {\n    soma += v[fim];\n    while (soma >= S) {\n        if (fim - ini + 1 < melhor) melhor = fim - ini + 1;\n        soma -= v[ini];\n        ini++;\n    }\n}\nif (melhor == n + 1) printf(\"0\\n\");\nelse printf(\"%d\\n\", melhor);",
+      "anotacoesLinha": [
+        {
+          "linha": 1,
+          "explicacao": "ini é a ponta esquerda; melhor começa num valor impossível (n + 1)."
+        },
+        {
+          "linha": 3,
+          "explicacao": "Cada índice entra uma vez e sai no máximo uma vez: O(n) no total."
+        },
+        {
+          "linha": 4,
+          "explicacao": "A ponta direita (fim) entra na janela."
+        },
+        {
+          "linha": 5,
+          "explicacao": "Enquanto a soma basta, tenta encolher pela esquerda."
+        },
+        {
+          "linha": 6,
+          "explicacao": "Tamanho da janela atual: fim − ini + 1."
+        },
+        {
+          "linha": 7,
+          "explicacao": "O que sai pela esquerda deixa a soma."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D6.6-faded-dois-ponteiros"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D6.6-bug-desordenado"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique por que, num vetor ordenado, mover o ponteiro da esquerda quando a soma está pequena nunca perde a resposta.",
+    "pontosChaveMonitoria": [
+      "Num vetor ordenado, se v[i] + v[j] < alvo, v[i] não forma par com ninguém, então i++ (e o espelhado vale para j−−).",
+      "Cada ponteiro anda no máximo n vezes: o total é O(n), mesmo com while dentro de for.",
+      "Janela deslizante: atualize a soma com o que entra e o que sai, sem recalcular a janela."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-ar66-par",
+        "titulo": "Par com soma alvo em O(n)",
+        "criterio": "Escrevo os dois ponteiros num vetor ordenado e justifico cada movimento."
+      },
+      {
+        "id": "chk-ar66-janela",
+        "titulo": "Janela deslizante",
+        "criterio": "Atualizo a soma de uma janela de tamanho k em O(1) por passo."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "AR6.6-base-1",
+        "frente": "Por que dois ponteiros é O(n) mesmo tendo um while dentro de um for?",
+        "verso": "Cada ponteiro anda no máximo n vezes no total (análise amortizada).",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "AR6.6-base-2",
+        "frente": "A janela variável para \"menor subvetor com soma ≥ S\" funciona com números negativos?",
+        "verso": "Não: ela depende de a soma só crescer quando a janela cresce (números não negativos).",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

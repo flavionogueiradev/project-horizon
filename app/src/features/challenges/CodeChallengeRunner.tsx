@@ -15,6 +15,16 @@ export interface ChallengeCompletionInfo {
   confidence?: ConfidenceLevel;
 }
 
+/** Nome de cada tipo de desafio na tela (o id técnico fica só no conteúdo). */
+const CHALLENGE_TYPE_LABEL: Record<OwnChallenge['tipo'], string> = {
+  'predict-code': 'Preveja a resposta',
+  'bug-hunt': 'Ache o erro',
+  parsons: 'Monte na ordem certa',
+  'classify-match': 'Classifique',
+  'self-explain': 'Explique com suas palavras',
+  'faded-code': 'Complete as lacunas',
+};
+
 interface CodeChallengeRunnerProps {
   challenge: OwnChallenge;
   onSuccess?: () => void;
@@ -30,7 +40,11 @@ export function CodeChallengeRunner({
 }: CodeChallengeRunnerProps) {
   const { port, snapshot, refresh } = usePersistence();
 
-  async function recordSuccess(tentativas: number, concluidoComCerteza: boolean) {
+  async function recordSuccess(
+    tentativas: number,
+    concluidoComCerteza: boolean,
+    confidence?: ConfidenceLevel,
+  ) {
     if (!suppressAutoPersist) {
       await port.saveChallengeProgress({
         challengeId: challenge.id,
@@ -45,7 +59,7 @@ export function CodeChallengeRunner({
     onAttemptComplete?.({
       challengeId: challenge.id,
       correct: true,
-      confidence: concluidoComCerteza ? 'certeza' : 'acho',
+      confidence,
     });
     onSuccess?.();
   }
@@ -90,7 +104,7 @@ export function CodeChallengeRunner({
     <section className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="eyebrow text-[var(--sem-blue-text)]">
-          Desafio Próprio • {challenge.tipo}
+          Desafio • {CHALLENGE_TYPE_LABEL[challenge.tipo]}
         </div>
         <div className="flex items-center gap-2">
           {alreadySolved && !suppressAutoPersist ? (

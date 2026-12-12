@@ -97,7 +97,7 @@
       "missoes": [
         {
           "id": "m-l14-tau",
-          "titulo": "Missão 1 — Prove a Tautologia (p ∧ q) → p",
+          "titulo": "Missão 1 — Que tipo de fórmula é (p ∧ q) → p?",
           "enunciado": "Preencha a tabela completa de (p ∧ q) → p e classifique se o resultado final é Tautologia, Contradição ou Contingência.",
           "modo": "builder",
           "expressaoA": "(p ∧ q) → p",
@@ -106,7 +106,7 @@
         },
         {
           "id": "m-l14-contra",
-          "titulo": "Missão 2 — Detecte a Contradição p ∧ ¬p",
+          "titulo": "Missão 2 — Que tipo de fórmula é p ∧ ¬p?",
           "enunciado": "Preencha ¬p e depois p ∧ ¬p, e classifique o resultado final.",
           "modo": "builder",
           "expressaoA": "p ∧ ¬p",
@@ -115,7 +115,7 @@
         },
         {
           "id": "m-l14-cont",
-          "titulo": "Missão 3 — Confirme a Contingência p → q",
+          "titulo": "Missão 3 — Que tipo de fórmula é p → q?",
           "enunciado": "Preencha a tabela de p → q e classifique corretamente.",
           "modo": "builder",
           "expressaoA": "p → q",

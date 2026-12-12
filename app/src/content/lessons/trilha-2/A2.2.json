@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Escolher entre int, long long, double e char e formatar printf/scanf com &, %lf e \\n sem Presentation Error.",
   "ganchoCuriosidade": "90% dos primeiros erros no Beecrowd vêm de esquecer o & no scanf, usar float ou omitir o \\n final.",
+  "niveis": {
+    "crianca": "Variáveis são caixas com etiqueta e tamanho certo. int guarda números inteiros, double guarda números com vírgula, char guarda uma letra. O printf mostra o que tem na caixa. O scanf coloca algo na caixa — e para isso ele precisa do endereço da caixa, que é o & na frente do nome.",
+    "prova": "Tipos básicos: int (inteiro, em geral 32 bits, até ~2,1 bilhões), long long (inteiro de 64 bits), double (real de dupla precisão, ~15 dígitos) e char (1 caractere). Especificadores: %d (int), %lld (long long), %lf no scanf e %f ou %.2f no printf (double), %c (char). O scanf recebe endereços: scanf(\"%d\", &x). Use \" %c\" com espaço para pular o Enter pendente. Termine a saída com \\n.",
+    "pro": "Por que & no scanf e não no printf? Porque C passa argumentos por cópia: o printf só precisa do valor, mas o scanf precisa escrever na sua variável, então recebe o endereço dela (um ponteiro). Outra que poucos sabem: o scanf devolve quantos valores conseguiu ler, então while (scanf(\"%d\", &x) == 1) lê até o fim da entrada (EOF). Esse padrão resolve vários problemas do Beecrowd."
+  },
+  "falaApresentacao": "Em C, toda variável tem um tipo declarado: int para inteiros, double para reais de dupla precisão e char para caracteres. Na saída uso printf com especificadores de formato, como %d e %.2f, e na entrada uso scanf passando o endereço da variável com o operador &, porque a função precisa escrever na memória da variável.",
   "termosChave": [
     {
       "pt": "Especificador de Formato",

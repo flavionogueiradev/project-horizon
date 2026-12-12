@@ -112,6 +112,17 @@
   max-width: 66ch;
 }
 
+/* Código sem ligaduras: "<=" e "!=" aparecem como o aluno digita (≤ e ≠ não compilam em C). */
+code,
+pre,
+kbd,
+samp,
+textarea.font-mono,
+.font-mono {
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -142,4 +153,15 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Editor do Laboratório: textarea transparente sobre o código colorido. */
+.code-editor-input {
+  -webkit-text-fill-color: transparent;
+  caret-color: #f9fafb;
+  scrollbar-width: thin;
+}
+.code-editor-input::selection {
+  background: rgba(96, 165, 250, 0.35);
+  -webkit-text-fill-color: transparent;
 }

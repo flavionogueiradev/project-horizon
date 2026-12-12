@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Selecionar elementos com querySelector, escutar eventos com addEventListener e salvar estado no localStorage.",
   "ganchoCuriosidade": "Em JS, usar == aceita '5' == 5 como verdadeiro; usar === evita bugs sutis na interação com o DOM.",
+  "niveis": {
+    "crianca": "Se o HTML é o esqueleto e o CSS é a roupa, o JavaScript são os músculos: ele faz a página se mexer. O DOM é o mapa de todas as peças da página. O JS pega uma peça (querySelector), fica \"escutando\" (addEventListener) e, quando você clica, faz alguma coisa.",
+    "prova": "Declare variáveis com const (não reatribui) ou let (reatribui); evite var. Use === (igualdade estrita: compara valor e tipo); == converte tipos (\"5\" == 5 é true). DOM (Document Object Model) é a representação da página como árvore de objetos. document.querySelector(\"#id\") seleciona; elemento.addEventListener(\"click\", funcao) registra um ouvinte de evento. No submit, e.preventDefault() evita recarregar. localStorage guarda strings: use JSON.stringify e JSON.parse.",
+    "pro": "Delegação de eventos: em vez de um ouvinte em cada botão de uma lista, coloque um só no elemento pai e use e.target para saber quem foi clicado — funciona até para itens criados depois e economiza memória. E carregue o script com <script src=\"app.js\" defer>: o HTML termina de montar antes do JS rodar, e o querySelector não devolve null."
+  },
+  "falaApresentacao": "Com JavaScript manipulo o DOM, que é a representação em árvore dos elementos da página. Seleciono elementos com querySelector e reajo às ações do usuário registrando ouvintes de evento com addEventListener. Declaro variáveis com const e let e uso a igualdade estrita, com três sinais de igual, que compara valor e tipo sem conversão automática.",
   "termosChave": [
     {
       "pt": "Seleção e Escuta no DOM",

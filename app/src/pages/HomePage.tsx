@@ -1,17 +1,53 @@
 import { useMemo } from 'react';
-import { ArrowRight, Check, Play, Shield, Sparkles, Zap } from 'lucide-react';
+import { Check, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
 import { useSessionActions } from '../components/session/SessionContext.tsx';
-import { ButtonLink, Card, ProgressBar } from '../components/ui/index.ts';
-import { BEECROWD_INDEX, CHALLENGE_INDEX, SPRINTS, TRAILS } from '../content/catalog-index.ts';
+import { ButtonLink, Card, LoadingState, ProgressBar } from '../components/ui/index.ts';
+import {
+  BEECROWD_INDEX,
+  CHALLENGE_INDEX,
+  EXTRA_TRAILS,
+  GRADE_LESSON_COUNT,
+  GRADE_TRAILS,
+  SPRINTS,
+  TRAILS,
+} from '../content/catalog-index.ts';
+import { getLabExercisesForLesson } from '../content/lab/c-exercises.ts';
 import { LESSON_CATALOG, getLessonCatalogItem } from '../content/lessons/index.ts';
+import { computeTodayStatus } from '../engines/daily-plan/engine.ts';
 import { buildDailyQueue } from '../engines/fsrs/engine.ts';
 import { computeDomainMetrics } from '../engines/metrics/engine.ts';
+import { PaceLine } from '../features/home/PaceLine.tsx';
+import { TodayPlanCard, type PlanStep } from '../features/home/TodayPlanCard.tsx';
+import { loadSolvedExercises } from '../features/lab/lab-storage.ts';
+import { loadUltimaPratica } from '../lib/study-prefs.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
-import { LoadingState } from '../components/ui/LoadingState.tsx';
 
-const DAY_LABELS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+const DAYS = [
+  { letra: 'S', nome: 'Segunda' },
+  { letra: 'T', nome: 'Terça' },
+  { letra: 'Q', nome: 'Quarta' },
+  { letra: 'Q', nome: 'Quinta' },
+  { letra: 'S', nome: 'Sexta' },
+  { letra: 'S', nome: 'Sábado' },
+  { letra: 'D', nome: 'Domingo' },
+];
+
+const HOW_IT_WORKS = [
+  {
+    nome: 'Aprender',
+    texto: 'Lições curtas com simulador: você prevê, testa e só então vê a explicação.',
+  },
+  {
+    nome: 'Praticar',
+    texto: 'Laboratório que roda C de verdade, treino misto e problemas do Beecrowd com dicas.',
+  },
+  {
+    nome: 'Lembrar',
+    texto: 'Cinco minutos de revisão por dia, no dia certo, para não reaprender tudo na véspera.',
+  },
+];
 
 export function HomePage() {
   const { snapshot, loading } = usePersistence();
@@ -43,341 +79,292 @@ export function HomePage() {
     [snapshot.fsrsCards, snapshot.settings, snapshot.reviewLogs],
   );
 
+  const statusById = useMemo(
+    () => new Map(snapshot.lessonProgress.map((lp) => [lp.lessonId, lp.status])),
+    [snapshot.lessonProgress],
+  );
+  const bossDone = (sprint: number) =>
+    snapshot.sprintBossResults.some((b) => b.sprint === sprint && b.seloConquistado);
+  const doneIn = (ids: string[]) => ids.filter((id) => statusById.get(id) === 'concluida').length;
+
+  const lastHook = useMemo(
+    () =>
+      [...snapshot.studySessions].reverse().find((s) => s.ganchoZeigarnik.trim().length > 0)
+        ?.ganchoZeigarnik ?? null,
+    [snapshot.studySessions],
+  );
+
+  function startIfIdle(mode: 'foco_25' | 'arranque_5') {
+    if (!running) void startMode(mode);
+  }
+
+  if (loading) return <LoadingState label="Carregando seu painel de estudos..." />;
+
   const isFirstVisit =
     snapshot.lessonProgress.length === 0 &&
     snapshot.studySessions.length === 0 &&
     snapshot.reviewLogs.length === 0 &&
     snapshot.beecrowdProgress.length === 0;
 
-  // Determinar Sprint Ativo + Próximo Passo Recomendado
-  const activeSprintOrNull = useMemo(() => {
-    for (const sp of SPRINTS) {
-      const doneCount = sp.licoesOrdenadas.filter(
-        (id) => snapshot.lessonProgress.find((lp) => lp.lessonId === id)?.status === 'concluida',
-      ).length;
-      const bossDone = snapshot.sprintBossResults.some(
-        (b) => b.sprint === sp.sprint && b.seloConquistado,
-      );
-      if (doneCount < sp.licoesOrdenadas.length || !bossDone) {
-        return sp;
-      }
-    }
-    return null;
-  }, [snapshot.lessonProgress, snapshot.sprintBossResults]);
+  if (isFirstVisit) {
+    const sprint1 = SPRINTS[0];
+    const starter = getLessonCatalogItem(sprint1.licoesOrdenadas[0]) ?? LESSON_CATALOG[0];
 
-  const allSprintsCompleted = activeSprintOrNull === null;
-  const activeSprint = activeSprintOrNull ?? SPRINTS[SPRINTS.length - 1];
+    return (
+      <Card variant="highlight" padding="lg" className="space-y-6">
+        <div>
+          <h1 className="text-2xl font-bold text-[var(--text-primary)]">
+            Seu cursinho particular do 1º período
+          </h1>
+          <p className="prose-66ch mt-1.5 text-sm text-[var(--text-secondary)]">
+            Um passo por vez, do zero. Deixe aberto ao lado do VS Code e siga o roteiro: o guia
+            escolhe a ordem, você só estuda.
+          </p>
+        </div>
 
-  const activeSprintDoneCount = activeSprint.licoesOrdenadas.filter(
-    (id) => snapshot.lessonProgress.find((lp) => lp.lessonId === id)?.status === 'concluida',
-  ).length;
-  const activeSprintBossDone = snapshot.sprintBossResults.some(
-    (b) => b.sprint === activeSprint.sprint && b.seloConquistado,
-  );
-  const allSprintLessonsDone = activeSprintDoneCount === activeSprint.licoesOrdenadas.length;
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {HOW_IT_WORKS.map((item) => (
+            <li key={item.nome} className="border-t-2 border-[var(--sem-blue-border)] pt-2.5">
+              <div className="text-sm font-semibold text-[var(--text-primary)]">{item.nome}</div>
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">{item.texto}</p>
+            </li>
+          ))}
+        </ul>
 
-  const inProgressLesson = [...snapshot.lessonProgress]
-    .filter((lp) => lp.status === 'em_andamento')
-    .sort((a, b) => {
-      const ta = Date.parse(a.atualizadaEm ?? a.iniciadaEm) || 0;
-      const tb = Date.parse(b.atualizadaEm ?? b.iniciadaEm) || 0;
-      return tb - ta;
-    })[0];
-  const nextPendingInSprint = activeSprint.licoesOrdenadas
-    .map((id) => getLessonCatalogItem(id))
-    .find(
-      (meta) =>
-        meta &&
-        meta.disponivel &&
-        snapshot.lessonProgress.find((lp) => lp.lessonId === meta.id)?.status !== 'concluida',
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <ButtonLink
+            to={`/licao/${starter.id}`}
+            onClick={() => startIfIdle('foco_25')}
+            variant="primary"
+            size="md"
+            leftIcon={<Play className="h-4 w-4" />}
+          >
+            Começar pela primeira lição ({starter.tempoEstimadoMin} min)
+          </ButtonLink>
+          <Link
+            to="/metodo"
+            className="text-sm text-[var(--text-secondary)] underline underline-offset-4 transition-colors hover:text-[var(--text-primary)]"
+          >
+            Como estudar aqui
+          </Link>
+          <Link
+            to="/trilhas"
+            className="text-sm text-[var(--text-secondary)] underline underline-offset-4 transition-colors hover:text-[var(--text-primary)]"
+          >
+            Ver as {GRADE_LESSON_COUNT} lições
+          </Link>
+        </div>
+
+        <div className="space-y-3 border-t border-[var(--border-subtle)] pt-4">
+          <p className="text-xs text-[var(--text-secondary)]">
+            No fim do Sprint 1 você terá:{' '}
+            <span className="text-[var(--text-primary)]">
+              {sprint1.marcoSprint.entregavelPratico}
+            </span>
+            .
+          </p>
+          <PaceLine />
+        </div>
+      </Card>
     );
-  const firstAvailableLesson =
-    nextPendingInSprint ??
-    LESSON_CATALOG.find((l) => l.disponivel) ??
-    getLessonCatalogItem('L1.3');
+  }
 
-  const recommendedLesson = inProgressLesson
-    ? getLessonCatalogItem(inProgressLesson.lessonId) ?? firstAvailableLesson
-    : firstAvailableLesson;
+  // Sprint ativo: o primeiro com lição ou Chefão pendente
+  const pendingSprint = SPRINTS.find(
+    (sp) => doneIn(sp.licoesOrdenadas) < sp.licoesOrdenadas.length || !bossDone(sp.sprint),
+  );
+  const activeSprint = pendingSprint ?? SPRINTS[SPRINTS.length - 1];
+  const sprintDoneCount = doneIn(activeSprint.licoesOrdenadas);
+  const sprintLessonsDone = sprintDoneCount === activeSprint.licoesOrdenadas.length;
 
-  const lastZeigarnikHook = useMemo(() => {
-    const withHook = [...snapshot.studySessions]
-      .reverse()
-      .find((s) => s.ganchoZeigarnik.trim().length > 0);
-    return withHook?.ganchoZeigarnik ?? null;
-  }, [snapshot.studySessions]);
+  const inProgress = [...snapshot.lessonProgress]
+    .filter((lp) => lp.status === 'em_andamento')
+    .sort(
+      (a, b) =>
+        (Date.parse(b.atualizadaEm ?? b.iniciadaEm) || 0) -
+        (Date.parse(a.atualizadaEm ?? a.iniciadaEm) || 0),
+    )[0];
+  const lastDone = [...snapshot.lessonProgress]
+    .filter((lp) => lp.status === 'concluida' && lp.concluidaEm)
+    .sort((a, b) => Date.parse(b.concluidaEm ?? '') - Date.parse(a.concluidaEm ?? ''))[0];
+
+  const nextLessonId =
+    inProgress?.lessonId ??
+    activeSprint.licoesOrdenadas.find((id) => statusById.get(id) !== 'concluida') ??
+    EXTRA_TRAILS.flatMap((t) => t.licoesIds).find((id) => statusById.get(id) !== 'concluida');
+  const nextLesson = nextLessonId ? getLessonCatalogItem(nextLessonId) : undefined;
+
+  const today = computeTodayStatus({
+    cardsNaFila: dailyQueue.queue.length,
+    reviewLogs: snapshot.reviewLogs,
+    lessonProgress: snapshot.lessonProgress,
+    beecrowdProgress: snapshot.beecrowdProgress,
+    ultimaPratica: loadUltimaPratica(),
+  });
+
+  const cards = dailyQueue.queue.length;
+  const aquecer: PlanStep = {
+    id: 'aquecer',
+    nome: 'Aquecer',
+    tempo: '5 min',
+    titulo:
+      cards > 0
+        ? `${cards} ${cards === 1 ? 'card' : 'cards'} para revisar`
+        : today.aquecer
+          ? 'Revisão de hoje feita'
+          : 'Nada para revisar hoje',
+    detalhe:
+      cards > 0
+        ? 'Tente lembrar antes de virar. É isso que grava.'
+        : dailyQueue.novosDeHoje > 0
+          ? `${dailyQueue.novosDeHoje === 1 ? 'O card novo de hoje entra' : `Os ${dailyQueue.novosDeHoje} cards novos de hoje entram`} aqui amanhã.`
+          : today.aquecer
+            ? undefined
+            : 'Os cards aparecem aqui conforme você conclui lições.',
+    rota: '/revisao',
+    acao: 'Revisar',
+    feito: today.aquecer,
+    vazio: cards === 0,
+    onAbrir: () => startIfIdle('arranque_5'),
+  };
+
+  const recommendBoss = Boolean(pendingSprint) && sprintLessonsDone && !inProgress;
+  const aprender: PlanStep = recommendBoss
+    ? {
+        id: 'aprender',
+        nome: 'Aprender',
+        tempo: '30 min',
+        titulo: `Chefão do Sprint ${activeSprint.sprint}`,
+        detalhe: 'Você concluiu todas as lições deste Sprint. Agora prove para você mesmo.',
+        rota: `/sprint/${activeSprint.sprint}/boss`,
+        acao: 'Enfrentar o Chefão',
+        feito: false,
+        onAbrir: () => startIfIdle('foco_25'),
+      }
+    : nextLesson
+      ? {
+          id: 'aprender',
+          nome: 'Aprender',
+          tempo: `${nextLesson.tempoEstimadoMin} min`,
+          titulo: today.aprender ? 'Lição de hoje feita' : nextLesson.titulo,
+          detalhe: today.aprender
+            ? `Quer mais uma? A próxima é ${nextLesson.id}: ${nextLesson.titulo}.`
+            : inProgress
+              ? `Você está no passo ${inProgress.passoAtual} de 6.`
+              : nextLesson.objetivoPratico,
+          rota: `/licao/${nextLesson.id}`,
+          acao: today.aprender ? 'Fazer mais uma' : inProgress ? 'Continuar' : 'Começar lição',
+          feito: today.aprender,
+          onAbrir: () => startIfIdle('foco_25'),
+        }
+      : {
+          id: 'aprender',
+          nome: 'Aprender',
+          tempo: '30 min',
+          titulo: 'Grade e Arsenal completos',
+          detalhe: 'Mantenha a forma com os problemas de reforço do Beecrowd.',
+          rota: '/beecrowd',
+          acao: 'Abrir o Beecrowd',
+          feito: today.aprender,
+        };
+
+  const solved = loadSolvedExercises();
+  const labExercise = lastDone
+    ? getLabExercisesForLesson(lastDone.lessonId).find((e) => !solved.has(e.id))
+    : undefined;
+  const praticar: PlanStep = {
+    id: 'praticar',
+    nome: 'Praticar',
+    tempo: '20 min',
+    ...(today.praticar
+      ? {
+          titulo: 'Prática de hoje feita',
+          detalhe: 'Dá para fazer mais um treino misto quando quiser.',
+          rota: '/treino',
+          acao: 'Treinar mais',
+        }
+      : labExercise
+        ? {
+            titulo: `Laboratório: ${labExercise.titulo}`,
+            detalhe: `Escreva o código da lição ${labExercise.licaoRef} e deixe o juiz conferir.`,
+            rota: `/lab?aba=c&ex=${labExercise.id}`,
+            acao: 'Abrir exercício',
+          }
+        : {
+            titulo: 'Treino misto',
+            detalhe: 'Questões embaralhadas do que você já estudou.',
+            rota: '/treino',
+            acao: 'Treinar',
+          }),
+    feito: today.praticar,
+    onAbrir: () => startIfIdle('foco_25'),
+  };
 
   const primaryPlan = snapshot.settings.planosSeEntao[0];
-
-  function handleStartFocusIfIdle() {
-    if (!running) {
-      void startMode('foco_25');
-    }
-  }
-
-  if (loading) {
-    return (
-      <LoadingState label="Carregando seu painel de estudos..." />
-    );
-  }
-
-  // Caso A — Primeira Visita (Onboarding de 1 Passo)
-  if (isFirstVisit) {
-    const starterLesson = firstAvailableLesson ?? LESSON_CATALOG[0];
-    const sprint1 = SPRINTS[0];
-
-    return (
-      <div className="space-y-6">
-        <Card variant="highlight" padding="lg" className="space-y-5">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sem-blue-border)] bg-[var(--sem-blue-bg)] px-3 py-1 text-xs font-semibold text-[var(--sem-blue-text)]">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Bem-vindo ao Project Horizon</span>
-          </div>
-
-          <div>
-            <h1 className="text-2xl font-bold text-[var(--text-primary)]">
-              Seu 2º Monitor do 1º Período de SI (UNIPAM)
-            </h1>
-            <p className="mt-1.5 text-sm text-[var(--text-secondary)] prose-66ch">
-              Feito para ficar aberto ao lado do VS Code e do Beecrowd sem distrações e sem
-              gamificação vazia.
-            </p>
-          </div>
-
-          <ol className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <li className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5">
-              <div className="font-mono font-bold text-[var(--sem-blue-text)]">1. Aqui no 2º Monitor</div>
-              <p className="mt-1 text-[var(--text-secondary)]">
-                Entenda o conceito visualmente com simuladores vivos e previsão antes de revelar.
-              </p>
-            </li>
-            <li className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5">
-              <div className="font-mono font-bold text-[var(--sem-amber-text)]">2. No 1º Monitor (VS Code)</div>
-              <p className="mt-1 text-[var(--text-secondary)]">
-                Resolva os exercícios reais do Beecrowd e do Painel Web usando dicas em 3 camadas só se travar.
-              </p>
-            </li>
-            <li className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3.5">
-              <div className="font-mono font-bold text-[var(--sem-green-text)]">3. Em 5 min/dia (FSRS)</div>
-              <p className="mt-1 text-[var(--text-secondary)]">
-                Retenha fórmulas, código C e armadilhas com revisão espaçada inteligente até a prova.
-              </p>
-            </li>
-          </ol>
-
-          <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4 py-3 text-xs">
-            <span className="eyebrow text-[var(--sem-green-text)] mr-2">
-              Marco do Sprint 1:
-            </span>
-            <span className="text-[var(--text-primary)]">{sprint1.marcoSprint.titulo}</span>
-            <span className="text-[var(--text-secondary)]">
-              {' '}
-              — {sprint1.marcoSprint.entregavelPratico}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <ButtonLink
-              to={`/licao/${starterLesson.id}`}
-              onClick={handleStartFocusIfIdle}
-              variant="primary"
-              size="md"
-              leftIcon={<Play className="h-4 w-4" />}
-            >
-              Começar Sprint {starterLesson.sprint} agora — {starterLesson.id} ({starterLesson.tempoEstimadoMin} min)
-            </ButtonLink>
-            <Link
-              to="/trilhas"
-              className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 transition-colors"
-            >
-              Ver mapa das {LESSON_CATALOG.length} lições
-            </Link>
-          </div>
-        </Card>
-      </div>
-    );
-  }
-
-  // Caso B — Aluno Ativo (1 Foco Primário)
-  const recommendBoss = allSprintLessonsDone && !activeSprintBossDone;
+  const { consistenciaSemanal: semana } = metrics;
 
   return (
     <div className="space-y-5">
-      {/* Faixa compacta de 1 linha (Se -> Então) */}
+      <TodayPlanCard
+        steps={[aquecer, aprender, praticar]}
+        contexto={
+          pendingSprint
+            ? `Sprint ${activeSprint.sprint}, ${sprintDoneCount} de ${activeSprint.licoesOrdenadas.length} lições`
+            : 'Os 4 Sprints concluídos'
+        }
+        gancho={lastHook}
+        rodape={<PaceLine />}
+      />
+
       {primaryPlan ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs">
-          <div className="min-w-0 truncate">
-            <span className="eyebrow text-[var(--sem-blue-text)] mr-2">
-              Se → Então:
-            </span>
-            <span className="text-[var(--text-secondary)]">
-              "{primaryPlan.se},{' '}
-              <strong className="font-medium text-[var(--text-primary)]">
-                {primaryPlan.entao}
-              </strong>
-              ."
-            </span>
-          </div>
+        <p className="px-1 text-xs text-[var(--text-secondary)]">
+          Seu combinado: {primaryPlan.se},{' '}
+          <strong className="font-medium text-[var(--text-primary)]">
+            {primaryPlan.entao.charAt(0).toLowerCase() + primaryPlan.entao.slice(1)}
+          </strong>
+          .{' '}
           <Link
             to="/config"
-            className="shrink-0 text-[var(--text-muted)] hover:text-[var(--text-primary)] underline transition-colors"
+            className="text-[var(--text-muted)] underline underline-offset-2 transition-colors hover:text-[var(--text-primary)]"
           >
             Editar
           </Link>
-        </div>
+        </p>
       ) : null}
 
-      {/* Hero Card Único ("Próximo Passo Recomendado") */}
-      <Card variant="highlight" padding="lg" className="space-y-4">
-        <div className="eyebrow flex flex-wrap items-center justify-between gap-2">
-          <span className={allSprintsCompleted ? 'text-[var(--sem-green-text)]' : 'text-[var(--sem-blue-text)]'}>
-            {allSprintsCompleted
-              ? 'TODOS OS 4 SPRINTS CONCLUÍDOS • REVISÃO & BEECROWD'
-              : `SPRINT ${activeSprint.sprint} ATIVO • ${activeSprintDoneCount}/${activeSprint.licoesOrdenadas.length} lições • Marco: "${activeSprint.marcoSprint.titulo}"`}
-          </span>
-          <span className="font-mono text-[var(--text-muted)] tabular-nums">
-            {dailyQueue.queue.length} FSRS hoje
-          </span>
-        </div>
-
-        {allSprintsCompleted ? (
-          <div>
-            <h1 className="text-xl font-bold text-[var(--text-primary)]">
-              Ciclo completo do 1º Período concluído!
-            </h1>
-            <p className="mt-1 text-sm text-[var(--text-secondary)] prose-66ch">
-              {lastZeigarnikHook ? (
-                <>
-                  <strong className="text-[var(--sem-green-text)] font-medium">
-                    Gancho salvo:
-                  </strong>{' '}
-                  "{lastZeigarnikHook}"
-                </>
-              ) : (
-                'Mantenha a memória fresca na revisão FSRS ou avance nos problemas de Reforço do Beecrowd.'
-              )}
-            </p>
-          </div>
-        ) : recommendBoss ? (
-          <div>
-            <h1 className="text-xl font-bold text-[var(--text-primary)]">
-              Chefão do Sprint {activeSprint.sprint} liberado!
-            </h1>
-            <p className="mt-1 text-sm text-[var(--text-secondary)] prose-66ch">
-              Você concluiu todas as lições deste Sprint. Feche o simulado misto para conquistar o
-              Selo "{activeSprint.marcoSprint.titulo}".
-            </p>
-          </div>
-        ) : recommendedLesson ? (
-          <div>
-            <h1 className="text-xl font-bold text-[var(--text-primary)]">
-              {recommendedLesson.id} — {recommendedLesson.titulo}
-            </h1>
-            <p className="mt-1 text-sm text-[var(--text-secondary)] prose-66ch">
-              {lastZeigarnikHook ? (
-                <>
-                  <strong className="text-[var(--sem-green-text)] font-medium">
-                    Gancho salvo:
-                  </strong>{' '}
-                  "{lastZeigarnikHook}"
-                </>
-              ) : (
-                recommendedLesson.objetivoPratico
-              )}
-            </p>
-          </div>
-        ) : null}
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          {allSprintsCompleted ? (
-            <ButtonLink
-              to="/beecrowd"
-              variant="primary"
-              size="md"
-              rightIcon={<ArrowRight className="h-4 w-4" />}
-            >
-              Praticar no Beecrowd
-            </ButtonLink>
-          ) : recommendBoss ? (
-            <ButtonLink
-              to={`/sprint/${activeSprint.sprint}/boss`}
-              variant="primary"
-              size="md"
-              leftIcon={<Shield className="h-4 w-4" />}
-            >
-              Enfrentar Chefão do Sprint {activeSprint.sprint}
-            </ButtonLink>
-          ) : recommendedLesson ? (
-            <ButtonLink
-              to={`/licao/${recommendedLesson.id}`}
-              onClick={handleStartFocusIfIdle}
-              variant="primary"
-              size="md"
-              leftIcon={<Play className="h-4 w-4" />}
-            >
-              {inProgressLesson ? 'Continuar Lição' : 'Iniciar Próxima Lição'}
-            </ButtonLink>
-          ) : null}
-
-          {dailyQueue.queue.length > 0 ? (
-            <ButtonLink
-              to="/revisao"
-              onClick={() => {
-                if (!running) void startMode('arranque_5');
-              }}
-              variant="secondary"
-              size="md"
-              leftIcon={<Zap className="h-4 w-4 text-[var(--sem-amber-text)]" />}
-            >
-              Arranque 5 min ({dailyQueue.queue.length} FSRS)
-            </ButtonLink>
-          ) : (
-            <ButtonLink
-              to="/trilhas"
-              variant="secondary"
-              size="md"
-              rightIcon={<ArrowRight className="h-4 w-4" />}
-            >
-              Mapa do Sprint
-            </ButtonLink>
-          )}
-        </div>
-      </Card>
-
-      {/* Faixa Pulso da Semana (1 linha limpa) */}
       <Card padding="sm" className="px-4 py-3">
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-semibold text-[var(--text-primary)] tabular-nums">
-              Meta: {metrics.consistenciaSemanal.atual}/{metrics.consistenciaSemanal.alvo}{' '}
-              {metrics.consistenciaSemanal.tipo === 'dias' ? 'dias' : 'blocos'}
+            <span className="font-semibold tabular-nums text-[var(--text-primary)]">
+              Esta semana: {semana.atual} de {semana.alvo}{' '}
+              {semana.tipo === 'dias' ? 'dias' : 'blocos'}
             </span>
             <div className="flex items-center gap-1">
-              {metrics.consistenciaSemanal.diasAtivosSemana.map((ativo, idx) => (
+              {semana.diasAtivosSemana.map((ativo, idx) => (
                 <span
-                  key={idx}
-                  title={`Dia ${idx + 1}`}
+                  key={DAYS[idx].nome}
+                  title={`${DAYS[idx].nome}: ${ativo ? 'estudou' : 'sem estudo'}`}
                   className={`inline-flex h-6 w-6 items-center justify-center rounded border text-2xs font-semibold ${
                     ativo
                       ? 'border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] text-[var(--sem-green-text)]'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
                   }`}
                 >
-                  {ativo ? <Check className="h-3 w-3" /> : DAY_LABELS[idx]}
+                  {ativo ? <Check className="h-3 w-3" /> : DAYS[idx].letra}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-[var(--text-secondary)] tabular-nums">
+          <div className="flex flex-wrap items-center gap-4 tabular-nums text-[var(--text-secondary)]">
             <span>
-              Beecrowd Essenciais:{' '}
+              Beecrowd essenciais:{' '}
               <strong className="font-mono text-[var(--text-primary)]">
-                {metrics.beecrowd.essenciaisResolvidos}/20
+                {metrics.beecrowd.essenciaisResolvidos}/{metrics.beecrowd.essenciaisTotal}
               </strong>
             </span>
             <span>
-              Armadilhas Superadas:{' '}
+              Armadilhas superadas:{' '}
               <strong className="font-mono text-[var(--sem-green-text)]">
                 {metrics.armadilhasSuperadas}
               </strong>
@@ -386,34 +373,31 @@ export function HomePage() {
         </div>
       </Card>
 
-      {/* Grade Compacta das Trilhas */}
       <section>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="eyebrow text-[var(--text-muted)]">
-            Suas {TRAILS.length} Trilhas do 1º Período (UNIPAM)
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+            Suas {GRADE_TRAILS.length} matérias e o Arsenal
           </h2>
-          <div className="flex items-center gap-3 text-xs">
-            <Link to="/trilhas" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
-              Ver 4 Sprints →
-            </Link>
-            <Link to="/dominio" className="text-[var(--sem-blue-text)] hover:underline transition-colors">
-              Domínio Real →
-            </Link>
-          </div>
+          <Link
+            to="/dominio"
+            className="text-xs text-[var(--sem-blue-text)] transition-colors hover:underline"
+          >
+            Ver Domínio Real
+          </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          {metrics.trilhas.map((t, index) => (
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {metrics.trilhas.map((t) => (
             <Link
               key={t.trilha}
               to={`/trilhas?trilha=${t.trilha}`}
-              className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--border-strong)] transition-colors"
+              className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold text-[var(--text-primary)]">
-                  {index}. {t.tituloCurto}
+                  {t.tituloCurto}
                 </span>
-                <span className="font-mono text-sm font-bold text-[var(--text-primary)] tabular-nums">
+                <span className="font-mono text-sm font-bold tabular-nums text-[var(--text-primary)]">
                   {t.dominioPct}%
                 </span>
               </div>
@@ -423,17 +407,15 @@ export function HomePage() {
               </div>
 
               <div className="mt-3 flex items-center justify-between gap-2">
-                <span className="text-xs text-[var(--text-muted)] tabular-nums">
-                  {t.licoesConcluidas}/{t.totalLicoes} lições
+                <span className="text-xs tabular-nums text-[var(--text-muted)]">
+                  {t.licoesConcluidas}/{t.totalLicoes} lições{t.extra ? ', além da grade' : ''}
                 </span>
-                <StatusBadge
-                  variant={t.memoriaStatus}
-                  customLabel={
-                    t.memoriaMediaR !== null
-                      ? `${Math.round(t.memoriaMediaR * 100)}% R`
-                      : 'Sem cards'
-                  }
-                />
+                {t.memoriaMediaR !== null ? (
+                  <StatusBadge
+                    variant={t.memoriaStatus}
+                    customLabel={`Memória ${Math.round(t.memoriaMediaR * 100)}%`}
+                  />
+                ) : null}
               </div>
             </Link>
           ))}

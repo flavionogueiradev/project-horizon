@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Declarar e percorrer vetores v[0..n-1] em C superando o índice 1 do Lua e buscando o menor elemento.",
   "ganchoCuriosidade": "Em Lua listas começam no 1; em C começam no 0 e acessar v[n] invade memória que não é sua.",
+  "niveis": {
+    "crianca": "Um vetor é um prédio de apartamentos iguais, um ao lado do outro, numerados. No C o primeiro é o número 0 (o térreo). Se o prédio tem 5 andares, eles vão do 0 ao 4. Tentar entrar no andar 5 é invadir o prédio do vizinho — e o C não te impede!",
+    "prova": "Vetor (array) é uma coleção de elementos do mesmo tipo em posições contíguas de memória, acessados por índice: int v[5] vai de v[0] a v[4]. Percorra com for (i = 0; i < n; i++). Acessar v[n] ou índice negativo é acesso fora dos limites (comportamento indefinido: lixo ou travamento). Para menor/maior, comece com v[0]. Inverter no lugar: trocar v[i] com v[n-1-i] para i < n/2, usando uma auxiliar.",
+    "pro": "Por que começa no 0? Porque o índice é um deslocamento: v[i] significa \"endereço do início + i × tamanho do tipo\"; o primeiro elemento está a 0 passos do início. Por isso acessar qualquer posição custa o mesmo tempo, O(1). O C não confere limites para ser rápido — a responsabilidade é sua. Dica: vetor grande (ex.: 1 milhão de int) declare fora do main, como global, senão estoura a pilha."
+  },
+  "falaApresentacao": "Um vetor é uma estrutura de dados homogênea, que armazena elementos do mesmo tipo em posições contíguas de memória, acessadas por um índice. Em C a indexação começa em zero, então um vetor de tamanho n vai do índice zero até n menos um. Acessar fora desse intervalo gera comportamento indefinido, porque a linguagem não verifica os limites.",
   "termosChave": [
     {
       "pt": "Índice Base Zero",

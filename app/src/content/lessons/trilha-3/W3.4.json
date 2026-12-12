@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Controlar padding, border e margin com box-sizing: border-box para cards nunca estourarem a largura.",
   "ganchoCuriosidade": "Sem border-box, dois cards de 50% com padding quebram a linha e bagunçam o layout na hora.",
+  "niveis": {
+    "crianca": "Todo elemento da página é uma caixa de papelão. Dentro está o conteúdo; o padding é o plástico-bolha entre o conteúdo e a parede; a border é a parede da caixa; e a margin é o espaço vazio que você deixa entre uma caixa e outra na prateleira.",
+    "prova": "Box Model (modelo de caixa): content → padding (espaçamento interno) → border (borda) → margin (espaçamento externo). No padrão content-box, width define só o conteúdo e padding + border somam por fora (width 200px + padding 20px × 2 + border 1px × 2 = 242px). Com box-sizing: border-box, o width já inclui padding e border. Boa prática: *, *::before, *::after { box-sizing: border-box; }.",
+    "pro": "Comportamento que confunde todo iniciante: margens verticais de blocos vizinhos se fundem (margin collapsing). Um elemento com margin-bottom de 30px seguido de outro com margin-top de 20px ficam a 30px, e não a 50px. Isso não acontece com padding nem dentro de flex ou grid. Ferramenta de profissional: no F12, Elements → Computed mostra o desenho do box model de qualquer elemento com os valores reais."
+  },
+  "falaApresentacao": "O Box Model descreve cada elemento como uma caixa formada por conteúdo, padding, borda e margem: o padding é o espaçamento interno e a margin, o externo. Usei box-sizing: border-box para que a largura declarada inclua o padding e a borda, o que torna o layout previsível e evita que os elementos estourem o contêiner.",
   "termosChave": [
     {
       "pt": "Modelo de Caixa",

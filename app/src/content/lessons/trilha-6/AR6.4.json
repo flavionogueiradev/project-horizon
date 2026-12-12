@@ -1,0 +1,159 @@
+{
+  "id": "AR6.4",
+  "trilha": "arsenal",
+  "sprint": null,
+  "titulo": "Vetor de frequência: contar sem procurar",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Usar o próprio valor como índice (freq[x]++) para contar ocorrências, achar repetidos e a moda em uma única passada, O(n).",
+  "ganchoCuriosidade": "Contar quantas vezes cada nota apareceu comparando todo mundo com todo mundo é O(n²). Com um vetor de frequência é uma passada só.",
+  "niveis": {
+    "crianca": "Imagine uma parede de caixinhas numeradas de 0 a 10. Cada vez que alguém fala uma nota, você joga uma bolinha na caixinha daquele número. No fim, é só olhar quantas bolinhas há em cada caixinha: não precisa procurar nada!",
+    "prova": "Vetor de frequência (contagem) usa o valor lido como índice: freq[x]++. Exige conhecer a faixa dos valores (notas de 0 a 10 → int freq[11] = {0};). Sempre zere o vetor. Para letras, freq[c - 'a']++ (0 a 25). Para negativos, desloque: freq[x + 100]++ quando x vai de −100 a 100. Custo: O(n + faixa) de tempo e O(faixa) de memória.",
+    "pro": "É a base do counting sort (ordena inteiros de faixa pequena em O(n + k), mais rápido que qualquer ordenação por comparação) e de truques como \"é anagrama?\" e \"existe repetido?\". Limite prático: faixa de até uns 10^7 (≈ 40 MB de int; declare global). Se a faixa for enorme (10^9), troque por ordenação + varredura."
+  },
+  "falaApresentacao": "O vetor de frequência é uma técnica de contagem em que o próprio valor lido serve de índice do vetor: a cada leitura, incrementamos a posição correspondente. Com isso contamos ocorrências, encontramos a moda e detectamos repetições em uma única passada, com complexidade linear, desde que a faixa de valores seja conhecida e limitada.",
+  "termosChave": [
+    {
+      "pt": "Vetor de frequência",
+      "en": "Frequency array",
+      "definicaoCurta": "Vetor em que freq[x] guarda quantas vezes o valor x apareceu."
+    },
+    {
+      "pt": "Moda",
+      "en": "Mode",
+      "definicaoCurta": "O valor que mais se repete."
+    },
+    {
+      "pt": "Ordenação por contagem",
+      "en": "Counting sort",
+      "definicaoCurta": "Ordena inteiros de faixa pequena em O(n + k) com um vetor de frequência."
+    },
+    {
+      "pt": "Deslocamento de índice",
+      "en": "Index offset",
+      "definicaoCurta": "Somar uma constante para caber negativos: freq[x + 100]."
+    }
+  ],
+  "analogia": {
+    "titulo": "Parede de caixinhas numeradas",
+    "texto": "Em vez de procurar cada número na lista, você tem uma caixinha para cada valor possível. Leu 7? Bolinha na caixinha 7. No fim, cada caixinha já diz quantas vezes o número apareceu.",
+    "blocosExplicativos": [
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Força bruta × frequência",
+        "esquerda": {
+          "rotulo": "Comparar todo mundo",
+          "simbolo": "for i, for j: v[i] == v[j]",
+          "definicao": "Para cada valor percorre a lista inteira: O(n²).",
+          "exemplo": "n = 10^5 → 10^10 comparações"
+        },
+        "direita": {
+          "rotulo": "Vetor de frequência",
+          "simbolo": "freq[v[i]]++",
+          "definicao": "Uma passada, o valor vira índice: O(n + faixa).",
+          "exemplo": "n = 10^5 → 10^5 passos"
+        }
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Do valor para o índice",
+        "colunas": [
+          "Dado",
+          "Faixa",
+          "Índice"
+        ],
+        "linhas": [
+          [
+            "Nota de 0 a 10",
+            "11 valores",
+            "freq[nota]"
+          ],
+          [
+            "Letra minúscula",
+            "'a' a 'z'",
+            "freq[c - 'a']"
+          ],
+          [
+            "Inteiro de −100 a 100",
+            "201 valores",
+            "freq[x + 100]"
+          ],
+          [
+            "Último dígito",
+            "0 a 9",
+            "freq[n % 10]"
+          ]
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-AR6.4",
+    "missoesObrigatorias": 1
+  },
+  "predictDesafioId": "D6.4-predict-letras",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Primeiro repetido em O(n)",
+      "linguagem": "c",
+      "codigoOuExpressao": "int visto[100001] = {0};   // valores de 1 a 100000\nint n, x, repetido = -1;\nscanf(\"%d\", &n);\nfor (int i = 0; i < n; i++) {\n    scanf(\"%d\", &x);\n    if (repetido == -1 && visto[x]) repetido = x;\n    visto[x] = 1;\n}\nprintf(\"%d\\n\", repetido);",
+      "anotacoesLinha": [
+        {
+          "linha": 1,
+          "explicacao": "Uma caixinha por valor possível, tudo zerado. (Vetor grande? Declare global.)"
+        },
+        {
+          "linha": 6,
+          "explicacao": "visto[x] já é 1? Então x apareceu antes: é o primeiro repetido."
+        },
+        {
+          "linha": 7,
+          "explicacao": "Marca x como visto. Custo total: O(n), sem laço dentro de laço."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D6.4-faded-moda"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D6.4-bug-negativo"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique como contar quantas vezes cada letra aparece numa frase sem comparar letra com letra.",
+    "pontosChaveMonitoria": [
+      "O valor vira índice: freq[x]++ conta x em O(1).",
+      "Zere o vetor e garanta que todo índice cabe: letras usam c - 'a'; negativos usam deslocamento (x + 100).",
+      "Funciona quando a faixa de valores é pequena e conhecida."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-ar64-freq",
+        "titulo": "Monto vetor de frequência",
+        "criterio": "Declaro freq com o tamanho da faixa, zero tudo e conto com freq[x]++."
+      },
+      {
+        "id": "chk-ar64-indice",
+        "titulo": "Mapeio valor → índice",
+        "criterio": "Uso c - 'a' para letras e deslocamento para negativos, sem sair do vetor."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "AR6.4-base-1",
+        "frente": "Como contar as letras minúsculas de uma string com vetor de frequência?",
+        "verso": "int freq[26] = {0}; e freq[s[i] - 'a']++ para cada letra.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "AR6.4-base-2",
+        "frente": "Quando o vetor de frequência NÃO serve?",
+        "verso": "Quando a faixa de valores é enorme (ex.: até 10^9): não cabe na memória. Aí ordene e varra.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

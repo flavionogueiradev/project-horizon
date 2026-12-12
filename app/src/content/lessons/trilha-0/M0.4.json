@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Prever a saída elétrica de circuitos AND, OR, NOT e XOR antes de traduzir para conectivos.",
   "ganchoCuriosidade": "Cada conectivo de Lógica Aplicada e operador &&/|| em C funciona exatamente como uma porta física.",
+  "niveis": {
+    "crianca": "Pense em interruptores de luz. Porta E (AND): dois interruptores em fila — a luz só acende se os dois estiverem ligados. Porta OU (OR): dois interruptores lado a lado — basta um ligado. Porta NÃO (NOT): um interruptor invertido — ligou, apaga. Porta OU-exclusivo (XOR): acende só quando os dois estão diferentes.",
+    "prova": "Portas lógicas recebem bits e devolvem um bit. AND: saída 1 só se todas as entradas forem 1. OR: saída 1 se pelo menos uma entrada for 1. NOT: inverte a única entrada (0 ↔ 1). XOR: saída 1 quando as entradas são diferentes; com 1 e 1 dá 0. Correspondência: AND ↔ ∧ (conjunção), OR ↔ ∨ (disjunção), NOT ↔ ¬ (negação). Em C: &&, || e ! para condições; &, |, ^ e ~ para bits.",
+    "pro": "Curiosidade que poucos contam: a porta NAND (NÃO-E) sozinha monta qualquer outra porta — por isso é chamada de porta universal e é a base dos chips reais. E o XOR tem superpoderes: x ^ x = 0 e x ^ 0 = x, o que permite achar o único número sem par numa lista fazendo o XOR de todos. Dentro da CPU, o somador usa XOR para a soma e AND para o \"vai um\"."
+  },
+  "falaApresentacao": "Portas lógicas são os blocos básicos do hardware digital. A porta AND só produz 1 quando todas as entradas são 1; a OR produz 1 quando pelo menos uma entrada é 1; a NOT inverte o sinal; e a XOR, o ou exclusivo, produz 1 quando as entradas são diferentes. Cada porta corresponde a um conectivo lógico: AND é a conjunção, OR é a disjunção e NOT é a negação.",
   "termosChave": [
     {
       "pt": "Porta E (AND)",

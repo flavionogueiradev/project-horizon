@@ -8,12 +8,16 @@ import {
   Shield,
   Sparkles,
 } from 'lucide-react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { AnalogyCard } from '../components/didactic/AnalogyCard.tsx';
 import { CodeBlock } from '../components/didactic/CodeBlock.tsx';
 import { ContentBlockRenderer } from '../components/didactic/ContentBlockRenderer.tsx';
 import { LessonHeader } from '../components/didactic/LessonHeader.tsx';
 import { MasteryChecklist } from '../components/didactic/MasteryChecklist.tsx';
+import { PresentationScriptCard } from '../components/didactic/PresentationScriptCard.tsx';
+import { PretestCard, PretestReveal, usePretest } from '../components/didactic/PretestCard.tsx';
+import { ProblemSolvingMethodCard } from '../components/didactic/ProblemSolvingMethodCard.tsx';
+import { ThreeLevelExplainer } from '../components/didactic/ThreeLevelExplainer.tsx';
 import { StepRoadmap, type LessonStepNumber } from '../components/didactic/StepRoadmap.tsx';
 import { Button, ButtonLink, Card } from '../components/ui/index.ts';
 import {
@@ -23,6 +27,9 @@ import {
 } from '../content/catalog-index.ts';
 import { getLessonCatalogItem } from '../content/lessons/index.ts';
 import { CodeChallengeRunner } from '../features/challenges/CodeChallengeRunner.tsx';
+import { FeynmanCheck } from '../features/ai/FeynmanCheck.tsx';
+import { MonitorLauncher } from '../features/ai/MonitorPanel.tsx';
+import { LabPracticeCard } from '../features/lab/LabPracticeCard.tsx';
 import { SimulatorDispatcher } from '../features/simulators/SimulatorDispatcher.tsx';
 import { useLessonProgress } from './useLessonProgress.ts';
 import { LoadingState } from '../components/ui/LoadingState.tsx';
@@ -54,6 +61,7 @@ export function LessonPage() {
   } = useLessonProgress(id);
 
   const [showMonitoriaPoints, setShowMonitoriaPoints] = useState(false);
+  const pretest = usePretest(id);
 
   useEffect(() => {
     setShowMonitoriaPoints(false);
@@ -61,7 +69,7 @@ export function LessonPage() {
 
   if (loadingLesson) {
     return (
-      <LoadingState label={`Carregando micro-lição ${id}...`} />
+      <LoadingState label={`Carregando a lição ${id}…`} />
     );
   }
 
@@ -133,7 +141,7 @@ export function LessonPage() {
   if (!step3Done) {
     missingRequirements.push({
       stepNum: 3,
-      label: 'Resolver o desafio Predict (Passo 3)',
+      label: 'Resolver o desafio de prever (Passo 3)',
     });
   }
   if (!step4Done) {
@@ -143,21 +151,25 @@ export function LessonPage() {
     });
   }
 
-  // Determinar Próximo Episódio na Jornada
-  const sprintPlan = getSprintByNumber(lesson.sprint);
-  const idxInSprint = sprintPlan?.licoesOrdenadas.indexOf(lesson.id) ?? -1;
+  // Determinar Próximo Episódio na Jornada (Sprint da grade ou ordem da trilha extra)
+  const isExtraTrail = trail?.extra === true || lesson.sprint === null;
+  const sprintPlan = lesson.sprint !== null ? getSprintByNumber(lesson.sprint) : undefined;
+  const orderedIds = isExtraTrail ? (trail?.licoesIds ?? []) : (sprintPlan?.licoesOrdenadas ?? []);
+  const idxInOrder = orderedIds.indexOf(lesson.id);
   const nextLessonId =
-    sprintPlan && idxInSprint >= 0 && idxInSprint < sprintPlan.licoesOrdenadas.length - 1
-      ? sprintPlan.licoesOrdenadas[idxInSprint + 1]
-      : null;
+    idxInOrder >= 0 && idxInOrder < orderedIds.length - 1 ? orderedIds[idxInOrder + 1] : null;
   const nextLessonMeta = nextLessonId ? getLessonCatalogItem(nextLessonId) : undefined;
+
+  const pretestCard = lesson.fechamento.cardsBaseFSRS[0];
+  const isCodeTrail = lesson.trilha === 'algoritmos-1' || lesson.trilha === 'arsenal';
 
   const hasBeecrowd =
     lesson.pontePratica.beecrowdEssenciais.length + lesson.pontePratica.beecrowdReforco.length >
     0;
 
   return (
-    <div>
+    // Espaço no fim para o botão flutuante do Monitor não cobrir o "Avançar".
+    <div className="pb-16">
       <LessonHeader
         key={lesson.id}
         lessonId={lesson.id}
@@ -167,6 +179,7 @@ export function LessonPage() {
         objetivoPratico={lesson.objetivoPratico}
         trail={trail}
         termosChave={lesson.termosChave}
+        depoisDe={getLessonCatalogItem(lesson.id)?.depoisDe}
       />
 
       <StepRoadmap
@@ -178,15 +191,29 @@ export function LessonPage() {
       {/* Passo 1: Analogia + Conceitos */}
       {step === 1 ? (
         <div className="space-y-4">
+          {pretestCard ? (
+            <PretestCard pergunta={pretestCard.frente} state={pretest.state} onSave={pretest.save} />
+          ) : null}
+
           <div className="rounded-[var(--radius-md)] border border-[var(--sem-green-border)] bg-[var(--sem-green-bg)] px-4 py-2.5 text-xs text-[var(--text-primary)] prose-66ch">
             <strong className="text-[var(--sem-green-text)]">Por que isso importa: </strong>
             {lesson.ganchoCuriosidade}
           </div>
 
+          {lesson.niveis ? <ThreeLevelExplainer key={lesson.id} niveis={lesson.niveis} /> : null}
+
           <AnalogyCard titulo={lesson.analogia.titulo} texto={lesson.analogia.texto} />
           {lesson.analogia.blocosExplicativos.map((block, idx) => (
             <ContentBlockRenderer key={idx} block={block} />
           ))}
+
+          {pretestCard ? (
+            <PretestReveal
+              resposta={pretestCard.verso}
+              state={pretest.state}
+              onReset={() => pretest.save({ status: 'pendente' })}
+            />
+          ) : null}
         </div>
       ) : null}
 
@@ -218,7 +245,7 @@ export function LessonPage() {
         <div className="space-y-5">
           <Card padding="md">
             <div className="eyebrow text-[var(--sem-green-text)]">
-              Worked Example
+              Exemplo resolvido
             </div>
             <h2 className="mt-1 mb-3 text-base font-semibold text-[var(--text-primary)]">
               {lesson.praticaGuiada.workedExample.titulo}
@@ -239,11 +266,15 @@ export function LessonPage() {
       {/* Passo 5: Ponte Prática dinâmica por trilha */}
       {step === 5 ? (
         <div className="space-y-5">
+          {isCodeTrail ? <ProblemSolvingMethodCard /> : null}
+
+          <LabPracticeCard lessonId={lesson.id} trilha={lesson.trilha} />
+
           {lesson.trilha === 'algoritmos-1' && hasBeecrowd ? (
             <section className="space-y-3">
               <p className="text-sm text-[var(--text-secondary)] prose-66ch">
-                Abra o VS Code no 1º monitor e resolva os problemas abaixo. Use este app no 2º
-                monitor apenas para consultar as Dicas em 3 Camadas se travar.
+                Resolva os problemas abaixo no VS Code ou no Laboratório. Tente uns 10 minutos
+                sozinho antes de abrir uma dica, e abra uma camada por vez.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {[
@@ -259,7 +290,8 @@ export function LessonPage() {
                       <div>
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono text-xs font-bold text-[var(--sem-blue-text)]">
-                            Beecrowd {prob.id} • {prob.prioridade.toUpperCase()}
+                            Beecrowd {prob.id} •{' '}
+                            {prob.prioridade === 'essencial' ? 'essencial' : 'reforço'}
                           </span>
                           {beeProg?.status === 'resolvido' ? (
                             <span className="text-xs font-semibold text-[var(--sem-green-text)]">
@@ -277,7 +309,10 @@ export function LessonPage() {
 
                       <div className="flex flex-wrap items-center gap-2">
                         <ButtonLink to={`/beecrowd/${prob.id}`} variant="primary" size="sm">
-                          Abrir Dicas 3 Camadas
+                          Ver dicas
+                        </ButtonLink>
+                        <ButtonLink to={`/lab?aba=c&beecrowd=${prob.id}`} variant="secondary" size="sm">
+                          Testar no Lab
                         </ButtonLink>
                         <a
                           href={prob.urlOficial}
@@ -298,11 +333,11 @@ export function LessonPage() {
           {lesson.trilha === 'web-1' || lesson.trilha === 'projetos-comunicacao' ? (
             <Card variant="highlight" padding="md" className="space-y-2">
               <div className="eyebrow text-[var(--sem-blue-text)]">
-                Projeto Contínuo no 1º Monitor — Painel Pessoal de Estudos SI
+                Seu projeto do curso: painel pessoal de estudos
               </div>
               <p className="text-sm text-[var(--text-secondary)] prose-66ch">
-                Execute esta etapa no VS Code e confira o resultado ao vivo no navegador (ou no
-                terminal Git) antes de finalizar os desafios integradores abaixo.
+                Faça esta etapa no VS Code e veja o resultado no navegador (ou no terminal, se for
+                Git) antes dos desafios abaixo.
               </p>
             </Card>
           ) : null}
@@ -310,12 +345,12 @@ export function LessonPage() {
           {lesson.trilha !== 'algoritmos-1' && !hasBeecrowd ? (
             <p className="text-sm text-[var(--text-secondary)] prose-66ch">
               {lesson.trilha === 'base-matematica'
-                ? 'Consolide o raciocínio matemático resolvendo o desafio integrador inédito abaixo:'
+                ? 'Agora sem ajuda: um desafio novo para conferir se a ideia ficou.'
                 : lesson.trilha === 'logica-aplicada'
-                  ? 'Aplique o conceito lógico em cenários novos no desafio integrador abaixo:'
+                  ? 'Agora sem ajuda: use a mesma ideia numa situação nova.'
                   : lesson.trilha === 'portugues'
-                    ? 'Revise frases novas e explique a regra com suas palavras nos desafios abaixo:'
-                    : 'Valide a prática desta etapa com os desafios integradores abaixo:'}
+                    ? 'Agora sem ajuda: frases novas, e você explica a regra com suas palavras.'
+                    : 'Agora sem ajuda: os desafios abaixo juntam tudo da lição.'}
             </p>
           ) : null}
 
@@ -331,7 +366,7 @@ export function LessonPage() {
         <div className="space-y-5">
           <Card padding="md" className="space-y-3">
             <div className="eyebrow text-[var(--sem-blue-text)]">
-              Autoexplicação em 1 frase (Modo Monitoria)
+              Explique como se ensinasse um colega
             </div>
             <p className="text-sm text-[var(--text-primary)] prose-66ch">
               {lesson.fechamento.promptAutoexplicacao}
@@ -341,6 +376,7 @@ export function LessonPage() {
               value={autoexplicacao}
               onChange={(e) => setAutoexplicacao(e.target.value)}
               onBlur={() => void persistProgress({ autoexplicacaoTexto: autoexplicacao })}
+              aria-label="Sua explicação com suas palavras"
               placeholder="Escreva com suas palavras antes de comparar com os pontos-chave..."
               className="w-full rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] p-3 text-sm text-[var(--text-primary)]"
             />
@@ -350,8 +386,8 @@ export function LessonPage() {
               onClick={() => setShowMonitoriaPoints((v) => !v)}
             >
               {showMonitoriaPoints
-                ? 'Ocultar Pontos-Chave'
-                : 'Comparar com Pontos-Chave de Monitoria'}
+                ? 'Esconder pontos-chave'
+                : 'Comparar com os pontos-chave'}
             </Button>
 
             {showMonitoriaPoints ? (
@@ -361,7 +397,12 @@ export function LessonPage() {
                 ))}
               </ul>
             ) : null}
+            <FeynmanCheck lesson={lesson} explicacao={autoexplicacao} />
           </Card>
+
+          {lesson.falaApresentacao ? (
+            <PresentationScriptCard fala={lesson.falaApresentacao} termos={lesson.termosChave} />
+          ) : null}
 
           <MasteryChecklist
             items={lesson.fechamento.checklistDominio}
@@ -402,8 +443,8 @@ export function LessonPage() {
               leftIcon={<Sparkles className="h-4 w-4" />}
             >
               {alreadyCompleted
-                ? 'Atualizar Autoexplicação & Revisar Cards'
-                : `Concluir Lição & Destravar ${lesson.fechamento.cardsBaseFSRS.length} Cards FSRS`}
+                ? 'Atualizar minha explicação'
+                : `Concluir lição e mandar ${lesson.fechamento.cardsBaseFSRS.length} cards para a Revisão`}
             </Button>
 
             {completedNotice ? (
@@ -411,18 +452,18 @@ export function LessonPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--sem-green-text)]">
                   <span className="inline-flex items-center gap-1.5 font-semibold">
                     <CheckCircle2 className="h-4 w-4" />
-                    Lição concluída! Cards base e autoexplicação salvos no FSRS.
+                    Lição concluída! Os cards dela entram na sua Revisão amanhã, na hora certa de
+                    lembrar.
                   </span>
-                  <Link to="/revisao" className="underline font-semibold">
-                    Ir para Revisão FSRS →
-                  </Link>
                 </div>
 
                 {nextLessonMeta ? (
                   <div className="border-t border-[var(--border-subtle)] pt-3 flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0">
                       <div className="eyebrow text-[var(--sem-blue-text)]">
-                        Próximo Episódio no Sprint {lesson.sprint}
+                        {isExtraTrail
+                          ? `Próxima lição do ${trail?.tituloCurto ?? 'Arsenal'}`
+                          : `Próxima lição do Sprint ${lesson.sprint}`}
                       </div>
                       <div className="text-sm font-semibold text-[var(--text-primary)]">
                         {nextLessonMeta.id} — {nextLessonMeta.titulo}
@@ -440,7 +481,7 @@ export function LessonPage() {
                       Avançar para {nextLessonMeta.id}
                     </ButtonLink>
                   </div>
-                ) : sprintPlan ? (
+                ) : sprintPlan && !isExtraTrail ? (
                   <div className="border-t border-[var(--border-subtle)] pt-3 flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <div className="eyebrow text-[var(--sem-amber-text)]">
@@ -456,7 +497,7 @@ export function LessonPage() {
                       size="sm"
                       leftIcon={<Shield className="h-3.5 w-3.5" />}
                     >
-                      Ir para Chefão do Sprint {sprintPlan.sprint}
+                      Ir para o Chefão do Sprint {sprintPlan.sprint}
                     </ButtonLink>
                   </div>
                 ) : null}
@@ -488,11 +529,17 @@ export function LessonPage() {
             Avançar para Passo {step + 1}
           </Button>
         ) : (
-          <ButtonLink to="/dominio" variant="secondary" size="sm">
-            Ver Painel de Domínio →
+          <ButtonLink
+            to="/"
+            variant="secondary"
+            size="sm"
+            rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
+          >
+            Voltar ao roteiro de hoje
           </ButtonLink>
         )}
       </div>
+      <MonitorLauncher lesson={lesson} />
     </div>
   );
 }

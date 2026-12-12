@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Traduzir frases em português para ¬, ∧, ∨, →, ↔ e nunca mais errar o caso F → F no condicional.",
   "ganchoCuriosidade": "O condicional p → q é uma promessa: ele só falha quando você promete (V) e não cumpre (F).",
+  "niveis": {
+    "crianca": "Conectivos são colas que juntam frases. NÃO vira a frase do avesso. E exige as duas coisas. OU aceita uma ou outra. SE…ENTÃO é uma promessa: \"se chover, levo guarda-chuva\". Só é mentira se choveu e você não levou. Se não choveu, você não quebrou promessa nenhuma, levando ou não.",
+    "prova": "Os 5 conectivos: negação ¬p; conjunção p ∧ q (V só se ambos forem V); disjunção p ∨ q (F só se ambos forem F); condicional p → q (F apenas quando p = V e q = F); bicondicional p ↔ q (V quando os dois têm o mesmo valor). No condicional, p é o antecedente e q o consequente. \"q se p\" é p → q; \"p somente se q\" também é p → q. O caso F → F vale V.",
+    "pro": "Por que F → qualquer coisa é V? Porque a promessa não foi testada — é a verdade por vacuidade. Em C não existe operador →, mas p → q se escreve !p || q. E o \"ou\" do português às vezes é exclusivo (\"café ou chá?\"), mas o ∨ da lógica é inclusivo: V ∨ V = V. O ou exclusivo tem símbolo próprio (⊻, XOR) e, para valores 0/1 em C, é o operador ^."
+  },
+  "falaApresentacao": "A lógica proposicional tem cinco conectivos: negação, conjunção, disjunção, condicional e bicondicional. O condicional p implica q só é falso quando o antecedente é verdadeiro e o consequente é falso; nos outros três casos, é verdadeiro. Já o bicondicional é verdadeiro quando as duas proposições têm o mesmo valor-verdade.",
   "termosChave": [
     {
       "pt": "Condicional",

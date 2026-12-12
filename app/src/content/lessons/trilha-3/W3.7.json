@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 30,
   "objetivoPratico": "Escrever funções em JS, guardar dados em arrays e percorrê-los com for, for...of, map e filter.",
   "ganchoCuriosidade": "Se você já viu C, metade do JS já é seu: if, for e while têm a mesma cara. A diferença é que o array cresce sozinho.",
+  "niveis": {
+    "crianca": "Um array em JavaScript é uma lista de compras que estica sozinha: você vai adicionando itens (push) e ela cresce. map é \"faça isso com cada item\" (ex.: dobrar todos os preços); filter é \"fique só com os que passam no teste\" (ex.: só os baratos). Funções são receitas com nome que você chama quando quiser.",
+    "prova": "Funções: function soma(a, b) { return a + b; } ou arrow function const soma = (a, b) => a + b;. Arrays: const v = [3, 5]; v.push(7); v.length; índice começa em 0. Laços: for (let i = 0; i < v.length; i++) e for (const x of v). map transforma cada item e devolve um array novo do mesmo tamanho; filter devolve só os itens aprovados. Template string: `Total: ${total}`. Função sem return devolve undefined.",
+    "pro": "map e filter não alteram o array original — isso evita uma classe inteira de bugs — e podem ser encadeados: precos.filter(p => p > 10).map(p => p * 0.9). O reduce fecha a trinca: precos.reduce((soma, p) => soma + p, 0) é o acumulador da aula de C em uma linha. Cuidado clássico: [10, 9, 1].sort() ordena como texto e dá [1, 10, 9]; para números use sort((a, b) => a - b)."
+  },
+  "falaApresentacao": "Em JavaScript, organizei o código em funções reutilizáveis e guardei os dados em arrays, que são dinâmicos e crescem com push. Para percorrer usei os laços for e for...of e, para transformar os dados, os métodos de alta ordem map, que gera um novo array transformado, e filter, que gera um novo array só com os elementos que passam numa condição.",
   "termosChave": [
     {
       "pt": "Função",

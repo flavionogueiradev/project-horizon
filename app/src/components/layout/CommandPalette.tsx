@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Code2, Languages, Search, Shield, X } from 'lucide-react';
+import { BookOpen, Code2, Compass, FlaskConical, Languages, Search, Shield, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { BEECROWD_INDEX, SPRINTS } from '../../content/catalog-index.ts';
 import glossaryJson from '../../content/glossary.json';
+import { LAB_C_EXERCISES } from '../../content/lab/c-exercises.ts';
 import { LESSON_CATALOG } from '../../content/lessons/index.ts';
 import { normalizeSearchText } from '../../lib/keyboard.ts';
+import { NAV_GROUPS } from './navigation.ts';
 import type { GlossaryTerm } from '../../schemas/lesson.schema.ts';
 
 const GLOSSARY_TERMS = glossaryJson.terms as GlossaryTerm[];
@@ -16,7 +18,7 @@ interface CommandPaletteProps {
 
 interface SearchResultItem {
   id: string;
-  kind: 'licao' | 'beecrowd' | 'glossario' | 'boss';
+  kind: 'pagina' | 'licao' | 'beecrowd' | 'glossario' | 'boss' | 'lab';
   title: string;
   subtitle: string;
   searchText: string;
@@ -31,9 +33,19 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const navigate = useNavigate();
 
   const allItems = useMemo<SearchResultItem[]>(() => {
+    const pages: SearchResultItem[] = NAV_GROUPS.flatMap((g) => g.itens).map((p) => ({
+      id: `page-${p.rota}`,
+      kind: 'pagina',
+      title: p.nome,
+      subtitle: p.dica,
+      searchText: normalizeSearchText(`${p.nome} ${p.dica} ${p.busca}`),
+      route: p.rota,
+      disponivel: true,
+    }));
+
     const lessons: SearchResultItem[] = LESSON_CATALOG.map((l) => {
       const title = `${l.id} — ${l.titulo}`;
-      const subtitle = `Sprint ${l.sprint} • ${l.objetivoPratico}`;
+      const subtitle = `${l.sprint !== null ? `Sprint ${l.sprint}` : 'Arsenal'} • ${l.objetivoPratico}`;
       return {
         id: `lesson-${l.id}`,
         kind: 'licao',
@@ -87,7 +99,21 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       };
     });
 
-    return [...lessons, ...problems, ...bosses, ...glossary];
+    const labItems: SearchResultItem[] = LAB_C_EXERCISES.map((e) => {
+      const title = `Lab ${e.id} — ${e.titulo}`;
+      const subtitle = `Exercício de C • ${e.conceito} • lição ${e.licaoRef}`;
+      return {
+        id: `lab-${e.id}`,
+        kind: 'lab',
+        title,
+        subtitle,
+        searchText: normalizeSearchText(`${title} ${subtitle} exercicio c`),
+        route: `/lab?aba=c&ex=${e.id}`,
+        disponivel: true,
+      };
+    });
+
+    return [...pages, ...lessons, ...labItems, ...problems, ...bosses, ...glossary];
   }, []);
 
   const results = useMemo(() => {
@@ -162,7 +188,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar micro-lição (L1.3, logica), Beecrowd (1018, cedulas) ou Chefão..."
+            placeholder="Buscar lição, termo, exercício ou página (ex.: vetor, 1018, treino)"
             className="flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
           />
           <button
@@ -200,10 +226,12 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                     }`}
                   >
                     <span className="mt-0.5 text-[var(--sem-blue-text)]">
+                      {item.kind === 'pagina' && <Compass className="h-4 w-4" />}
                       {item.kind === 'licao' && <BookOpen className="h-4 w-4" />}
                       {item.kind === 'beecrowd' && <Code2 className="h-4 w-4" />}
                       {item.kind === 'glossario' && <Languages className="h-4 w-4" />}
                       {item.kind === 'boss' && <Shield className="h-4 w-4 text-[var(--sem-amber-text)]" />}
+                      {item.kind === 'lab' && <FlaskConical className="h-4 w-4 text-[var(--sem-green-text)]" />}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-sm font-medium text-[var(--text-primary)]">

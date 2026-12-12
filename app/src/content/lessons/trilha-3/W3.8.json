@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 35,
   "objetivoPratico": "Montar uma lista de tarefas que adiciona e remove itens na tela usando formulário, eventos e criação de elementos.",
   "ganchoCuriosidade": "Quase todo trabalho de Web I é o mesmo ciclo: selecionar, escutar, criar e mostrar. Dominando a lista de tarefas, você domina o resto.",
+  "niveis": {
+    "crianca": "Uma lista de tarefas é um quadro de recados: você pega um papel (createElement), escreve nele (textContent) e prega no quadro (appendChild). Quando termina a tarefa, arranca o papel (remove). O formulário é a caneta: apertou Enter, nasce um recado novo.",
+    "prova": "Ciclo do DOM: selecionar (querySelector), escutar (addEventListener(\"submit\", …)), criar (document.createElement(\"li\")), preencher (li.textContent = texto) e inserir (lista.appendChild(li)). Remover: elemento.remove(). Antes de criar, valide: texto.trim() !== \"\". No submit, e.preventDefault() impede o recarregamento. Use textContent para texto do usuário; innerHTML interpreta HTML e abre brecha para XSS.",
+    "pro": "XSS (Cross-Site Scripting) é uma das falhas mais comuns da web: se você faz li.innerHTML = textoDoUsuario e alguém digita <img src=x onerror=\"alert(1)\">, o navegador executa o código. textContent trata tudo como texto puro — segurança de graça. Para guardar a lista, salve um array de objetos no localStorage e, ao abrir a página, recrie os <li> a partir dele: o estado manda, a tela obedece."
+  },
+  "falaApresentacao": "O projeto segue o ciclo de manipulação do DOM: seleciono os elementos, escuto o evento de submit do formulário, crio o novo item com createElement, defino o texto com textContent e insiro na lista com appendChild. Usei textContent em vez de innerHTML para evitar injeção de código, o XSS, e validei a entrada antes de criar o item.",
   "termosChave": [
     {
       "pt": "Criar Elemento",

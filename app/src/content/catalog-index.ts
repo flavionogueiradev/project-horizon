@@ -24,6 +24,11 @@ export interface ChallengeIndexItem {
 }
 
 export const TRAILS: Trail[] = trailsJson.trails as Trail[];
+/** As matérias da grade (as que entram nos 4 Sprints e nos totais). */
+export const GRADE_TRAILS: Trail[] = TRAILS.filter((t) => !t.extra);
+/** Trilhas além da grade (Arsenal): aparecem no mapa, mas não pesam nos totais. */
+export const EXTRA_TRAILS: Trail[] = TRAILS.filter((t) => t.extra);
+export const GRADE_LESSON_COUNT = GRADE_TRAILS.reduce((acc, t) => acc + t.totalLicoes, 0);
 export const SPRINTS: SprintPlan[] = trailsJson.sprints as SprintPlan[];
 export const LESSON_CATALOG_META: LessonCatalogMeta[] =
   trailsJson.catalogMeta as LessonCatalogMeta[];
@@ -1072,6 +1077,186 @@ export const CHALLENGE_INDEX: readonly ChallengeIndexItem[] = [
     "id": "D5.9-p5-parsons-paragrafo",
     "trilha": "portugues",
     "microLicao": "LC5.9"
+  },
+  {
+    "id": "D6.1-predict-papeis",
+    "trilha": "arsenal",
+    "microLicao": "AR6.1"
+  },
+  {
+    "id": "D6.1-faded-sentinela",
+    "trilha": "arsenal",
+    "microLicao": "AR6.1"
+  },
+  {
+    "id": "D6.1-bug-maior-zero",
+    "trilha": "arsenal",
+    "microLicao": "AR6.1"
+  },
+  {
+    "id": "D6.2-predict-dobrando",
+    "trilha": "arsenal",
+    "microLicao": "AR6.2"
+  },
+  {
+    "id": "D6.2-classify-complexidade",
+    "trilha": "arsenal",
+    "microLicao": "AR6.2"
+  },
+  {
+    "id": "D6.2-bug-strlen",
+    "trilha": "arsenal",
+    "microLicao": "AR6.2"
+  },
+  {
+    "id": "D6.3-predict-double",
+    "trilha": "arsenal",
+    "microLicao": "AR6.3"
+  },
+  {
+    "id": "D6.3-faded-longlong",
+    "trilha": "arsenal",
+    "microLicao": "AR6.3"
+  },
+  {
+    "id": "D6.3-bug-cast-tarde",
+    "trilha": "arsenal",
+    "microLicao": "AR6.3"
+  },
+  {
+    "id": "D6.4-predict-letras",
+    "trilha": "arsenal",
+    "microLicao": "AR6.4"
+  },
+  {
+    "id": "D6.4-faded-moda",
+    "trilha": "arsenal",
+    "microLicao": "AR6.4"
+  },
+  {
+    "id": "D6.4-bug-negativo",
+    "trilha": "arsenal",
+    "microLicao": "AR6.4"
+  },
+  {
+    "id": "D6.5-predict-prefixo",
+    "trilha": "arsenal",
+    "microLicao": "AR6.5"
+  },
+  {
+    "id": "D6.5-faded-consulta",
+    "trilha": "arsenal",
+    "microLicao": "AR6.5"
+  },
+  {
+    "id": "D6.5-bug-off-by-one",
+    "trilha": "arsenal",
+    "microLicao": "AR6.5"
+  },
+  {
+    "id": "D6.6-predict-janela",
+    "trilha": "arsenal",
+    "microLicao": "AR6.6"
+  },
+  {
+    "id": "D6.6-faded-dois-ponteiros",
+    "trilha": "arsenal",
+    "microLicao": "AR6.6"
+  },
+  {
+    "id": "D6.6-bug-desordenado",
+    "trilha": "arsenal",
+    "microLicao": "AR6.6"
+  },
+  {
+    "id": "D6.7-predict-decrescente",
+    "trilha": "arsenal",
+    "microLicao": "AR6.7"
+  },
+  {
+    "id": "D6.7-faded-qsort",
+    "trilha": "arsenal",
+    "microLicao": "AR6.7"
+  },
+  {
+    "id": "D6.7-bug-subtracao",
+    "trilha": "arsenal",
+    "microLicao": "AR6.7"
+  },
+  {
+    "id": "D6.8-predict-lower-bound",
+    "trilha": "arsenal",
+    "microLicao": "AR6.8"
+  },
+  {
+    "id": "D6.8-faded-binaria",
+    "trilha": "arsenal",
+    "microLicao": "AR6.8"
+  },
+  {
+    "id": "D6.8-bug-infinito",
+    "trilha": "arsenal",
+    "microLicao": "AR6.8"
+  },
+  {
+    "id": "D6.9-predict-mdc",
+    "trilha": "arsenal",
+    "microLicao": "AR6.9"
+  },
+  {
+    "id": "D6.9-faded-crivo",
+    "trilha": "arsenal",
+    "microLicao": "AR6.9"
+  },
+  {
+    "id": "D6.9-bug-primo-raiz",
+    "trilha": "arsenal",
+    "microLicao": "AR6.9"
+  },
+  {
+    "id": "D6.10-predict-recursao",
+    "trilha": "arsenal",
+    "microLicao": "AR6.10"
+  },
+  {
+    "id": "D6.10-faded-memo",
+    "trilha": "arsenal",
+    "microLicao": "AR6.10"
+  },
+  {
+    "id": "D6.10-bug-sem-base",
+    "trilha": "arsenal",
+    "microLicao": "AR6.10"
+  },
+  {
+    "id": "D6.11-predict-xor",
+    "trilha": "arsenal",
+    "microLicao": "AR6.11"
+  },
+  {
+    "id": "D6.11-faded-subconjuntos",
+    "trilha": "arsenal",
+    "microLicao": "AR6.11"
+  },
+  {
+    "id": "D6.11-bug-precedencia",
+    "trilha": "arsenal",
+    "microLicao": "AR6.11"
+  },
+  {
+    "id": "D6.12-predict-feof",
+    "trilha": "arsenal",
+    "microLicao": "AR6.12"
+  },
+  {
+    "id": "D6.12-faded-eof",
+    "trilha": "arsenal",
+    "microLicao": "AR6.12"
+  },
+  {
+    "id": "D6.12-bug-debug-stdout",
+    "trilha": "arsenal",
+    "microLicao": "AR6.12"
   }
 ];
 

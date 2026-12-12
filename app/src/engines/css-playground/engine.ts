@@ -60,7 +60,10 @@ export function evaluateBoxModelMission(
     return {
       ok: false,
       metrics,
-      feedback: `Altere box-sizing para ${c.boxSizingExigido} para incluir padding e border dentro de width.`,
+      feedback:
+        c.boxSizingExigido === 'border-box'
+          ? 'O padding e a borda estão sendo somados por fora do width. Qual valor de box-sizing faz os dois entrarem na conta?'
+          : 'Aqui o width tem que valer só para o conteúdo. Qual valor de box-sizing faz isso?',
     };
   }
   if (c.paddingMinPx !== undefined && state.padding < c.paddingMinPx) {
@@ -95,6 +98,30 @@ export function evaluateBoxModelMission(
   };
 }
 
+/** O efeito de cada valor em português comum: serve de pista sem dizer qual valor escolher. */
+const EFEITO = {
+  flexDirection: {
+    row: 'os itens precisam ficar lado a lado',
+    column: 'os itens precisam ficar um embaixo do outro',
+  },
+  justifyContent: {
+    'flex-start': 'todos juntos no começo',
+    center: 'todos juntos no meio',
+    'space-between': 'o primeiro e o último colados nas pontas, com a sobra de espaço entre eles',
+    'space-around': 'com espaço dos dois lados de cada item',
+  },
+  alignItems: {
+    stretch: 'esticados de ponta a ponta',
+    'flex-start': 'encostados no começo',
+    center: 'no meio',
+    'flex-end': 'encostados no fim',
+  },
+  flexWrap: {
+    nowrap: 'os itens precisam ficar todos na mesma linha, mesmo apertados',
+    wrap: 'quando não couberem, os itens precisam pular para a linha de baixo',
+  },
+} satisfies { [K in Exclude<keyof FlexboxState, 'gapPx'>]: Record<FlexboxState[K], string> };
+
 export function evaluateFlexboxMission(
   state: FlexboxState,
   alvo: CssFlexboxMission['alvo'],
@@ -102,28 +129,30 @@ export function evaluateFlexboxMission(
   ok: boolean;
   feedback: string;
 } {
+  const emLinha = alvo.flexDirection === 'row';
+
   if (state.flexDirection !== alvo.flexDirection) {
     return {
       ok: false,
-      feedback: `Ajuste flex-direction para "${alvo.flexDirection}" para alinhar o eixo principal.`,
+      feedback: `Comece pelo flex-direction: ${EFEITO.flexDirection[alvo.flexDirection]}.`,
     };
   }
   if (state.justifyContent !== alvo.justifyContent) {
     return {
       ok: false,
-      feedback: `Ajuste justify-content para "${alvo.justifyContent}".`,
+      feedback: `A direção está certa. Agora o justify-content, que arruma no eixo principal (${emLinha ? 'horizontal' : 'vertical'}): ${EFEITO.justifyContent[alvo.justifyContent]}.`,
     };
   }
   if (state.alignItems !== alvo.alignItems) {
     return {
       ok: false,
-      feedback: `Ajuste align-items para "${alvo.alignItems}".`,
+      feedback: `Quase lá. Falta o align-items, que arruma no outro eixo (${emLinha ? 'vertical' : 'horizontal'}): ${EFEITO.alignItems[alvo.alignItems]}.`,
     };
   }
   if (alvo.flexWrap && state.flexWrap !== alvo.flexWrap) {
     return {
       ok: false,
-      feedback: `Ajuste flex-wrap para "${alvo.flexWrap}".`,
+      feedback: `Olhe o flex-wrap: ${EFEITO.flexWrap[alvo.flexWrap]}.`,
     };
   }
   if (alvo.gapMinPx !== undefined && state.gapPx < alvo.gapMinPx) {
@@ -135,7 +164,8 @@ export function evaluateFlexboxMission(
 
   return {
     ok: true,
-    feedback: 'Layout Flexbox alinhado exatamente com o alvo visual!',
+    feedback:
+      'Isso, ficou igual ao modelo! Guarde a regra: flex-direction escolhe o eixo principal, justify-content arruma nesse eixo e align-items arruma no outro.',
   };
 }
 

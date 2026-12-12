@@ -1,0 +1,160 @@
+{
+  "id": "AR6.7",
+  "trilha": "arsenal",
+  "sprint": null,
+  "titulo": "Ordenar como profissional: qsort e o comparador",
+  "tempoEstimadoMin": 25,
+  "objetivoPratico": "Ordenar vetores em O(n log n) com o qsort da stdlib.h, escrevendo comparadores corretos para ordem crescente, decrescente e desempate.",
+  "ganchoCuriosidade": "O bubble sort da aula leva uns 20 segundos para ordenar 100 mil números. O qsort, que já vem pronto no C, leva 0,01 s — se você souber escrever a função de comparação.",
+  "niveis": {
+    "crianca": "Para arrumar cartas na mão você só precisa saber, olhando duas cartas, qual vem antes. O qsort é um arrumador muito rápido que faz todo o resto; você só ensina a ele a regra de quem vem antes.",
+    "prova": "qsort(v, n, sizeof(int), cmp) ordena qualquer vetor (biblioteca stdlib.h). A função cmp recebe dois ponteiros const void * e devolve negativo se a vem antes, 0 se empatam e positivo se a vem depois. Para int: x = *(const int *)a; y = *(const int *)b; return (x > y) - (x < y);. Para decrescente, inverta: (x < y) - (x > y). Na prática é O(n log n), contra O(n²) do bubble sort e do selection sort.",
+    "pro": "Armadilha que derruba muita gente: return x - y; estoura quando x e y são grandes com sinais opostos (2·10^9 − (−2·10^9)) e o vetor sai desordenado sem aviso. Use (x > y) - (x < y). Outra: o padrão não garante que o qsort seja estável (empates podem trocar de ordem); para desempatar, compare um segundo campo. E ordenar destrava outras técnicas: dois ponteiros, busca binária e remover repetidos em O(n)."
+  },
+  "falaApresentacao": "Para ordenar em C usamos a função qsort, da biblioteca stdlib, que recebe o vetor, a quantidade de elementos, o tamanho de cada elemento e uma função de comparação. Essa função devolve um valor negativo, zero ou positivo para indicar a ordem relativa de dois elementos. Na prática, o qsort tem complexidade O de n log n, muito melhor que os métodos quadráticos como o bubble sort.",
+  "termosChave": [
+    {
+      "pt": "Função de comparação",
+      "en": "Comparator",
+      "definicaoCurta": "Diz a ordem de dois elementos: negativo (a antes), zero (empate) ou positivo (a depois)."
+    },
+    {
+      "pt": "Ponteiro genérico",
+      "en": "Void pointer",
+      "definicaoCurta": "const void * aponta para \"qualquer coisa\"; converta para o tipo certo: *(const int *)a."
+    },
+    {
+      "pt": "Ordenação estável",
+      "en": "Stable sort",
+      "definicaoCurta": "Mantém a ordem original dos empatados. O qsort não garante isso."
+    },
+    {
+      "pt": "O(n log n)",
+      "en": "Linearithmic time",
+      "definicaoCurta": "Custo das boas ordenações: n = 10^5 dá cerca de 1,7·10^6 operações."
+    }
+  ],
+  "analogia": {
+    "titulo": "O arrumador que só pergunta \"quem vem antes?\"",
+    "texto": "Você não explica o algoritmo de ordenação inteiro: só responde, para duas cartas, se a primeira vem antes (negativo), empata (zero) ou vem depois (positivo). O qsort faz o resto, e rápido.",
+    "blocosExplicativos": [
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Comparador perigoso × comparador seguro",
+        "esquerda": {
+          "rotulo": "Subtração (estoura)",
+          "simbolo": "return x - y;",
+          "definicao": "Com x = 2·10^9 e y = −2·10^9 a conta passa do int e o sinal sai errado.",
+          "exemplo": "Vetor desordenado, sem aviso"
+        },
+        "direita": {
+          "rotulo": "Comparação (segura)",
+          "simbolo": "return (x > y) - (x < y);",
+          "definicao": "Cada parte vale 0 ou 1: o resultado é −1, 0 ou 1, sem conta grande.",
+          "exemplo": "Funciona para qualquer int"
+        }
+      },
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Comparadores prontos",
+        "colunas": [
+          "Objetivo",
+          "Retorno"
+        ],
+        "linhas": [
+          [
+            "Crescente (int)",
+            "(x > y) - (x < y)"
+          ],
+          [
+            "Decrescente (int)",
+            "(x < y) - (x > y)"
+          ],
+          [
+            "Struct por nota, desempate por nome",
+            "notas diferentes ? compara notas : strcmp(nomeA, nomeB)"
+          ]
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-AR6.7",
+    "missoesObrigatorias": 1
+  },
+  "predictDesafioId": "D6.7-predict-decrescente",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Remover repetidos depois de ordenar",
+      "linguagem": "c",
+      "codigoOuExpressao": "#include <stdlib.h>\n\nint cmp(const void *a, const void *b) {\n    int x = *(const int *)a, y = *(const int *)b;\n    return (x > y) - (x < y);\n}\n\n// no main, com v[0..n-1] já lido:\nqsort(v, n, sizeof(int), cmp);\nint m = 0;\nfor (int i = 0; i < n; i++) {\n    if (i == 0 || v[i] != v[i - 1]) v[m++] = v[i];\n}\n// v[0..m-1] agora tem os valores distintos, em ordem",
+      "anotacoesLinha": [
+        {
+          "linha": 1,
+          "explicacao": "O qsort mora na stdlib.h."
+        },
+        {
+          "linha": 4,
+          "explicacao": "Converte os ponteiros genéricos de volta para int."
+        },
+        {
+          "linha": 5,
+          "explicacao": "Devolve −1, 0 ou 1 sem risco de estouro."
+        },
+        {
+          "linha": 9,
+          "explicacao": "Ordena: os repetidos ficam lado a lado. O(n log n)."
+        },
+        {
+          "linha": 12,
+          "explicacao": "Só copia quando muda em relação ao anterior: O(n)."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D6.7-faded-qsort"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [
+      1042
+    ],
+    "desafiosProprios": [
+      "D6.7-bug-subtracao"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique o que a função de comparação do qsort precisa devolver e por que return x - y; é perigoso.",
+    "pontosChaveMonitoria": [
+      "qsort(v, n, sizeof(int), cmp) ordena em O(n log n) e está na stdlib.h.",
+      "cmp devolve negativo se a vem antes, zero se empata e positivo se a vem depois.",
+      "return x - y pode estourar; use (x > y) - (x < y)."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-ar67-qsort",
+        "titulo": "Uso qsort com comparador",
+        "criterio": "Escrevo cmp para crescente e decrescente e chamo qsort com o sizeof certo."
+      },
+      {
+        "id": "chk-ar67-estouro",
+        "titulo": "Evito o comparador que estoura",
+        "criterio": "Não uso return x - y com valores que podem ser grandes ou negativos."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "AR6.7-base-1",
+        "frente": "O que o comparador do qsort devolve?",
+        "verso": "Negativo: a antes de b. Zero: empate. Positivo: a depois de b.",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "AR6.7-base-2",
+        "frente": "Qual a complexidade do qsort na prática? E do bubble sort?",
+        "verso": "qsort: O(n log n). Bubble sort: O(n²).",
+        "tagTipo": "conceito"
+      }
+    ]
+  }
+}

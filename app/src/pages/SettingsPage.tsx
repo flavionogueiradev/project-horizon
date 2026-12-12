@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Download, RotateCcw, Save, Upload } from 'lucide-react';
 import { useSessionActions } from '../components/session/SessionContext.tsx';
 import { Button, Card, Toast } from '../components/ui/index.ts';
+import { AiSettingsCard } from '../features/ai/AiSettingsCard.tsx';
 import { exportAndDownloadBackup, parseAndImportBackup } from '../storage/backup.ts';
+import { clearLocalProgress } from '../storage/local-data.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
 import type { IfThenPlan } from '../storage/persistence-port.ts';
 
@@ -105,7 +107,7 @@ export function SettingsPage() {
       });
       setIsDirty(false);
       await refresh();
-      setFeedback({ type: 'success', message: 'Configurações salvas no IndexedDB local.' });
+      setFeedback({ type: 'success', message: 'Configurações salvas.' });
     } catch (err) {
       setFeedback({
         type: 'error',
@@ -118,11 +120,11 @@ export function SettingsPage() {
     try {
       await exportAndDownloadBackup(port);
       await refresh();
-      setFeedback({ type: 'success', message: 'Backup exportado em JSON!' });
+      setFeedback({ type: 'success', message: 'Cópia baixada. Guarde o arquivo em um lugar seguro.' });
     } catch (err) {
       setFeedback({
         type: 'error',
-        message: `Erro ao exportar backup: ${err instanceof Error ? err.message : 'falha desconhecida'}.`,
+        message: `Não deu para gerar a cópia: ${err instanceof Error ? err.message : 'falha desconhecida'}.`,
       });
     }
   }
@@ -136,11 +138,13 @@ export function SettingsPage() {
       setIsDirty(false);
       initializedRef.current = false;
       await refresh();
-      setFeedback({ type: 'success', message: 'Backup JSON importado e validado com sucesso!' });
+      setFeedback({ type: 'success', message: 'Progresso restaurado a partir do arquivo.' });
     } catch (err) {
+      console.error('Falha ao importar o backup', err);
       setFeedback({
         type: 'error',
-        message: `Erro ao importar backup: ${err instanceof Error ? err.message : 'arquivo inválido'}.`,
+        message:
+          'Não deu para usar este arquivo: ele não é uma cópia do Project Horizon ou está incompleto. Nada foi alterado.',
       });
     }
     e.target.value = '';
@@ -149,12 +153,13 @@ export function SettingsPage() {
   async function handleResetAll() {
     try {
       await port.resetAllData();
+      clearLocalProgress();
       resetSessionState();
       setIsDirty(false);
       initializedRef.current = false;
       await refresh();
       setConfirmReset(false);
-      setFeedback({ type: 'success', message: 'Progresso local reiniciado para o padrão inicial.' });
+      setFeedback({ type: 'success', message: 'Progresso apagado. Você está no começo de novo.' });
     } catch (err) {
       setFeedback({
         type: 'error',
@@ -167,19 +172,22 @@ export function SettingsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-xl font-bold text-[var(--text-primary)]">
-          Configurações, Hábitos & Backup Portátil
+          Configurações e Backup
         </h1>
         <p className="text-sm text-[var(--text-secondary)]">
-          Ajuste seu plano &quot;Se → Então&quot;, tetos anti-burnout do FSRS e exporte seu progresso em JSON.
+          Ajuste seu plano &quot;Se → Então&quot;, o limite diário de revisões, a IA e guarde uma cópia do seu progresso.
         </p>
       </div>
 
       {feedback ? (
-        <Toast
-          type={feedback.type}
-          message={feedback.message}
-          onDismiss={() => setFeedback(null)}
-        />
+        // Fica colado no topo: os botões de backup estão lá embaixo e o aviso precisa ser visto.
+        <div className="sticky top-16 z-30 rounded-[var(--radius-md)] bg-[var(--bg-surface)] shadow-lg">
+          <Toast
+            type={feedback.type}
+            message={feedback.message}
+            onDismiss={() => setFeedback(null)}
+          />
+        </div>
       ) : null}
 
       <form
@@ -217,7 +225,7 @@ export function SettingsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-[var(--border-subtle)] pt-4">
           <div>
             <label className="block text-xs text-[var(--text-secondary)] mb-1">
-              Tipo de Meta Semanal
+              Como contar a meta da semana
             </label>
             <select
               value={metaTipo}
@@ -230,7 +238,7 @@ export function SettingsPage() {
           </div>
           <div>
             <label className="block text-xs text-[var(--text-secondary)] mb-1">
-              Alvo Semanal ({metaTipo === 'dias' ? '1 a 7' : '1 a 20'})
+              Meta da semana ({metaTipo === 'dias' ? '1 a 7 dias' : '1 a 20 blocos'})
             </label>
             <input
               type="number"
@@ -249,7 +257,7 @@ export function SettingsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-[var(--border-subtle)] pt-4">
           <div>
             <label className="block text-xs text-[var(--text-secondary)] mb-1">
-              Teto diário de revisões FSRS (5 a 40, padrão 12)
+              Máximo de revisões por dia (5 a 40, padrão 12)
             </label>
             <input
               type="number"
@@ -265,7 +273,7 @@ export function SettingsPage() {
           </div>
           <div>
             <label className="block text-xs text-[var(--text-secondary)] mb-1">
-              Teto diário de cards novos (1 a 15, padrão 5)
+              Máximo de cards novos por dia (1 a 15, padrão 5)
             </label>
             <input
               type="number"
@@ -282,15 +290,21 @@ export function SettingsPage() {
         </div>
 
         <Button variant="primary" size="sm" type="submit" leftIcon={<Save className="h-3.5 w-3.5" />}>
-          Salvar Configurações
+          Salvar configurações
         </Button>
       </form>
+
+      <AiSettingsCard />
 
       {/* Backup Portátil */}
       <Card padding="lg" className="space-y-3">
         <h2 className="text-sm font-semibold text-[var(--text-primary)]">
-          Backup Portátil (IndexedDB → JSON)
+          Backup do seu progresso
         </h2>
+        <p className="prose-66ch text-xs text-[var(--text-secondary)]">
+          Tudo fica só neste navegador. O arquivo JSON leva lições, revisões, Beecrowd e os seus
+          códigos do Laboratório para outro computador. A chave da IA nunca entra no arquivo.
+        </p>
         <p className="text-xs text-[var(--text-secondary)]">
           Último backup:{' '}
           <span className="font-mono text-[var(--text-primary)]">
@@ -307,12 +321,12 @@ export function SettingsPage() {
             leftIcon={<Download className="h-3.5 w-3.5" />}
             onClick={() => void handleExportBackup()}
           >
-            Exportar Backup JSON
+            Baixar cópia do progresso
           </Button>
 
           <label className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-inset)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--sem-blue)] transition-colors">
             <Upload className="h-3.5 w-3.5" />
-            <span>Importar Backup JSON</span>
+            <span>Restaurar de um arquivo</span>
             <input
               type="file"
               accept="application/json,.json"
@@ -335,10 +349,11 @@ export function SettingsPage() {
           ) : (
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="text-[var(--sem-coral-text)]">
-                Tem certeza? Isso apaga lições, Beecrowd, cards FSRS e sessões deste navegador:
+                Tem certeza? Isso apaga lições, Beecrowd, revisões e exercícios resolvidos neste
+                navegador. Os códigos que você escreveu no Laboratório ficam.
               </span>
               <Button variant="danger" size="sm" onClick={() => void handleResetAll()}>
-                Confirmar Reset
+                Sim, apagar meu progresso
               </Button>
               <Button variant="ghost" size="sm" onClick={() => setConfirmReset(false)}>
                 Cancelar

@@ -1,0 +1,170 @@
+{
+  "id": "AR6.10",
+  "trilha": "arsenal",
+  "sprint": null,
+  "titulo": "Recursão sem medo e memoização",
+  "tempoEstimadoMin": 35,
+  "objetivoPratico": "Escrever funções recursivas com caso base e passo, desenhar a pilha de chamadas e acelerar recursões repetitivas guardando resultados (memoização).",
+  "ganchoCuriosidade": "Fibonacci recursivo ingênuo para n = 50 faz dezenas de bilhões de chamadas. Guardando cada resposta num vetor, faz menos de 100. Mesma fórmula, outro mundo.",
+  "niveis": {
+    "crianca": "Bonecas russas: para chegar na menorzinha você abre a grande, que tem outra dentro, que tem outra... até a menor, que não abre mais (o caso base). Recursão é uma função que resolve um problema chamando a si mesma para um pedaço menor, até chegar no pedaço que ela já sabe responder.",
+    "prova": "Função recursiva tem: 1) caso base, que responde sem chamar de novo (fat(0) = 1); 2) passo recursivo, que chama a si mesma com um problema MENOR (fat(n) = n · fat(n − 1)). Cada chamada ocupa espaço na pilha de chamadas (call stack); sem caso base, ou sem diminuir o problema, a pilha estoura (stack overflow → Erro de execução). Teste de mesa de recursão: desenhe a pilha descendo até o caso base e voltando com os resultados.",
+    "pro": "Quando a mesma chamada se repete (Fibonacci recalcula fib(3) milhares de vezes), guarde o resultado: memo[n] = resposta. Isso é memoização (programação dinâmica de cima para baixo) e transforma um custo exponencial em O(n). O passo seguinte é a versão iterativa de baixo para cima, que preenche a tabela sem gastar pilha. É a porta de entrada da programação dinâmica, assunto de entrevista de emprego e de maratona."
+  },
+  "falaApresentacao": "Uma função recursiva resolve um problema chamando a si mesma para instâncias menores, até atingir o caso base, que é resolvido diretamente. Cada chamada é empilhada na pilha de execução, por isso a recursão precisa sempre convergir para o caso base. Quando há subproblemas repetidos, aplicamos a memoização, que armazena os resultados já calculados e reduz a complexidade de exponencial para linear, como no caso de Fibonacci.",
+  "termosChave": [
+    {
+      "pt": "Caso base",
+      "en": "Base case",
+      "definicaoCurta": "A situação que a função responde sem chamar a si mesma."
+    },
+    {
+      "pt": "Pilha de chamadas",
+      "en": "Call stack",
+      "definicaoCurta": "Onde ficam as chamadas em andamento, esperando a de cima terminar."
+    },
+    {
+      "pt": "Estouro de pilha",
+      "en": "Stack overflow",
+      "definicaoCurta": "Chamadas demais empilhadas (ex.: recursão sem caso base): o programa morre."
+    },
+    {
+      "pt": "Memoização",
+      "en": "Memoization",
+      "definicaoCurta": "Guardar o resultado de cada chamada para nunca recalcular."
+    },
+    {
+      "pt": "Programação dinâmica",
+      "en": "Dynamic programming",
+      "definicaoCurta": "Resolver cada subproblema uma vez só e reaproveitar as respostas."
+    }
+  ],
+  "analogia": {
+    "titulo": "Bonecas russas",
+    "texto": "Cada boneca guarda uma menor dentro. Para chegar na menor, você abre uma por uma; a menorzinha não abre mais (caso base). Depois volta fechando todas: é a recursão voltando com as respostas.",
+    "blocosExplicativos": [
+      {
+        "tipo": "degraus",
+        "titulo": "fat(4) descendo e voltando",
+        "passos": [
+          {
+            "esquerda": "fat(4) = 4 · fat(3)",
+            "direitaTag": "espera"
+          },
+          {
+            "esquerda": "fat(3) = 3 · fat(2)",
+            "direitaTag": "espera"
+          },
+          {
+            "esquerda": "fat(2) = 2 · fat(1)",
+            "direitaTag": "espera"
+          },
+          {
+            "esquerda": "fat(1) = 1 · fat(0)",
+            "direitaTag": "espera"
+          },
+          {
+            "esquerda": "fat(0) = 1",
+            "direitaTag": "caso base"
+          }
+        ],
+        "conclusao": "Na volta: fat(1) = 1, fat(2) = 2, fat(3) = 6, fat(4) = 24."
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Recursão ingênua × memoizada",
+        "esquerda": {
+          "rotulo": "Ingênua",
+          "simbolo": "fib(n-1) + fib(n-2)",
+          "definicao": "Recalcula os mesmos valores sem parar: custo exponencial.",
+          "exemplo": "fib(40): mais de 300 milhões de chamadas"
+        },
+        "direita": {
+          "rotulo": "Memoizada",
+          "simbolo": "if (memo[n]) return memo[n];",
+          "definicao": "Cada fib(k) é calculado uma vez só: O(n).",
+          "exemplo": "fib(40): cerca de 80 chamadas"
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-AR6.10",
+    "missoesObrigatorias": 1
+  },
+  "predictDesafioId": "D6.10-predict-recursao",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Fibonacci de três jeitos",
+      "linguagem": "c",
+      "codigoOuExpressao": "// 1) Ingênuo: exponencial (fib1(45) já demora)\nint fib1(int n) { return n <= 1 ? n : fib1(n - 1) + fib1(n - 2); }\n\n// 2) Memoizado (de cima para baixo): O(n)\nlong long memo[91];\nlong long fib2(int n) {\n    if (n <= 1) return n;\n    if (memo[n]) return memo[n];\n    return memo[n] = fib2(n - 1) + fib2(n - 2);\n}\n\n// 3) Iterativo (de baixo para cima): O(n), sem pilha\nlong long fib3(int n) {\n    long long a = 0, b = 1;\n    for (int i = 0; i < n; i++) { long long t = a + b; a = b; b = t; }\n    return a;\n}",
+      "anotacoesLinha": [
+        {
+          "linha": 2,
+          "explicacao": "Cada chamada abre duas: a árvore de chamadas quase dobra a cada nível."
+        },
+        {
+          "linha": 7,
+          "explicacao": "Caso base."
+        },
+        {
+          "linha": 8,
+          "explicacao": "Já calculado? Devolve na hora, sem recalcular."
+        },
+        {
+          "linha": 9,
+          "explicacao": "Calcula uma vez e guarda (atribuição e retorno juntos)."
+        },
+        {
+          "linha": 15,
+          "explicacao": "Só duas variáveis andando: O(n) de tempo e O(1) de memória."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D6.10-faded-memo"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [
+      1153
+    ],
+    "desafiosProprios": [
+      "D6.10-bug-sem-base"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique o que acontece na pilha de chamadas quando fat(3) é executado, e por que Fibonacci ingênuo é tão lento.",
+    "pontosChaveMonitoria": [
+      "Toda recursão precisa de caso base e de um passo que diminui o problema; sem isso a pilha estoura.",
+      "As chamadas descem até o caso base e os resultados voltam sendo combinados na volta.",
+      "Fibonacci ingênuo recalcula os mesmos valores (custo exponencial); a memoização guarda cada resultado e deixa O(n)."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-ar610-base",
+        "titulo": "Caso base e passo",
+        "criterio": "Escrevo funções recursivas com caso base correto e o problema diminuindo."
+      },
+      {
+        "id": "chk-ar610-memo",
+        "titulo": "Memoização",
+        "criterio": "Transformo uma recursão repetitiva em memoizada ou iterativa."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "AR6.10-base-1",
+        "frente": "Quais as duas partes obrigatórias de uma função recursiva?",
+        "verso": "Caso base (para sem recursão) e passo recursivo (chama com um problema menor).",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "AR6.10-base-2",
+        "frente": "Por que Fibonacci recursivo ingênuo é lento?",
+        "verso": "Recalcula os mesmos valores muitas vezes: fib(40) faz mais de 300 milhões de chamadas.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

@@ -12,7 +12,11 @@ import { buttonClasses } from '../../components/ui/Button.tsx';
 interface BugHuntViewProps {
   challenge: Extract<OwnChallenge, { tipo: 'bug-hunt' }>;
   onMistake: (erro: string, altaPrioridade: boolean, confidence?: ConfidenceLevel) => Promise<void>;
-  onSuccess: (tentativas: number, concluidoComCerteza: boolean) => Promise<void>;
+  onSuccess: (
+    tentativas: number,
+    concluidoComCerteza: boolean,
+    confidence?: ConfidenceLevel,
+  ) => Promise<void>;
 }
 
 export function BugHuntView({
@@ -46,7 +50,7 @@ export function BugHuntView({
     );
     setResult(evalRes);
     if (evalRes.correto) {
-      await onSuccess(nextAttempts, confidence === 'certeza');
+      await onSuccess(nextAttempts, confidence === 'certeza', confidence ?? undefined);
     } else {
       await onMistake(
         `Marcou linha ${selectedLine}`,
@@ -69,7 +73,7 @@ export function BugHuntView({
     : !hasFix
       ? `Escolha uma opção de correção abaixo do ${isTexto ? 'texto' : 'código'}.`
       : !hasConfidence
-        ? 'Selecione seu nível de certeza (Chute / Acho / Certeza) para verificar.'
+        ? 'Diga quanta certeza você tem para verificar.'
         : null;
 
   return (

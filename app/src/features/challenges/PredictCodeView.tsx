@@ -14,7 +14,11 @@ interface PredictCodeViewProps {
   challenge: Extract<OwnChallenge, { tipo: 'predict-code' }>;
   suppressAutoPersist?: boolean;
   onMistake: (erro: string, altaPrioridade: boolean, confidence?: ConfidenceLevel) => Promise<void>;
-  onSuccess: (tentativas: number, concluidoComCerteza: boolean) => Promise<void>;
+  onSuccess: (
+    tentativas: number,
+    concluidoComCerteza: boolean,
+    confidence?: ConfidenceLevel,
+  ) => Promise<void>;
 }
 
 export function PredictCodeView({
@@ -44,7 +48,7 @@ export function PredictCodeView({
     setResult(evalResult);
 
     if (evalResult.correto) {
-      await onSuccess(nextAttempts, confidence === 'certeza');
+      await onSuccess(nextAttempts, confidence === 'certeza', confidence ?? undefined);
     } else {
       await onMistake(
         `Respondeu "${selectedAnswer}" (${confidence ?? 'acho'})`,
@@ -63,7 +67,7 @@ export function PredictCodeView({
       ? 'Selecione uma alternativa acima para verificar.'
       : 'Digite sua resposta acima para verificar.'
     : !hasConfidence
-      ? 'Selecione seu nível de certeza (Chute / Acho / Certeza) para verificar.'
+      ? 'Diga quanta certeza você tem para verificar.'
       : null;
 
   return (
@@ -161,7 +165,9 @@ export function PredictCodeView({
                 <AlertCircle className="h-4 w-4 text-[var(--sem-coral-text)]" />
                 <span className="text-[var(--sem-coral-text)]">
                   Pegadinha!{' '}
-                  {result.altaPrioridade ? 'Marcado com alta prioridade (Hipercorreção)' : ''}
+                  {result.altaPrioridade
+                    ? 'Você tinha certeza, então este erro volta primeiro na revisão.'
+                    : ''}
                 </span>
               </>
             )}
@@ -171,7 +177,7 @@ export function PredictCodeView({
           </p>
           {!result.correto && !suppressAutoPersist ? (
             <p className="mt-1.5 text-2xs text-[var(--sem-amber-text)]">
-              Card salvo automaticamente na sua fila FSRS e no Cofre de Armadilhas.
+              Salvo na sua Revisão e no Cofre de Armadilhas.
             </p>
           ) : null}
         </div>

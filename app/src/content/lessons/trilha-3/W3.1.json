@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 15,
   "objetivoPratico": "Explicar o ciclo Requisição → Resposta HTTP entre navegador e servidor e ler status 200/404 no DevTools.",
   "ganchoCuriosidade": "Antes de escrever HTML, entender como o navegador pede e recebe arquivos muda sua leitura de erros no F12.",
+  "niveis": {
+    "crianca": "Navegar na internet é como pedir comida num restaurante. Você (o navegador) faz o pedido ao garçom; a cozinha (o servidor) prepara e devolve o prato (a página). O endereço do site (URL) é o nome do prato no cardápio. Se o prato não existe, a cozinha responde \"não temos isso\" — é o famoso erro 404.",
+    "prova": "A Web segue o modelo cliente-servidor: o cliente (navegador) envia uma requisição HTTP e o servidor devolve uma resposta com código de status e conteúdo. URL = protocolo + domínio + caminho (https://site.com/pagina.html). Métodos: GET busca dados (parâmetros vão na URL); POST envia dados no corpo (formulários). Status: 2xx sucesso (200 OK), 3xx redirecionamento, 4xx erro do cliente (404 Not Found), 5xx erro do servidor (500).",
+    "pro": "HTTP é \"sem estado\" (stateless): o servidor não lembra de você entre um pedido e outro — por isso existem cookies e tokens de login. O \"S\" de HTTPS é a criptografia TLS: ninguém no caminho (o Wi-Fi da faculdade, por exemplo) consegue ler o que você envia. No F12 → Network, cada arquivo da página (HTML, CSS, imagem) é uma requisição separada, com status e tempo próprios. É assim que se depura a web."
+  },
+  "falaApresentacao": "A web funciona no modelo cliente-servidor. O navegador, que é o cliente, envia uma requisição HTTP para uma URL, e o servidor responde com um código de status e o conteúdo. O método GET é usado para buscar recursos e o POST para enviar dados, como os de um formulário. Códigos da faixa 200 indicam sucesso, da faixa 400 erro do cliente, como o 404, e da faixa 500 erro do servidor.",
   "termosChave": [
     {
       "pt": "Cliente e Servidor",

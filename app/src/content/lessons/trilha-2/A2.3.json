@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Prever divisão inteira int/int, posicionar (double) antes do operando e decompor valores com / e %.",
   "ganchoCuriosidade": "Em Python 7 / 2 dá 3.5, mas em C dá 3 — e tentar subtrair 0.01 com double falha no Beecrowd 1021.",
+  "niveis": {
+    "crianca": "Dividir 7 litros de suco em garrafas de 2 litros: você enche 3 garrafas cheias. Quando os dois números são inteiros, o C só conta as garrafas cheias: 7 / 2 = 3. Se você quer o valor quebrado (3,5), precisa avisar que pelo menos um dos números é \"com vírgula\" — isso é o casting.",
+    "prova": "Em C, o tipo do resultado depende dos operandos: int / int resulta em int (trunca: 7 / 2 = 3). Se pelo menos um operando for double, a conta é real: 7.0 / 2 = 3.5. Casting é a conversão explícita de tipo: (double)a / b converte a ANTES da divisão. Já (double)(a / b) converte depois — tarde demais, dá 3.0. O % só existe entre inteiros: 7 % 2 = 1.",
+    "pro": "0.1 não existe exatamente em binário (é como 1/3 em decimal), por isso 0.1 + 0.2 != 0.3 em C. Em problemas de dinheiro (Beecrowd 1021), o truque profissional é converter para centavos inteiros: (int)(valor * 100 + 0.5) arredonda certo, e daí em diante tudo é inteiro, sem erro acumulado. Regra de ouro: compare double com tolerância, fabs(a - b) < 1e-9, nunca com ==."
+  },
+  "falaApresentacao": "Em C, a divisão entre dois inteiros é uma divisão inteira, que descarta a parte fracionária. Para obter o resultado real, faço uma conversão explícita de tipo, o casting, em pelo menos um dos operandos antes da operação, como em (double)a / b. O operador módulo devolve o resto da divisão inteira e só funciona com inteiros.",
   "termosChave": [
     {
       "pt": "Divisão Inteira",

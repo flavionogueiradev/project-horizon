@@ -1,6 +1,22 @@
 {
   "terms": [
     {
+      "id": "set-element",
+      "trilha": "base-matematica",
+      "microLicao": "M0.1",
+      "pt": "Conjunto e Elemento",
+      "en": "Set & Element",
+      "definicaoCurta": "Conjunto é uma coleção sem ordem e sem repetição; cada coisa dentro dele é um elemento. Ex.: A = {1, 2, 3}."
+    },
+    {
+      "id": "binary-system",
+      "trilha": "base-matematica",
+      "microLicao": "M0.3",
+      "pt": "Sistema Binário",
+      "en": "Binary System",
+      "definicaoCurta": "Jeito de escrever números só com 0 e 1. Cada casa vale o dobro da casa à direita: 101 = 4 + 0 + 1 = 5."
+    },
+    {
       "id": "membership-subset",
       "trilha": "base-matematica",
       "microLicao": "M0.1",
@@ -103,6 +119,38 @@
       "pt": "OU Exclusivo (XOR)",
       "en": "Exclusive OR (XOR)",
       "definicaoCurta": "Só resulta em 1 quando as duas entradas são diferentes (1 XOR 1 = 0!)."
+    },
+    {
+      "id": "truth-value",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.1",
+      "pt": "Valor-Verdade (V ou F)",
+      "en": "Truth Value",
+      "definicaoCurta": "O resultado de uma proposição: verdadeiro (V) ou falso (F), nunca os dois ao mesmo tempo."
+    },
+    {
+      "id": "logical-connective",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.2",
+      "pt": "Conectivo Lógico",
+      "en": "Logical Connective",
+      "definicaoCurta": "Liga ou modifica proposições: ¬ (não), ∧ (e), ∨ (ou), → (se... então) e ↔ (se, e somente se)."
+    },
+    {
+      "id": "logical-equivalence",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.5",
+      "pt": "Equivalência Lógica (≡)",
+      "en": "Logical Equivalence",
+      "definicaoCurta": "Duas fórmulas com a mesma tabela-verdade linha por linha: dá para trocar uma pela outra sem mudar o sentido."
+    },
+    {
+      "id": "premise-conclusion",
+      "trilha": "logica-aplicada",
+      "microLicao": "L1.7",
+      "pt": "Premissa e Conclusão",
+      "en": "Premise & Conclusion",
+      "definicaoCurta": "Premissa é a frase aceita como ponto de partida; conclusão é o que se tira das premissas."
     },
     {
       "id": "proposition",
@@ -241,6 +289,150 @@
       "definicaoCurta": "Argumento inválido onde as premissas podem ser V e a conclusão F (ex.: afirmar o consequente)."
     },
     {
+      "id": "algorithm",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.1",
+      "pt": "Algoritmo",
+      "en": "Algorithm",
+      "definicaoCurta": "Receita com passos claros e em ordem que resolve um problema e sempre termina. O programa é o algoritmo escrito em uma linguagem."
+    },
+    {
+      "id": "source-code",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.1",
+      "pt": "Código-Fonte e Executável",
+      "en": "Source Code & Executable",
+      "definicaoCurta": "Código-fonte é o texto que você escreve (main.c). O compilador transforma esse texto no executável, o arquivo que roda."
+    },
+    {
+      "id": "syntax",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.1",
+      "pt": "Sintaxe e Erro de Sintaxe",
+      "en": "Syntax & Syntax Error",
+      "definicaoCurta": "Sintaxe são as regras de escrita da linguagem. Esquecer um ; é erro de sintaxe: o programa nem compila."
+    },
+    {
+      "id": "library",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.1",
+      "pt": "Biblioteca",
+      "en": "Library",
+      "definicaoCurta": "Conjunto de funções prontas. Em C você pede com #include: stdio.h traz printf e scanf, math.h traz sqrt e pow."
+    },
+    {
+      "id": "variable",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.2",
+      "pt": "Variável",
+      "en": "Variable",
+      "definicaoCurta": "Caixinha com nome e tipo que guarda um valor na memória. O valor pode mudar enquanto o programa roda."
+    },
+    {
+      "id": "data-type",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.2",
+      "pt": "Tipo de Dado",
+      "en": "Data Type",
+      "definicaoCurta": "Diz o que cabe na variável: int (número inteiro), double (número com casas decimais), char (um caractere)."
+    },
+    {
+      "id": "declare-initialize",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.2",
+      "pt": "Declarar e Inicializar",
+      "en": "Declare & Initialize",
+      "definicaoCurta": "Declarar é criar a variável (int n;). Inicializar é dar o primeiro valor (int n = 0;). Sem isso, ela começa com lixo de memória."
+    },
+    {
+      "id": "input-output",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.2",
+      "pt": "Entrada e Saída (E/S)",
+      "en": "Input & Output (I/O)",
+      "definicaoCurta": "Entrada é o que o programa recebe (scanf). Saída é o que ele mostra (printf)."
+    },
+    {
+      "id": "operator-expression",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.3",
+      "pt": "Operador e Expressão",
+      "en": "Operator & Expression",
+      "definicaoCurta": "Operador faz uma conta ou comparação (+, %, <, &&). Expressão é a combinação que dá um valor, como a + b * 2."
+    },
+    {
+      "id": "conditional-statement",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.4",
+      "pt": "Estrutura Condicional (if/else)",
+      "en": "Conditional Statement",
+      "definicaoCurta": "Faz o programa escolher um caminho: se a condição for verdadeira, executa um bloco; senão, executa o outro."
+    },
+    {
+      "id": "loop",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.6",
+      "pt": "Laço de Repetição (for/while)",
+      "en": "Loop",
+      "definicaoCurta": "Repete um bloco de comandos. Use for quando sabe quantas vezes; use while quando depende de uma condição."
+    },
+    {
+      "id": "iteration",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.6",
+      "pt": "Iteração",
+      "en": "Iteration",
+      "definicaoCurta": "Cada volta do laço. Um for de 0 até 4 faz 5 iterações."
+    },
+    {
+      "id": "debugging",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.6",
+      "pt": "Depurar (caçar o bug)",
+      "en": "Debugging",
+      "definicaoCurta": "Procurar e corrigir o defeito (bug) do programa, acompanhando o valor das variáveis passo a passo."
+    },
+    {
+      "id": "array",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.8",
+      "pt": "Vetor",
+      "en": "Array",
+      "definicaoCurta": "Fila de valores do mesmo tipo com um nome só. Cada posição tem um número, o índice, que começa em 0."
+    },
+    {
+      "id": "function",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.9",
+      "pt": "Função",
+      "en": "Function",
+      "definicaoCurta": "Bloco de código com nome que faz uma tarefa. Você escreve uma vez e chama quantas vezes quiser."
+    },
+    {
+      "id": "parameter-argument",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.9",
+      "pt": "Parâmetro e Argumento",
+      "en": "Parameter & Argument",
+      "definicaoCurta": "Parâmetro é a variável na definição da função; argumento é o valor que você passa na hora de chamar."
+    },
+    {
+      "id": "scope",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.9",
+      "pt": "Escopo",
+      "en": "Scope",
+      "definicaoCurta": "Região do código onde a variável existe. Criada dentro de um bloco { }, ela só vale ali dentro."
+    },
+    {
+      "id": "string",
+      "trilha": "algoritmos-1",
+      "microLicao": "A2.10",
+      "pt": "String (cadeia de caracteres)",
+      "en": "String",
+      "definicaoCurta": "Texto guardado em um vetor de char que termina com o caractere \\0."
+    },
+    {
       "id": "compiler",
       "trilha": "algoritmos-1",
       "microLicao": "A2.1",
@@ -377,6 +569,38 @@
       "definicaoCurta": "Acessar v[-1] ou v[N] lê/grava memória invasora causando comportamento indefinido."
     },
     {
+      "id": "client-server",
+      "trilha": "web-1",
+      "microLicao": "W3.1",
+      "pt": "Cliente e Servidor",
+      "en": "Client & Server",
+      "definicaoCurta": "Cliente é quem pede (o navegador). Servidor é o computador que recebe o pedido e responde com a página ou os dados."
+    },
+    {
+      "id": "front-back",
+      "trilha": "web-1",
+      "microLicao": "W3.1",
+      "pt": "Front-end e Back-end",
+      "en": "Front End & Back End",
+      "definicaoCurta": "Front-end é o que roda no navegador e a pessoa vê (HTML, CSS, JS). Back-end é o que roda no servidor e cuida dos dados."
+    },
+    {
+      "id": "html-tag",
+      "trilha": "web-1",
+      "microLicao": "W3.2",
+      "pt": "Tag, Elemento e Atributo",
+      "en": "Tag, Element & Attribute",
+      "definicaoCurta": "Tag é a marca (<a>). Elemento é o conjunto, da abertura ao fechamento. Atributo é a informação extra na abertura, como href=\"...\"."
+    },
+    {
+      "id": "css-selector",
+      "trilha": "web-1",
+      "microLicao": "W3.4",
+      "pt": "Seletor CSS",
+      "en": "CSS Selector",
+      "definicaoCurta": "Diz quem recebe o estilo: p pega a tag, .card pega a classe e #menu pega o id."
+    },
+    {
       "id": "http-cycle",
       "trilha": "web-1",
       "microLicao": "W3.1",
@@ -463,6 +687,22 @@
       "pt": "localStorage + JSON",
       "en": "Web Storage & JSON Serialization",
       "definicaoCurta": "Persistência no navegador serializando arrays/objetos com JSON.stringify e JSON.parse."
+    },
+    {
+      "id": "repository",
+      "trilha": "projetos-comunicacao",
+      "microLicao": "P4.1",
+      "pt": "Repositório",
+      "en": "Repository",
+      "definicaoCurta": "Pasta do projeto com o histórico completo de mudanças guardado pelo Git. Pode ser local (seu PC) ou remoto (GitHub)."
+    },
+    {
+      "id": "version-control",
+      "trilha": "projetos-comunicacao",
+      "microLicao": "P4.1",
+      "pt": "Controle de Versão",
+      "en": "Version Control",
+      "definicaoCurta": "Guarda cada versão do projeto para ver o que mudou, voltar atrás e trabalhar em equipe. O Git faz isso."
     },
     {
       "id": "staging-area",
@@ -631,6 +871,182 @@
       "pt": "Tópico Frasal",
       "en": "Topic Sentence",
       "definicaoCurta": "Frase que apresenta a ideia central de um parágrafo."
+    },
+    {
+      "id": "roles-of-variables",
+      "trilha": "arsenal",
+      "microLicao": "AR6.1",
+      "pt": "Papéis das variáveis",
+      "en": "Roles of variables",
+      "definicaoCurta": "Classificação das variáveis pela função no laço: contador, acumulador, mais-alto, sentinela, bandeira…"
+    },
+    {
+      "id": "big-o",
+      "trilha": "arsenal",
+      "microLicao": "AR6.2",
+      "pt": "Notação O grande",
+      "en": "Big-O notation",
+      "definicaoCurta": "Mede como o número de operações cresce com n, ignorando constantes."
+    },
+    {
+      "id": "time-limit",
+      "trilha": "arsenal",
+      "microLicao": "AR6.2",
+      "pt": "Tempo limite excedido",
+      "en": "Time Limit Exceeded (TLE)",
+      "definicaoCurta": "Veredito do juiz quando o programa passa do tempo; quase sempre pede um algoritmo de complexidade menor."
+    },
+    {
+      "id": "integer-overflow",
+      "trilha": "arsenal",
+      "microLicao": "AR6.3",
+      "pt": "Estouro de inteiro",
+      "en": "Integer overflow",
+      "definicaoCurta": "Resultado que não cabe no tipo; em int passa de 2.147.483.647 e \"dá a volta\"."
+    },
+    {
+      "id": "epsilon",
+      "trilha": "arsenal",
+      "microLicao": "AR6.3",
+      "pt": "Épsilon (EPS)",
+      "en": "Epsilon",
+      "definicaoCurta": "Tolerância pequena para comparar reais: fabs(a - b) < 1e-9."
+    },
+    {
+      "id": "frequency-array",
+      "trilha": "arsenal",
+      "microLicao": "AR6.4",
+      "pt": "Vetor de frequência",
+      "en": "Frequency array",
+      "definicaoCurta": "freq[x] guarda quantas vezes x apareceu; conta tudo em uma passada."
+    },
+    {
+      "id": "prefix-sum",
+      "trilha": "arsenal",
+      "microLicao": "AR6.5",
+      "pt": "Soma de prefixos",
+      "en": "Prefix sum",
+      "definicaoCurta": "pref[i] = soma dos i primeiros; soma de [l, r] = pref[r + 1] − pref[l]."
+    },
+    {
+      "id": "two-pointers",
+      "trilha": "arsenal",
+      "microLicao": "AR6.6",
+      "pt": "Dois ponteiros",
+      "en": "Two pointers",
+      "definicaoCurta": "Dois índices que andam de forma coordenada pelo vetor, resolvendo pares e janelas em O(n)."
+    },
+    {
+      "id": "sliding-window",
+      "trilha": "arsenal",
+      "microLicao": "AR6.6",
+      "pt": "Janela deslizante",
+      "en": "Sliding window",
+      "definicaoCurta": "Trecho contíguo que anda pelo vetor, atualizado com quem entra e quem sai."
+    },
+    {
+      "id": "comparator",
+      "trilha": "arsenal",
+      "microLicao": "AR6.7",
+      "pt": "Função de comparação",
+      "en": "Comparator",
+      "definicaoCurta": "Função que diz a ordem de dois elementos para o qsort: negativo, zero ou positivo."
+    },
+    {
+      "id": "binary-search",
+      "trilha": "arsenal",
+      "microLicao": "AR6.8",
+      "pt": "Busca binária",
+      "en": "Binary search",
+      "definicaoCurta": "Busca em vetor ordenado que descarta metade do intervalo a cada comparação: O(log n)."
+    },
+    {
+      "id": "lower-bound",
+      "trilha": "arsenal",
+      "microLicao": "AR6.8",
+      "pt": "Limite inferior",
+      "en": "Lower bound",
+      "definicaoCurta": "Posição do primeiro elemento ≥ x num vetor ordenado."
+    },
+    {
+      "id": "euclid-gcd",
+      "trilha": "arsenal",
+      "microLicao": "AR6.9",
+      "pt": "Algoritmo de Euclides",
+      "en": "Euclid's algorithm",
+      "definicaoCurta": "Calcula o MDC trocando (a, b) por (b, a % b) até o resto zerar."
+    },
+    {
+      "id": "sieve",
+      "trilha": "arsenal",
+      "microLicao": "AR6.9",
+      "pt": "Crivo de Eratóstenes",
+      "en": "Sieve of Eratosthenes",
+      "definicaoCurta": "Lista os primos até N riscando os múltiplos de cada primo a partir de p²."
+    },
+    {
+      "id": "fast-pow",
+      "trilha": "arsenal",
+      "microLicao": "AR6.9",
+      "pt": "Exponenciação rápida",
+      "en": "Fast exponentiation",
+      "definicaoCurta": "a^b em O(log b): eleva a base ao quadrado e divide o expoente por 2."
+    },
+    {
+      "id": "call-stack",
+      "trilha": "arsenal",
+      "microLicao": "AR6.10",
+      "pt": "Pilha de chamadas",
+      "en": "Call stack",
+      "definicaoCurta": "Onde ficam as chamadas de função em andamento; recursão sem fim a estoura."
+    },
+    {
+      "id": "memoization",
+      "trilha": "arsenal",
+      "microLicao": "AR6.10",
+      "pt": "Memoização",
+      "en": "Memoization",
+      "definicaoCurta": "Guardar resultados de chamadas para não recalcular: base da programação dinâmica."
+    },
+    {
+      "id": "bitmask",
+      "trilha": "arsenal",
+      "microLicao": "AR6.11",
+      "pt": "Máscara de bits",
+      "en": "Bitmask",
+      "definicaoCurta": "Inteiro usado como conjunto de interruptores: o bit i ligado indica o item i."
+    },
+    {
+      "id": "xor",
+      "trilha": "arsenal",
+      "microLicao": "AR6.11",
+      "pt": "OU exclusivo (XOR)",
+      "en": "Exclusive OR",
+      "definicaoCurta": "a ^ b liga os bits diferentes; a ^ a = 0 e a ^ 0 = a."
+    },
+    {
+      "id": "eof",
+      "trilha": "arsenal",
+      "microLicao": "AR6.12",
+      "pt": "Fim de arquivo (EOF)",
+      "en": "End of file",
+      "definicaoCurta": "Indica que a entrada acabou; scanf devolve EOF (−1) e fgets devolve NULL."
+    },
+    {
+      "id": "stderr",
+      "trilha": "arsenal",
+      "microLicao": "AR6.12",
+      "pt": "Saída de erro padrão",
+      "en": "Standard error (stderr)",
+      "definicaoCurta": "Canal separado do stdout, ideal para debug: o juiz não compara."
+    },
+    {
+      "id": "stress-test",
+      "trilha": "arsenal",
+      "microLicao": "AR6.12",
+      "pt": "Teste de estresse",
+      "en": "Stress testing",
+      "definicaoCurta": "Comparar a solução com uma força bruta em muitas entradas pequenas aleatórias."
     }
   ]
 }

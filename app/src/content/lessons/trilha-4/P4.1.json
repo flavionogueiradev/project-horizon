@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Mover alterações entre Working Tree, Staging e Repositório com git status, add, commit e push.",
   "ganchoCuriosidade": "Quem chega no 1º trabalho em grupo sabendo Git vira automaticamente a referência técnica da equipe.",
+  "niveis": {
+    "crianca": "O Git é uma máquina do tempo para o seu código: cada \"foto\" que você tira (commit) fica guardada e você pode voltar nela. O GitHub é a nuvem onde você guarda o álbum para não perder e mostrar para os outros. Antes de tirar a foto, você escolhe quem entra nela — isso é o git add.",
+    "prova": "Git é um sistema de controle de versão distribuído (roda local); GitHub é uma plataforma que hospeda repositórios remotos. Três áreas: diretório de trabalho (working tree), área de preparação (staging area) e repositório. Ciclo: git status (ver o estado) → git add arquivo (preparar) → git commit -m \"mensagem\" (registrar) → git push (enviar ao remoto). git pull traz as alterações do remoto; git log mostra o histórico.",
+    "pro": "Cada commit é identificado por um hash, uma \"impressão digital\" calculada a partir do conteúdo e do histórico — mudou um caractere, muda o hash. Por isso o histórico do Git é praticamente à prova de adulteração. Hábito de profissional: commits pequenos e frequentes, cada um com uma mudança só, e git status antes de qualquer outro comando, sempre."
+  },
+  "falaApresentacao": "Git é um sistema de controle de versão distribuído e o GitHub é a plataforma onde hospedo o repositório remoto. No fluxo diário, adiciono as alterações à staging area com git add, registro um commit com uma mensagem descritiva e envio para o remoto com git push. Para trazer as alterações da equipe, uso git pull.",
   "termosChave": [
     {
       "pt": "Área de Preparação",

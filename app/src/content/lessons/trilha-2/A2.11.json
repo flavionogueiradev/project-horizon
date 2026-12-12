@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Declarar, preencher e percorrer matrizes m[linhas][colunas] com dois laços for, incluindo somas e diagonais.",
   "ganchoCuriosidade": "Uma matriz é só um vetor de vetores: m[1][2] quer dizer linha 1, coluna 2. Trocar a ordem dos índices é o erro nº 1 da prova.",
+  "niveis": {
+    "crianca": "Uma matriz é um cinema: cada poltrona tem fileira e número. m[2][5] é \"fileira 2, poltrona 5\". Para passar por todas as poltronas, você anda fileira por fileira e, dentro de cada fileira, poltrona por poltrona — isso são dois for, um dentro do outro.",
+    "prova": "Matriz é um vetor bidimensional: int m[L][C]; o primeiro índice é a linha e o segundo a coluna, ambos começando em 0. Percorrer: for (i = 0; i < L; i++) for (j = 0; j < C; j++) usando m[i][j]. Diagonal principal: i == j. Diagonal secundária: i + j == n - 1 (matriz n × n). Soma por linha: zere o acumulador dentro do for externo. Um laço aninhado n × n executa n² vezes.",
+    "pro": "Na memória, a matriz é guardada linha após linha (row-major): m[0][0], m[0][1], …, depois m[1][0]. Percorrer por linha (i fora, j dentro) lê a memória em sequência e aproveita a cache do processador; percorrer por coluna pula de linha em linha e pode ser várias vezes mais lento em matrizes grandes. Mesmo resultado, velocidade diferente — nenhum enunciado conta isso."
+  },
+  "falaApresentacao": "Uma matriz é um arranjo bidimensional em que cada elemento é acessado por dois índices, linha e coluna, ambos começando em zero. Para percorrê-la uso laços aninhados: o externo percorre as linhas e o interno, as colunas. Os elementos da diagonal principal têm índices iguais, e em C a matriz é armazenada na memória linha por linha.",
   "termosChave": [
     {
       "pt": "Matriz",

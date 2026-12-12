@@ -1,0 +1,171 @@
+{
+  "id": "AR6.8",
+  "trilha": "arsenal",
+  "sprint": null,
+  "titulo": "Busca binária sem bug: o meio certo e o primeiro ≥ x",
+  "tempoEstimadoMin": 30,
+  "objetivoPratico": "Implementar busca binária correta em vetor ordenado (O(log n)), incluindo o \"primeiro elemento ≥ x\", sem laço infinito nem estouro no cálculo do meio.",
+  "ganchoCuriosidade": "Jon Bentley contou que, ao pedir uma busca binária a programadores profissionais, uns 90% entregaram código com bug. Dá para escrever a sua sem nenhum.",
+  "niveis": {
+    "crianca": "Na brincadeira de adivinhar um número de 1 a 100, você chuta 50. Se a pessoa diz \"mais alto\", nem pensa mais nos números até 50. A cada chute, metade some. Em no máximo 7 chutes você acerta!",
+    "prova": "Busca binária exige vetor ORDENADO. Mantém o intervalo [lo, hi] onde a resposta pode estar; testa o meio m = lo + (hi − lo) / 2; se v[m] == x, achou; se v[m] < x, lo = m + 1; senão, hi = m − 1; repete enquanto lo <= hi. Cada passo corta o intervalo pela metade: O(log n). Para 10^6 elementos, no máximo 20 comparações.",
+    "pro": "Versão \"primeiro ≥ x\" (lower bound): lo = 0, hi = n; enquanto lo < hi: m = lo + (hi − lo) / 2; se v[m] < x, lo = m + 1, senão hi = m. No fim, lo é a posição do primeiro ≥ x (ou n se não existe). Ela também conta ocorrências: primeiro ≥ x + 1 menos primeiro ≥ x. E o meio lo + (hi − lo) / 2 evita o estouro de (lo + hi) / 2 — bug que ficou anos na busca binária da biblioteca do Java."
+  },
+  "falaApresentacao": "A busca binária é um algoritmo de busca em vetor ordenado que, a cada comparação com o elemento do meio, descarta metade do intervalo restante. Por isso sua complexidade é logarítmica: para um milhão de elementos bastam cerca de vinte comparações. Calculamos o meio como lo mais hi menos lo, dividido por dois, para evitar overflow, e a variante lower bound devolve a posição do primeiro elemento maior ou igual ao valor procurado.",
+  "termosChave": [
+    {
+      "pt": "Busca binária",
+      "en": "Binary search",
+      "definicaoCurta": "Busca em vetor ordenado que descarta metade do intervalo a cada passo: O(log n)."
+    },
+    {
+      "pt": "Limite inferior",
+      "en": "Lower bound",
+      "definicaoCurta": "Posição do primeiro elemento ≥ x (ou n, se nenhum for)."
+    },
+    {
+      "pt": "Invariante",
+      "en": "Loop invariant",
+      "definicaoCurta": "Algo verdadeiro em toda volta: \"se x existe, está em [lo, hi]\"."
+    },
+    {
+      "pt": "Laço infinito",
+      "en": "Infinite loop",
+      "definicaoCurta": "Laço que nunca termina; na busca binária vem de lo = m em vez de m + 1."
+    }
+  ],
+  "analogia": {
+    "titulo": "Adivinhar o número de 1 a 100",
+    "texto": "Chute o meio. \"Mais alto\"? Esqueça a metade de baixo. Cada pergunta corta as possibilidades pela metade: 100, 50, 25, 13... Em 7 perguntas você acerta qualquer número.",
+    "blocosExplicativos": [
+      {
+        "tipo": "degraus",
+        "titulo": "Comparações no pior caso",
+        "passos": [
+          {
+            "esquerda": "n = 100",
+            "direitaTag": "7 passos"
+          },
+          {
+            "esquerda": "n = 1.000",
+            "direitaTag": "10 passos"
+          },
+          {
+            "esquerda": "n = 1.000.000",
+            "direitaTag": "20 passos"
+          },
+          {
+            "esquerda": "n = 10^9",
+            "direitaTag": "30 passos"
+          }
+        ],
+        "conclusao": "Dobrar o tamanho do vetor custa só 1 comparação a mais: isso é O(log n)."
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Meio que estoura × meio seguro",
+        "esquerda": {
+          "rotulo": "Ingênuo",
+          "simbolo": "m = (lo + hi) / 2;",
+          "definicao": "lo + hi pode passar de 2.147.483.647 com índices grandes.",
+          "exemplo": "Bug histórico na biblioteca do Java"
+        },
+        "direita": {
+          "rotulo": "Seguro",
+          "simbolo": "m = lo + (hi - lo) / 2;",
+          "definicao": "hi − lo nunca estoura: mesmo meio, sem risco.",
+          "exemplo": "Padrão em código profissional"
+        }
+      },
+      {
+        "tipo": "texto",
+        "paragrafos": [
+          "Os 3 bugs clássicos: 1) esquecer o + 1 ou − 1 e cair em laço infinito; 2) usar lo < hi com hi = n − 1 e nunca testar o último elemento; 3) buscar em vetor fora de ordem (ordene antes com qsort)."
+        ]
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-AR6.8",
+    "missoesObrigatorias": 1
+  },
+  "predictDesafioId": "D6.8-predict-lower-bound",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Contar quantas vezes x aparece em O(log n)",
+      "linguagem": "c",
+      "codigoOuExpressao": "// primeira posição com v[pos] >= x (ou n se não existe)\nint primeiroMaiorIgual(int v[], int n, int x) {\n    int lo = 0, hi = n;\n    while (lo < hi) {\n        int m = lo + (hi - lo) / 2;\n        if (v[m] < x) lo = m + 1;\n        else hi = m;\n    }\n    return lo;\n}\n\n// ocorrências de x = (primeiro >= x + 1) - (primeiro >= x)\nint qtd = primeiroMaiorIgual(v, n, x + 1) - primeiroMaiorIgual(v, n, x);",
+      "anotacoesLinha": [
+        {
+          "linha": 3,
+          "explicacao": "hi = n (e não n − 1): a resposta pode ser \"depois do último\"."
+        },
+        {
+          "linha": 4,
+          "explicacao": "lo < hi: para quando o intervalo vira um ponto só."
+        },
+        {
+          "linha": 6,
+          "explicacao": "v[m] < x: a resposta está depois de m."
+        },
+        {
+          "linha": 7,
+          "explicacao": "v[m] ≥ x: m pode ser a resposta, então hi = m (sem − 1)."
+        },
+        {
+          "linha": 13,
+          "explicacao": "Em vetor ordenado de inteiros, os iguais a x ficam entre o primeiro ≥ x e o primeiro ≥ x + 1."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D6.8-faded-binaria"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [],
+    "beecrowdReforco": [],
+    "desafiosProprios": [
+      "D6.8-bug-infinito"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique por que a busca binária faz no máximo umas 20 comparações num vetor de um milhão de elementos, e qual é a condição para ela funcionar.",
+    "pontosChaveMonitoria": [
+      "Só funciona em vetor ordenado; cada comparação descarta metade do intervalo: O(log n).",
+      "Use m = lo + (hi − lo) / 2 e atualize com m + 1 e m − 1 para não cair em laço infinito.",
+      "O lower bound (hi = n, lo < hi, hi = m) devolve o primeiro índice com valor ≥ x."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-ar68-classica",
+        "titulo": "Busca binária clássica sem bug",
+        "criterio": "Escrevo a versão com lo <= hi, m + 1 e m − 1 e testo com vetores de 1 e 2 elementos."
+      },
+      {
+        "id": "chk-ar68-lower",
+        "titulo": "Primeiro ≥ x",
+        "criterio": "Escrevo o lower bound e uso para contar ocorrências."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "AR6.8-base-1",
+        "frente": "Por que m = lo + (hi − lo) / 2 em vez de (lo + hi) / 2?",
+        "verso": "lo + hi pode estourar o int com índices grandes; hi − lo não.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "AR6.8-base-2",
+        "frente": "Quantas comparações, no máximo, a busca binária faz em 10^6 elementos?",
+        "verso": "Cerca de 20 (log₂ 10^6 ≈ 20).",
+        "tagTipo": "conceito"
+      },
+      {
+        "id": "AR6.8-base-3",
+        "frente": "Qual a pré-condição da busca binária?",
+        "verso": "O vetor precisa estar ordenado.",
+        "tagTipo": "armadilha"
+      }
+    ]
+  }
+}

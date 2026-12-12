@@ -1,37 +1,40 @@
 import { useEffect, useRef, useState } from 'react';
-import { Award, CheckCircle2, Clock, Lock, Shield } from 'lucide-react';
+import { Award, CheckCircle2, Clock, Lock, Shield, Wrench } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { StatusBadge } from '../components/didactic/StatusBadge.tsx';
 import { Accordion, ButtonLink, Card, Tabs } from '../components/ui/index.ts';
-import { SPRINTS, TRAILS } from '../content/catalog-index.ts';
-import { LESSON_CATALOG, getLessonCatalogItem } from '../content/lessons/index.ts';
+import {
+  EXTRA_TRAILS,
+  GRADE_LESSON_COUNT,
+  GRADE_TRAILS,
+  SPRINTS,
+} from '../content/catalog-index.ts';
+import { getLessonCatalogItem } from '../content/lessons/index.ts';
 import type { TrailId } from '../schemas/lesson.schema.ts';
 import { usePersistence } from '../storage/PersistenceContext.tsx';
+
+type ViewMode = 'sprints' | 'materias' | 'arsenal';
+
+const ARSENAL = EXTRA_TRAILS.find((t) => t.id === 'arsenal');
+
+/** A própria URL diz qual aba está aberta: ?trilha=<id>, ?ver=materias ou nada (Sprints). */
+function resolveView(trilha: TrailId | null, ver: string | null): ViewMode {
+  if (trilha && trilha === ARSENAL?.id) return 'arsenal';
+  if (trilha || ver === 'materias') return 'materias';
+  return 'sprints';
+}
 
 export function TrailsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const trilhaParam = searchParams.get('trilha') as TrailId | null;
-  const [viewMode, setViewMode] = useState<'sprints' | 'trilhas'>(
-    trilhaParam ? 'trilhas' : 'sprints',
-  );
+  const viewMode = resolveView(trilhaParam, searchParams.get('ver'));
   const { snapshot, loading } = usePersistence();
-  const prevTrilhaParamRef = useRef<TrailId | null>(trilhaParam);
   const trailCardRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const [openSprints, setOpenSprints] = useState<Record<number, boolean>>({ 1: true });
   const [userToggledSprints, setUserToggledSprints] = useState(false);
 
   useEffect(() => {
-    const prev = prevTrilhaParamRef.current;
-    prevTrilhaParamRef.current = trilhaParam;
-    if (trilhaParam) {
-      setViewMode('trilhas');
-    } else if (prev !== null) {
-      setViewMode('sprints');
-    }
-  }, [trilhaParam]);
-
-  useEffect(() => {
-    if (viewMode === 'trilhas' && trilhaParam) {
+    if (viewMode === 'materias' && trilhaParam) {
       trailCardRefs.current[trilhaParam]?.scrollIntoView?.({
         behavior: 'smooth',
         block: 'start',
@@ -69,6 +72,9 @@ export function TrailsPage() {
     const meta = getLessonCatalogItem(lessonId);
     if (!meta) return null;
     const prog = progressMap.get(lessonId);
+    const faltaAntes = (meta.depoisDe ?? []).filter(
+      (id) => progressMap.get(id)?.status !== 'concluida',
+    );
 
     return (
       <Link
@@ -92,7 +98,7 @@ export function TrailsPage() {
           </span>
           <div className="min-w-0">
             <div className="text-sm font-medium text-[var(--text-primary)]">{meta.titulo}</div>
-            <p className="mt-0.5 text-xs text-[var(--text-secondary)] truncate max-w-[66ch]">
+            <p className="prose-66ch mt-0.5 text-xs text-[var(--text-secondary)]">
               {meta.objetivoPratico}
             </p>
             <div className="mt-1 flex items-center gap-3 text-2xs text-[var(--text-muted)]">
@@ -100,7 +106,13 @@ export function TrailsPage() {
                 <Clock className="h-3 w-3" />
                 {meta.tempoEstimadoMin} min
               </span>
-              <span>Sprint {meta.sprint}</span>
+              {meta.sprint !== null ? (
+                <span>Sprint {meta.sprint}</span>
+              ) : faltaAntes.length > 0 ? (
+                <span>Faça antes: {faltaAntes.join(' e ')}</span>
+              ) : (
+                <span className="text-[var(--sem-green-text)]">Base pronta, pode entrar</span>
+              )}
             </div>
           </div>
         </div>
@@ -130,25 +142,34 @@ export function TrailsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-[var(--text-primary)]">
-            Mapa Curricular do 1º Período ({LESSON_CATALOG.length} Micro-Lições)
+            Mapa do curso: {GRADE_LESSON_COUNT} lições da grade
+            {ARSENAL ? ` + ${ARSENAL.totalLicoes} do Arsenal` : ''}
           </h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            Alterne entre os 4 Sprints intercalados ou as 5 matérias da grade UNIPAM 2023.
+            Na dúvida, siga os 4 Sprints na ordem: eles já misturam as {GRADE_TRAILS.length} matérias
+            do jeito certo.
           </p>
         </div>
 
         <Tabs
           activeId={viewMode}
           onChange={(next) => {
-            const mode = next as 'sprints' | 'trilhas';
-            setViewMode(mode);
-            if (mode === 'sprints' && trilhaParam) {
-              setSearchParams({});
-            }
+            const mode = next as ViewMode;
+            setSearchParams(
+              mode === 'arsenal' && ARSENAL
+                ? { trilha: ARSENAL.id }
+                : mode === 'materias'
+                  ? { ver: 'materias' }
+                  : {},
+              { replace: true },
+            );
           }}
           tabs={[
-            { id: 'sprints', label: 'Jornada em 4 Sprints', badge: 4 },
-            { id: 'trilhas', label: '5 Matérias', badge: 5 },
+            { id: 'sprints', label: 'Jornada em Sprints', badge: SPRINTS.length },
+            { id: 'materias', label: 'Por matéria', badge: GRADE_TRAILS.length },
+            ...(ARSENAL
+              ? [{ id: 'arsenal', label: 'Arsenal', badge: ARSENAL.totalLicoes }]
+              : []),
           ]}
         />
       </div>
@@ -164,12 +185,12 @@ export function TrailsPage() {
                     Todos os 4 Sprints e Chefões foram concluídos!
                   </strong>
                   <p className="text-xs text-[var(--text-secondary)]">
-                    Use a fila FSRS e os problemas de reforço do Beecrowd para manter a retenção.
+                    Mantenha a Revisão e o treino misto em dia e parta para o Arsenal.
                   </p>
                 </div>
               </div>
               <ButtonLink to="/dominio" variant="secondary" size="sm">
-                Ver Painel de Domínio
+                Ver Domínio Real
               </ButtonLink>
             </Card>
           ) : null}
@@ -267,9 +288,36 @@ export function TrailsPage() {
             );
           })}
         </div>
+      ) : viewMode === 'arsenal' && ARSENAL ? (
+        <div className="space-y-4">
+          <Card variant="highlight" padding="md" className="space-y-2.5">
+            <div className="flex items-center gap-2">
+              <Wrench className="h-4 w-4 shrink-0 text-[var(--sem-green-text)]" />
+              <h2 className="text-base font-semibold text-[var(--text-primary)]">
+                {ARSENAL.titulo}
+              </h2>
+            </div>
+            <p className="prose-66ch text-sm text-[var(--text-secondary)]">
+              São {ARSENAL.totalLicoes} técnicas que costumam ficar de fora do 1º período: prever se
+              o código vai estourar o tempo, achar um valor em milhões sem olhar todos, depurar sem
+              chute. Nada aqui é obrigatório nem atrasa a grade.
+            </p>
+            <p className="prose-66ch text-sm text-[var(--text-secondary)]">
+              <strong className="font-medium text-[var(--text-primary)]">Quando entrar:</strong> a
+              partir de vetores (A2.8). Cada lição avisa o que fazer antes e tem exercício no
+              Laboratório. A maioria traz teste de carga: solução certa, mas lenta, é reprovada.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-0.5">
+              <ButtonLink to="/lab?aba=c&ex=C13" variant="secondary" size="sm">
+                Exercícios do Arsenal no Lab
+              </ButtonLink>
+            </div>
+          </Card>
+          <div className="space-y-2">{ARSENAL.licoesIds.map(renderLessonRow)}</div>
+        </div>
       ) : (
         <div className="space-y-4">
-          {TRAILS.map((tr) => {
+          {GRADE_TRAILS.map((tr) => {
             const isHighlighted = trilhaParam === tr.id;
             return (
               <div
@@ -294,7 +342,7 @@ export function TrailsPage() {
                     </p>
                   </div>
                   <span className="font-mono text-xs text-[var(--text-muted)]">
-                    {tr.totalLicoes} micro-lições
+                    {tr.totalLicoes} lições
                   </span>
                 </div>
                 <div className="space-y-2">{tr.licoesIds.map(renderLessonRow)}</div>

@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Calcular restos em ciclos de relógio e prever quando a divisão descarta casas decimais.",
   "ganchoCuriosidade": "Logo na próxima lição (A2.3), o operador % resolve cédulas, horas e moedas no Beecrowd.",
+  "niveis": {
+    "crianca": "Você tem 17 balas para dividir entre 5 amigos. Cada um ganha 3 balas — isso é a divisão inteira (17 / 5 = 3). Sobram 2 balas no saco — isso é o resto (17 % 5 = 2). O relógio funciona igual: depois do 12 ele volta para o 1, porque só importa o que \"sobra\" da volta completa.",
+    "prova": "Na divisão euclidiana: dividendo = divisor × quociente + resto, com 0 ≤ resto < divisor (para números positivos). Em C, entre inteiros, / dá o quociente truncado (17 / 5 = 3) e % dá o resto (17 % 5 = 2). Usos que caem: n % 2 == 0 testa par; n % 10 pega o último dígito; n / 10 remove o último dígito; (h + x) % 24 avança horas em ciclo. Divisão real exige um operando real: 17.0 / 5 = 3.4.",
+    "pro": "Detalhe que derruba gente boa: em C o resto segue o sinal do dividendo (-7 % 3 vale -1, e -7 / 3 vale -2, porque a divisão trunca em direção ao zero). Para um resto sempre positivo use ((a % m) + m) % m. Bônus de otimização: com unsigned, o compilador troca x % 8 por x & 7 — módulo por potência de 2 vira máscara de bits, muito mais rápido que dividir."
+  },
+  "falaApresentacao": "Na divisão inteira, o operador barra devolve o quociente e o operador módulo devolve o resto. Pela divisão euclidiana, o dividendo é igual ao divisor vezes o quociente mais o resto. Uso o módulo para testar paridade com n % 2, extrair o último dígito com n % 10 e modelar ciclos, como as horas do relógio, com aritmética modular.",
   "termosChave": [
     {
       "pt": "Divisão Euclidiana (Quociente e Resto)",

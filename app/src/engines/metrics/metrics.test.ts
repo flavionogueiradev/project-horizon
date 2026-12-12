@@ -220,6 +220,60 @@ describe('Motor metrics', () => {
     expect(logicMetric?.memoriaStatus).toBe('fresco');
   });
 
+  it('mostra a trilha extra no mapa sem mexer nos totais da grade nem no termômetro', () => {
+    const now = new Date('2026-03-11T12:00:00Z');
+    const arsenal: Trail = {
+      id: 'arsenal',
+      ordem: 6,
+      titulo: 'Arsenal',
+      tituloCurto: 'Arsenal',
+      disciplinaOficial: 'Extra',
+      cargaHoraria: null,
+      corSemantica: 'green',
+      totalLicoes: 2,
+      licoesIds: ['AR6.1', 'AR6.2'],
+      extra: true,
+    };
+    const feita = (lessonId: string, trilha: 'arsenal' | 'logica-aplicada') => ({
+      lessonId,
+      trilha,
+      status: 'concluida' as const,
+      passoAtual: 6 as const,
+      missoesConcluidas: [],
+      checklistDominio: [true],
+      autoexplicacaoTexto: 'Explicação com mais de dez caracteres.',
+      iniciadaEm: now.toISOString(),
+      concluidaEm: now.toISOString(),
+    });
+    const comum = {
+      beecrowdProblems: beeFixture,
+      beecrowdProgress: [],
+      fsrsCards: [],
+      trapsVault: [],
+      studySessions: [],
+      settings: { metaSemanalTipo: 'dias' as const, metaSemanalAlvo: 4 },
+      now,
+    };
+
+    const soGrade = computeDomainMetrics({
+      ...comum,
+      trails: trailsFixture,
+      lessonProgress: [feita('L1.3', 'logica-aplicada')],
+    });
+    const comArsenal = computeDomainMetrics({
+      ...comum,
+      trails: [...trailsFixture, arsenal],
+      lessonProgress: [feita('L1.3', 'logica-aplicada'), feita('AR6.1', 'arsenal')],
+    });
+
+    const metricaArsenal = comArsenal.trilhas.find((t) => t.trilha === 'arsenal');
+    expect(metricaArsenal).toMatchObject({ extra: true, licoesConcluidas: 1, totalLicoes: 2 });
+    expect(comArsenal.trilhas.filter((t) => t.extra)).toHaveLength(1);
+    expect(comArsenal.totalLicoesSistema).toBe(soGrade.totalLicoesSistema);
+    expect(comArsenal.autoexplicacoesConcluidas).toBe(soGrade.autoexplicacoesConcluidas);
+    expect(comArsenal.termometroMonitoriaPct).toBe(soGrade.termometroMonitoriaPct);
+  });
+
   it('não conta lições em dobro no dominioPct e exige acerto em reviewLogs para vocabScorePct', () => {
     const now = new Date('2026-03-11T12:00:00Z');
     const baseMatChallenges = [

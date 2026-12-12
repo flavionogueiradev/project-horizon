@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Usar \"há\" para tempo passado e \"a\" para futuro/distância, e manter haver/fazer no singular.",
   "ganchoCuriosidade": "\"Haviam muitos erros\" e \"fazem dois anos\" aparecem em quase todo trabalho — e custam ponto fácil.",
+  "niveis": {
+    "crianca": "\"Há\" olha para trás no tempo; \"a\" olha para a frente ou mede distância. \"Cheguei há 2 horas\" (já passou). \"Daqui a 2 horas\" (ainda vai acontecer). \"A escola fica a 2 km\" (distância). Truque: se dá para trocar por \"faz\", é \"há\".",
+    "prova": "Há (verbo haver) indica tempo decorrido: \"Estudo há dois anos\" (= faz dois anos). A (preposição) indica tempo futuro ou distância: \"daqui a dois dias\", \"a 5 km\". Haver no sentido de existir e fazer indicando tempo são verbos impessoais: ficam no singular, inclusive em locuções (\"Havia muitos erros\"; \"Faz dois anos\"; \"Deve haver soluções\"). Existir é pessoal e concorda: \"Existem muitos erros\".",
+    "pro": "Pegadinha da redundância: \"há dois anos atrás\" repete a ideia de passado — use \"há dois anos\" ou \"dois anos atrás\". E o impessoal contamina o auxiliar: \"Vai fazer dez anos\" e \"Deve haver problemas\" (nunca \"vão fazer dez anos\" nem \"devem haver\"). Na revisão de um trabalho, procure \"haviam\" e \"fazem\" + tempo: são os erros mais comuns e os mais fáceis de corrigir."
+  },
+  "falaApresentacao": "Uso \"há\", do verbo haver, para tempo decorrido, podendo substituí-lo por \"faz\", e \"a\", preposição, para tempo futuro e distância. Os verbos haver, no sentido de existir, e fazer, indicando tempo, são impessoais: não têm sujeito e ficam no singular, inclusive com verbo auxiliar, como em \"deve haver soluções\".",
   "termosChave": [
     {
       "pt": "Verbo impessoal",

@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Estruturar páginas usando tags semânticas reais em vez de sopa de divs, abrindo o Painel Pessoal SI.",
   "ganchoCuriosidade": "HTML semântico melhora acessibilidade para leitores de tela e organiza seu código para CSS e JS.",
+  "niveis": {
+    "crianca": "HTML é o esqueleto da página. Usar tags semânticas é como pôr placas numa casa: \"cozinha\", \"quarto\", \"banheiro\". <header> é a entrada, <nav> é o mapa, <main> é a sala principal e <footer> é o rodapé. Com placas, qualquer pessoa — e até o leitor de tela de quem não enxerga — entende a casa.",
+    "prova": "HTML (HyperText Markup Language) é uma linguagem de marcação que estrutura o conteúdo. HTML semântico usa tags que descrevem o papel de cada parte: <header> (cabeçalho), <nav> (navegação), <main> (conteúdo principal, um por página), <section> (seção temática), <article> (conteúdo independente), <aside> (complementar) e <footer> (rodapé). Benefícios: acessibilidade, SEO e código legível. Toda <img> precisa de alt.",
+    "pro": "Leitores de tela usam as tags semânticas como atalhos: a pessoa pula direto para o <main> ou para a <nav>. Página só de <div> é prédio sem placas. Detalhe que poucos seguem: um único <h1> por página e títulos em ordem (h1 → h2 → h3), sem pular nível — a auditoria Lighthouse do F12 cobra isso. E HTML bem marcado deixa o CSS muito mais fácil depois."
+  },
+  "falaApresentacao": "HTML é uma linguagem de marcação usada para estruturar o conteúdo de uma página. Usei HTML semântico, com tags como header, nav, main, section, article e footer, que descrevem a função de cada parte. Isso melhora a acessibilidade para leitores de tela, ajuda na indexação pelos buscadores, o SEO, e deixa o código mais organizado.",
   "termosChave": [
     {
       "pt": "HTML Semântico",

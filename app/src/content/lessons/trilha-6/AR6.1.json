@@ -1,0 +1,200 @@
+{
+  "id": "AR6.1",
+  "trilha": "arsenal",
+  "sprint": null,
+  "titulo": "Papéis das variáveis: o esqueleto de qualquer laço",
+  "tempoEstimadoMin": 20,
+  "objetivoPratico": "Reconhecer os papéis clássicos das variáveis (contador, acumulador, mais-alto, sentinela, bandeira) e usá-los para montar laços sem travar.",
+  "ganchoCuriosidade": "Um pesquisador finlandês, Jorma Sajaniemi, mostrou que uns 10 papéis explicam quase todas as variáveis de programas de iniciantes. Quem enxerga o papel entende o código com mais facilidade.",
+  "niveis": {
+    "crianca": "Numa festa cada pessoa tem uma função: um conta quem entra (contador), outro junta o dinheiro do bolo numa caixinha (acumulador), outro anota quem é o mais alto até agora (mais-alto) e outro fica na porta esperando a senha para encerrar a festa (sentinela). Variáveis são iguais: cada uma tem um trabalho.",
+    "prova": "Papéis mais cobrados: contador (cont++, conta ocorrências, começa em 0); acumulador (soma += x começa em 0; produto começa em 1); mais-alto/mais-baixo (começa com o primeiro valor lido e atualiza com if); sentinela (valor especial que encerra a leitura e não entra na conta); bandeira (flag 0/1 que registra se algo aconteceu). Erros clássicos: zerar o acumulador dentro do laço e contar a sentinela.",
+    "pro": "O truque de quem programa rápido: antes de escrever o laço, liste as variáveis e o papel de cada uma. O papel já diz o valor inicial e a atualização. A ideia vem da pesquisa de Sajaniemi (Finlândia); em experimentos com turmas de introdução, ensinar os papéis ajudou os alunos a entender programas. Esse esqueleto aparece em boa parte dos exercícios de prova de Algoritmos I."
+  },
+  "falaApresentacao": "Cada variável de um algoritmo cumpre um papel. O contador registra quantas vezes algo aconteceu; o acumulador guarda a soma ou o produto parcial; a variável de mais-alto guarda o maior valor visto até o momento; a sentinela é o valor que encerra a leitura; e a bandeira, ou flag, indica se um evento ocorreu. Identificar o papel define a inicialização e a atualização de cada variável.",
+  "termosChave": [
+    {
+      "pt": "Contador",
+      "en": "Counter / Stepper",
+      "definicaoCurta": "Soma 1 a cada ocorrência (cont++). Começa em 0."
+    },
+    {
+      "pt": "Acumulador",
+      "en": "Accumulator / Gatherer",
+      "definicaoCurta": "Guarda o total parcial: soma começa em 0, produto começa em 1."
+    },
+    {
+      "pt": "Sentinela",
+      "en": "Sentinel value",
+      "definicaoCurta": "Valor especial que avisa o fim da entrada (ex.: 0 ou -1) e não entra na conta."
+    },
+    {
+      "pt": "Bandeira (flag)",
+      "en": "Flag",
+      "definicaoCurta": "Variável 0/1 que registra se algo aconteceu pelo menos uma vez."
+    }
+  ],
+  "analogia": {
+    "titulo": "A equipe da festa",
+    "texto": "Numa festa, o porteiro conta quem entra, o caixa junta o dinheiro, alguém anota o mais alto até agora e outro espera a senha para encerrar. Num laço é igual: cada variável tem um cargo, e o cargo já diz como ela começa e como muda.",
+    "blocosExplicativos": [
+      {
+        "tipo": "tabela-rapida",
+        "titulo": "Papéis e como cada um começa",
+        "colunas": [
+          "Papel",
+          "Começa com",
+          "Atualiza com",
+          "Exemplo"
+        ],
+        "linhas": [
+          [
+            "Contador",
+            "0",
+            "cont++",
+            "quantos pares"
+          ],
+          [
+            "Acumulador (soma)",
+            "0",
+            "soma += x",
+            "total das notas"
+          ],
+          [
+            "Acumulador (produto)",
+            "1",
+            "prod *= x",
+            "fatorial"
+          ],
+          [
+            "Mais-alto",
+            "1º valor lido",
+            "if (x > maior) maior = x",
+            "maior nota"
+          ],
+          [
+            "Sentinela",
+            "(é lida)",
+            "while (x != 0)",
+            "0 encerra a entrada"
+          ],
+          [
+            "Bandeira",
+            "0",
+            "achou = 1",
+            "apareceu negativo?"
+          ]
+        ]
+      },
+      {
+        "tipo": "nao-confunda",
+        "titulo": "Contador × acumulador",
+        "esquerda": {
+          "rotulo": "Contador",
+          "simbolo": "cont++",
+          "definicao": "Soma sempre 1: mede QUANTAS vezes.",
+          "exemplo": "Quantos alunos passaram?"
+        },
+        "direita": {
+          "rotulo": "Acumulador",
+          "simbolo": "soma += nota",
+          "definicao": "Soma o VALOR lido: mede QUANTO.",
+          "exemplo": "Qual a soma das notas?"
+        }
+      }
+    ]
+  },
+  "simulador": {
+    "motor": "c-dry-run",
+    "configId": "c-dry-run-AR6.1",
+    "missoesObrigatorias": 1
+  },
+  "predictDesafioId": "D6.1-predict-papeis",
+  "praticaGuiada": {
+    "workedExample": {
+      "titulo": "Aprovados e média até a sentinela -1",
+      "linguagem": "c",
+      "codigoOuExpressao": "double nota, soma = 0;\nint aprovados = 0, total = 0;\nscanf(\"%lf\", &nota);\nwhile (nota != -1) {\n    total++;\n    soma += nota;\n    if (nota >= 6.0) aprovados++;\n    scanf(\"%lf\", &nota);\n}\nif (total > 0) printf(\"Media: %.2f\\n\", soma / total);\nprintf(\"Aprovados: %d de %d\\n\", aprovados, total);",
+      "anotacoesLinha": [
+        {
+          "linha": 1,
+          "explicacao": "soma é ACUMULADOR: começa em 0."
+        },
+        {
+          "linha": 2,
+          "explicacao": "aprovados e total são CONTADORES: começam em 0."
+        },
+        {
+          "linha": 3,
+          "explicacao": "Leitura antecipada: lê antes de testar a sentinela."
+        },
+        {
+          "linha": 4,
+          "explicacao": "A SENTINELA -1 encerra o laço e não entra na conta."
+        },
+        {
+          "linha": 8,
+          "explicacao": "Lê o próximo no FIM da volta para o while testar de novo."
+        },
+        {
+          "linha": 10,
+          "explicacao": "Protege contra divisão por zero se a primeira nota já for -1."
+        }
+      ]
+    },
+    "desafioFadedOuParsonsId": "D6.1-faded-sentinela"
+  },
+  "pontePratica": {
+    "beecrowdEssenciais": [
+      1064,
+      1080,
+      1154
+    ],
+    "beecrowdReforco": [
+      1153
+    ],
+    "desafiosProprios": [
+      "D6.1-bug-maior-zero"
+    ]
+  },
+  "fechamento": {
+    "promptAutoexplicacao": "Explique, com suas palavras, o papel de cada variável num programa que lê números até o 0 e mostra quantos foram lidos, a soma e o maior — e como cada uma deve começar.",
+    "pontosChaveMonitoria": [
+      "O contador começa em 0 e soma 1 a cada ocorrência; o acumulador começa em 0 (soma) ou 1 (produto) e soma o valor.",
+      "O mais-alto começa com o primeiro valor lido, nunca com 0 chutado.",
+      "A sentinela encerra a leitura e não entra na conta: leia antes do while e de novo no fim da volta."
+    ],
+    "checklistDominio": [
+      {
+        "id": "chk-ar61-papeis",
+        "titulo": "Dou nome ao papel de cada variável",
+        "criterio": "Antes de escrever um laço, listo as variáveis e digo o papel e o valor inicial de cada uma."
+      },
+      {
+        "id": "chk-ar61-sentinela",
+        "titulo": "Sentinela sem contar a sentinela",
+        "criterio": "Escrevo a leitura antecipada (antes do while) e a releitura no fim da volta."
+      }
+    ],
+    "cardsBaseFSRS": [
+      {
+        "id": "AR6.1-base-1",
+        "frente": "Com que valor começa um acumulador de soma? E um de produto?",
+        "verso": "Soma começa em 0; produto começa em 1 (começar em 0 zera tudo).",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "AR6.1-base-2",
+        "frente": "Por que a variável maior não deve começar em 0?",
+        "verso": "Se todos os valores forem negativos, o 0 aparece na saída sem ter sido lido. Comece com o primeiro valor.",
+        "tagTipo": "armadilha"
+      },
+      {
+        "id": "AR6.1-base-3",
+        "frente": "O que é uma sentinela?",
+        "verso": "Um valor especial (ex.: 0 ou -1) que avisa o fim da entrada e não entra nos cálculos.",
+        "tagTipo": "vocabulario"
+      }
+    ]
+  }
+}

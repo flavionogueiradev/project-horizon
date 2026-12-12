@@ -42,10 +42,10 @@ export function DomainPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-bold text-[var(--text-primary)]">
-          Painel de Domínio Real (1º Período)
+          Domínio Real
         </h1>
         <p className="text-sm text-[var(--text-secondary)]">
-          5 indicadores objetivos de preparo para provas, Beecrowd e monitoria (zero XP vazio).
+          O que você já sabe fazer de verdade e o que está esfriando. Só conta o que foi praticado.
         </p>
       </div>
 
@@ -53,10 +53,10 @@ export function DomainPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Card padding="lg">
           <div className="eyebrow text-[var(--text-muted)]">
-            1. Placar Beecrowd
+            Problemas do Beecrowd
           </div>
           <div className="mt-2 flex items-baseline justify-between">
-            <span className="text-sm text-[var(--text-secondary)]">Núcleo Essencial</span>
+            <span className="text-sm text-[var(--text-secondary)]">Essenciais resolvidos</span>
             <span className="font-mono text-lg font-bold text-[var(--text-primary)] tabular-nums">
               {metrics.beecrowd.essenciaisResolvidos} / {metrics.beecrowd.essenciaisTotal}
             </span>
@@ -71,17 +71,17 @@ export function DomainPage() {
           </div>
 
           <div className="mt-3 flex items-baseline justify-between text-xs text-[var(--text-secondary)]">
-            <span>Reforço Opcional</span>
+            <span>Reforço (opcional)</span>
             <span className="font-mono tabular-nums">
               {metrics.beecrowd.reforcoResolvidos} / {metrics.beecrowd.reforcoTotal}
             </span>
           </div>
 
           <div className="mt-3 border-t border-[var(--border-subtle)] pt-3 flex items-center justify-between text-xs">
-            <span className="text-[var(--text-secondary)]">Autonomia em C (sem Camada 3):</span>
+            <span className="text-[var(--text-secondary)]">Resolvidos sem abrir a última dica</span>
             <span className="font-mono font-semibold text-[var(--sem-green-text)] tabular-nums">
               {metrics.beecrowd.autonomiaCPct === null
-                ? '— (resolva 1 problema)'
+                ? 'resolva o primeiro'
                 : `${metrics.beecrowd.autonomiaCPct}%`}
             </span>
           </div>
@@ -89,10 +89,10 @@ export function DomainPage() {
 
         <Card padding="lg">
           <div className="eyebrow text-[var(--text-muted)]">
-            2. Termômetro "Pronto para Monitoria"
+            Quão pronto você está para ensinar
           </div>
           <div className="mt-2 flex items-baseline justify-between">
-            <span className="text-sm text-[var(--text-secondary)]">Índice composto</span>
+            <span className="text-sm text-[var(--text-secondary)]">Termômetro geral</span>
             <span className="font-mono text-lg font-bold text-[var(--sem-green-text)] tabular-nums">
               {metrics.termometroMonitoriaPct}%
             </span>
@@ -101,8 +101,9 @@ export function DomainPage() {
             <ProgressBar value={metrics.termometroMonitoriaPct} tone="green" />
           </div>
           <p className="mt-3 text-xs text-[var(--text-secondary)]">
-            Combina Domínio de Lógica (35%), Algoritmos I em C (35%), Vocabulário PT↔EN real (15%)
-            e Autoexplicações ({metrics.autoexplicacoesConcluidas}/{metrics.totalLicoesSistema}).
+            Soma seu domínio de Lógica (35%) e de Algoritmos (35%), o vocabulário (15%) e as lições
+            que você explicou com suas palavras (15%): {metrics.autoexplicacoesConcluidas} de{' '}
+            {metrics.totalLicoesSistema} até agora.
           </p>
         </Card>
       </div>
@@ -110,7 +111,7 @@ export function DomainPage() {
       {/* Indicadores 3 e 4 (com ações reais por trilha) */}
       <Card padding="lg">
         <div className="eyebrow text-[var(--text-muted)]">
-          3. Mapa de Domínio & 4. Saúde da Memória por Trilha (R médio)
+          Por matéria: o que você domina e o que está na memória
         </div>
         <div className="mt-4 space-y-3.5">
           {metrics.trilhas.map((t) => (
@@ -119,13 +120,21 @@ export function DomainPage() {
               className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 border-b border-[var(--border-subtle)] pb-3 last:border-b-0 last:pb-0"
             >
               <div className="md:min-w-[180px]">
-                <div className="text-sm font-medium text-[var(--text-primary)]">
+                <div className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)]">
                   {t.tituloCurto}
+                  {t.extra ? (
+                    <span
+                      title="Além da grade: não entra no termômetro nem nos totais"
+                      className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 py-0.5 text-2xs font-normal text-[var(--text-muted)]"
+                    >
+                      além da grade
+                    </span>
+                  ) : null}
                 </div>
                 <div className="text-xs text-[var(--text-muted)] tabular-nums">
                   {t.licoesConcluidas}/{t.totalLicoes} lições
                   {t.totalPraticas > 0 ? ` • ${t.praticasConcluidas}/${t.totalPraticas} práticas` : ''}
-                  {` • ${t.cardsAtivos} cards FSRS ativos`}
+                  {` • ${t.cardsAtivos} cards na Revisão`}
                 </div>
               </div>
 
@@ -148,16 +157,16 @@ export function DomainPage() {
                               ? 'Pedindo revisão'
                               : 'Esfriando'
                         } (${Math.round(t.memoriaMediaR * 100)}%)`
-                      : 'Sem cards ativos'
+                      : 'Sem cards ainda'
                   }
                 />
                 {t.memoriaStatus === 'esfriando' || t.memoriaStatus === 'pedindo_revisao' ? (
                   <ButtonLink to={`/revisao?trilha=${t.trilha}`} variant="secondary" size="sm">
-                    Revisar trilha
+                    Revisar
                   </ButtonLink>
                 ) : t.dominioPct === 0 ? (
                   <ButtonLink to={`/trilhas?trilha=${t.trilha}`} variant="ghost" size="sm">
-                    Iniciar
+                    Começar
                   </ButtonLink>
                 ) : null}
               </div>
@@ -169,7 +178,7 @@ export function DomainPage() {
       {/* Selos dos 4 Marcos de Sprint */}
       <Card padding="lg">
         <div className="eyebrow text-[var(--text-muted)]">
-          Selos de Marco de Sprint (Chefões ≥ 75%)
+          Selos dos Chefões (75% ou mais)
         </div>
         <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {SPRINTS.map((sp) => {
@@ -203,7 +212,7 @@ export function DomainPage() {
                   {sp.marcoSprint.titulo}
                 </div>
                 <div className="mt-1 font-mono text-2xs text-[var(--text-muted)]">
-                  {res ? `Melhor nota: ${res.melhorNotaPct}%` : 'Não realizado'}
+                  {res ? `Melhor nota: ${res.melhorNotaPct}%` : 'Ainda não feito'}
                 </div>
               </Link>
             );
@@ -216,13 +225,14 @@ export function DomainPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="eyebrow text-[var(--text-muted)]">
-              5. Cofre de Armadilhas Superadas
+              Cofre de Armadilhas
             </div>
             <div className="mt-0.5 text-sm font-semibold text-[var(--text-primary)] tabular-nums">
               {metrics.armadilhasSuperadas} superadas • {metrics.armadilhasEmTreino} em treino
             </div>
             <p className="mt-1 text-xs text-[var(--text-muted)]">
-              Apenas revisões marcadas como &quot;Bom&quot; ou &quot;Fácil&quot; em dias distintos contam para superar (marcar &quot;Errei&quot; zera a sequência).
+              São os seus erros. Cada um é superado com 2 acertos em dias diferentes; um
+              &quot;Errei&quot; zera a conta.
             </p>
           </div>
 
@@ -234,7 +244,7 @@ export function DomainPage() {
                 size="sm"
                 leftIcon={<RotateCw className="h-3.5 w-3.5 text-[var(--sem-amber-text)]" />}
               >
-                Treinar armadilhas no FSRS
+                Treinar armadilhas na Revisão
               </ButtonLink>
             ) : null}
 
@@ -266,9 +276,8 @@ export function DomainPage() {
         <div className="mt-4 space-y-2">
           {filteredTraps.length === 0 ? (
             <p className="text-xs text-[var(--text-muted)] py-3">
-              Nenhuma armadilha registrada ainda neste filtro. Ao errar um desafio ou salvar um
-              aprendizado do Beecrowd, ele entra aqui e vira "Superada" após 2 acertos em dias
-              distintos no FSRS.
+              Nada por aqui ainda. Quando você erra um desafio ou guarda uma armadilha do Beecrowd,
+              ela aparece aqui e volta na Revisão até você superar.
             </p>
           ) : (
             filteredTraps.map((trap) => (
@@ -291,7 +300,7 @@ export function DomainPage() {
                 </div>
 
                 <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
-                  {Math.min(2, trap.acertosConsecutivosFSRS)}/2 FSRS
+                  {Math.min(2, trap.acertosConsecutivosFSRS)}/2 acertos
                 </span>
               </div>
             ))

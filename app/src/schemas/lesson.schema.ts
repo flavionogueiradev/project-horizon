@@ -7,6 +7,7 @@ export const TrailIdSchema = z.enum([
   'web-1',
   'projetos-comunicacao',
   'portugues',
+  'arsenal',
 ]);
 export type TrailId = z.infer<typeof TrailIdSchema>;
 
@@ -15,7 +16,7 @@ export type SemanticColor = z.infer<typeof SemanticColorSchema>;
 
 export const TrailSchema = z.object({
   id: TrailIdSchema,
-  ordem: z.number().int().min(0).max(5),
+  ordem: z.number().int().min(0).max(9),
   titulo: z.string().min(1),
   tituloCurto: z.string().min(1),
   disciplinaOficial: z.string().min(1),
@@ -23,8 +24,16 @@ export const TrailSchema = z.object({
   corSemantica: SemanticColorSchema,
   totalLicoes: z.number().int().positive(),
   licoesIds: z.array(z.string().min(1)).min(1),
+  /** Trilha extra (além da grade): fica fora dos 4 Sprints e dos Chefões. */
+  extra: z.boolean().optional(),
 });
 export type Trail = z.infer<typeof TrailSchema>;
+
+/** Sprint 1..4 das trilhas da grade; null nas trilhas extras (ex.: Arsenal). */
+export const LessonSprintSchema = z
+  .union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)])
+  .nullable();
+export type LessonSprint = z.infer<typeof LessonSprintSchema>;
 
 export const MarcoSprintSchema = z.object({
   titulo: z.string().min(1),
@@ -45,12 +54,14 @@ export type SprintPlan = z.infer<typeof SprintPlanSchema>;
 export const LessonCatalogMetaSchema = z.object({
   id: z.string().min(1),
   trilha: TrailIdSchema,
-  sprint: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+  sprint: LessonSprintSchema,
   titulo: z.string().min(1),
   tempoEstimadoMin: z.number().int().min(10).max(45),
   objetivoPratico: z.string().min(15).max(180),
   ganchoCuriosidade: z.string().min(15).max(220),
   tags: z.array(z.string().min(1)).min(1),
+  /** Lições da grade que convém fazer antes (usado nas trilhas extras, que não seguem os Sprints). */
+  depoisDe: z.array(z.string().min(1)).min(1).optional(),
 });
 export type LessonCatalogMeta = z.infer<typeof LessonCatalogMetaSchema>;
 
@@ -160,16 +171,31 @@ export const SimulatorMotorSchema = z.enum([
 ]);
 export type SimulatorMotor = z.infer<typeof SimulatorMotorSchema>;
 
+/**
+ * Explicação em 3 níveis (concreto → técnico → avançado).
+ * crianca: linguagem de 5 anos; prova: como o professor cobra, com os termos técnicos;
+ * pro: o detalhe que poucos sabem (otimização, armadilha sutil, bastidor).
+ */
+export const NiveisExplicacaoSchema = z.object({
+  crianca: z.string().min(40).max(460),
+  prova: z.string().min(40).max(560),
+  pro: z.string().min(40).max(560),
+});
+export type NiveisExplicacao = z.infer<typeof NiveisExplicacaoSchema>;
+
 export const MicroLessonSchema = z
   .object({
     id: z.string().min(1),
     trilha: TrailIdSchema,
-    sprint: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+    sprint: LessonSprintSchema,
     titulo: z.string().min(1),
     tempoEstimadoMin: z.number().int().min(10).max(45),
     objetivoPratico: z.string().min(15).max(180),
     ganchoCuriosidade: z.string().min(15).max(220),
     termosChave: z.array(BilingualTermSchema).min(1),
+    niveis: NiveisExplicacaoSchema.optional(),
+    /** Roteiro curto para explicar o tema numa apresentação/arguição com os termos técnicos usados no Brasil. */
+    falaApresentacao: z.string().min(60).max(640).optional(),
     analogia: z.object({
       titulo: z.string().min(1),
       texto: z.string().min(1),

@@ -83,7 +83,7 @@
                 "variavelAlvo": "minutos",
                 "pergunta": "Antes de avançar: qual valor inteiro é guardado em minutos (556 / 60)?",
                 "valorEsperado": "9",
-                "dicaErro": "Pense quantas vezes 60 cabe inteiro dentro de 556 (9 × 60 = 540)."
+                "dicaErro": "Quantas vezes o 60 cabe inteiro dentro de 556? O que sobra fica de fora: int não guarda vírgula."
               }
             },
             {
@@ -449,7 +449,7 @@
                 "variavelAlvo": "total",
                 "pergunta": "Qual o valor numérico de total (3 * 15.5)?",
                 "valorEsperado": "46.5",
-                "dicaErro": "3 vezes 15.5 = 46.5."
+                "dicaErro": "Faça em pedaços: 3 × 15 e depois 3 × 0.5. Some os dois."
               }
             },
             {
@@ -602,7 +602,7 @@
                 "variavelAlvo": "dur",
                 "pergunta": "Qual valor de duração (dur) é calculado na linha 3?",
                 "valorEsperado": "10",
-                "dicaErro": "(24 - 16) = 8; 8 + 2 = 10."
+                "dicaErro": "Comece pelos parênteses: quantas horas faltam das 16 até a meia-noite? Depois some as 2 da madrugada."
               }
             },
             {
@@ -939,7 +939,7 @@
                 "variavelAlvo": "soma",
                 "pergunta": "Qual o valor final de soma após incluir i = 1?",
                 "valorEsperado": "-3",
-                "dicaErro": "-4 + 1 = -3."
+                "dicaErro": "A soma estava em -4 e agora entra +1. Na régua dos números, ande uma casa para a direita."
               }
             },
             {
@@ -1159,7 +1159,7 @@
                 "variavelAlvo": "pos",
                 "pergunta": "Qual índice base-zero fica guardado em pos ao achar o 4 na 2ª casa do vetor?",
                 "valorEsperado": "1",
-                "dicaErro": "Em C, a 1ª casa é 0 e a 2ª casa é 1."
+                "dicaErro": "Em C a primeira casa do vetor tem o número 0. Então que número tem a segunda?"
               }
             },
             {
@@ -1474,7 +1474,7 @@
                 "variavelAlvo": "n",
                 "pergunta": "Quanto vale n quando o while encontra o \\0?",
                 "valorEsperado": "3",
-                "dicaErro": "Foram contadas 3 letras: o, i e !. O \\0 não entra na contagem."
+                "dicaErro": "n anda uma casa para cada letra antes do \\0. Conte nos dedos: o, i e !."
               }
             },
             {
@@ -1492,8 +1492,8 @@
         },
         {
           "id": "m-a210-strcmp",
-          "titulo": "Missão 2 — strcmp devolve 0 quando os textos são iguais",
-          "enunciado": "Veja o que strcmp devolve e por que o if testa == 0.",
+          "titulo": "Missão 2 — Comparar textos com strcmp",
+          "enunciado": "Descubra que número strcmp devolve quando os textos são iguais.",
           "codigo": "char a[] = \"sim\";\nchar b[] = \"sim\";\nint r = strcmp(a, b);\nif (r == 0) printf(\"iguais\\n\");\nelse printf(\"diferentes\\n\");",
           "passos": [
             {
@@ -1535,7 +1535,7 @@
                 "variavelAlvo": "r",
                 "pergunta": "Qual valor strcmp(a, b) devolve para textos iguais?",
                 "valorEsperado": "0",
-                "dicaErro": "strcmp devolve 0 quando não há diferença (e não 1, como muita gente chuta)."
+                "dicaErro": "strcmp não responde \"são iguais?\": ela mede a diferença entre os textos. Se não há diferença nenhuma, que número é esse?"
               }
             },
             {

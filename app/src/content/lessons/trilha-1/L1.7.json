@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Provar se uma conclusão segue das premissas via tabela (P1 ∧ P2) → C e desarmar falácias comuns.",
   "ganchoCuriosidade": "Saber diferenciar argumento válido de conclusão apenas plausível é o ápice da disciplina de Lógica.",
+  "niveis": {
+    "crianca": "Um argumento é uma receita de conclusão. \"Se chove, a rua molha. Choveu. Logo, a rua está molhada\" — receita perfeita. Mas \"Se chove, a rua molha. A rua está molhada. Logo, choveu\" — furada! Alguém pode ter lavado a rua. Conclusão que parece certa não é o mesmo que conclusão garantida.",
+    "prova": "Um argumento é válido quando é impossível ter todas as premissas V e a conclusão F; teste: (P1 ∧ P2 ∧ …) → C deve ser tautologia. Formas válidas: Modus Ponens (p → q, p ⊢ q) e Modus Tollens (p → q, ¬q ⊢ ¬p). Falácias formais: afirmação do consequente (p → q, q ⊢ p) e negação do antecedente (p → q, ¬p ⊢ ¬q). Validade depende da forma, não da verdade das frases.",
+    "pro": "Detalhe que confunde até veterano: um argumento pode ser válido com conclusão falsa (se alguma premissa for falsa) e inválido com conclusão verdadeira. Válido + premissas verdadeiras = argumento sólido (sound). Na depuração isso é diário: \"se o bug está na função X, o teste falha; o teste falhou; logo, o bug está em X\" é afirmação do consequente — o bug pode estar em outro lugar."
+  },
+  "falaApresentacao": "Um argumento é válido quando a conjunção das premissas implica a conclusão, ou seja, quando essa implicação é uma tautologia. O Modus Ponens e o Modus Tollens são formas válidas de inferência, enquanto a afirmação do consequente e a negação do antecedente são falácias formais. A validade depende da estrutura do argumento, e não do conteúdo das frases.",
   "termosChave": [
     {
       "pt": "Argumento Válido",

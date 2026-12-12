@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 25,
   "objetivoPratico": "Criar funções com tipo de retorno e parâmetros, usar return corretamente e declarar protótipos antes do main.",
   "ganchoCuriosidade": "printf dentro da função só mostra na tela; quem chamou não recebe nada. Quem entrega o valor de volta é o return.",
+  "niveis": {
+    "crianca": "Uma função é uma máquina de suco: você coloca frutas (os parâmetros), ela trabalha lá dentro e devolve um copo de suco (o return). Você usa a mesma máquina quantas vezes quiser, com frutas diferentes, sem reescrever como ela funciona.",
+    "prova": "Função é um bloco de código nomeado e reutilizável: tipoRetorno nome(parâmetros) { … return valor; }. void indica que não retorna valor. Parâmetros são as variáveis da definição; argumentos são os valores passados na chamada. Em C a passagem é por valor (a função recebe uma cópia). Se a função for definida depois do main, declare o protótipo antes: int soma(int a, int b);. Variáveis criadas dentro da função são locais.",
+    "pro": "Modularizar é o que separa código de aluno de código profissional: cada função faz uma coisa só e tem nome que diz o quê (ehPrimo, mediaDe). Com uma ehPrimo(n) bem testada, você reaproveita em dez exercícios do Beecrowd. E lembre: printf não é return. Imprimir mostra na tela; retornar entrega o valor para quem chamou — confundir os dois é o erro nº 1 de funções."
+  },
+  "falaApresentacao": "Uma função é um bloco de código nomeado que recebe parâmetros, executa uma tarefa e pode devolver um valor de retorno. Em C, os argumentos são passados por valor, ou seja, a função trabalha com uma cópia. Quando a função é definida depois da main, declaro o protótipo antes, para o compilador conhecer a assinatura dela. Isso modulariza o código e permite reutilização.",
   "termosChave": [
     {
       "pt": "Função",

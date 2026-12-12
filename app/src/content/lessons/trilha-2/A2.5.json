@@ -6,6 +6,12 @@
   "tempoEstimadoMin": 20,
   "objetivoPratico": "Usar switch/case com break para menus discretos e else if ordenado para faixas contínuas.",
   "ganchoCuriosidade": "Esquecer um único break no switch faz o C executar todos os casos de baixo em cascata (fall-through).",
+  "niveis": {
+    "crianca": "O switch é um elevador: você aperta o botão do andar exato (1, 2, 3…) e ele vai direto. Mas se você esquecer de dizer \"pare\" (break), ele continua descendo e abre a porta em todos os andares de baixo! Para coisas como \"de 0 a 10\" (faixas), o switch não serve: use if / else if.",
+    "prova": "switch (expressão) compara com cada case constante: e só aceita valores inteiros ou char (não aceita double nem faixas como x > 10). Cada case deve terminar com break; sem ele ocorre fall-through (execução em cascata dos cases seguintes). default: trata qualquer valor não listado. Para faixas contínuas, use if / else if em ordem. No printf, para imprimir o símbolo % escreva %%.",
+    "pro": "O fall-through às vezes é proposital: vários case seguidos sem break compartilham o mesmo código (case 'a': case 'e': case 'i': … para vogais). E por que o switch existe se o if faz tudo? Com casos densos, o compilador pode montar uma tabela de saltos (jump table) e pular direto para o case certo em tempo constante, em vez de testar um por um."
+  },
+  "falaApresentacao": "A estrutura de seleção múltipla switch compara uma expressão inteira ou de caractere com valores constantes em cada case. Cada case precisa terminar com break, senão ocorre o fall-through, em que a execução continua nos casos seguintes. O default trata os valores não previstos. Para intervalos de valores uso if e else if, porque o switch não trabalha com faixas.",
   "termosChave": [
     {
       "pt": "Efeito Cascata (Fall-Through)",

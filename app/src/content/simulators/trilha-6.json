@@ -1,0 +1,1509 @@
+{
+  "configs": [
+    {
+      "id": "c-dry-run-AR6.1",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-ar61-festa",
+          "titulo": "Missão 1 — Quatro papéis no mesmo laço",
+          "enunciado": "Leia números até o 0 (sentinela) e acompanhe contador, acumulador, mais-alto e bandeira.",
+          "codigo": "int x, cont = 0, soma = 0, maior = 0, achouNeg = 0;\nscanf(\"%d\", &x);\nwhile (x != 0) {\n    cont++;\n    soma += x;\n    if (cont == 1 || x > maior) maior = x;\n    if (x < 0) achouNeg = 1;\n    scanf(\"%d\", &x);\n}\nprintf(\"%d %d %d %d\\n\", cont, soma, maior, achouNeg);",
+          "stdinExemplo": "4 -2 7 0",
+          "passos": [
+            {
+              "linha": 2,
+              "explicacao": "Leitura antecipada: x = 4 é lido ANTES do while testar a sentinela.",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "4",
+                  "alterada": true
+                },
+                "cont": {
+                  "tipo": "int",
+                  "valor": "0"
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "0"
+                },
+                "maior": {
+                  "tipo": "int",
+                  "valor": "0"
+                },
+                "achouNeg": {
+                  "tipo": "int",
+                  "valor": "0"
+                }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "1ª volta: cont vira 1, soma vira 4 e, como é o primeiro valor (cont == 1), maior recebe 4.",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "4"
+                },
+                "cont": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "4",
+                  "alterada": true
+                },
+                "maior": {
+                  "tipo": "int",
+                  "valor": "4",
+                  "alterada": true
+                },
+                "achouNeg": {
+                  "tipo": "int",
+                  "valor": "0"
+                }
+              }
+            },
+            {
+              "linha": 7,
+              "explicacaoPreCheckpoint": "2ª volta com x = -2: o acumulador soma o valor lido. Quanto vale soma agora?",
+              "explicacao": "soma = 4 + (-2) = 2. E como -2 < 0, a bandeira achouNeg vira 1 (e nunca mais volta a 0).",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "-2",
+                  "alterada": true
+                },
+                "cont": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                },
+                "maior": {
+                  "tipo": "int",
+                  "valor": "4"
+                },
+                "achouNeg": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "soma",
+                "pergunta": "Depois de somar o -2, quanto vale soma?",
+                "valorEsperado": "2",
+                "dicaErro": "O acumulador soma o VALOR: 4 + (-2)."
+              }
+            },
+            {
+              "linha": 6,
+              "explicacaoPreCheckpoint": "3ª volta com x = 7: 7 > maior (4)? Qual o novo valor de maior?",
+              "explicacao": "Como 7 > 4, o mais-alto é atualizado para 7.",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "7",
+                  "alterada": true
+                },
+                "cont": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "9",
+                  "alterada": true
+                },
+                "maior": {
+                  "tipo": "int",
+                  "valor": "7",
+                  "alterada": true
+                },
+                "achouNeg": {
+                  "tipo": "int",
+                  "valor": "1"
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "maior",
+                "pergunta": "Depois de ler o 7, quanto vale maior?",
+                "valorEsperado": "7",
+                "dicaErro": "O mais-alto troca quando aparece alguém maior que ele."
+              }
+            },
+            {
+              "linha": 10,
+              "explicacao": "Lido o 0, o while para: a sentinela NÃO entrou em cont nem em soma.",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                },
+                "cont": {
+                  "tipo": "int",
+                  "valor": "3"
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "9"
+                },
+                "maior": {
+                  "tipo": "int",
+                  "valor": "7"
+                },
+                "achouNeg": {
+                  "tipo": "int",
+                  "valor": "1"
+                }
+              },
+              "stdoutAdicional": "3 9 7 1\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-AR6.2",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-ar62-pares",
+          "titulo": "Missão 1 — Contando as voltas de laços aninhados",
+          "enunciado": "Conte quantas vezes ops++ roda com n = 4 e compare com a fórmula n(n−1)/2.",
+          "codigo": "int n = 4, ops = 0;\nfor (int i = 0; i < n; i++) {\n    for (int j = i + 1; j < n; j++) {\n        ops++;\n    }\n}\nprintf(\"%d\\n\", ops);",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "n = 4 e o contador de operações começa em 0.",
+              "variaveis": {
+                "n": {
+                  "tipo": "int",
+                  "valor": "4",
+                  "alterada": true
+                },
+                "ops": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "i = 0: j vai de 1 a 3 → 3 operações.",
+              "variaveis": {
+                "n": {
+                  "tipo": "int",
+                  "valor": "4"
+                },
+                "i": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                },
+                "ops": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacaoPreCheckpoint": "i = 1: j vai de 2 a 3. Quanto vale ops ao terminar essa volta?",
+              "explicacao": "Mais 2 operações: ops = 5.",
+              "variaveis": {
+                "n": {
+                  "tipo": "int",
+                  "valor": "4"
+                },
+                "i": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "ops": {
+                  "tipo": "int",
+                  "valor": "5",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "ops",
+                "pergunta": "Quanto vale ops depois da volta com i = 1?",
+                "valorEsperado": "5",
+                "dicaErro": "Com i = 1, j assume 2 e 3: duas voltas a mais que as 3 anteriores."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "i = 2: só j = 3 → ops = 6. Com i = 3 o laço de dentro nem roda.",
+              "variaveis": {
+                "n": {
+                  "tipo": "int",
+                  "valor": "4"
+                },
+                "i": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                },
+                "ops": {
+                  "tipo": "int",
+                  "valor": "6",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 7,
+              "explicacao": "6 = 4·3/2. Para n = 10^5 seriam 5·10^9 operações: metade de n², ainda O(n²) — estoura o tempo.",
+              "variaveis": {
+                "n": {
+                  "tipo": "int",
+                  "valor": "4"
+                },
+                "ops": {
+                  "tipo": "int",
+                  "valor": "6"
+                }
+              },
+              "stdoutAdicional": "6\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-AR6.3",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-ar63-volta",
+          "titulo": "Missão 1 — O int que deu a volta",
+          "enunciado": "Compare a mesma multiplicação feita em int e em long long.",
+          "codigo": "int a = 50000, b = 50000;\nint errado = a * b;\nlong long certo = (long long) a * b;\nprintf(\"%d\\n%lld\\n\", errado, certo);",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "Dois int de 50 mil: cada um cabe tranquilo.",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "50000",
+                  "alterada": true
+                },
+                "b": {
+                  "tipo": "int",
+                  "valor": "50000",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "50.000 × 50.000 = 2.500.000.000, mais que 2.147.483.647. Na prática dá a volta: 2.500.000.000 − 4.294.967.296 = −1.794.967.296 (é comportamento indefinido: o padrão não garante esse valor).",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "50000"
+                },
+                "b": {
+                  "tipo": "int",
+                  "valor": "50000"
+                },
+                "errado": {
+                  "tipo": "int",
+                  "valor": "-1794967296",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacaoPreCheckpoint": "Agora a converte para long long ANTES de multiplicar. Quanto vale certo?",
+              "explicacao": "A conta foi feita em 64 bits: 2500000000 cabe com folga.",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "50000"
+                },
+                "b": {
+                  "tipo": "int",
+                  "valor": "50000"
+                },
+                "errado": {
+                  "tipo": "int",
+                  "valor": "-1794967296"
+                },
+                "certo": {
+                  "tipo": "long long",
+                  "valor": "2500000000",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "certo",
+                "pergunta": "Quanto vale certo? (digite sem pontos)",
+                "valorEsperado": "2500000000",
+                "dicaErro": "Faça 5 × 5 e junte no final os zeros dos dois números: são 4 de cada um."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "O printf mostra os dois: o int estourado e o long long correto (com %lld).",
+              "variaveis": {
+                "errado": {
+                  "tipo": "int",
+                  "valor": "-1794967296"
+                },
+                "certo": {
+                  "tipo": "long long",
+                  "valor": "2500000000"
+                }
+              },
+              "stdoutAdicional": "-1794967296\n2500000000\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-AR6.4",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-ar64-notas",
+          "titulo": "Missão 1 — Bolinhas nas caixinhas",
+          "enunciado": "Acompanhe freq[3] e freq[7] enquanto as notas são contadas.",
+          "codigo": "int notas[6] = {7, 3, 7, 10, 3, 7};\nint freq[11] = {0};\nfor (int i = 0; i < 6; i++) {\n    freq[notas[i]]++;\n}\nprintf(\"%d %d %d\\n\", freq[7], freq[3], freq[5]);",
+          "passos": [
+            {
+              "linha": 2,
+              "explicacao": "Todas as 11 caixinhas (0 a 10) começam zeradas.",
+              "variaveis": {
+                "notas": {
+                  "tipo": "int[]",
+                  "valor": "[7, 3, 7, 10, 3, 7]",
+                  "alterada": true
+                },
+                "freq[3]": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                },
+                "freq[7]": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "i = 0: nota 7 → freq[7]++. i = 1: nota 3 → freq[3]++.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "freq[3]": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "freq[7]": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacaoPreCheckpoint": "i = 2: a nota é 7 de novo. Quanto passa a valer freq[7]?",
+              "explicacao": "A caixinha 7 ganha mais uma bolinha: freq[7] = 2.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                },
+                "freq[3]": {
+                  "tipo": "int",
+                  "valor": "1"
+                },
+                "freq[7]": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "freq[7]",
+                "pergunta": "Depois de i = 2, quanto vale freq[7]?",
+                "valorEsperado": "2",
+                "dicaErro": "O 7 já apareceu em i = 0; agora aparece de novo."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "i = 3: 10 → freq[10] = 1. i = 4: 3 → freq[3] = 2. i = 5: 7 → freq[7] = 3.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "5",
+                  "alterada": true
+                },
+                "freq[3]": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                },
+                "freq[7]": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "O 5 nunca apareceu: freq[5] continua 0. Nenhuma busca foi necessária.",
+              "variaveis": {
+                "freq[3]": {
+                  "tipo": "int",
+                  "valor": "2"
+                },
+                "freq[5]": {
+                  "tipo": "int",
+                  "valor": "0"
+                },
+                "freq[7]": {
+                  "tipo": "int",
+                  "valor": "3"
+                }
+              },
+              "stdoutAdicional": "3 2 0\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-AR6.5",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-ar65-placas",
+          "titulo": "Missão 1 — Montando as placas e respondendo uma consulta",
+          "enunciado": "Construa pref para v = {3, 1, 4, 1, 5} e responda a soma de v[1..3].",
+          "codigo": "int v[5] = {3, 1, 4, 1, 5};\nint pref[6];\npref[0] = 0;\nfor (int i = 1; i <= 5; i++) {\n    pref[i] = pref[i - 1] + v[i - 1];\n}\nint l = 1, r = 3;\nint resp = pref[r + 1] - pref[l];\nprintf(\"%d\\n\", resp);",
+          "passos": [
+            {
+              "linha": 3,
+              "explicacao": "pref[0] = 0: a soma de \"nenhum elemento\".",
+              "variaveis": {
+                "v": {
+                  "tipo": "int[]",
+                  "valor": "[3, 1, 4, 1, 5]",
+                  "alterada": true
+                },
+                "pref": {
+                  "tipo": "int[]",
+                  "valor": "[0, ?, ?, ?, ?, ?]",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "i = 1, 2, 3: pref[1] = 3, pref[2] = 3 + 1 = 4, pref[3] = 4 + 4 = 8.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                },
+                "pref": {
+                  "tipo": "int[]",
+                  "valor": "[0, 3, 4, 8, ?, ?]",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "i = 4, 5: pref[4] = 8 + 1 = 9, pref[5] = 9 + 5 = 14.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "5",
+                  "alterada": true
+                },
+                "pref": {
+                  "tipo": "int[]",
+                  "valor": "[0, 3, 4, 8, 9, 14]",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 8,
+              "explicacaoPreCheckpoint": "Consulta l = 1, r = 3: resp = pref[4] − pref[1]. Quanto dá?",
+              "explicacao": "pref[4] − pref[1] = 9 − 3 = 6, igual a 1 + 4 + 1.",
+              "variaveis": {
+                "l": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "r": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                },
+                "resp": {
+                  "tipo": "int",
+                  "valor": "6",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "resp",
+                "pergunta": "Quanto vale resp?",
+                "valorEsperado": "6",
+                "dicaErro": "pref[4] = 9 e pref[1] = 3."
+              }
+            },
+            {
+              "linha": 9,
+              "explicacao": "Uma subtração respondeu a consulta: O(1).",
+              "variaveis": {
+                "resp": {
+                  "tipo": "int",
+                  "valor": "6"
+                }
+              },
+              "stdoutAdicional": "6\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-AR6.6",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-ar66-par",
+          "titulo": "Missão 1 — Par com soma 12",
+          "enunciado": "No vetor ordenado, mova i e j até achar dois números que somam 12.",
+          "codigo": "int v[6] = {1, 2, 4, 6, 8, 9};\nint i = 0, j = 5, alvo = 12;\nwhile (i < j) {\n    int s = v[i] + v[j];\n    if (s == alvo) break;\n    if (s < alvo) i++;\n    else j--;\n}\nprintf(\"%d %d\\n\", v[i], v[j]);",
+          "passos": [
+            {
+              "linha": 2,
+              "explicacao": "i na ponta esquerda (1) e j na direita (9).",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                },
+                "j": {
+                  "tipo": "int",
+                  "valor": "5",
+                  "alterada": true
+                },
+                "alvo": {
+                  "tipo": "int",
+                  "valor": "12",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "s = 1 + 9 = 10 < 12: o 1 é pequeno demais até com o maior parceiro. i++.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "j": {
+                  "tipo": "int",
+                  "valor": "5"
+                },
+                "s": {
+                  "tipo": "int",
+                  "valor": "10",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "s = 2 + 9 = 11 < 12: i++ de novo.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                },
+                "j": {
+                  "tipo": "int",
+                  "valor": "5"
+                },
+                "s": {
+                  "tipo": "int",
+                  "valor": "11",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 7,
+              "explicacaoPreCheckpoint": "s = 4 + 9 = 13 > 12. Quem anda, e para onde vai j?",
+              "explicacao": "O 9 é grande demais até com o menor parceiro restante: j−−, j = 4.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "2"
+                },
+                "j": {
+                  "tipo": "int",
+                  "valor": "4",
+                  "alterada": true
+                },
+                "s": {
+                  "tipo": "int",
+                  "valor": "13",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "j",
+                "pergunta": "Depois de s = 13, quanto vale j?",
+                "valorEsperado": "4",
+                "dicaErro": "Soma grande demais: o ponteiro da direita dá um passo para dentro."
+              }
+            },
+            {
+              "linha": 9,
+              "explicacao": "s = 4 + 8 = 12: achou! Foram 4 passos em vez de testar os 15 pares.",
+              "variaveis": {
+                "i": {
+                  "tipo": "int",
+                  "valor": "2"
+                },
+                "j": {
+                  "tipo": "int",
+                  "valor": "4"
+                },
+                "s": {
+                  "tipo": "int",
+                  "valor": "12",
+                  "alterada": true
+                }
+              },
+              "stdoutAdicional": "4 8\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-AR6.7",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-ar67-cmp",
+          "titulo": "Missão 1 — O que o comparador devolve",
+          "enunciado": "O qsort chama cmp para pares de elementos. Calcule o retorno em cada caso.",
+          "codigo": "int cmp(const void *a, const void *b) {\n    int x = *(const int *)a, y = *(const int *)b;\n    return (x > y) - (x < y);\n}\nint p = 7, q = 3, s = 5;\nint r1 = cmp(&p, &q);\nint r2 = cmp(&q, &p);\nint r3 = cmp(&s, &s);",
+          "passos": [
+            {
+              "linha": 5,
+              "explicacao": "Três valores de teste.",
+              "variaveis": {
+                "p": {
+                  "tipo": "int",
+                  "valor": "7",
+                  "alterada": true
+                },
+                "q": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                },
+                "s": {
+                  "tipo": "int",
+                  "valor": "5",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "x = 7, y = 3: (7 > 3) − (7 < 3) = 1 − 0 = 1. Positivo: 7 vem DEPOIS de 3.",
+              "variaveis": {
+                "r1": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 7,
+              "explicacaoPreCheckpoint": "Agora x = 3 e y = 7. Quanto vale (3 > 7) − (3 < 7)?",
+              "explicacao": "0 − 1 = −1. Negativo: 3 vem ANTES de 7.",
+              "variaveis": {
+                "r1": {
+                  "tipo": "int",
+                  "valor": "1"
+                },
+                "r2": {
+                  "tipo": "int",
+                  "valor": "-1",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "r2",
+                "pergunta": "Quanto vale r2?",
+                "valorEsperado": "-1",
+                "dicaErro": "(3 > 7) é 0 e (3 < 7) é 1."
+              }
+            },
+            {
+              "linha": 8,
+              "explicacao": "x = y = 5: 0 − 0 = 0. Empate.",
+              "variaveis": {
+                "r1": {
+                  "tipo": "int",
+                  "valor": "1"
+                },
+                "r2": {
+                  "tipo": "int",
+                  "valor": "-1"
+                },
+                "r3": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-AR6.8",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-ar68-16",
+          "titulo": "Missão 1 — Procurando o 16",
+          "enunciado": "Acompanhe lo, hi e m até achar o 16 no vetor ordenado.",
+          "codigo": "int v[8] = {2, 5, 8, 12, 16, 23, 38, 56};\nint lo = 0, hi = 7, x = 16, pos = -1;\nwhile (lo <= hi) {\n    int m = lo + (hi - lo) / 2;\n    if (v[m] == x) { pos = m; break; }\n    if (v[m] < x) lo = m + 1;\n    else hi = m - 1;\n}\nprintf(\"%d\\n\", pos);",
+          "passos": [
+            {
+              "linha": 2,
+              "explicacao": "A resposta, se existir, está em [0, 7].",
+              "variaveis": {
+                "lo": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                },
+                "hi": {
+                  "tipo": "int",
+                  "valor": "7",
+                  "alterada": true
+                },
+                "x": {
+                  "tipo": "int",
+                  "valor": "16",
+                  "alterada": true
+                },
+                "pos": {
+                  "tipo": "int",
+                  "valor": "-1",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "m = 0 + 7/2 = 3. v[3] = 12 < 16: a metade esquerda sai. lo = 4.",
+              "variaveis": {
+                "lo": {
+                  "tipo": "int",
+                  "valor": "4",
+                  "alterada": true
+                },
+                "hi": {
+                  "tipo": "int",
+                  "valor": "7"
+                },
+                "m": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 7,
+              "explicacaoPreCheckpoint": "m = 4 + 3/2 = 5. v[5] = 23 > 16. Para onde vai hi?",
+              "explicacao": "hi = m − 1 = 4. Agora o intervalo é só [4, 4].",
+              "variaveis": {
+                "lo": {
+                  "tipo": "int",
+                  "valor": "4"
+                },
+                "hi": {
+                  "tipo": "int",
+                  "valor": "4",
+                  "alterada": true
+                },
+                "m": {
+                  "tipo": "int",
+                  "valor": "5",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "hi",
+                "pergunta": "Depois de comparar com v[5] = 23, quanto vale hi?",
+                "valorEsperado": "4",
+                "dicaErro": "Valor do meio grande demais: hi = m − 1."
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "m = 4: v[4] = 16 == x. Achou em 3 comparações.",
+              "variaveis": {
+                "lo": {
+                  "tipo": "int",
+                  "valor": "4"
+                },
+                "hi": {
+                  "tipo": "int",
+                  "valor": "4"
+                },
+                "m": {
+                  "tipo": "int",
+                  "valor": "4",
+                  "alterada": true
+                },
+                "pos": {
+                  "tipo": "int",
+                  "valor": "4",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 9,
+              "explicacao": "Imprime a posição base 0.",
+              "variaveis": {
+                "pos": {
+                  "tipo": "int",
+                  "valor": "4"
+                }
+              },
+              "stdoutAdicional": "4\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-AR6.9",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-ar69-euclides",
+          "titulo": "Missão 1 — Euclides passo a passo",
+          "enunciado": "Calcule o MDC de 252 e 105 trocando o par por (b, a % b).",
+          "codigo": "int a = 252, b = 105;\nwhile (b != 0) {\n    int r = a % b;\n    a = b;\n    b = r;\n}\nprintf(\"%d\\n\", a);",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "Par inicial (252, 105).",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "252",
+                  "alterada": true
+                },
+                "b": {
+                  "tipo": "int",
+                  "valor": "105",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "252 % 105 = 42: o par vira (105, 42).",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "105",
+                  "alterada": true
+                },
+                "b": {
+                  "tipo": "int",
+                  "valor": "42",
+                  "alterada": true
+                },
+                "r": {
+                  "tipo": "int",
+                  "valor": "42",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacaoPreCheckpoint": "105 % 42 = ? O par vira (42, resto). Quanto vale b?",
+              "explicacao": "105 = 2 · 42 + 21: o par vira (42, 21).",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "42",
+                  "alterada": true
+                },
+                "b": {
+                  "tipo": "int",
+                  "valor": "21",
+                  "alterada": true
+                },
+                "r": {
+                  "tipo": "int",
+                  "valor": "21",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "b",
+                "pergunta": "Depois da 2ª volta, quanto vale b?",
+                "valorEsperado": "21",
+                "dicaErro": "O resto é o que sobra: tire 42 de 105 quantas vezes der, sem passar. Quanto sobrou?"
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "42 % 21 = 0: o par vira (21, 0) e o laço para.",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "21",
+                  "alterada": true
+                },
+                "b": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                },
+                "r": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 7,
+              "explicacao": "mdc(252, 105) = 21 em só 3 divisões.",
+              "variaveis": {
+                "a": {
+                  "tipo": "int",
+                  "valor": "21"
+                }
+              },
+              "stdoutAdicional": "21\n"
+            }
+          ]
+        },
+        {
+          "id": "m-ar69-potencia",
+          "titulo": "Missão 2 — 3^13 com potência rápida",
+          "enunciado": "Acompanhe res, base e e: 13 em binário é 1101.",
+          "codigo": "long long base = 3, e = 13, res = 1;\nwhile (e > 0) {\n    if (e % 2 == 1) res = res * base;\n    base = base * base;\n    e = e / 2;\n}\nprintf(\"%lld\\n\", res);",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "res começa em 1 (elemento neutro da multiplicação).",
+              "variaveis": {
+                "base": {
+                  "tipo": "long long",
+                  "valor": "3",
+                  "alterada": true
+                },
+                "e": {
+                  "tipo": "long long",
+                  "valor": "13",
+                  "alterada": true
+                },
+                "res": {
+                  "tipo": "long long",
+                  "valor": "1",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "e = 13 é ímpar: res = 1 · 3 = 3. base vira 9 e e vira 6.",
+              "variaveis": {
+                "base": {
+                  "tipo": "long long",
+                  "valor": "9",
+                  "alterada": true
+                },
+                "e": {
+                  "tipo": "long long",
+                  "valor": "6",
+                  "alterada": true
+                },
+                "res": {
+                  "tipo": "long long",
+                  "valor": "3",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "e = 6 é par: res não muda. base vira 81 e e vira 3.",
+              "variaveis": {
+                "base": {
+                  "tipo": "long long",
+                  "valor": "81",
+                  "alterada": true
+                },
+                "e": {
+                  "tipo": "long long",
+                  "valor": "3",
+                  "alterada": true
+                },
+                "res": {
+                  "tipo": "long long",
+                  "valor": "3"
+                }
+              }
+            },
+            {
+              "linha": 5,
+              "explicacaoPreCheckpoint": "e = 3 é ímpar: res = res · base = 3 · 81. Quanto vale res?",
+              "explicacao": "res = 243 (= 3^5). base vira 6561 e e vira 1.",
+              "variaveis": {
+                "base": {
+                  "tipo": "long long",
+                  "valor": "6561",
+                  "alterada": true
+                },
+                "e": {
+                  "tipo": "long long",
+                  "valor": "1",
+                  "alterada": true
+                },
+                "res": {
+                  "tipo": "long long",
+                  "valor": "243",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "res",
+                "pergunta": "Depois da 3ª volta, quanto vale res?",
+                "valorEsperado": "243",
+                "dicaErro": "Faça em pedaços: 3 × 80 e depois 3 × 1. Some os dois."
+              }
+            },
+            {
+              "linha": 5,
+              "explicacao": "e = 1 é ímpar: res = 243 · 6561 = 1594323 (= 3^13). e vira 0.",
+              "variaveis": {
+                "base": {
+                  "tipo": "long long",
+                  "valor": "43046721",
+                  "alterada": true
+                },
+                "e": {
+                  "tipo": "long long",
+                  "valor": "0",
+                  "alterada": true
+                },
+                "res": {
+                  "tipo": "long long",
+                  "valor": "1594323",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 7,
+              "explicacao": "4 voltas em vez de 13 multiplicações. Para expoente 10^18, seriam só ~60 voltas.",
+              "variaveis": {
+                "res": {
+                  "tipo": "long long",
+                  "valor": "1594323"
+                }
+              },
+              "stdoutAdicional": "1594323\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-AR6.10",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-ar610-pilha",
+          "titulo": "Missão 1 — A pilha do fatorial",
+          "enunciado": "Acompanhe a pilha de chamadas de fat(3) descendo até o caso base e voltando.",
+          "codigo": "int fat(int n) {\n    if (n == 0) return 1;\n    return n * fat(n - 1);\n}\nint r = fat(3);\nprintf(\"%d\\n\", r);",
+          "passos": [
+            {
+              "linha": 5,
+              "explicacao": "main chama fat(3).",
+              "variaveis": {
+                "pilha": {
+                  "tipo": "char[]",
+                  "valor": "main → fat(3)",
+                  "alterada": true
+                },
+                "n": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "fat(3) precisa de fat(2) e fica esperando na pilha.",
+              "variaveis": {
+                "pilha": {
+                  "tipo": "char[]",
+                  "valor": "main → fat(3) → fat(2)",
+                  "alterada": true
+                },
+                "n": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacao": "fat(2) chama fat(1), que chama fat(0).",
+              "variaveis": {
+                "pilha": {
+                  "tipo": "char[]",
+                  "valor": "main → fat(3) → fat(2) → fat(1) → fat(0)",
+                  "alterada": true
+                },
+                "n": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "Caso base: fat(0) devolve 1 sem chamar ninguém. Agora a pilha começa a voltar.",
+              "variaveis": {
+                "pilha": {
+                  "tipo": "char[]",
+                  "valor": "main → fat(3) → fat(2) → fat(1)",
+                  "alterada": true
+                },
+                "retorno": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 3,
+              "explicacaoPreCheckpoint": "Voltando: fat(1) = 1 · 1 = 1 e fat(2) = 2 · 1 = 2. Quanto fat(3) devolve?",
+              "explicacao": "fat(3) = 3 · 2 = 6.",
+              "variaveis": {
+                "pilha": {
+                  "tipo": "char[]",
+                  "valor": "main",
+                  "alterada": true
+                },
+                "retorno": {
+                  "tipo": "int",
+                  "valor": "6",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "retorno",
+                "pergunta": "Quanto fat(3) devolve para o main?",
+                "valorEsperado": "6",
+                "dicaErro": "fat(3) = 3 · fat(2) = 3 · 2."
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "r recebe 6.",
+              "variaveis": {
+                "r": {
+                  "tipo": "int",
+                  "valor": "6",
+                  "alterada": true
+                }
+              },
+              "stdoutAdicional": "6\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-AR6.11",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-ar611-popcount",
+          "titulo": "Missão 1 — Contando as lâmpadas acesas",
+          "enunciado": "Conte os bits 1 de 13 (1101 em binário) lendo o último bit e deslocando.",
+          "codigo": "int x = 13, cont = 0;\nwhile (x > 0) {\n    cont += x & 1;\n    x >>= 1;\n}\nprintf(\"%d\\n\", cont);",
+          "passos": [
+            {
+              "linha": 1,
+              "explicacao": "x = 13 = 1101 em binário.",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "13",
+                  "alterada": true
+                },
+                "cont": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "Último bit de 1101 é 1: cont = 1. Desloca: x = 110 (6).",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "6",
+                  "alterada": true
+                },
+                "cont": {
+                  "tipo": "int",
+                  "valor": "1",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacaoPreCheckpoint": "Último bit de 110 é 0, cont não muda. Depois do deslocamento, quanto vale x?",
+              "explicacao": "110 >> 1 = 11, ou seja, x = 3.",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                },
+                "cont": {
+                  "tipo": "int",
+                  "valor": "1"
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "x",
+                "pergunta": "Depois da 2ª volta, quanto vale x?",
+                "valorEsperado": "3",
+                "dicaErro": "x >> 1 divide por 2: 6 / 2."
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "11: último bit 1 → cont = 2; x = 1. Depois: último bit 1 → cont = 3; x = 0.",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "0",
+                  "alterada": true
+                },
+                "cont": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "13 tem 3 bits ligados (8 + 4 + 1).",
+              "variaveis": {
+                "cont": {
+                  "tipo": "int",
+                  "valor": "3"
+                }
+              },
+              "stdoutAdicional": "3\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-dry-run-AR6.12",
+      "motor": "c-dry-run",
+      "missoes": [
+        {
+          "id": "m-ar612-eof",
+          "titulo": "Missão 1 — Somando até a entrada acabar",
+          "enunciado": "A entrada tem 5 8 -3 e depois acaba. Acompanhe o retorno do scanf.",
+          "codigo": "int x, soma = 0, lidos = 0;\nwhile (scanf(\"%d\", &x) == 1) {\n    soma += x;\n    lidos++;\n}\nfprintf(stderr, \"debug: lidos=%d\\n\", lidos);\nprintf(\"%d\\n\", soma);",
+          "stdinExemplo": "5 8 -3",
+          "passos": [
+            {
+              "linha": 2,
+              "explicacao": "scanf leu o 5 e devolveu 1: entra no laço.",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "5",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "0"
+                },
+                "lidos": {
+                  "tipo": "int",
+                  "valor": "0"
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacao": "soma = 5, lidos = 1. Depois lê o 8: soma = 13, lidos = 2.",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "8",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "13",
+                  "alterada": true
+                },
+                "lidos": {
+                  "tipo": "int",
+                  "valor": "2",
+                  "alterada": true
+                }
+              }
+            },
+            {
+              "linha": 4,
+              "explicacaoPreCheckpoint": "Lê o -3 e soma. Quanto vale soma?",
+              "explicacao": "soma = 13 + (−3) = 10.",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "-3",
+                  "alterada": true
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "10",
+                  "alterada": true
+                },
+                "lidos": {
+                  "tipo": "int",
+                  "valor": "3",
+                  "alterada": true
+                }
+              },
+              "checkpoint": {
+                "variavelAlvo": "soma",
+                "pergunta": "Depois do -3, quanto vale soma?",
+                "valorEsperado": "10",
+                "dicaErro": "13 + (−3)."
+              }
+            },
+            {
+              "linha": 2,
+              "explicacao": "A entrada acabou: scanf devolve EOF (−1), que é diferente de 1, e o laço termina. x continua −3 (não foi sobrescrito).",
+              "variaveis": {
+                "x": {
+                  "tipo": "int",
+                  "valor": "-3"
+                },
+                "soma": {
+                  "tipo": "int",
+                  "valor": "10"
+                },
+                "lidos": {
+                  "tipo": "int",
+                  "valor": "3"
+                }
+              }
+            },
+            {
+              "linha": 6,
+              "explicacao": "Esta linha vai para o stderr: aparece para você, mas o juiz NÃO compara.",
+              "variaveis": {
+                "lidos": {
+                  "tipo": "int",
+                  "valor": "3"
+                }
+              }
+            },
+            {
+              "linha": 7,
+              "explicacao": "Só isto vai para o stdout, que é o que o juiz compara.",
+              "variaveis": {
+                "soma": {
+                  "tipo": "int",
+                  "valor": "10"
+                }
+              },
+              "stdoutAdicional": "10\n"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

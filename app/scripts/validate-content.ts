@@ -51,6 +51,7 @@ const SIMULATOR_TRAIL_FILES: readonly { file: string; trilha: TrailId; suffix: s
   { file: 'trilha-3.json', trilha: 'web-1', suffix: '-W3.' },
   { file: 'trilha-4.json', trilha: 'projetos-comunicacao', suffix: '-P4.' },
   { file: 'trilha-5.json', trilha: 'portugues', suffix: '-LC5.' },
+  { file: 'trilha-6.json', trilha: 'arsenal', suffix: '-AR6.' },
 ];
 
 // RT-08: padrões sintáticos inequívocos de C (sem falso positivo em ";" de português)
@@ -84,6 +85,16 @@ function collectJsonFilesRecursive(dir: string): string[] {
 
 function countLines(code: string): number {
   return code.split(/\r?\n/).length;
+}
+
+/** A dica de erro já traz o valor esperado como número solto? ("2.500.000" conta como 2500000; "-2" não conta como 2) */
+function dicaEntregaResposta(dica: string, valorEsperado: string): boolean {
+  const texto = dica
+    .toLowerCase()
+    .replace(/−/g, '-')
+    .replace(/(\d)\.(?=(?:\d{3})+(?!\d))/g, '$1');
+  const alvo = valorEsperado.trim().toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^\\w.,-])${alvo}(?!\\w|[.,]\\d)`).test(texto);
 }
 
 function validateChallengeIntegrity(
@@ -254,7 +265,14 @@ function main(): void {
 
   const allLessonIdsInTrails = new Set<string>();
   const trailByLessonId = new Map<string, string>();
+  const extraTrailIds = new Set(
+    trailsParsed.data.trails.filter((t) => t.extra === true).map((t) => t.id as string),
+  );
+  const extraLessonIds = new Set<string>();
   for (const trail of trailsParsed.data.trails) {
+    if (trail.extra === true) {
+      for (const id of trail.licoesIds) extraLessonIds.add(id);
+    }
     if (trail.licoesIds.length !== trail.totalLicoes) {
       errors.push(
         `Trilha "${trail.id}": totalLicoes (${trail.totalLicoes}) != licoesIds.length (${trail.licoesIds.length})`,
@@ -284,6 +302,9 @@ function main(): void {
       if (!allLessonIdsInTrails.has(id)) {
         errors.push(`Sprint ${sp.sprint} referencia lição inexistente: ${id}`);
       }
+      if (extraLessonIds.has(id)) {
+        errors.push(`Sprint ${sp.sprint} não pode conter lição de trilha extra: ${id}`);
+      }
       if (allLessonIdsInSprints.has(id)) {
         errors.push(`Lição ${id} duplicada nos Sprints.`);
       }
@@ -291,9 +312,10 @@ function main(): void {
       sprintByLessonId.set(id, sp.sprint);
     }
   }
-  if (allLessonIdsInSprints.size !== totalLicoesPlano) {
+  const totalLicoesGrade = totalLicoesPlano - extraLessonIds.size;
+  if (allLessonIdsInSprints.size !== totalLicoesGrade) {
     errors.push(
-      `Os 4 sprints devem cobrir todas as ${totalLicoesPlano} lições; cobriram ${allLessonIdsInSprints.size}.`,
+      `Os 4 sprints devem cobrir todas as ${totalLicoesGrade} lições da grade; cobriram ${allLessonIdsInSprints.size}.`,
     );
   }
 
@@ -309,7 +331,19 @@ function main(): void {
     if (trailByLessonId.get(meta.id) !== meta.trilha) {
       errors.push(`catalogMeta ${meta.id}: trilha "${meta.trilha}" diverge de trails.`);
     }
-    if (sprintByLessonId.get(meta.id) !== meta.sprint) {
+    if (extraTrailIds.has(meta.trilha)) {
+      if (meta.sprint !== null) {
+        errors.push(`catalogMeta ${meta.id}: lição de trilha extra deve ter sprint null.`);
+      }
+      if (!meta.depoisDe) {
+        errors.push(`catalogMeta ${meta.id}: lição de trilha extra deve dizer depois de quais lições vem (depoisDe).`);
+      }
+      for (const antes of meta.depoisDe ?? []) {
+        if (!sprintByLessonId.has(antes)) {
+          errors.push(`catalogMeta ${meta.id}: depoisDe aponta para lição fora da grade "${antes}".`);
+        }
+      }
+    } else if (sprintByLessonId.get(meta.id) !== meta.sprint) {
       errors.push(`catalogMeta ${meta.id}: sprint ${meta.sprint} diverge de sprints.`);
     }
   }
@@ -631,6 +665,12 @@ function main(): void {
                 `Simulador ${cfg.id} missão "${m.id}": passo aponta linha ${st.linha} fora de 1..${totalLines}.`,
               );
             }
+            const cp = st.checkpoint;
+            if (cp && dicaEntregaResposta(cp.dicaErro, cp.valorEsperado)) {
+              errors.push(
+                `Simulador ${cfg.id} missão "${m.id}": a dica de erro de "${cp.variavelAlvo}" entrega a resposta (${cp.valorEsperado}). Mostre o caminho, não o resultado.`,
+              );
+            }
           }
         }
       }
@@ -871,6 +911,16 @@ function main(): void {
       }
     }
 
+    // Profundidade em camadas + fala de apresentação (obrigatórias no modo estrito)
+    if (STRICT_FULL) {
+      if (!lesson.niveis) {
+        errors.push(`${rel}: modo --strict-full exige niveis { crianca, prova, pro }.`);
+      }
+      if (!lesson.falaApresentacao) {
+        errors.push(`${rel}: modo --strict-full exige falaApresentacao.`);
+      }
+    }
+
     // IDs globais únicos de cardsBaseFSRS
     for (const card of lesson.fechamento.cardsBaseFSRS) {
       if (seenFsrsCardIds.has(card.id)) {
@@ -933,7 +983,7 @@ function main(): void {
   }
 
   console.log(
-    `[validate:content] Trilhas: ${totalTrilhas} | Sprints: 4 | Lições completas: ${loadedLessonIds.size}/${totalLicoesPlano} | Beecrowd: ${beeById.size}/44 | Desafios: ${challengeIds.size} | Bosses: ${bossCount}/4 | Configs Simulador: ${simConfigById.size}`,
+    `[validate:content] Trilhas: ${totalTrilhas} (extras: ${extraTrailIds.size}) | Sprints: 4 | Lições completas: ${loadedLessonIds.size}/${totalLicoesPlano} | Beecrowd: ${beeById.size}/44 | Desafios: ${challengeIds.size} | Bosses: ${bossCount}/4 | Configs Simulador: ${simConfigById.size}`,
   );
 
   reportAndExit(errors, warnings);
