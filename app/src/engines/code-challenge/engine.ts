@@ -19,6 +19,21 @@ export interface ChallengeEvaluationResult {
 }
 
 /**
+ * Ordem em que as opções aparecem na tela, como índices do conteúdo original.
+ * Sem isso, o hábito de escrever a resposta certa primeiro deixaria acertar só pela posição.
+ * A semente muda a cada abertura do desafio, para o aluno também não decorar o lugar.
+ */
+export function shuffledOptionOrder(total: number, seed: number): number[] {
+  const rng = createMulberry32(seed);
+  const order = Array.from({ length: total }, (_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+/**
  * Embaralha blocos de Parsons de forma determinística usando challengeId como semente.
  * Garante que a ordem resultante nunca coincida com a ordem gabarito e mistura distratores no meio.
  */

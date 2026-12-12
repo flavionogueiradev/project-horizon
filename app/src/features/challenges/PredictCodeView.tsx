@@ -4,6 +4,7 @@ import { CodeBlock } from '../../components/didactic/CodeBlock.tsx';
 import { ConfidencePicker } from '../../components/didactic/ConfidencePicker.tsx';
 import {
   evaluatePredictCode,
+  shuffledOptionOrder,
   type ChallengeEvaluationResult,
   type ConfidenceLevel,
 } from '../../engines/code-challenge/engine.ts';
@@ -27,6 +28,10 @@ export function PredictCodeView({
   onMistake,
   onSuccess,
 }: PredictCodeViewProps) {
+  // Sorteada ao abrir e fixa durante as tentativas, para as opções não pularem na tela.
+  const [optionOrder] = useState(() =>
+    shuffledOptionOrder(challenge.payload.alternativas?.length ?? 0, Math.floor(Math.random() * 2 ** 32)),
+  );
   const [selectedAnswer, setSelectedAnswer] = useState('');
   const [confidence, setConfidence] = useState<ConfidenceLevel | null>(null);
   const [attempts, setAttempts] = useState(0);
@@ -85,7 +90,8 @@ export function PredictCodeView({
             Sua resposta:
           </div>
           <div className="flex flex-wrap gap-2">
-            {challenge.payload.alternativas.map((alt) => {
+            {optionOrder.map((idx) => {
+              const alt = challenge.payload.alternativas![idx];
               const active = selectedAnswer === alt;
               return (
                 <button

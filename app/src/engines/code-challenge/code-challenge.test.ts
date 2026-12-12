@@ -10,6 +10,7 @@ import {
   evaluateFadedCode,
   evaluateParsons,
   evaluatePredictCode,
+  shuffledOptionOrder,
   shuffleParsonsBlocksDeterministic,
 } from './engine.ts';
 
@@ -173,5 +174,24 @@ describe('Motor code-challenge', () => {
     expect(partial.gerarCardFSRS).toBe(true);
     expect(partial.lacunasCorretas).toEqual({ b1: true, b2: false, b3: true });
     expect(partial.feedback).toContain('Type cast');
+  });
+});
+
+describe('shuffledOptionOrder', () => {
+  it('mantém todas as opções, uma vez cada, e repete a ordem para a mesma semente', () => {
+    for (let total = 0; total <= 5; total++) {
+      const order = shuffledOptionOrder(total, 42);
+      expect([...order].sort()).toEqual(Array.from({ length: total }, (_, i) => i));
+      expect(shuffledOptionOrder(total, 42)).toEqual(order);
+    }
+  });
+
+  it('espalha a primeira opção do conteúdo por todas as posições da tela', () => {
+    const posicoes = [0, 0, 0, 0];
+    for (let seed = 0; seed < 4000; seed++) posicoes[shuffledOptionOrder(4, seed).indexOf(0)]++;
+    for (const n of posicoes) {
+      expect(n).toBeGreaterThan(850);
+      expect(n).toBeLessThan(1150);
+    }
   });
 });

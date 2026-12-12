@@ -3,6 +3,7 @@ import { CodeBlock } from '../../components/didactic/CodeBlock.tsx';
 import { ConfidencePicker } from '../../components/didactic/ConfidencePicker.tsx';
 import {
   evaluateBugHunt,
+  shuffledOptionOrder,
   type ChallengeEvaluationResult,
   type ConfidenceLevel,
 } from '../../engines/code-challenge/engine.ts';
@@ -24,6 +25,10 @@ export function BugHuntView({
   onMistake,
   onSuccess,
 }: BugHuntViewProps) {
+  // Sorteada ao abrir e fixa durante as tentativas, para as opções não pularem na tela.
+  const [optionOrder] = useState(() =>
+    shuffledOptionOrder(challenge.payload.opcoesCorrecao.length, Math.floor(Math.random() * 2 ** 32)),
+  );
   const [selectedLine, setSelectedLine] = useState<number | null>(null);
   const [selectedFix, setSelectedFix] = useState<number | null>(null);
   const [confidence, setConfidence] = useState<ConfidenceLevel | null>(null);
@@ -103,7 +108,7 @@ export function BugHuntView({
 
       <div className="text-xs text-[var(--text-secondary)]">2. Escolha a correção adequada:</div>
       <div className="space-y-1.5">
-        {challenge.payload.opcoesCorrecao.map((opt, idx) => (
+        {optionOrder.map((idx) => (
           <button
             key={idx}
             type="button"
@@ -117,7 +122,7 @@ export function BugHuntView({
                 : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--text-primary)]'
             }`}
           >
-            {opt}
+            {challenge.payload.opcoesCorrecao[idx]}
           </button>
         ))}
       </div>
